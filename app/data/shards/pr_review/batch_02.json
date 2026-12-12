@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "batch_id": "C02",
+  "kind": "pr_review",
+  "items": [
+    {
+      "id": "PRR-06",
+      "title": "見せる範囲を変えたら、共有先の一覧も更新しよう",
+      "difficulty": "初級",
+      "domain": "キャッシュと権限変更",
+      "source_pe": "PE-0003",
+      "language": "ts",
+      "context": "権限（＝どのファイルを見てよいかの決まりのこと）を絞っても、共有先に古い一覧のキャッシュ（＝表示を速くするために取っておく写しのこと）が残ったんだ。このテスト（＝期待どおりに動くか自動で確かめること）では、同じグループで使える共有リンク（＝一覧を開くためのアドレスのこと）は2本だよ。更新の依頼先にその2本が入っていると確かめる行を計2行クリックして、両方を調べる理由を4つから選ぼう。",
+      "filename": "links/applyGroup.test.ts",
+      "lines": [
+        { "no": 1, "text": "test(\"見せる範囲の変更を両方の共有先に伝える\", async () => {" },
+        { "no": 2, "text": "  const group = await createPermissionGroup();" },
+        { "no": 3, "text": "  const first = await addActiveLink(group.id);" },
+        { "no": 4, "text": "  const second = await addActiveLink(group.id);" },
+        { "no": 5, "text": "  const refresh = vi.fn(async (_path: string) => {});" },
+        { "no": 6, "text": "  const service = makeLinkService({ revalidate: refresh });" },
+        { "no": 7, "text": "  await service.applyPermissions(group.id, restrictedFiles);" },
+        { "no": 8, "text": "  expect(refresh).toHaveBeenCalledTimes(2);" },
+        { "no": 9, "text": "  expect(refresh).toHaveBeenCalledWith(first.path);" },
+        { "no": 10, "text": "  expect(refresh).toHaveBeenCalledWith(second.path);" },
+        { "no": 11, "text": "});" }
+      ],
+      "bug_lines": [9, 10],
+      "choices": [
+        { "id": "a", "label": "更新を2回頼めば、どちらの一覧も作り直しが終わったと分かるから" },
+        { "id": "b", "label": "同じグループなら、片方の一覧を更新するともう片方の写しも消えるから" },
+        { "id": "c", "label": "回数だけを数えると、同じ共有先に2回頼んでも合格してしまうから" },
+        { "id": "d", "label": "依頼先を比べると、それぞれに表示されるファイル名まで分かるから" }
+      ],
+      "correct_choice": "c",
+      "explanation": "たとえば、校門と職員室の掲示板に新しいお知らせを貼るとしよう。係の人に「2回お願いしたよ」と聞いても、校門に2回お願いしたのかもしれないね。5行目の係は、頼まれた行き先を記録する試験用の代役だよ。8行目で回数を数えて、9行目と10行目で行き先を一つずつ照らし合わせよう。これで片方の頼み忘れに気づけるね。実際に古い一覧がいつ消えるかは、表示のほうでも確かめよう。",
+      "fixed_snippet": "  expect(refresh).toHaveBeenCalledWith(first.path);\n  expect(refresh).toHaveBeenCalledWith(second.path);",
+      "glossary": [
+        { "term": "権限", "meaning": "ここでは、見てもよいファイルの範囲を決めるルールだよ。" },
+        { "term": "キャッシュ", "meaning": "同じ一覧を毎回作らずに済むように残す写しだよ。元の決まりが変わっても、写しには前の内容が残ることがあるよ。" },
+        { "term": "テスト", "meaning": "決めた条件で処理を動かし、結果が予想と合うかを確かめる仕組みだよ。" },
+        { "term": "共有リンク", "meaning": "ほかの人に一覧を開いてもらうためのアドレスだよ。ここでは2本がそれぞれ別の写しを持つよ。" }
+      ]
+    },
+    {
+      "id": "PRR-07",
+      "title": "同じ通知を見つけた2人、送るのはどっち？",
+      "difficulty": "中級",
+      "domain": "DB並行処理と冪等性",
+      "source_pe": "PE-0006",
+      "language": "python",
+      "context": "通知係が2人とも同じ未処理の記録を見つけて、同じお知らせを二重に送ってしまったんだ。今度はDB（＝みんなで使う記録の保管場所のこと）に、どちらが担当か決めてもらうよ。未処理のときだけ印を付ける行と、書き換えた件数で先に進めるか決める行の計2行をクリックして、理由を4つから選ぼう。",
+      "filename": "alerts/dispatch.py",
+      "lines": [
+        { "no": 1, "text": "from django.utils.timezone import now" },
+        { "no": 2, "text": "" },
+        { "no": 3, "text": "def dispatch_next():" },
+        { "no": 4, "text": "    pending = Flip.objects.filter(processed=None)" },
+        { "no": 5, "text": "    flip = pending.order_by(\"id\").first()" },
+        { "no": 6, "text": "    if flip is None:" },
+        { "no": 7, "text": "        return False" },
+        { "no": 8, "text": "    claimed_at = now()" },
+        { "no": 9, "text": "    count = Flip.objects.filter(id=flip.id, processed=None).update(processed=claimed_at)" },
+        { "no": 10, "text": "    if count != 1:" },
+        { "no": 11, "text": "        return False" },
+        { "no": 12, "text": "    send_alert(flip)" },
+        { "no": 13, "text": "    return True" }
+      ],
+      "bug_lines": [9, 10],
+      "choices": [
+        { "id": "a", "label": "書き込む瞬間にも未処理か確かめるので、印を付けられた係だけが送れるから" },
+        { "id": "b", "label": "番号が小さい順に読むと、後から読んだ係には別の記録が渡るから" },
+        { "id": "c", "label": "時刻を記録しておくと、途中で止まっても必ず通知が届くから" },
+        { "id": "d", "label": "未処理の一覧を作った時点で、ほかの係が一覧を読めなくなるから" }
+      ],
+      "correct_choice": "a",
+      "explanation": "並行処理（＝いくつかの作業が同じ時間帯に進むこと）を、横に並んだ2人の係で考えよう。5行目では、2人とも同じ紙の空欄を見られるんだ。9行目では「まだ空欄なら時刻を書く」をひとまとめにしてDBに頼むよ。先に書けた係は1件、後の係は0件だから、10行目で後の係を止められるね。同じ記録で何度担当を決め直しても印は一つ、これが担当決めの冪等性（＝同じ操作を繰り返しても結果が変わらないこと）だよ。印を付けた直後に係が止まると、送る前でも印が残るから、届いたかどうかは別に確かめよう。",
+      "fixed_snippet": "    count = Flip.objects.filter(id=flip.id, processed=None).update(processed=claimed_at)\n    if count != 1:\n        return False",
+      "glossary": [
+        { "term": "DB", "meaning": "2人の係が同じ記録を読んだり書き換えたりできる保管場所だよ。" },
+        { "term": "並行処理", "meaning": "片方の仕事が終わる前に、もう片方の仕事も進むことだよ。" },
+        { "term": "冪等性", "meaning": "同じお願いを何度しても、最後の状態が1回だけ頼んだときと同じになることだよ。" }
+      ]
+    },
+    {
+      "id": "PRR-08",
+      "title": "組織の名前が同時に選ばれたら、もう一度選べるようにしよう",
+      "difficulty": "中級",
+      "domain": "DBの一意制約と例外処理",
+      "source_pe": "PE-0009",
+      "language": "python",
+      "context": "組織のサブドメイン（＝サイトのアドレスの先頭で組織を見分ける名前のこと）を2人が同時に申し込んだら、後の人にエラー画面が出たんだ。DB（＝登録内容をしまう場所のこと）には一意制約（＝同じ名前を二度登録させない決まりのこと）があるよ。書き込み担当が名前の重複かを見分ける行と、画面側に「その名前は使用中」と伝え直す行の計2行をクリックして、理由を4つから選ぼう。",
+      "filename": "organizations/register.py",
+      "lines": [
+        { "no": 1, "text": "def do_create_realm(subdomain):" },
+        { "no": 2, "text": "    try:" },
+        { "no": 3, "text": "        with transaction.atomic(durable=True):" },
+        { "no": 4, "text": "            return Realm.objects.create(string_id=subdomain)" },
+        { "no": 5, "text": "    except IntegrityError as error:" },
+        { "no": 6, "text": "        if is_subdomain_conflict(error):" },
+        { "no": 7, "text": "            raise RealmSubdomainUnavailableError(subdomain) from error" },
+        { "no": 8, "text": "        raise" },
+        { "no": 9, "text": "" },
+        { "no": 10, "text": "def register(form):" },
+        { "no": 11, "text": "    try:" },
+        { "no": 12, "text": "        realm = do_create_realm(form.subdomain)" },
+        { "no": 13, "text": "    except RealmSubdomainUnavailableError:" },
+        { "no": 14, "text": "        return show_form(form, message=\"別の名前を選んでね\")" },
+        { "no": 15, "text": "    return show_welcome(realm)" }
+      ],
+      "bug_lines": [6, 7],
+      "choices": [
+        { "id": "a", "label": "申し込みの前に空きを調べておけば、書き込みが終わるまで名前を取り置けるから" },
+        { "id": "b", "label": "保存中に起きた困りごとは、どれも名前を変えれば解決できるから" },
+        { "id": "c", "label": "画面側がDBごとの細かな決まりを読み取り、空き状況を判断できるから" },
+        { "id": "d", "label": "名前の重複だけを再入力の案内に変えて、ほかの失敗を見落とさずに済むから" }
+      ],
+      "correct_choice": "d",
+      "explanation": "たとえば、最後の一席を2人が同時に見たら、どちらにも「空き」に見えるよね。登録を確定するときに、DBが先着の1人にだけ席を渡すよ。5行目のIntegrityError（＝保存の決まりを守れなかったときに届く知らせのこと）には、名前の重複以外の理由もあるんだ。そこで6行目で理由を確かめ、7行目で名前が重なったとき専用の例外（＝いつもの流れを止めて呼び出し元に事情を伝える合図のこと）に言い換えるよ。画面側は13行目でその合図を受け取れば、別の名前をお願いできるね。ほかの失敗は8行目で元の合図をそのまま伝えるよ。",
+      "fixed_snippet": "    except IntegrityError as error:\n        if is_subdomain_conflict(error):\n            raise RealmSubdomainUnavailableError(subdomain) from error\n        raise",
+      "glossary": [
+        { "term": "サブドメイン", "meaning": "ここでは、同じサービスの中で組織ごとに使い分けるアドレスの先頭部分だよ。" },
+        { "term": "DB", "meaning": "申し込みを受け付けた組織の名前などを保存する場所だよ。" },
+        { "term": "一意制約", "meaning": "同じ値を二重に登録しようとしたとき、保存先で止めてくれる決まりだよ。" },
+        { "term": "IntegrityError", "meaning": "保存先が決まりに合わない書き込みを断ったときに届く知らせだよ。" },
+        { "term": "例外", "meaning": "仕事を続けられないときに、頼んだ側へ事情を知らせる仕組みだよ。" }
+      ]
+    },
+    {
+      "id": "PRR-09",
+      "title": "書き方をそろえたら、一番古い記録を確かめよう",
+      "difficulty": "中級",
+      "domain": "マイグレーションと時刻順の検索",
+      "source_pe": "PE-0023",
+      "language": "python",
+      "context": "ある機械が動いた一番古い記録を番号順に探すと、別の機械の記録まで大量に読むことがあったんだ。成功の書き方も2通りあったので、ここではPE-0024のマイグレーション（＝保存済みの記録を新しい書き方にそろえる作業のこと）と組み合わせた練習をしよう。作成時刻で最古の1件を選ぶ行と、その記録が移行後の成功の書き方かを確かめる行の計2行をクリックして、理由を4つから選ぼう。",
+      "filename": "checks/test_ping_history.py",
+      "lines": [
+        { "no": 1, "text": "def test_history_after_migration(history):" },
+        { "no": 2, "text": "    check = history.create_check()" },
+        { "no": 3, "text": "    later = history.add_ping(check, hour=12, kind=\"fail\")" },
+        { "no": 4, "text": "    early = history.add_ping(check, hour=9, kind=\"\")" },
+        { "no": 5, "text": "    history.add_ping(check, hour=10, kind=None)" },
+        { "no": 6, "text": "    assert later.id < early.id" },
+        { "no": 7, "text": "    history.migrate_ping_kind()" },
+        { "no": 8, "text": "    current = history.reload_check(check.id)" },
+        { "no": 9, "text": "    oldest = current.ping_set.earliest(\"created\")" },
+        { "no": 10, "text": "    assert oldest.id == early.id" },
+        { "no": 11, "text": "    assert oldest.kind is None" },
+        { "no": 12, "text": "    assert history.reload_ping(later.id).kind == \"fail\"" }
+      ],
+      "bug_lines": [9, 11],
+      "choices": [
+        { "id": "a", "label": "小さい番号から読むと、記録を追加した順番に関係なく朝9時のものを選べるから" },
+        { "id": "b", "label": "番号の小さい昼の記録と区別し、朝の古い成功が新しい書き方に変わったか確かめられるから" },
+        { "id": "c", "label": "作成時刻を使うと、どれだけ記録が増えても必ず1件だけ読めば済むから" },
+        { "id": "d", "label": "失敗の記録も成功と同じ書き方にそろったか、時刻を使って確かめられるから" }
+      ],
+      "correct_choice": "b",
+      "explanation": "同じ日の時計を描いて、昼12時の紙に小さい番号、朝9時の紙に大きい番号を振ろう。先に届いた昼の紙より、時刻が早いのは朝の紙だね。9行目で作成時刻を使うと、まず調べたい機械の記録に絞ってから探せる場合があるよ。実際に何件読むかは、記録の偏りでも変わるんだ。朝9時の成功は、移行前には空文字（＝文字を一つも書いていない、長さゼロの文のこと）で書かれているね。10行目で朝9時の紙だと確かめたら、11行目で新しい成功の印、None（＝値がないことを示す印のこと）に変わったか見よう。",
+      "fixed_snippet": "    oldest = current.ping_set.earliest(\"created\")\n    assert oldest.id == early.id\n    assert oldest.kind is None\n    assert history.reload_ping(later.id).kind == \"fail\"",
+      "glossary": [
+        { "term": "マイグレーション", "meaning": "古い記録も新しい決まりに合わせて読み書きできるよう、保存内容などを整える作業だよ。" },
+        { "term": "空文字", "meaning": "引用符を二つ並べた「\"\"」だよ。長さがゼロの文字として保存されているよ。" },
+        { "term": "None", "meaning": "値がないことを表す印だよ。この例では、成功した記録の種類をこの印にそろえるよ。" }
+      ]
+    },
+    {
+      "id": "PRR-10",
+      "title": "公開をやめた案内を、みんなのメニューからも外そう",
+      "difficulty": "初級",
+      "domain": "キャッシュの失効",
+      "source_pe": "PE-0091",
+      "language": "ruby",
+      "context": "案内を非公開にしても、ログイン（＝自分の利用者情報でサイトに入ること）していない人向けのキャッシュ（＝すぐに表示できるよう取っておいた写しのこと）に、前の見出しが最長30分残ったんだ。修正例で、変更前の公開状態を覚える行と、変更前後を見て更新を知らせる行の計2行をクリックしてね。両方の状態を見る理由を4つから選ぼう。",
+      "filename": "sidebar/section_updater.rb",
+      "lines": [
+        { "no": 1, "text": "class SectionUpdater" },
+        { "no": 2, "text": "  def initialize(section)" },
+        { "no": 3, "text": "    @section = section" },
+        { "no": 4, "text": "  end" },
+        { "no": 5, "text": "" },
+        { "no": 6, "text": "  def update(attributes)" },
+        { "no": 7, "text": "    @section.with_lock do" },
+        { "no": 8, "text": "      was_public = @section.public?" },
+        { "no": 9, "text": "      @section.update!(attributes)" },
+        { "no": 10, "text": "      publish_public_update if was_public || @section.public?" },
+        { "no": 11, "text": "    end" },
+        { "no": 12, "text": "  end" },
+        { "no": 13, "text": "end" }
+      ],
+      "bug_lines": [8, 10],
+      "choices": [
+        { "id": "a", "label": "変更後も公開中の案内だけを調べれば、公開をやめた案内も拾えるから" },
+        { "id": "b", "label": "前も後も非公開の案内が変わるたびに、全員の写しを作り直せるから" },
+        { "id": "c", "label": "今は非公開でも、前に公開していた案内なら古い写しに載っているかもしれないから" },
+        { "id": "d", "label": "変更前の状態を覚えると、写しを保存できる時間を自動で短くできるから" }
+      ],
+      "correct_choice": "c",
+      "explanation": "たとえば、昨日配った案内図に、今日から閉まるお店が載っているとしよう。今日開いているお店だけを調べたら、昨日の案内図から消すべきお店を見逃すよね。7行目のロック（＝同じ記録へのほかの書き込みを待ってもらう仕組みのこと）の中で、8行目が昨日に当たる状態を覚えるよ。9行目で非公開にしても、10行目の「||」（＝左右のどちらかが当てはまればよいという印のこと）は、左側の「前は公開」を拾えるんだ。そこで更新を知らせると、サイトは写しの世代（＝新旧を見分ける番号のこと）を進めて、古い案内図を使うのをやめられるよ。これがキャッシュの失効（＝古い写しをもう使えなくすること）だね。",
+      "fixed_snippet": "      was_public = @section.public?\n      @section.update!(attributes)\n      publish_public_update if was_public || @section.public?",
+      "glossary": [
+        { "term": "ログイン", "meaning": "サイトに自分が誰かを確認してもらい、自分の情報で使い始めることだよ。" },
+        { "term": "キャッシュ", "meaning": "作った案内を次の表示でも使えるように取っておいた写しだよ。" },
+        { "term": "ロック", "meaning": "今の係が作業を終えるまで、別の係に同じ記録の書き換えを待ってもらう仕組みだよ。" },
+        { "term": "||", "meaning": "左右の条件のうち、一方でも当てはまれば先に進める印だよ。" },
+        { "term": "世代", "meaning": "写しがどの時点のものかを区別する番号だよ。今の番号と違えば古い写しだと分かるよ。" },
+        { "term": "失効", "meaning": "古い写しをもう使えないようにすることだよ。" }
+      ]
+    }
+  ]
+}
