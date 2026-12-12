@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "batch_id": "A34",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0166",
+      "tldr_one_liner": "いつもの保管場所で利用者を確かめても、分析用の表には別の入口があり、専用の確認が必要だよ。",
+      "background_for_beginners": "まず、ファイルを預かる仕組みを、台帳と棚に分けて描こう。Supabaseでは、ふつうのファイルならRLS（＝台帳の行ごとに誰が使っていいかを決める仕組みのこと）で確認できるよ。ところが、Iceberg（＝分析用の表を複数のファイルで管理する仕組みのこと）には、棚の中身を直接扱う入口もあるんだ。ここでは、その入口をS3（＝ファイルを読み書きする共通の窓口のこと）と呼ぶよ。",
+      "analogy": "たとえば、学校の資料室を想像してね。貸出係は台帳を見て、誰にどの資料を渡せるか確かめるよね。集計担当だけが使う保管庫にも受け渡し窓口があるなら、そこでも担当者の名札を確かめよう。",
+      "vibe_coder_thought": "「台帳の一行ずつに決まりを書いたし、分析用の表も守れるよね！」",
+      "crash_story_3steps": [
+        "すでにある分析用の表について、ファイルを扱う依頼が届くよ。",
+        "この入口では、いつもの台帳の行を通らないんだ。そこで必要な、サービス専用の資格の確認が抜けていたよ。",
+        "公式のお知らせでは、一般に公開された権限でも、表の中身を読んだり置き換えたりできたんだ。大切な情報も、集計のもとになる数字も守れなくなるね。"
+      ],
+      "fix_in_plain_japanese": "まず、どの組織からの依頼か、ファイルの保存場所はどこかを、表の管理台帳に照らし合わせるよ。分析用の表だと分かったら、サービスロール（＝裏で動く専用のプログラムだけに与える資格のこと）を確かめるんだ。身元を確かめられない場合も、資格が違う場合も、ファイルを扱う前に断るよ。さらに、この表で扱えない丸ごとのコピーと部分コピーは、資格があっても断るようにしたんだ。「誰が来たか」と「何をしていいか」を順に見るんだね。",
+      "senior_check_phrase": "その入口でも、どこの表を、誰が、どう扱っていいか確かめているかな？",
+      "glossary": [
+        {
+          "term": "RLS",
+          "meaning": "台帳の一行ごとに、読む人や書き換えられる人を決める仕組みだよ。"
+        },
+        {
+          "term": "Iceberg",
+          "meaning": "いくつものファイルをまとめて、分析用の一つの表として扱えるようにする仕組みだよ。"
+        },
+        {
+          "term": "S3",
+          "meaning": "ここでは、決まったやり取りでファイルを預けたり取り出したりする窓口だよ。"
+        },
+        {
+          "term": "サービスロール",
+          "meaning": "サービスの裏方に与える特別な資格だよ。利用者の画面には渡さず、裏方が管理するよ。"
+        }
+      ],
+      "diagram_caption": "左右とも、分析用の表を扱う入口だよ。右では、表を特定してから専用の資格を確かめ、操作の種類も見ているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>分析用の表を扱う入口での確認</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Yu Gothic, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"18\" width=\"282\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><path d=\"M23 29l12 12m0-12-12 12\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"160\" y=\"40\" font-size=\"14\" font-weight=\"bold\">修正前｜専用の確認が抜ける</text><rect x=\"18\" y=\"62\" width=\"264\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"83\" font-size=\"14\">分析用ファイルの依頼</text><path d=\"M150 98v14m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"18\" y=\"117\" width=\"264\" height=\"55\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#dc2626\"/><text x=\"150\" y=\"139\" font-size=\"14\">通常の行の確認は通らない</text><text x=\"150\" y=\"159\" font-size=\"14\">この入口に専用の確認なし</text><path d=\"M150 177v14m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"197\" width=\"276\" height=\"44\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"215\" font-size=\"14\" font-weight=\"bold\">公開された権限でも</text><text x=\"150\" y=\"233\" font-size=\"13\">読み取りや置き換えが可能に</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"9\" y=\"18\" width=\"282\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><path d=\"M22 34l5 6 10-12\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"160\" y=\"40\" font-size=\"14\" font-weight=\"bold\">修正後｜表と資格を確認</text><rect x=\"18\" y=\"62\" width=\"264\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"83\" font-size=\"14\">分析用ファイルの依頼</text><path d=\"M150 98v14m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"18\" y=\"117\" width=\"264\" height=\"55\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#059669\"/><text x=\"150\" y=\"139\" font-size=\"14\">管理台帳で対象の表を特定</text><text x=\"150\" y=\"159\" font-size=\"14\">専用の資格を確認</text><path d=\"M150 177v14m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"197\" width=\"276\" height=\"44\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"215\" font-size=\"14\" font-weight=\"bold\">資格が違えば拒否</text><text x=\"150\" y=\"233\" font-size=\"13\">資格があっても未対応のコピーは拒否</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0167",
+      "tldr_one_liner": "話の途中で声をかけられたとき、新しい言葉を取り置かないと、次の返事を作り始めるのが遅れるよ。",
+      "background_for_beginners": "音声で答えるアプリに、返事の途中で「やっぱり明日」と話しかけたとしよう。相づちなら続きを話せるように、いったん声を止めて、割り込み（＝こちらが話している途中で相手が話し始めること）かどうかを見極めるよ。その間にも文字起こし（＝声を文字に書き取ったもののこと）は届くんだ。話し終わりが確定する前に返事を作り始める工夫を、先行生成（＝返事の下書きを早めに始めること）と呼ぶよ。",
+      "analogy": "たとえば、注文を読み上げている途中に、お客さんが「やっぱり紅茶」と言ったとするね。店員さんは読み上げを止め、変更をふせんに書いておくよ。「紅茶を二つ」と続いたら、ふせんも書き直すんだ。前の注文の記入が済んだら、一番新しいふせんを見て次の準備に移れるね。",
+      "vibe_coder_thought": "「いまは読み上げ中だし、届いた言葉で下書きするのは見送っていいよね！」",
+      "crash_story_3steps": [
+        "相づちなら再開できる設定で、利用者が話し始めたよ。声を一時停止している間に、聞き取った言葉が文字で届いたんだ。",
+        "前の返事はまだ途中で、本当に割り込まれたかも判断中だよね。ここで下書きを見送り、割り込みが決まった後にも見直す機会がなかったんだ。",
+        "利用者の話し終わりが確定するまで下書きが始まらず、返事を待つ時間が延びてしまったよ。"
+      ],
+      "fix_in_plain_japanese": "まず、見送った下書きの候補は最新の一つだけ取り置くよ。前の返事が終わったという知らせが来たら、本当に割り込まれたか、前の作業がすべて済んだかを確かめるんだ。こうすれば、前に調べた結果を会話の記録に書き終えるまで待てるね。取り置きが今も有効で、聞き取った言葉も今と同じなら、使える下書きがあるかを見るよ。使えるものがないときだけ、次の返事を作り始めるんだ。",
+      "senior_check_phrase": "声が止まったあと、前の作業の完了と最新の言葉の両方を確かめたかな？",
+      "glossary": [
+        {
+          "term": "割り込み",
+          "meaning": "こちらが話している途中で相手が話し始め、話す順番が変わることだよ。短い相づちと聞き分けたいね。"
+        },
+        {
+          "term": "文字起こし",
+          "meaning": "人が話した言葉を文字で書き留めたものだよ。続きを聞くと内容が変わることもあるよ。"
+        },
+        {
+          "term": "先行生成",
+          "meaning": "話し終わったと決まる前から、次の返事を用意しておくことだよ。"
+        }
+      ],
+      "diagram_caption": "一時停止の間に届いた言葉を追ってみよう。右のふせんは、前の作業が終わったときに見直すための取り置きだよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>割り込みの判定中に届いた言葉の扱い</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Yu Gothic, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"18\" width=\"282\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><path d=\"M23 29l12 12m0-12-12 12\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"160\" y=\"40\" font-size=\"14\" font-weight=\"bold\">修正前｜下書きを見送ったまま</text><rect x=\"18\" y=\"61\" width=\"264\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"82\" font-size=\"14\">一時停止中に言葉が届く</text><path d=\"M150 96v14m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M44 114H239L256 131V150H44Z\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><path d=\"M239 114V131H256\" fill=\"none\" stroke=\"#dc2626\"/><text x=\"145\" y=\"137\" font-size=\"14\">候補を残さない</text><text x=\"150\" y=\"172\" font-size=\"13\">割り込み確定・前の作業も完了</text><path d=\"M150 178v14m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"197\" width=\"276\" height=\"44\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"215\" font-size=\"14\" font-weight=\"bold\">下書きの機会を逃す</text><text x=\"150\" y=\"233\" font-size=\"13\">話し終わりの確定まで待つ</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"9\" y=\"18\" width=\"282\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><path d=\"M22 34l5 6 10-12\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"160\" y=\"40\" font-size=\"14\" font-weight=\"bold\">修正後｜最新の言葉を取り置く</text><rect x=\"18\" y=\"61\" width=\"264\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"82\" font-size=\"14\">一時停止中に言葉が届く</text><path d=\"M150 96v14m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M44 114H239L256 131V150H44Z\" fill=\"#d1fae5\" stroke=\"#059669\"/><path d=\"M239 114V131H256\" fill=\"none\" stroke=\"#059669\"/><text x=\"145\" y=\"137\" font-size=\"14\">最新の候補を残す</text><text x=\"150\" y=\"172\" font-size=\"13\">割り込み確定・前の作業も完了</text><path d=\"M150 178v14m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"197\" width=\"276\" height=\"44\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"215\" font-size=\"14\" font-weight=\"bold\">今の言葉と下書きを再確認</text><text x=\"150\" y=\"233\" font-size=\"13\">必要なときだけ作り始める</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0168",
+      "tldr_one_liner": "通信が続いていても答えが届くとは限らないから、最初の返事をいつまで待つか決めておこう。",
+      "background_for_beginners": "話しかけてから声が返るまでを、二つに分けてみよう。まずLLM（＝言葉を受け取って返事の文を作る仕組みのこと）が答えを考え、次に読み上げ係が文を声にするよ。途中でツール呼び出し（＝別の機能に調べ物などを頼むこと）が届く場合もあるんだ。返事の文が届かないと、読み上げ係はまだ話し始められないね。",
+      "analogy": "たとえば、お店に在庫を尋ねたとするね。毎分「電話はつながっています」と聞こえても、在庫は分からないよね。「在庫があります」と答えるか、倉庫に確認を頼むか、どちらかの動きがあるまでの待ち時間を決めよう。時間が来たら、別の店員さんにお願いできるね。",
+      "vibe_coder_thought": "「毎秒お知らせが来てるから、答えもすぐ届くはず！」",
+      "crash_story_3steps": [
+        "利用者が質問して、返事の文を作る係からの連絡を待つよ。",
+        "「まだつながっているよ」という合図のたびに、次の連絡を待つ時間が延びることがあったんだ。肝心の答えは一文字も来ていないよ。",
+        "読み上げる文がないまま、予備の係に頼むきっかけもつかめず、利用者は無音のまま待つことになるね。"
+      ],
+      "fix_in_plain_japanese": "そこで、最初の答えを待つ期限を別に設定できるようにしたよ。最初は無効だから、使うときは待ち時間を指定してね。返事を頼むたびに、受け取りを始めるところで一度だけ締め切りを決め、使用量だけのお知らせが届いても動かさないよ。文かツール呼び出しが届けばこの期限は解除し、間に合わなければ次の候補を試せるんだ。調べ物を頼んだ時点でも解除されるから、最初の声が聞こえるまでの時間は別に測ろうね。",
+      "senior_check_phrase": "今届いたのは返事の文や調べ物の依頼かな、それとも単なるお知らせかな？",
+      "glossary": [
+        {
+          "term": "LLM",
+          "meaning": "入力された言葉をもとに、返事の文を作ったり、ほかの機能に仕事を頼んだりする仕組みだよ。"
+        },
+        {
+          "term": "ツール呼び出し",
+          "meaning": "調べ物や計算などを別の機能に頼むことだよ。頼んでから結果が届くまでには時間がかかることもあるよ。"
+        }
+      ],
+      "diagram_caption": "丸印は答えを含まないお知らせだよ。右の縦線は最初に決めた締め切りで、お知らせが来ても右へ動かないよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>答えを含まないお知らせが続くときの締め切り</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Yu Gothic, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"18\" width=\"282\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><path d=\"M23 29l12 12m0-12-12 12\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"160\" y=\"40\" font-size=\"14\" font-weight=\"bold\">修正前｜次の連絡を待ち続ける</text><rect x=\"18\" y=\"63\" width=\"264\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"84\" font-size=\"14\">お知らせだけが届く</text><path d=\"M30 130H270m-6-5 6 5-6 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"60\" cy=\"130\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"112\" cy=\"130\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"164\" cy=\"130\" r=\"6\" fill=\"#0f766e\"/><path d=\"M197 112h24m-5 -5 5 5-5 5m17-5h24m-5 -5 5 5-5 5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"150\" y=\"170\" font-size=\"14\">待ち時間が延びる</text><path d=\"M150 177v14m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"197\" width=\"276\" height=\"44\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"215\" font-size=\"14\" font-weight=\"bold\">文が届かず、声も出ない</text><text x=\"150\" y=\"233\" font-size=\"13\">利用者を待たせてしまう</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"9\" y=\"18\" width=\"282\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><path d=\"M22 34l5 6 10-12\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"160\" y=\"40\" font-size=\"14\" font-weight=\"bold\">修正後｜最初の答えに期限を設定</text><rect x=\"18\" y=\"63\" width=\"264\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"84\" font-size=\"14\">お知らせだけが届く</text><path d=\"M30 130H270m-6-5 6 5-6 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"60\" cy=\"130\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"112\" cy=\"130\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"164\" cy=\"130\" r=\"6\" fill=\"#0f766e\"/><path d=\"M214 108V149\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"150\" y=\"170\" font-size=\"14\">締め切りは動かない</text><path d=\"M150 177v14m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"197\" width=\"276\" height=\"44\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"215\" font-size=\"14\" font-weight=\"bold\">期限が来たら予備へ</text><text x=\"150\" y=\"233\" font-size=\"13\">文や調べ物の依頼が先なら解除</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0169",
+      "tldr_one_liner": "音声の中継役が交代するとき、一斉に接続を切ると、話の最後や読み上げの途中が欠けかねないよ。",
+      "background_for_beginners": "声のやり取りを取り次ぐゲートウェイ（＝音声などを目的の相手に届ける中継役のこと）にも、点検のための交代があるよ。ここで、音声認識（＝声を文字にすること）と音声合成（＝文を声にすること）を並べてみよう。さらに、声を聞きながら返事を作るリアルタイム対話（＝その場で声を交わすやり取りのこと）もあるよ。それぞれ、今やっている仕事のどこまで進めば交代できそうかな？",
+      "analogy": "たとえば、学芸会の放送係が交代する場面を考えよう。聞き取り係は最後の言葉をメモに書き、新しい係に渡してから離れるよ。読み上げ係は今の出番が済むまで待つよね。司会者は「交代します」と伝えた間に新しい質問が来たら、もう少し交代を待つんだ。",
+      "vibe_coder_thought": "「交代の時刻をみんなに伝えたし、時間が来たら一緒に切って大丈夫！」",
+      "crash_story_3steps": [
+        "中継役が予定どおりに仕事を終える時刻が近づいてきたよ。まだ話している人も、返事を聞いている人もいるね。",
+        "交代までの猶予を使い切ると、開いている接続が閉じられるんだ。最後の言葉を書き取っている途中でも、返事を読み上げている途中でもだよ。",
+        "言葉の最後が記録に残らなかったり、利用者が返事を最後まで聞けなかったりするおそれがあるんだ。"
+      ],
+      "fix_in_plain_japanese": "交代に対応すると伝えた相手には、前もって引き継ぎを頼めるようにしたよ。聞き取り係は、交代の依頼を音声と同じ列に並べ、先の音声を送ってから、新しい側の準備と古い側の送り終わりを確かめるんだ。依頼を受けてからの10秒には、列で待つ時間も含めるよ。読み上げ係は、空いていればすぐ、使用中なら今の出番の後片付けで接続を外すよ。対話係は、話し声や返事の作成、書き取り待ちが落ち着いたかを完了の連絡後にも確かめ、新しい声があれば交代を先に延ばすんだ。",
+      "senior_check_phrase": "交代の合図を送っている間に、新しい声が届いても大丈夫かな？",
+      "glossary": [
+        {
+          "term": "ゲートウェイ",
+          "meaning": "声や文字の行き先を取り次ぐ仲介役だよ。点検のときには別の仲介役に仕事を渡すよ。"
+        },
+        {
+          "term": "音声認識",
+          "meaning": "声を聞いて言葉を文字にすることだよ。話し終わった直後は、最後の言葉がまだ決まっていないこともあるよ。"
+        },
+        {
+          "term": "音声合成",
+          "meaning": "文字で書かれた文から、耳で聞ける声を作ることだよ。"
+        },
+        {
+          "term": "リアルタイム対話",
+          "meaning": "相手の声を受け取りながら、その場で返事を作ってやり取りすることだよ。"
+        }
+      ],
+      "diagram_caption": "同じ係の行を左から右へ見てね。聞き取り、読み上げ、対話で、交代の前に確かめたいことが違うよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>中継役の交代を三つの仕事で比べる</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Yu Gothic, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"18\" width=\"282\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><path d=\"M23 29l12 12m0-12-12 12\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"160\" y=\"40\" font-size=\"14\" font-weight=\"bold\">修正前｜猶予が尽きて切断</text><rect x=\"11\" y=\"63\" width=\"75\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"48\" y=\"85\" font-size=\"13\">聞き取り</text><path d=\"M90 80h12m-5 -5 5 5-5 5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"107\" y=\"63\" width=\"182\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"198\" y=\"85\" font-size=\"13\">語尾がまだ決まらない</text><rect x=\"11\" y=\"107\" width=\"75\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"48\" y=\"129\" font-size=\"13\">読み上げ</text><path d=\"M90 124h12m-5 -5 5 5-5 5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"107\" y=\"107\" width=\"182\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"198\" y=\"129\" font-size=\"13\">まだ文の途中</text><rect x=\"11\" y=\"151\" width=\"75\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"48\" y=\"173\" font-size=\"13\">対話</text><path d=\"M90 168h12m-5 -5 5 5-5 5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"107\" y=\"151\" width=\"182\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"198\" y=\"173\" font-size=\"13\">新しい声が届いた直後</text><rect x=\"12\" y=\"197\" width=\"276\" height=\"44\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"215\" font-size=\"14\" font-weight=\"bold\">言葉や返事が欠けるおそれ</text><text x=\"150\" y=\"233\" font-size=\"13\">仕事の途中でも接続が閉じる</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"9\" y=\"18\" width=\"282\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><path d=\"M22 34l5 6 10-12\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"160\" y=\"40\" font-size=\"14\" font-weight=\"bold\">修正後｜仕事ごとに交代を判断</text><rect x=\"11\" y=\"63\" width=\"75\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"48\" y=\"85\" font-size=\"13\">聞き取り</text><path d=\"M90 80h12m-5 -5 5 5-5 5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"107\" y=\"63\" width=\"182\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"198\" y=\"85\" font-size=\"13\">新旧の準備と完了を確認</text><rect x=\"11\" y=\"107\" width=\"75\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"48\" y=\"129\" font-size=\"13\">読み上げ</text><path d=\"M90 124h12m-5 -5 5 5-5 5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"107\" y=\"107\" width=\"182\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"198\" y=\"129\" font-size=\"13\">使用中は出番の後に交代</text><rect x=\"11\" y=\"151\" width=\"75\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"48\" y=\"173\" font-size=\"13\">対話</text><path d=\"M90 168h12m-5 -5 5 5-5 5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"107\" y=\"151\" width=\"182\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"198\" y=\"173\" font-size=\"13\">連絡後も声や作業を再確認</text><rect x=\"12\" y=\"197\" width=\"276\" height=\"44\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"215\" font-size=\"14\" font-weight=\"bold\">区切りを選んで引き継ぐ</text><text x=\"150\" y=\"233\" font-size=\"13\">対話中に声が来たら交代を延期</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0170",
+      "tldr_one_liner": "つながっていた長さで送った音声を数えると、何も送らずに待っていた時間まで音声に混ざるよ。",
+      "background_for_beginners": "声を文字にするDeepgram Novaに送る音声は、フレーム（＝音声を短く区切ったひとかけらのこと）に分かれているよ。接続時間（＝通信の通り道が開いていた長さのこと）と、送ったひとかけらの合計は別々に測れるね。無音の音声を送ればその分も数えるけれど、何も送らずに待つ間は一秒も増えないよ。トークン（＝言葉などを小さく分けて数える単位のこと）も、秒数とは別の欄に書こうね。",
+      "analogy": "たとえば、録音スタジオにいた時間と、録音した曲の長さを比べてみよう。録音を止めて片付けている間も、部屋の時計は進むよね。録音した長さを知りたければ、保存できた音の長さを足そう。曲の途中の静かな部分も、録音していれば曲の一部だよ。",
+      "vibe_coder_thought": "「最後に時計を見て、まだ報告していない時間を全部足せばぴったりだね！」",
+      "crash_story_3steps": [
+        "音声を少しずつ送って、最後に通信が閉じるのを待つよ。",
+        "以前は送る前に長さを足し、終了時にも、つながっていた秒数から報告済みの秒数を引いて、余りがあれば足していたんだ。",
+        "閉じるのを待つ時間まで音声として報告される一方、いつもの終了の合図が来ないと、最後の端数が報告から漏れることもあったよ。"
+      ],
+      "fix_in_plain_japanese": "まず、ひとかけらを送り終えたとアプリが確認してから、その長さを足すようにしたよ。時計との差を埋める足し算はやめたんだ。終了の合図が来なくても、接続を閉じる前に、まだ報告していない分をまとめて出すよ。たとえば、試験では音声を0.5秒分送って、閉じるのを1秒待っても、報告は約0.5秒のままになるかを見るんだ。これはアプリが報告する量の話で、実際の請求額までは分かっていないよ。",
+      "senior_check_phrase": "その秒数は、実際に送り終えた音声だけを足しているかな？",
+      "glossary": [
+        {
+          "term": "フレーム",
+          "meaning": "送るために音声を小さく分けた一つ分だよ。それぞれに音の長さがあるよ。"
+        },
+        {
+          "term": "接続時間",
+          "meaning": "通信を始めてから閉じるまでの時間だよ。何も送っていない間にも進むよ。"
+        },
+        {
+          "term": "トークン",
+          "meaning": "言葉などを処理しやすい大きさに分けたときの数え方だよ。一つが何秒と決まっているわけではないよ。"
+        }
+      ],
+      "diagram_caption": "青緑は送った音声、隣は閉じるまでの待ち時間だよ。下の線が、音声として数える範囲だよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>音声を0.5秒送り、終了を1秒待つ試験の例</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Yu Gothic, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"18\" width=\"282\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><path d=\"M23 29l12 12m0-12-12 12\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"160\" y=\"40\" font-size=\"14\" font-weight=\"bold\">修正前｜待ち時間も足してしまう</text><text x=\"150\" y=\"80\" font-size=\"14\" font-weight=\"bold\">試験の例</text><rect x=\"24\" y=\"94\" width=\"84\" height=\"42\" rx=\"3\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><rect x=\"108\" y=\"94\" width=\"168\" height=\"42\" rx=\"3\" fill=\"#f1f5f9\" stroke=\"#64748b\"/><text x=\"66\" y=\"119\" font-size=\"13\">音声0.5秒</text><text x=\"192\" y=\"119\" font-size=\"14\">終了待ち1秒</text><path d=\"M24 142v8H276v-8\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"150\" y=\"173\" font-size=\"13\" font-weight=\"bold\">全部を数える</text><rect x=\"12\" y=\"197\" width=\"276\" height=\"44\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"215\" font-size=\"14\" font-weight=\"bold\">待った分まで音声に混ざる</text><text x=\"150\" y=\"233\" font-size=\"13\">使用量を多く報告してしまう</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"9\" y=\"18\" width=\"282\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><path d=\"M22 34l5 6 10-12\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"160\" y=\"40\" font-size=\"14\" font-weight=\"bold\">修正後｜送った長さだけ足す</text><text x=\"150\" y=\"80\" font-size=\"14\" font-weight=\"bold\">試験の例</text><rect x=\"24\" y=\"94\" width=\"84\" height=\"42\" rx=\"3\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><rect x=\"108\" y=\"94\" width=\"168\" height=\"42\" rx=\"3\" fill=\"#f1f5f9\" stroke=\"#64748b\"/><text x=\"66\" y=\"119\" font-size=\"13\">音声0.5秒</text><text x=\"192\" y=\"119\" font-size=\"14\">終了待ち1秒</text><path d=\"M24 142v8H108v-8\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"66\" y=\"173\" font-size=\"13\" font-weight=\"bold\">ここだけ</text><rect x=\"12\" y=\"197\" width=\"276\" height=\"44\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"215\" font-size=\"14\" font-weight=\"bold\">報告する音声は約0.5秒</text><text x=\"150\" y=\"233\" font-size=\"13\">閉じる前に残りの分も報告</text></g></g></svg>"
+    }
+  ]
+}
