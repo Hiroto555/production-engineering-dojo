@@ -1,0 +1,525 @@
+{
+  "schema_version": 1,
+  "batch_id": "C03",
+  "kind": "pr_review",
+  "items": [
+    {
+      "id": "PRR-11",
+      "title": "通知の返事を待つ間、次の人に席を譲れるかな？",
+      "difficulty": "初級",
+      "domain": "外部I/O・DB接続",
+      "source_pe": "PE-0004",
+      "language": "py",
+      "context": "外部I/O（＝よそのサービスと情報をやり取りすること）の返事を待つ間も、DB接続（＝記録を読み書きするために借りる通り道のこと）を使い続けて、ほかの仕事が順番待ちになったんだ。教材のテストでは、接続を一つだけ貸せるようにして、通知先の代役に送信時の貸し出し数をメモしてもらうよ。数をメモする行と、送信時に貸し出しがゼロだったと確かめる行の計2行をクリックして、理由を4つから選んでね。",
+      "filename": "notifications/test_delivery.py",
+      "lines": [
+        {
+          "no": 1,
+          "text": "def test_connection_free_during_send():"
+        },
+        {
+          "no": 2,
+          "text": "    pool = TestPool(size=1)"
+        },
+        {
+          "no": 3,
+          "text": "    check = pool.create_check(name=\"朝の点検\")"
+        },
+        {
+          "no": 4,
+          "text": "    borrowed = []"
+        },
+        {
+          "no": 5,
+          "text": "    # 通知先の代役"
+        },
+        {
+          "no": 6,
+          "text": "    def fake_send(message):"
+        },
+        {
+          "no": 7,
+          "text": "        borrowed.append(pool.checked_out())"
+        },
+        {
+          "no": 8,
+          "text": "        return DeliveryResult(ok=True)"
+        },
+        {
+          "no": 9,
+          "text": "    # 点検結果を通知する"
+        },
+        {
+          "no": 10,
+          "text": "    result = notify(check.id, pool=pool, send=fake_send)"
+        },
+        {
+          "no": 11,
+          "text": "    assert result.ok"
+        },
+        {
+          "no": 12,
+          "text": "    assert borrowed == [0]"
+        }
+      ],
+      "bug_lines": [
+        7,
+        12
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "label": "通知を送り終えた時点で、借りていた接続が全部返ったと分かるから"
+        },
+        {
+          "id": "b",
+          "label": "通知の準備中にも接続を一度も借りなかったと分かるから"
+        },
+        {
+          "id": "c",
+          "label": "通知先が返事をする前に、次の仕事が接続を借りられると分かるから"
+        },
+        {
+          "id": "d",
+          "label": "通知先の返事が遅くても、決めた時間内に送信を終えられるから"
+        }
+      ],
+      "correct_choice": "c",
+      "explanation": "たとえば、みんなで使う机が一つだけあるとするね。帳面を写し終えたら、電話をかける前に机を空けてあげたいよね。7行目は、通知先の代役が返事をする直前に、使っている机の数をメモするところだよ。12行目のassert（＝条件が合うか確かめる合図のこと）で、メモが一つだけあり、数がゼロだと確かめるよ。送信が終わってから数えたら、返事を待つ間ずっと机を占領していても気づけないよ。通知に必要な情報を読み終えたら、送る前に接続を返そうね。",
+      "fixed_snippet": "    def fake_send(message):\n        borrowed.append(pool.checked_out())\n        return DeliveryResult(ok=True)\n    # 点検結果を通知する\n    result = notify(check.id, pool=pool, send=fake_send)\n    assert result.ok\n    assert borrowed == [0]",
+      "glossary": [
+        {
+          "term": "外部I/O",
+          "meaning": "自分のアプリの外へ通知を送ったり、返事を受け取ったりすることだよ。"
+        },
+        {
+          "term": "DB接続",
+          "meaning": "記録の保管場所とやり取りする通り道だよ。同時に借りられる数には限りがあるんだ。"
+        },
+        {
+          "term": "assert",
+          "meaning": "続く条件が成り立つかを確かめる合図だよ。違っていたらその場でテストが失敗するよ。"
+        }
+      ]
+    },
+    {
+      "id": "PRR-12",
+      "title": "通知に差し込んだ点検名を、一行に収めよう",
+      "difficulty": "初級",
+      "domain": "Webhook・ヘッダー",
+      "source_pe": "PE-0007",
+      "language": "py",
+      "context": "Webhook（＝出来事を別のサービスへ自動で知らせる仕組みのこと）で、点検名の改行がヘッダー（＝本文に添えて送る情報の欄のこと）に残り、欄の区切りと紛らわしくなっていたんだ。修正例では、点検名を差し込んだあとに、改行に使う二種類の文字をそれぞれ空白に変えるよ。両方を置き換える1行をクリックして、そのタイミングが大事な理由を4つから選んでね。",
+      "filename": "notifications/build_headers.py",
+      "lines": [
+        {
+          "no": 1,
+          "text": "def build_headers(check):"
+        },
+        {
+          "no": 2,
+          "text": "    values = {"
+        },
+        {
+          "no": 3,
+          "text": "        \"name\": check.name,"
+        },
+        {
+          "no": 4,
+          "text": "        \"status\": check.status,"
+        },
+        {
+          "no": 5,
+          "text": "    }"
+        },
+        {
+          "no": 6,
+          "text": "    template = \"{name} ({status})\""
+        },
+        {
+          "no": 7,
+          "text": "    expanded = template.format_map(values)"
+        },
+        {
+          "no": 8,
+          "text": "    single_line = expanded.replace(\"\\r\", \" \").replace(\"\\n\", \" \")"
+        },
+        {
+          "no": 9,
+          "text": "    return {"
+        },
+        {
+          "no": 10,
+          "text": "        \"Content-Type\": \"application/json\","
+        },
+        {
+          "no": 11,
+          "text": "        \"X-Check\": single_line,"
+        },
+        {
+          "no": 12,
+          "text": "    }"
+        }
+      ],
+      "bug_lines": [
+        8
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "label": "差し込んだ点検名や状態も含めて、完成した欄の値を一行に収められるから"
+        },
+        {
+          "id": "b",
+          "label": "差し込み先の名前が間違っていても、正しい欄を自動で選び直せるから"
+        },
+        {
+          "id": "c",
+          "label": "点検名が長くても、送信先が受け取れる文字数まで短くできるから"
+        },
+        {
+          "id": "d",
+          "label": "通知の本文に含まれる改行も、送る前にまとめて空白にできるから"
+        }
+      ],
+      "correct_choice": "a",
+      "explanation": "たとえば、宛名シールの一行に、あとから名前を書き込む場面を思い浮かべてね。空のシールだけ見ても、書き込んだ名前が一行に収まるかは分からないよね。7行目で点検名と状態を入れると、送る文字が全部そろうよ。そこで8行目のreplace（＝指定した文字を別の文字に置き換えること）を二度使うんだ。改行に使う文字は片方だけのこともあるから、一つずつ空白に変えておくよ。11行目を見ると、一行に整えた値がちゃんと通知の欄に入っているね。",
+      "fixed_snippet": "    expanded = template.format_map(values)\n    single_line = expanded.replace(\"\\r\", \" \").replace(\"\\n\", \" \")\n    return {\n        \"Content-Type\": \"application/json\",\n        \"X-Check\": single_line,\n    }",
+      "glossary": [
+        {
+          "term": "Webhook",
+          "meaning": "点検が終わったときなどに、あらかじめ決めた相手へ自動でお知らせを送る仕組みだよ。"
+        },
+        {
+          "term": "ヘッダー",
+          "meaning": "手紙でいう封筒の表書きのように、本文とは別に情報を書き添える欄だよ。"
+        },
+        {
+          "term": "replace",
+          "meaning": "文字を探して置き換える道具だよ。ここでは改行に使う文字を空白に変えるよ。"
+        }
+      ]
+    },
+    {
+      "id": "PRR-13",
+      "title": "前払いの仕事を渡せなかったら、同じ伝票でやり直せる？",
+      "difficulty": "中級",
+      "domain": "課金台帳・再送",
+      "source_pe": "PE-0041",
+      "language": "py",
+      "context": "課金台帳（＝料金を計算するために利用記録を残す帳面のこと）に記録したあと、前払いの計算係に仕事を渡せず、同じ取引を送り直しても「受付済み」になったんだ。教材のテストでは、組織・契約・取引の番号をそろえて、最初の一度だけ仕事の受け渡しに失敗させるよ。失敗直後に記録が残っていないことと、同じ伝票を送り直せば受け付けてもらえることを確かめる2行をクリックして、理由を4つから選んでね。",
+      "filename": "billing/test_prepaid_retry.py",
+      "lines": [
+        {
+          "no": 1,
+          "text": "def test_retry_after_enqueue_error():"
+        },
+        {
+          "no": 2,
+          "text": "    ledger = TestLedger()"
+        },
+        {
+          "no": 3,
+          "text": "    queue = TestQueue()"
+        },
+        {
+          "no": 4,
+          "text": "    service = PrepaidUsage(ledger, queue)"
+        },
+        {
+          "no": 5,
+          "text": "    usage = Usage(org=1, subscription=7, transaction=42)"
+        },
+        {
+          "no": 6,
+          "text": "    queue.fail_next_enqueue()"
+        },
+        {
+          "no": 7,
+          "text": "    # 最初の受付"
+        },
+        {
+          "no": 8,
+          "text": "    with pytest.raises(EnqueueError):"
+        },
+        {
+          "no": 9,
+          "text": "        service.record(usage)"
+        },
+        {
+          "no": 10,
+          "text": "    assert ledger.count_including_deleted(usage.key) == 0"
+        },
+        {
+          "no": 11,
+          "text": "    # 同じ伝票で再送"
+        },
+        {
+          "no": 12,
+          "text": "    retry = service.record(usage)"
+        },
+        {
+          "no": 13,
+          "text": "    assert retry.accepted"
+        },
+        {
+          "no": 14,
+          "text": "    assert ledger.count_including_deleted(usage.key) == 1"
+        },
+        {
+          "no": 15,
+          "text": "    assert queue.pending_count() == 1"
+        }
+      ],
+      "bug_lines": [
+        10,
+        13
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "label": "失敗したあとも、最初の利用記録を使って後払いの集計ができるから"
+        },
+        {
+          "id": "b",
+          "label": "計算係が前払いの金額を確定して、請求を一度だけ済ませたと分かるから"
+        },
+        {
+          "id": "c",
+          "label": "別の契約で同じ取引番号を使ったときにも、受け付けてもらえると分かるから"
+        },
+        {
+          "id": "d",
+          "label": "失敗した受付の記録が片づき、同じ番号の組み合わせでやり直せると分かるから"
+        }
+      ],
+      "correct_choice": "d",
+      "explanation": "8行目のpytest.raises（＝予想した失敗が起きるか確かめる道具のこと）で、受付のあとに伝票を計算係へ渡せなかった場面を試すよ。印だけ残ると、次の受付の人は「もう済んでるね」と伝票を返しちゃうよね。ここでは論理削除（＝行を残したまま削除済みの印を付けること）をしても、同じ番号の組み合わせは使えないんだ。10行目のassert（＝条件が合うか確かめる合図のこと）では、削除済みの行も含めてゼロ件か確かめるよ。12行目でもう一度同じ伝票を渡し、13行目で受付の返事を確かめるんだ。最後の一件はまだ計算待ちだから、請求額が決まったかは別に確認しようね。",
+      "fixed_snippet": "    assert ledger.count_including_deleted(usage.key) == 0\n    # 同じ伝票で再送\n    retry = service.record(usage)\n    assert retry.accepted",
+      "glossary": [
+        {
+          "term": "課金台帳",
+          "meaning": "誰がどの契約でどれだけ使ったかを記録する帳面だよ。ここから料金の計算が始まるよ。"
+        },
+        {
+          "term": "論理削除",
+          "meaning": "記録に削除済みの印を付けることだよ。画面から消えても、同じ番号があるか調べるときには数えられることがあるんだ。"
+        },
+        {
+          "term": "pytest.raises",
+          "meaning": "決めた種類の失敗が起きるかを確かめる道具だよ。ここでは仕事を渡せなかったことを確認しているよ。"
+        },
+        {
+          "term": "assert",
+          "meaning": "右側に書いた条件が成り立つか、そこで立ち止まって確かめるよ。"
+        }
+      ]
+    },
+    {
+      "id": "PRR-14",
+      "title": "残り100円の予算に、60円のお願いが二つ来たら？",
+      "difficulty": "上級",
+      "domain": "AI FinOps・予算予約",
+      "source_pe": "PE-0052",
+      "language": "ts",
+      "context": "AI FinOps（＝AIの利用にいくらかかるかを把握し、予算を管理すること）で、同時に来た依頼が同じ残り予算を使えてしまったんだ。教材では、見積もり全額を確保できたときだけ送れる設定で、100円の共通予算に60円ずつの依頼を同時に二つ出し、送信前の予約だけを試すよ。許可が一件で、断った分が予約に残っていないと確かめる2行をクリックして、理由を4つから選んでね。",
+      "filename": "budget/reservation.test.ts",
+      "lines": [
+        {
+          "no": 1,
+          "text": "it(\"reserves before sending\", async () => {"
+        },
+        {
+          "no": 2,
+          "text": "  const budget = makeTestBudget({ limitYen: 100, strict: true });"
+        },
+        {
+          "no": 3,
+          "text": "  const route = pricedRoute({ outputLimit: 1000 });"
+        },
+        {
+          "no": 4,
+          "text": "  const estimate = estimateYen(route, sampleRequest);"
+        },
+        {
+          "no": 5,
+          "text": "  expect(estimate).toBe(60);"
+        },
+        {
+          "no": 6,
+          "text": "  const results = await Promise.all(["
+        },
+        {
+          "no": 7,
+          "text": "    budget.reserve(\"first\", estimate),"
+        },
+        {
+          "no": 8,
+          "text": "    budget.reserve(\"second\", estimate),"
+        },
+        {
+          "no": 9,
+          "text": "  ]);"
+        },
+        {
+          "no": 10,
+          "text": "  const allowed = results.filter(result => result.allowed);"
+        },
+        {
+          "no": 11,
+          "text": "  expect(allowed).toHaveLength(1);"
+        },
+        {
+          "no": 12,
+          "text": "  expect(await budget.reservedYen()).toBe(60);"
+        },
+        {
+          "no": 13,
+          "text": "});"
+        }
+      ],
+      "bug_lines": [
+        11,
+        12
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "label": "どちらの依頼が先に予算を取るか、毎回同じ順番になると分かるから"
+        },
+        {
+          "id": "b",
+          "label": "二件とも通す間違いと、断った分まで予算を押さえる間違いの両方に気づけるから"
+        },
+        {
+          "id": "c",
+          "label": "実際に届いた回答の長さから、支払いがちょうど60円だと分かるから"
+        },
+        {
+          "id": "d",
+          "label": "予算を記録する場所が故障しても、二件とも断れると分かるから"
+        }
+      ],
+      "correct_choice": "b",
+      "explanation": "6行目のPromise.all（＝複数の仕事の結果をまとめて待つ道具のこと）で、二つの予約の返事を待つよ。実際に使う回答の長さの上限から、一件60円と見積もったね。100円から先に一件分を押さえると、残りは40円だからもう一件は入らないよ。11行目で許可が一件と分かっても、断った分まで取り置きしていたら、次の人が残りの40円を使えないんだ。そこで12行目で、取り置きの合計も60円か確かめるよ。実際の料金が分かったら、精算（＝取り置きした額と実際にかかった額の差を調整すること）も忘れずにね。",
+      "fixed_snippet": "  const allowed = results.filter(result => result.allowed);\n  expect(allowed).toHaveLength(1);\n  expect(await budget.reservedYen()).toBe(60);",
+      "glossary": [
+        {
+          "term": "AI FinOps",
+          "meaning": "AIを使うのにかかるお金を見積もり、使ってよい額と実際の費用を見比べて管理することだよ。"
+        },
+        {
+          "term": "Promise.all",
+          "meaning": "いくつかの仕事の結果をまとめて待つ道具だよ。ここでは最初の返事を待つ前に二つ目も頼んでいるよ。"
+        },
+        {
+          "term": "精算",
+          "meaning": "仮に取り置きしたお金を、実際に使った額に合わせることだよ。たとえば60円取っておいて50円で済めば、10円を戻すよ。"
+        }
+      ]
+    },
+    {
+      "id": "PRR-15",
+      "title": "資料の取り込みを断ったとき、外へ連絡していないかな？",
+      "difficulty": "中級",
+      "domain": "SSRF対策・Webhook",
+      "source_pe": "PE-0032",
+      "language": "ts",
+      "context": "Webhook（＝別のサービスから自動で届くお知らせのこと）で資料を取り込むとき、宛先の書き方だけを確かめていて、SSRF（＝アプリが意図しない宛先へ通信させられること）への備えが足りなかったんだ。教材では通信と保存をすべて記録係に置き換え、宛先の判定結果を「許可しない」に固定したよ。接続も保存も一度も頼んでいないと確かめる2行をクリックして、理由を4つから選んでね。",
+      "filename": "documents/import.test.ts",
+      "lines": [
+        {
+          "no": 1,
+          "text": "it(\"stops before connecting to a denied destination\", async () => {"
+        },
+        {
+          "no": 2,
+          "text": "  const network = fakeNetwork();"
+        },
+        {
+          "no": 3,
+          "text": "  const storage = fakeStorage();"
+        },
+        {
+          "no": 4,
+          "text": "  const policy = fixedDestinationPolicy(\"deny\");"
+        },
+        {
+          "no": 5,
+          "text": "  const importer = createImporter({ network, storage, policy });"
+        },
+        {
+          "no": 6,
+          "text": "  const notice = sampleDocumentNotice();"
+        },
+        {
+          "no": 7,
+          "text": "  const result = await importer.receive(notice);"
+        },
+        {
+          "no": 8,
+          "text": "  expect(policy.check).toHaveBeenCalled();"
+        },
+        {
+          "no": 9,
+          "text": "  expect(result.status).toBe(400);"
+        },
+        {
+          "no": 10,
+          "text": "  expect(network.connect).not.toHaveBeenCalled();"
+        },
+        {
+          "no": 11,
+          "text": "  expect(storage.save).not.toHaveBeenCalled();"
+        },
+        {
+          "no": 12,
+          "text": "});"
+        }
+      ],
+      "bug_lines": [
+        10,
+        11
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "label": "受け付けた宛先が、どんな書き方でも正しく分類されると分かるから"
+        },
+        {
+          "id": "b",
+          "label": "資料を受け取ったあと、中身が予定した種類か調べたと分かるから"
+        },
+        {
+          "id": "c",
+          "label": "断る返事をする前に、すでに通信や保存を始めてしまう間違いに気づけるから"
+        },
+        {
+          "id": "d",
+          "label": "お知らせを送ってきた相手が、登録済みの会社だと分かるから"
+        }
+      ],
+      "correct_choice": "c",
+      "explanation": "たとえば、配達係が「この住所には行けません」と答えたとするね。その返事だけでは、出発前に止まったのか、行ってから戻ったのか分からないよね。9行目の400（＝今回は依頼を受け付けられないと伝える番号のこと）も同じだよ。そこで10行目と11行目のnot.toHaveBeenCalled（＝一度も呼ばれていないと確かめる書き方のこと）を見てね。接続係と保存係の両方の記録が空なら、出発前に止まれたと分かるよ。今回は判定結果を先に決めたから、どの宛先を許可するかという判断そのものは別に確かめようね。",
+      "fixed_snippet": "  expect(result.status).toBe(400);\n  expect(network.connect).not.toHaveBeenCalled();\n  expect(storage.save).not.toHaveBeenCalled();",
+      "glossary": [
+        {
+          "term": "400",
+          "meaning": "届いた依頼の内容に問題があって受け付けられないときに、相手へ返す番号だよ。"
+        },
+        {
+          "term": "Webhook",
+          "meaning": "出来事をほかのサービスに自動で知らせる仕組みだよ。今回はお知らせを受け取る側を見ているよ。"
+        },
+        {
+          "term": "SSRF",
+          "meaning": "アプリが本来行く予定のない宛先へ、誰かの代わりに通信させられることだよ。通信を始める前に宛先を確かめようね。"
+        },
+        {
+          "term": "not.toHaveBeenCalled",
+          "meaning": "記録係のメモを見て、指定した仕事の呼び出しが一度もないと確かめる書き方だよ。"
+        }
+      ]
+    }
+  ]
+}
