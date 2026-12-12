@@ -60,7 +60,21 @@ npm install --save-dev --save-exact eslint@10.15.0 typescript-eslint@8.75.0 type
 
 1. コピーした一式と設定、`src` のコードを含む PR を出します。GitHub の **Checks** を開きます。
 2. `semgrep`、`ts-strict`、`rls` の結果を見ます。どれかが失敗、取消、未実行なら、最後の `production-gate` が取り込みを止める判定を出します。
-3. 初回の成功後、GitHub の **Settings → Rules → Rulesets** で、取り込み先のブランチに **Require status checks to pass** を設定します。`production-gate` を選んで有効化すると、合格が取り込みの条件になります。
+3. 初回の成功後、次の手順で「検査する側のルール」も保護します。PR の中で検査内容も変わると、緑の印だけでは承認済みの検査を通ったか分かりません。
+
+### 取り込み先のブランチで先に設定すること
+
+1. `.github/CODEOWNERS`（＝変更を確認する担当者の一覧）の末尾に以下を追加します。`@your-org/ci-owners` は書き込み権限を持つ実際の担当チームに置き換えます。
+
+   ```text
+   /.github/                      @your-org/ci-owners
+   /standards_pack/ci_guardrails/ @your-org/ci-owners
+   /tsconfig*.json                @your-org/ci-owners
+   /package*.json                 @your-org/ci-owners
+   ```
+
+2. GitHub の **Settings → Rules → Rulesets** で取り込み先に **Require a pull request before merging** を設定します。担当者の承認を必須にし、追加の変更が入ったら以前の承認を取り消す設定も有効にします。
+3. **Require status checks to pass** で `production-gate` を選びます。検査定義を変える PR は、担当者が取り込み先の承認済みの検査定義でも同じ変更を隔離環境で試します。対象の SHA と両方の結果を照合してから承認します。組織の必須ワークフローを使える場合は、承認済みの検査一式を管理する別の保護済みリポジトリからも検査を必須にします。
 
 検査は `src/` 配下の Git に記録した `.ts`、`.tsx`、`.py` を想定しています。Semgrep 1.189.0 では `.mts` と `.cts` は自動判定の対象から漏れるため、この雛形では検査漏れとして止まります。
 別の場所に API や移行処理がある場合は、ワークフローの検索先、ESLint の `files`、型検査の `include` を一緒に合わせましょう。
@@ -110,4 +124,4 @@ psql -X -v ON_ERROR_STOP=1 -U postgres -d pe_test -f standards_pack/ci_guardrail
 - **fixture** は、検査が期待どおりに働くかを確かめるための見本です。
 - **SHA** は、どの版を検査したかを見分けるための識別子です。最終ジョブに対象の SHA、実行番号、試行回数を記録します。
 
-この雛形が自動で試す範囲は上の3つです。元の基準は Dojo の `knowledge/standards/PRODUCTION_STANDARDS_3LAYER_v3.0.md` の Layer 3 です。製品に合わせて業務の再発防止テスト、CodeQL（＝コードを詳しく調べる道具）、配布物の署名と部品表の確認、旧版と新版でのデータ移行テストを組み合わせます。検査ルールの変更には担当者の承認と変更前の規則での確認も設定しましょう。
+この雛形が自動で試す範囲は上の3つです。元の基準は Dojo の `knowledge/standards/PRODUCTION_STANDARDS_3LAYER_v3.0.md` の Layer 3 です。製品に合わせて業務の再発防止テスト、CodeQL（＝コードを詳しく調べる道具）、配布物の署名と部品表の確認、旧版と新版でのデータ移行テストを組み合わせます。
