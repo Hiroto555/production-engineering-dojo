@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "batch_id": "A12",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0056",
+      "tldr_one_liner": "時間の区切りを過ぎてから届いた利用量が、次の受付で消えてしまい、上限を超えても気づけないことがあったんだ。",
+      "background_for_beginners": "LiteLLMは、みんなの依頼を受け取ってAIに届ける窓口だよ。ここで、依頼の回数と、やり取りする文章の量を数えてみよう。文章はトークン（＝AIが文章を細かく区切って数える単位のこと）で数えるよ。受付では、RPM（＝１分間に受ける依頼の件数のこと）とTPM（＝１分間に使うトークンの数のこと）の両方に上限を設けられるんだ。",
+      "analogy": "たとえば、時間ごとに貸し出せる本の冊数が決まった図書室を想像してね。前の時間の貸し出し報告が遅れて、先生が白紙に冊数だけ書いたよ。次の当番が「今の時間の集計表がないね」と新しい紙に取り替えたら、さっきの冊数が抜けちゃうよね。",
+      "vibe_coder_thought": "「返事ができたときに使った分を足しておけば、次の受付でも数に入るよね！」",
+      "crash_story_3steps": [
+        "依頼を受け付けてからAIが返事を作り終えるまでに、利用量を数えていた１分間が終わったよ。",
+        "あとから届いた利用量だけを足しても、いつまで数えるかが決まっていなかったんだ。次の受付が新しい１分間の集計をゼロから始めると、足した分が消えてしまうことがあったよ。",
+        "これだと、実際にはもう上限を超えているのに、まだ余裕があると判断して次の依頼まで通しかねないね。"
+      ],
+      "fix_in_plain_japanese": "受付ではRedis（＝複数の窓口が同じ記録を読み書きできる保管場所のこと）の時計を使うよ。そこで回数と文章量の両方をひとまとめに調べて、通せる分だけ足すんだ。あとから使用量を足すときに前の期間が終わっていたら、先に新しい期間と記録の有効期限を決めるように直したよ。期限が切れた分を差し引くだけなら、新しい期間は作らないよ。確認では、遅れて届いた360と720の合計1,080が残り、上限1,000で次の依頼を止められたんだ。",
+      "senior_check_phrase": "時間の区切りをまたいで届いた分も、次の受付でちゃんと数えているかな？",
+      "glossary": [
+        {
+          "term": "トークン",
+          "meaning": "AIが文章を読むときの小さなひとかたまりだよ。１文字が必ず１個になるわけではないんだ。"
+        },
+        {
+          "term": "RPM",
+          "meaning": "１分間に何件の依頼を受けたかを表す数字だよ。短い質問でも、１回送れば１件だね。"
+        },
+        {
+          "term": "TPM",
+          "meaning": "１分間にAIが扱う文章の量を、小さな区切りが何個あるかで表したものだよ。"
+        },
+        {
+          "term": "Redis",
+          "meaning": "別々の受付係が同じ数字を見ながら書き込める、みんなの集計帳のような仕組みだよ。"
+        }
+      ],
+      "diagram_caption": "両方とも届いた数は同じだよ。右は先に新しい期間を決めたから、次の受付にも合計1,080が見えるね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><rect x=\"9\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"18\" y=\"16\" width=\"284\" height=\"30\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"160\" y=\"36\" font-weight=\"bold\">修正前｜数だけ足す</text><rect x=\"27\" y=\"56\" width=\"266\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"77\">前の１分が終わってから到着</text><path d=\"M160 92v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"26\" y=\"110\" width=\"268\" height=\"76\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"131\">新しい期間の記録なし</text><rect x=\"45\" y=\"140\" width=\"54\" height=\"34\" rx=\"8\" fill=\"white\" stroke=\"none\"/><rect x=\"124\" y=\"140\" width=\"54\" height=\"34\" rx=\"8\" fill=\"white\" stroke=\"none\"/><text x=\"72\" y=\"162\" font-weight=\"bold\">360</text><text x=\"112\" y=\"162\">＋</text><text x=\"151\" y=\"162\" font-weight=\"bold\">720</text><text x=\"194\" y=\"162\">＝</text><text x=\"242\" y=\"162\" font-weight=\"bold\">1,080</text><path d=\"M160 191v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"20\" y=\"210\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"160\" y=\"232\" font-weight=\"bold\">次の受付で合計が消えることも</text><rect x=\"329\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"338\" y=\"16\" width=\"284\" height=\"30\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"480\" y=\"36\" font-weight=\"bold\">修正後｜先に期間を作る</text><rect x=\"347\" y=\"56\" width=\"266\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"480\" y=\"77\">前の１分が終わってから到着</text><path d=\"M480 92v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"346\" y=\"110\" width=\"268\" height=\"76\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"480\" y=\"131\">新しい１分と有効期限あり</text><rect x=\"365\" y=\"140\" width=\"54\" height=\"34\" rx=\"8\" fill=\"white\" stroke=\"none\"/><rect x=\"444\" y=\"140\" width=\"54\" height=\"34\" rx=\"8\" fill=\"white\" stroke=\"none\"/><text x=\"392\" y=\"162\" font-weight=\"bold\">360</text><text x=\"432\" y=\"162\">＋</text><text x=\"471\" y=\"162\" font-weight=\"bold\">720</text><text x=\"514\" y=\"162\">＝</text><text x=\"562\" y=\"162\" font-weight=\"bold\">1,080</text><path d=\"M480 191v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"340\" y=\"210\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"480\" y=\"232\" font-weight=\"bold\">1,080 が残り、次の依頼を止める</text></g></svg>"
+    },
+    {
+      "id": "PE-0057",
+      "tldr_one_liner": "一人の利用証が通らなかっただけで、みんなが使う窓口まで休ませると、次の人も使えなくなるんだ。",
+      "background_for_beginners": "LiteLLMでは、何人もの人が同じAIの送り先を使うよ。利用資格を確かめるための資格情報（＝サービスを使ってよいと示す電子の利用証のこと）には、個人が持ち込むものと、送り先に共通で設定したものがあるんだ。送り先が故障したときは、クールダウン（＝そこへ依頼を送るのをしばらく休むこと）で負担を減らせるよ。",
+      "analogy": "たとえば、駅の改札を思い浮かべてみて。１人の定期券が期限切れでも、後ろの人は自分の定期券で通れるよね。改札機そのものが故障したときは、その改札を休ませて別の改札に案内するよ。",
+      "vibe_coder_thought": "「失敗したらその送り先を休ませるようにしたし、みんな安心だよね！」",
+      "crash_story_3steps": [
+        "あきさんが自分の利用証でAIに依頼したら、その利用証が受け付けられなかったよ。",
+        "この失敗を送り先全体の故障として数えると、みんなが使う送り先まで休止の対象になってしまうんだ。",
+        "すると、次に来たはるさんは有効な利用証を持っているのに、その送り先に依頼を届けてもらえなくなるよ。"
+      ],
+      "fix_in_plain_japanese": "まず、どの会社のサービスで、どんな理由で失敗したかを見るよ。実際に送った利用証と、送り先に設定された共通の利用証に違いがあるかも調べるんだ。個人の利用証が原因とわかった失敗は、みんなの送り先を休ませる判断から外したよ。共通の利用証が拒まれたときは、その送り先を休ませるよ。同じグループでやり直す回数にも、その後に別の送り先へ切り替える回数にも上限を設けているんだ。",
+      "senior_check_phrase": "この失敗で困るのは、この人だけかな、それとも同じ送り先を使う全員かな？",
+      "glossary": [
+        {
+          "term": "資格情報",
+          "meaning": "サービスに見せる利用証のようなものだよ。誰の利用証を使ったかで、失敗の影響が変わるね。"
+        },
+        {
+          "term": "クールダウン",
+          "meaning": "調子の悪い送り先をしばらく休ませることだよ。何度も依頼が届くと、復旧中の相手の負担になるからね。"
+        }
+      ],
+      "diagram_caption": "あきさん個人の利用証が原因だった例だよ。次のはるさんから窓口まで、道がつながっているのはどっちかな？",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><rect x=\"9\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"18\" y=\"16\" width=\"284\" height=\"30\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"160\" y=\"36\" font-weight=\"bold\">修正前｜窓口の故障と判断</text><rect x=\"27\" y=\"56\" width=\"266\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"77\">あきさん個人の利用証が通らない</text><path d=\"M160 92v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"160\" y=\"126\">次の人は有効な利用証を持っている</text><rect x=\"28\" y=\"141\" width=\"88\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"72\" y=\"165\">はるさん</text><rect x=\"200\" y=\"141\" width=\"92\" height=\"38\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"246\" y=\"165\">窓口は休止</text><path d=\"M124 160h20M150 150l20 20m0 -20l-20 20\" stroke=\"#dc2626\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M160 191v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"20\" y=\"210\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"160\" y=\"232\" font-weight=\"bold\">はるさんもこの窓口を使えない</text><rect x=\"329\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"338\" y=\"16\" width=\"284\" height=\"30\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"480\" y=\"36\" font-weight=\"bold\">修正後｜個人の失敗と判断</text><rect x=\"347\" y=\"56\" width=\"266\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"480\" y=\"77\">あきさん個人の利用証が通らない</text><path d=\"M480 92v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"480\" y=\"126\">次の人は有効な利用証を持っている</text><rect x=\"348\" y=\"141\" width=\"88\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"392\" y=\"165\">はるさん</text><rect x=\"520\" y=\"141\" width=\"92\" height=\"38\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"566\" y=\"165\">窓口は稼働</text><path d=\"M444 160h68m-7 -6l7 6 -7 6\" stroke=\"#059669\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M480 191v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"340\" y=\"210\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"480\" y=\"232\" font-weight=\"bold\">はるさんは同じ窓口を使える</text></g></svg>"
+    },
+    {
+      "id": "PE-0058",
+      "tldr_one_liner": "自分が見てよい明細を選ぶ前に金額を足すと、よその会社の案件名や支出まで見えてしまうんだ。",
+      "background_for_beginners": "LiteLLMには、AIにいくら使ったかを、利用１回ごとの明細からまとめてくれる画面があるよ。タグ（＝明細を仲間分けするために付ける名前のこと）に案件名を付ければ、案件ごとに件数と合計金額がわかるんだ。ここで「この画面を見ている人は、どの明細まで見ていいのかな？」と考えてみよう。",
+      "analogy": "たとえば、部活の会計係が「今月のうちの部の交通費」を出すところを想像してね。机には他の部や先月の領収書もあるよ。「交通費」と書いてあるものを全部足したら、頼まれた金額とは違ってしまうよね。",
+      "vibe_coder_thought": "「明細は隠したし、名前と件数と合計金額くらいなら見せても大丈夫だよね！」",
+      "crash_story_3steps": [
+        "複数の会社が一緒に使う窓口で、一般の利用者が期間を指定して、タグ別の支出を見たよ。",
+        "集計に使う明細を、その人に見せてよい範囲に絞っていなかったんだ。指定した日付の範囲も集計に反映されていなかったよ。",
+        "別の会社のタグ名や件数、金額まで見えてしまったよ。タグに顧客名が入っていれば、どこと取引しているかまで伝わりかねないね。"
+      ],
+      "fix_in_plain_japanese": "まず、一般の利用者なら本人や閲覧を許されたチームの明細など、見てよい範囲を決めるよ。管理者なら全体が対象だね。次に、どちらの場合もUTC（＝世界で時刻をそろえるための基準のこと）で開始日と終了日の条件を当てるんだ。両方の条件に合う明細だけを使って、タグごとに件数を数え、金額を足すように直したよ。",
+      "senior_check_phrase": "合計に入る明細を１枚ずつ見せても、この人の閲覧範囲と指定した期間に収まるかな？",
+      "glossary": [
+        {
+          "term": "タグ",
+          "meaning": "たとえば「交通費」と書いた付箋だよ。同じ名前の付箋を別々のチームが使うこともあるね。"
+        },
+        {
+          "term": "UTC",
+          "meaning": "世界中で共通に使う時刻の基準だよ。どの時点で日付が変わるかをそろえられるんだ。"
+        }
+      ],
+      "diagram_caption": "同じタグの明細が３枚ある例だよ。今月の自分の分だけを見たいとき、右の計算に残るのはどの１枚かな？",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><rect x=\"9\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"18\" y=\"16\" width=\"284\" height=\"30\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"160\" y=\"36\" font-weight=\"bold\">修正前｜全部を集計</text><rect x=\"27\" y=\"56\" width=\"266\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"77\">例：今月、自分が使った金額は？</text><path d=\"M160 92v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"34\" y=\"110\" width=\"252\" height=\"24\" rx=\"4\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"126\" y=\"127\">本人　今月　100円</text><text x=\"242\" y=\"127\" font-weight=\"bold\">足す</text><rect x=\"34\" y=\"136\" width=\"252\" height=\"24\" rx=\"4\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"126\" y=\"153\">他社　今月　200円</text><text x=\"242\" y=\"153\" font-weight=\"bold\">足す</text><rect x=\"34\" y=\"162\" width=\"252\" height=\"24\" rx=\"4\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"126\" y=\"179\">本人　先月　300円</text><text x=\"242\" y=\"179\" font-weight=\"bold\">足す</text><path d=\"M160 191v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"20\" y=\"210\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"160\" y=\"232\" font-weight=\"bold\">３件を足して 600円</text><rect x=\"329\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"338\" y=\"16\" width=\"284\" height=\"30\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"480\" y=\"36\" font-weight=\"bold\">修正後｜条件で絞ってから集計</text><rect x=\"347\" y=\"56\" width=\"266\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"480\" y=\"77\">例：今月、自分が使った金額は？</text><path d=\"M480 92v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"354\" y=\"110\" width=\"252\" height=\"24\" rx=\"4\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"446\" y=\"127\">本人　今月　100円</text><text x=\"562\" y=\"127\" font-weight=\"bold\">足す</text><rect x=\"354\" y=\"136\" width=\"252\" height=\"24\" rx=\"4\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"446\" y=\"153\">他社　今月　200円</text><text x=\"562\" y=\"153\" font-weight=\"bold\">除く</text><rect x=\"354\" y=\"162\" width=\"252\" height=\"24\" rx=\"4\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"446\" y=\"179\">本人　先月　300円</text><text x=\"562\" y=\"179\" font-weight=\"bold\">除く</text><path d=\"M480 191v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"340\" y=\"210\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"480\" y=\"232\" font-weight=\"bold\">１件だけ足して 100円</text></g></svg>"
+    },
+    {
+      "id": "PE-0059",
+      "tldr_one_liner": "最初の送り先だけで利用許可を確かめると、自動で切り替わったときに、許可されていない相手に依頼が届くおそれがあるんだ。",
+      "background_for_beginners": "LiteLLMは、依頼を受けてモデル（＝文章を読んだり答えを作ったりするAIの種類のこと）を選んでくれるよ。最初の候補が使えないとき、代わりの候補に切り替えるのがフォールバック（＝別の送り先に仕事を引き継いでもらうこと）だよ。チームやキー（＝利用者がサービスを使うときに示す電子の利用証のこと）ごとに、代わりの候補をあらかじめ登録しておけるんだ。",
+      "analogy": "たとえば、学校で資料の印刷をいつものお店に頼むとしよう。お店が休みなら、職員室の連絡帳には予備のお店も載っているよ。でも、その資料を預けていいお店かどうかは、持ち出す前に確かめたいよね。",
+      "vibe_coder_thought": "「最初の送り先は確認したし、登録済みの予備にもそのまま頼めるよね！」",
+      "crash_story_3steps": [
+        "ある人がモデルＡに依頼したよ。窓口は、その人がＡを使ってよいと確認したんだ。",
+        "その確認が済んだあと、保存してあった設定から予備のモデルＢが候補に加わったよ。最初の確認だけでは、その人がＢを使ってよいかはわからないよね。",
+        "このまま切り替わると、契約や資料の取り扱いの決まりで利用を制限しているＢへ、窓口が依頼を送ってしまうおそれがあったんだ。"
+      ],
+      "fix_in_plain_japanese": "今度はＢに切り替える、その瞬間を見てみよう。候補を選ぶたびに、最初に頼んだ人がその候補を直接使ってよいかを調べるんだ。キーだけでは制限がなくても、所属チームの決まりも確かめるよ。許可されていないときも、問い合わせに失敗して許可がわからないときも、その候補には送らないよ。通常の切り替えでは、この確認が最初から働く設定に変わったんだ。",
+      "senior_check_phrase": "送り先を選び直すたびに、元の依頼者がそこを使ってよいと確かめているかな？",
+      "glossary": [
+        {
+          "term": "モデル",
+          "meaning": "質問に答えたり文章をまとめたりするAIの種類だよ。使ってよい種類がチームごとに違うこともあるんだ。"
+        },
+        {
+          "term": "フォールバック",
+          "meaning": "最初に選んだ相手に頼めないとき、代わりの相手に切り替える仕組みだよ。"
+        },
+        {
+          "term": "キー",
+          "meaning": "サービスを使うときに示す電子の利用証だよ。どのAIを使ってよいかを、この利用証ごとに決められるんだ。"
+        }
+      ],
+      "diagram_caption": "Ａを使ってよいと確認したところまでは左右とも同じだよ。右はＢが候補になった時点でもう一度、元の依頼者に戻って考えているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><rect x=\"9\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"18\" y=\"16\" width=\"284\" height=\"30\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"160\" y=\"36\" font-weight=\"bold\">修正前｜最初だけ確認</text><rect x=\"27\" y=\"56\" width=\"266\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"77\">依頼者はＡを利用できる</text><path d=\"M160 92v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"36\" y=\"112\" width=\"80\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"76\" y=\"133\">最初のＡ</text><path d=\"M124 127h72m-6 -5l6 5 -6 5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"204\" y=\"112\" width=\"80\" height=\"31\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"244\" y=\"133\">予備のＢ</text><rect x=\"36\" y=\"153\" width=\"248\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"174\">Ｂは保存済みの候補</text><path d=\"M160 191v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"20\" y=\"210\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"160\" y=\"232\" font-weight=\"bold\">許可のないＢへ送るおそれ</text><rect x=\"329\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"338\" y=\"16\" width=\"284\" height=\"30\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"480\" y=\"36\" font-weight=\"bold\">修正後｜予備も本人の許可を確認</text><rect x=\"347\" y=\"56\" width=\"266\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"480\" y=\"77\">依頼者はＡを利用できる</text><path d=\"M480 92v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"356\" y=\"112\" width=\"80\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"396\" y=\"133\">最初のＡ</text><path d=\"M444 127h72m-6 -5l6 5 -6 5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"524\" y=\"112\" width=\"80\" height=\"31\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"564\" y=\"133\">予備のＢ</text><rect x=\"356\" y=\"153\" width=\"248\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"480\" y=\"174\">依頼者はＢも使える？</text><path d=\"M480 191v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"340\" y=\"210\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"480\" y=\"232\" font-weight=\"bold\">Ｂが許可外・不明なら送らない</text></g></svg>"
+    },
+    {
+      "id": "PE-0060",
+      "tldr_one_liner": "支出の明細に依頼の内容を丸ごと写すと、本人確認に使った秘密の情報まで記録に残ってしまうんだ。",
+      "background_for_beginners": "LiteLLMには、AIに何を頼んでいくらかかったか、あとで支出明細から振り返れる設定があるよ。依頼には、本文のほかに認証ヘッダー（＝サービスを使う人を確認する情報を添える欄のこと）が付いていることがあるんだ。依頼を取り次ぐ係には必要でも、支出を確かめる係にはその欄まで渡す必要はないよね。",
+      "analogy": "たとえば、会員制のお店で、受付に会員証を見せて買い物をする場面を想像してね。経理に渡すのは、何をいくらで買ったかがわかる領収書だよ。その紙に会員証の裏表まで写っていたら、余計なものまで経理の書庫に残ってしまうね。",
+      "vibe_coder_thought": "「あとで費用を調べやすいように、届いたものを全部そのまま保存しておこう！」",
+      "crash_story_3steps": [
+        "依頼の内容も明細に残す設定で、利用者がAIに質問したよ。",
+        "保存用に依頼を写したとき、内部で取り次ぐための欄まで入ったんだ。仮想キー（＝窓口が発行する電子の利用証のこと）やセッションCookie（＝ログイン中だと伝えるためのしるしのこと）が明細に残ったよ。",
+        "明細を読める人の目に触れるおそれがあるよ。明細を外に書き出したり、予備の写しを取ったりすれば、そこにも秘密が残りかねないんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、取り次ぎに使う元の情報はそのまま渡し、受付で保存用の写しを作るときに秘密の欄を外したよ。次は明細を書き込む直前だよ。入れ子（＝箱の中にさらに箱が入っているような構造のこと）の奥もたどって、同じ秘密の欄を取り除くんだ。これで、保存を許されたAIの名前やメッセージは残せるね。修正が効くのはこれから書く分だから、公式の案内では古い明細の手直しと、残ってしまった利用証の取り替えも勧めているよ。",
+      "senior_check_phrase": "保存用に写すときと書き込む直前の両方で秘密を外し、古い明細と利用証にも対処したかな？",
+      "glossary": [
+        {
+          "term": "認証ヘッダー",
+          "meaning": "依頼を送るとき、利用証などを添えるための欄だよ。支出を計算するための項目とは用途が違うんだ。"
+        },
+        {
+          "term": "仮想キー",
+          "meaning": "利用者に窓口が発行する電子の利用証だよ。明細を読む人に見せる必要はないね。"
+        },
+        {
+          "term": "セッションCookie",
+          "meaning": "一度ログインした人が、次のやり取りでも同じ人だと伝えるために使うしるしだよ。"
+        },
+        {
+          "term": "入れ子",
+          "meaning": "大きな箱を開けると中に小さな箱があるような並び方だよ。外側だけ見ても奥に何があるかはわからないね。"
+        }
+      ],
+      "diagram_caption": "右の２か所を順に追ってね。最初は写すとき、次は書き込む直前に、奥の箱まで確かめるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><rect x=\"9\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"18\" y=\"16\" width=\"284\" height=\"30\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"160\" y=\"36\" font-weight=\"bold\">修正前｜丸ごと写す</text><rect x=\"27\" y=\"56\" width=\"266\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"77\">依頼の内容も明細に残す設定</text><path d=\"M160 92v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"28\" y=\"110\" width=\"264\" height=\"76\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"131\">受付で利用証も一緒に写す</text><rect x=\"49\" y=\"140\" width=\"222\" height=\"36\" rx=\"8\" fill=\"white\" stroke=\"#dc2626\"/><text x=\"160\" y=\"163\">内側の欄にも秘密が残り得る</text><path d=\"M160 191v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"20\" y=\"210\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"160\" y=\"232\" font-weight=\"bold\">利用証まで明細に残る</text><rect x=\"329\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"338\" y=\"16\" width=\"284\" height=\"30\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"480\" y=\"36\" font-weight=\"bold\">修正後｜２回、秘密を取り除く</text><rect x=\"347\" y=\"56\" width=\"266\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"480\" y=\"77\">依頼の内容も明細に残す設定</text><path d=\"M480 92v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"348\" y=\"110\" width=\"264\" height=\"76\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"480\" y=\"131\">受付で写すときに秘密を外す</text><rect x=\"369\" y=\"140\" width=\"222\" height=\"36\" rx=\"8\" fill=\"white\" stroke=\"#059669\"/><text x=\"480\" y=\"163\">保存前に奥の秘密も外す</text><path d=\"M480 191v13m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"340\" y=\"210\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"480\" y=\"232\" font-weight=\"bold\">許可された名前や本文を保存</text></g></svg>"
+    }
+  ]
+}
