@@ -3,7 +3,7 @@
 ## 実行ルール（厳守）
 - **前提**: Task 01〜04 の出力ファイルが揃った後に実行すること（一部未完了でも存在するファイルだけで統合し、未完了分は明記すること）。
 - 確認質問をせず、最後まで自律的に実行・出力・セルフチェックを完了させること。
-- 作業ルート: `/Users/shiroto/Documents/Codex/2026-12-09/https-chatgpt-com-c-6b177500-a1ec/outputs/Software Venture Playbook/oss-production-lab`
+- 作業ルート: `.`
 - 出力言語は日本語。
 
 ## 読み込むファイル

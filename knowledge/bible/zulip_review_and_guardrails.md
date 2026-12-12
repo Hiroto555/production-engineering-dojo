@@ -1,6 +1,6 @@
 # Zulipの本番レビューとCIガードレール
 
-対象はローカルの `data/repos/zulip` の `f27ba4341658559ebe7e79c4fb66a2eb324ec0ae` と、`data/lab.sqlite` に収録されたZulipのマージ済みPR 300件。設定とドキュメントはこのコミット、レビューで示すファイルは各PRの差分を参照する。PE番号は [Wave 1 Gold Standard](</Users/shiroto/Documents/Codex/2026-12-09/https-chatgpt-com-c-6b177500-a1ec/outputs/Software Venture Playbook/oss-production-lab/knowledge/records/PE-0001_to_PE-0010_wave1_gold.md>) に対応する。
+対象はローカルの `data/repos/zulip` の `f27ba4341658559ebe7e79c4fb66a2eb324ec0ae` と、`data/lab.sqlite` に収録されたZulipのマージ済みPR 300件。設定とドキュメントはこのコミット、レビューで示すファイルは各PRの差分を参照する。PE番号は [Wave 1 Gold Standard](../records/PE-0001_to_PE-0010_wave1_gold.md) に対応する。
 
 ## CIで失敗になる条件
 

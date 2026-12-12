@@ -4,7 +4,7 @@ API残高（Jev $5 / OpenAI $200）を一切使わず、**サブスク枠（Code
 全データ（ローカルclone＋SQLite `data/lab.sqlite`＋候補JSON `data/candidates/`）はすでに準備済みのため、各セッションに以下のプロンプトをそのまま投げるだけで独立して並列稼働できます。
 
 共通作業ディレクトリ：
-`/Users/shiroto/Documents/Codex/2026-12-09/https-chatgpt-com-c-6b177500-a1ec/outputs/Software Venture Playbook/oss-production-lab`
+`.`
 
 ---
 
@@ -12,7 +12,7 @@ API残高（Jev $5 / OpenAI $200）を一切使わず、**サブスク枠（Code
 **狙い**：55件の公式Security Advisoryから「実SaaSの認可・ファイル・SSO・XSS事故の全体地図」を完成させる。
 
 ```text
-作業ディレクトリ: /Users/shiroto/Documents/Codex/2026-12-09/https-chatgpt-com-c-6b177500-a1ec/outputs/Software Venture Playbook/oss-production-lab
+作業ディレクトリ: .
 
 data/candidates/zulip_advisories.json にある Zulip の Security Advisory 全55件を読み込み、以下を作成してください。
 出力先: knowledge/records/zulip_advisories_55_analysis.md
@@ -32,7 +32,7 @@ data/candidates/zulip_advisories.json にある Zulip の Security Advisory 全5
 **狙い**：1日1.7億リクエストを少人数で捌く Django+PostgreSQL の実戦知恵を吸い上げる。
 
 ```text
-作業ディレクトリ: /Users/shiroto/Documents/Codex/2026-12-09/https-chatgpt-com-c-6b177500-a1ec/outputs/Software Venture Playbook/oss-production-lab
+作業ディレクトリ: .
 
 data/candidates/healthchecks_top_commits.json および data/repos/healthchecks を分析し、以下を作成してください。
 出力先: knowledge/records/healthchecks_deep_10.md
@@ -53,7 +53,7 @@ data/candidates/healthchecks_top_commits.json および data/repos/healthchecks 
 **狙い**：自分が今後作る可能性が高い TypeScript/Next.js SaaS のリアルな地雷と防御パターンを網羅する。
 
 ```text
-作業ディレクトリ: /Users/shiroto/Documents/Codex/2026-12-09/https-chatgpt-com-c-6b177500-a1ec/outputs/Software Venture Playbook/oss-production-lab
+作業ディレクトリ: .
 
 data/candidates/papermark_top_prs.json、data/lab.sqlite（pull_requests テーブルの reviews_json）、および data/repos/papermark を分析し、以下を作成してください。
 出力先: knowledge/records/papermark_deep_10.md
@@ -69,7 +69,7 @@ data/candidates/papermark_top_prs.json、data/lab.sqlite（pull_requests テー�
 **狙い**：「どうレビューすればAI生成コードの本番品質を見抜けるか」の判断軸をZulipの実レビューから抽出する。
 
 ```text
-作業ディレクトリ: /Users/shiroto/Documents/Codex/2026-12-09/https-chatgpt-com-c-6b177500-a1ec/outputs/Software Venture Playbook/oss-production-lab
+作業ディレクトリ: .
 
 data/repos/zulip と data/lab.sqlite（zulip の pull_requests.reviews_json）を調査し、以下を作成してください。
 出力先: knowledge/bible/zulip_review_and_guardrails.md
@@ -85,7 +85,7 @@ data/repos/zulip と data/lab.sqlite（zulip の pull_requests.reviews_json）�
 **狙い**：リセット後に Jev ($5) と OpenAI Decisions API ($200) を使うPhase 2〜3の準備をゼロ課金で終わらせる。
 
 ```text
-作業ディレクトリ: /Users/shiroto/Documents/Codex/2026-12-09/https-chatgpt-com-c-6b177500-a1ec/outputs/Software Venture Playbook/oss-production-lab
+作業ディレクトリ: .
 
 既存の src/stage1_filter.py、config/rubric.json、data/lab.sqlite を確認し、以下を実装してください。
 1. Stage 1 の誤検知改善：Zulipの `Upgrade Python requirements` 等の依存更新PRが高スコアにならないよう、config/rubric.json と src/stage1_filter.py を改善して再実行し、Before/AfterのFast-Track件数と上位20件の品質変化を確認する。

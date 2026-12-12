@@ -2,7 +2,7 @@
 
 ## 実行ルール（厳守）
 - 確認質問をせず、最後まで自律的に設計・実装・データ生成・テスト・動作確認まで完了させること。
-- 作業ルート: `/Users/shiroto/Documents/Codex/2026-12-09/https-chatgpt-com-c-6b177500-a1ec/outputs/Software Venture Playbook/oss-production-lab`
+- 作業ルート: `.`
 - `data/repos/` 配下および既存の `knowledge/` 配下のMarkdownファイルは**読み取り専用**とし、一切変更しないこと。
 - 外部パッケージ（npm / pip / CDN）に依存せず、**Python標準ライブラリ（データビルド用）＋ バニラ HTML / CSS / ES Modules（フロントエンド）** のみで完全にオフライン動作させること。
 - `file://` で `app/index.html` を直接開いても、ローカルHTTPサーバー（`python3 -m http.server`）で開いても **どちらでも確実に動作する設計** にすること（ビルドスクリプトが `app/data/kb_data.json` と同時に `window.__KB_DATA__ = ...;` 形式の `app/data/kb_data.js` を出力し、HTMLから読み込む）。

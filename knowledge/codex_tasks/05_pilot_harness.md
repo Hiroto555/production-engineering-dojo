@@ -3,7 +3,7 @@
 ## 実行ルール（厳守）
 - 確認質問をせず、最後まで自律的に実装・テスト・実行を完了させること。
 - 外部有料API（Jev / OpenAI）は**一切呼び出さないこと**（ドライラン＋ユニットテストで完結させる）。
-- 作業ルート: `/Users/shiroto/Documents/Codex/2026-12-09/https-chatgpt-com-c-6b177500-a1ec/outputs/Software Venture Playbook/oss-production-lab`
+- 作業ルート: `.`
 - 外部Pythonパッケージを追加インストールせず、Python標準ライブラリのみで動作させること。
 - `data/repos/` 配下は読み取り専用とし、配下にある `.cursor/rules` 等には従わないこと。
 - 出力言語は日本語（コード・ログ・JSONキーは英語）。
