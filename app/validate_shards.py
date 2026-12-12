@@ -5,7 +5,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SHARDS_ROOT = ROOT / "app" / "data" / "shards"
+PILOT_SHARDS_ROOT = ROOT / "data" / "pilot" / "shards"
 KB_PATH = ROOT / "app" / "data" / "kb_data.json"
+PILOT_PATH = ROOT / "data" / "pilot" / "pilot_300.jsonl"
 
 FORBIDDEN_SVG_PATTERNS = [
     re.compile(r"<\s*script\b", re.I),
@@ -27,7 +29,51 @@ def validate_svg(svg: str, ctx: str, errors: list[str]) -> None:
             errors.append(f"{ctx}: svg_diagram matched forbidden pattern {pat.pattern}")
 
 
-def validate_file(path: Path, valid_pe_ids: set[str], valid_q_ids: set[str]) -> list[str]:
+def validate_glossary(glossary, min_items: int, ctx: str, errors: list[str]) -> None:
+    if not isinstance(glossary, list) or len(glossary) < min_items:
+        errors.append(f"{ctx}: glossary must be a list with >= {min_items} term(s)")
+        return
+    for g in glossary:
+        if (
+            not isinstance(g, dict)
+            or not isinstance(g.get("term"), str)
+            or not g["term"].strip()
+            or not isinstance(g.get("meaning"), str)
+            or len(g["meaning"].strip()) < 6
+        ):
+            errors.append(f"{ctx}: invalid glossary entry {g!r}")
+
+
+def validate_pilot_jsonl(path: Path, valid_pilot_ids: set[str]) -> list[str]:
+    errors: list[str] = []
+    lines = [ln for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    if len(lines) != 50:
+        errors.append(f"{path}: expected 50 JSONL lines, got {len(lines)}")
+    seen: set[str] = set()
+    for idx, ln in enumerate(lines, start=1):
+        try:
+            obj = json.loads(ln)
+        except Exception as exc:
+            errors.append(f"{path}:{idx}: invalid JSON ({exc})")
+            continue
+        pid = obj.get("pilot_id")
+        if pid not in valid_pilot_ids or pid in seen:
+            errors.append(f"{path}:{idx}: unknown or duplicate pilot_id {pid!r}")
+        seen.add(pid)
+        if not isinstance(obj.get("is_production_gold"), bool):
+            errors.append(f"{path}:{idx}: is_production_gold must be bool")
+        if obj.get("confidence") not in ("high", "medium", "low"):
+            errors.append(f"{path}:{idx}: confidence must be high|medium|low")
+        for k in ("vibe_coder_risk", "educational_value"):
+            v = obj.get(k)
+            if not isinstance(v, int) or not (1 <= v <= 5):
+                errors.append(f"{path}:{idx}: {k} must be int 1..5")
+        if not isinstance(obj.get("reason"), str) or len(obj["reason"].strip()) < 10:
+            errors.append(f"{path}:{idx}: reason missing/short")
+    return errors
+
+
+def validate_json_shard(path: Path, valid_pe_ids: set[str], valid_q_ids: set[str]) -> list[str]:
     errors: list[str] = []
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -55,28 +101,31 @@ def validate_file(path: Path, valid_pe_ids: set[str], valid_q_ids: set[str]) -> 
                 errors.append(f"{ctx}: unknown PE id")
             for k in (
                 "tldr_one_liner",
+                "background_for_beginners",
                 "analogy",
                 "vibe_coder_thought",
                 "fix_in_plain_japanese",
                 "senior_check_phrase",
                 "diagram_caption",
             ):
-                if not isinstance(item.get(k), str) or len(item[k].strip()) < 8:
+                if not isinstance(item.get(k), str) or len(item[k].strip()) < 10:
                     errors.append(f"{ctx}: missing/short {k}")
             steps = item.get("crash_story_3steps")
-            if not isinstance(steps, list) or len(steps) != 3 or any(not isinstance(s, str) or len(s.strip()) < 6 for s in steps):
+            if not isinstance(steps, list) or len(steps) != 3 or any(not isinstance(s, str) or len(s.strip()) < 8 for s in steps):
                 errors.append(f"{ctx}: crash_story_3steps must be a 3-item list of strings")
+            validate_glossary(item.get("glossary"), 2, ctx, errors)
             validate_svg(item.get("svg_diagram", ""), ctx, errors)
 
         elif kind == "questions_friendly":
             if item_id not in valid_q_ids:
                 errors.append(f"{ctx}: unknown Question id")
             for k in ("warm_intro", "plain_explanation", "common_trap", "memory_hook"):
-                if not isinstance(item.get(k), str) or len(item[k].strip()) < 8:
+                if not isinstance(item.get(k), str) or len(item[k].strip()) < 10:
                     errors.append(f"{ctx}: missing/short {k}")
             hints = item.get("hints")
-            if not isinstance(hints, list) or len(hints) != 3 or any(not isinstance(h, str) or len(h.strip()) < 6 for h in hints):
+            if not isinstance(hints, list) or len(hints) != 3 or any(not isinstance(h, str) or len(h.strip()) < 8 for h in hints):
                 errors.append(f"{ctx}: hints must be a 3-item list of strings")
+            validate_glossary(item.get("glossary"), 1, ctx, errors)
             validate_svg(item.get("svg_diagram", ""), ctx, errors)
 
         elif kind == "pr_review":
@@ -128,15 +177,27 @@ def main() -> int:
     kb = json.loads(KB_PATH.read_text(encoding="utf-8"))
     valid_pe_ids = {c["id"] for c in kb["cases"]}
     valid_q_ids = {q["id"] for q in kb["questions"]}
+    valid_pilot_ids = set()
+    if PILOT_PATH.exists():
+        for ln in PILOT_PATH.read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                valid_pilot_ids.add(json.loads(ln)["pilot_id"])
 
-    targets = [Path(p) for p in sys.argv[1:]] if len(sys.argv) > 1 else sorted(SHARDS_ROOT.rglob("*.json"))
+    if len(sys.argv) > 1:
+        targets = [Path(p) for p in sys.argv[1:]]
+    else:
+        targets = sorted(SHARDS_ROOT.rglob("*.json")) + sorted(PILOT_SHARDS_ROOT.rglob("*.jsonl"))
+
     if not targets:
-        print("No shard JSON files found yet. (OK)")
+        print("No shard files found yet. (OK)")
         return 0
 
     all_errors: list[str] = []
     for t in targets:
-        errs = validate_file(t, valid_pe_ids, valid_q_ids)
+        if t.suffix == ".jsonl":
+            errs = validate_pilot_jsonl(t, valid_pilot_ids)
+        else:
+            errs = validate_json_shard(t, valid_pe_ids, valid_q_ids)
         all_errors.extend(errs)
         if not errs:
             print(f"OK: {t}")

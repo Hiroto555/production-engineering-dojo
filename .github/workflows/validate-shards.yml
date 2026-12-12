@@ -1,0 +1,52 @@
+name: Validate Parallel Shards & Tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check shard PR scope (no unintended core edits)
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 - <<'EOF'
+          import os, subprocess, sys
+          base = os.environ["GITHUB_BASE_REF"]
+          out = subprocess.check_output(
+              ["git", "diff", "--name-only", f"origin/{base}...HEAD"], text=True
+          ).splitlines()
+          print("Changed files:", out)
+          allowed_prefixes = (
+              "app/data/shards/",
+              "data/pilot/shards/",
+              "knowledge/ops/",
+              "standards_pack/",
+              "labs/",
+          )
+          # If this is a shard-only PR (touches shard paths), forbid editing core app/knowledge files
+          touches_shard = any(f.startswith(allowed_prefixes) for f in out)
+          touches_core = any(not f.startswith(allowed_prefixes) for f in out)
+          if touches_shard and touches_core:
+              print("ERROR: Shard PR must not edit core files outside its shard directory.", file=sys.stderr)
+              sys.exit(1)
+          EOF
+
+      - name: Validate all shard JSON / JSONL files
+        run: python3 app/validate_shards.py
+
+      - name: Run Dojo & pipeline unit tests
+        run: |
+          python3 -m unittest app/test_build_data.py -v
+          python3 -m unittest discover -s tests -v

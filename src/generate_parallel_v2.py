@@ -11,6 +11,11 @@ questions = KB["questions"]
 
 manifest = []
 
+OVERPROTECTIVE_NOTE = (
+    "【超・過保護解説の厳守】論文調・仕様書調は禁止。面倒見の良いシニアの先輩がホワイトボードで図を書きながら手取り足取り教える口調で書くこと。"
+    "専門用語は本文で必ず「（＝〇〇のこと）」と噛み砕き、`glossary`にもミニ解説を入れること。"
+)
+
 # Group A: 178 cases -> 36 batches of 5 (last batch has 3)
 batch_size = 5
 for idx in range(0, len(cases), batch_size):
@@ -21,17 +26,18 @@ for idx in range(0, len(cases), batch_size):
     task_id = f"A{bnum:02d}"
     prompt = (
         f"あなたは Production Engineering Dojo v2.0 の並列コンテンツ制作担当（タスク {task_id}）です。\n"
-        f"まず `knowledge/parallel_v2/SCHEMA_AND_RULES.md` を熟読し、ルールとトーン（気さくなシニアエンジニア口調・たとえ話・安全なSVG図解）を厳守してください。\n"
+        f"まず `knowledge/parallel_v2/SCHEMA_AND_RULES.md` を熟読してください。\n"
+        f"{OVERPROTECTIVE_NOTE}\n"
         f"入力: `app/data/kb_data.json` の `cases` から対象ID {', '.join(ids)} の詳細を読み込んでください。\n"
         f"出力: `{out_file}` のみを新規作成してください（他ファイルは一切編集禁止）。`batch_id` は `\"{task_id}\"`、`kind` は `\"cases_friendly\"` とします。\n"
-        f"各事例について、一次証拠の事実に100%忠実でありつつ人間が直感的に「なるほど、これヤバい！」と腹落ちする解説と、壊れる瞬間が視覚的に分かる専用SVG図解を作成してください。\n"
+        f"各事例について、`background_for_beginners`（そもそも何の機能の話か）・`analogy`（日常の超わかりやすい例え話）・`crash_story_3steps`・`fix_in_plain_japanese`・`glossary`（最低2語）・左ダメ/右安全が直感で分かる専用 `svg_diagram` を一次出典の事実に100%忠実に作成してください。\n"
         f"完了前に必ず `python3 app/validate_shards.py {out_file}` を実行してエラー0件を確認してください。確認質問せず自律完走し、PRを作成してください。"
     )
     manifest.append(
         {
             "task_id": task_id,
             "group": "A_cases_friendly",
-            "title": f"Cases friendly + SVG ({ids[0]}..{ids[-1]})",
+            "title": f"Cases overprotective friendly + SVG ({ids[0]}..{ids[-1]})",
             "target_ids": ids,
             "output_path": out_file,
             "prompt": prompt,
@@ -48,24 +54,25 @@ for idx in range(0, len(questions), q_batch):
     task_id = f"B{bnum:02d}"
     prompt = (
         f"あなたは Production Engineering Dojo v2.0 の並列コンテンツ制作担当（タスク {task_id}）です。\n"
-        f"まず `knowledge/parallel_v2/SCHEMA_AND_RULES.md` を熟読し、ルール・トーン・SVG規約を厳守してください。\n"
+        f"まず `knowledge/parallel_v2/SCHEMA_AND_RULES.md` を熟読してください。\n"
+        f"{OVERPROTECTIVE_NOTE}\n"
         f"入力: `app/data/kb_data.json` の `questions` から対象ID {', '.join(ids)} とその関連 `cases` を読み込んでください。\n"
         f"出力: `{out_file}` のみを新規作成してください（他ファイルは一切編集禁止）。`batch_id` は `\"{task_id}\"`、`kind` は `\"questions_friendly\"` とします。\n"
-        f"各問について段階的3ヒント・気さくな先輩口調の超わかりやすい解説・初見の落とし穴・一発で覚える合言葉・専用SVG図解を作成してください。\n"
+        f"各問について段階的3ヒント・過保護な先輩口調の解説・初見の落とし穴・合言葉・`glossary`（最低1語）・専用 `svg_diagram` を作成してください。\n"
         f"完了前に必ず `python3 app/validate_shards.py {out_file}` を実行してエラー0件を確認してください。確認質問せず自律完走し、PRを作成してください。"
     )
     manifest.append(
         {
             "task_id": task_id,
             "group": "B_questions_friendly",
-            "title": f"Questions friendly + hints + SVG ({ids[0]}..{ids[-1]})",
+            "title": f"Questions overprotective hints + SVG ({ids[0]}..{ids[-1]})",
             "target_ids": ids,
             "output_path": out_file,
             "prompt": prompt,
         }
     )
 
-# Group C-1: 20 Interactive Click-the-Bug PR Review Drills (4 batches x 5)
+# Group C-1: 20 Click-the-Bug PR Review Drills (4 batches x 5)
 pr_themes = [
     ("C01", "PRR-01..PRR-05", "認証・認可・マルチテナント・RLS（PE-0001, PE-0002, PE-0031, PE-0155, PE-0161 等の実事例ベース）"),
     ("C02", "PRR-06..PRR-10", "DB並行処理・冪等性・マイグレーション・キャッシュ（PE-0003, PE-0006, PE-0009, PE-0023, PE-0091 等）"),
@@ -75,8 +82,9 @@ pr_themes = [
 for idx, (tid, id_range, theme) in enumerate(pr_themes, start=1):
     out_file = f"app/data/shards/pr_review/batch_{idx:02d}.json"
     prompt = (
-        f"あなたは Production Engineering Dojo v2.0 のクリック式PRレビュー問題制作担当（タスク {tid}）です。\n"
+        f"あなたは Production Engineering Dojo v2.0 のクリック式PRレビュー（バグ行当てゲーム）制作担当（タスク {tid}）です。\n"
         f"まず `knowledge/parallel_v2/SCHEMA_AND_RULES.md` を熟読し、Group C-1（`pr_review`）のスキーマとルールを厳守してください。\n"
+        f"{OVERPROTECTIVE_NOTE}\n"
         f"担当テーマ: {theme}（ID: {id_range} の5問）。`app/data/kb_data.json` から実事例を参照し、実務のPRにありそうな10〜18行のリアルなコードから「本番で壊れる1〜2行をクリックで当て、4択から本質的な指摘を選ぶ」問題を5問作成してください。\n"
         f"出力: `{out_file}` のみを新規作成してください（他ファイルは一切編集禁止）。`batch_id` は `\"{tid}\"`、`kind` は `\"pr_review\"`。\n"
         f"完了前に必ず `python3 app/validate_shards.py {out_file}` を実行してエラー0件を確認してください。確認質問せず自律完走し、PRを作成してください。"
@@ -85,7 +93,7 @@ for idx, (tid, id_range, theme) in enumerate(pr_themes, start=1):
         {
             "task_id": tid,
             "group": "C1_pr_review",
-            "title": f"Interactive PR Review ({id_range})",
+            "title": f"Interactive Click-the-Bug PR Review ({id_range})",
             "target_ids": [id_range],
             "output_path": out_file,
             "prompt": prompt,
@@ -100,8 +108,9 @@ inc_themes = [
 for idx, (tid, id_range, theme) in enumerate(inc_themes, start=1):
     out_file = f"app/data/shards/incidents/batch_{idx:02d}.json"
     prompt = (
-        f"あなたは Production Engineering Dojo v2.0 の本番障害対応シミュレーション制作担当（タスク {tid}）です。\n"
+        f"あなたは Production Engineering Dojo v2.0 の深夜障害対応シミュレーションRPG制作担当（タスク {tid}）です。\n"
         f"まず `knowledge/parallel_v2/SCHEMA_AND_RULES.md` を熟読し、Group C-2（`incidents`）のスキーマとルールを厳守してください。\n"
+        f"{OVERPROTECTIVE_NOTE}\n"
         f"担当シナリオ（5本・ID: {id_range}）: {theme}。\n"
         f"`app/data/kb_data.json` の関連PEを根拠に、各シナリオを「Step 1 初動切り分け → Step 2 応急処置 → Step 3 恒久対策」の3段階×3選択肢（score: 0/1/2）で構成してください。\n"
         f"出力: `{out_file}` のみを新規作成してください（他ファイルは一切編集禁止）。`batch_id` は `\"{tid}\"`、`kind` は `\"incidents\"`。\n"
@@ -111,14 +120,14 @@ for idx, (tid, id_range, theme) in enumerate(inc_themes, start=1):
         {
             "task_id": tid,
             "group": "C2_incidents",
-            "title": f"Incident Simulations ({id_range})",
+            "title": f"Incident Simulation RPG ({id_range})",
             "target_ids": [id_range],
             "output_path": out_file,
             "prompt": prompt,
         }
     )
 
-# Group D: 4 Ops & Remaining 10-20% Edge-Case Playbooks
+# Group D: 4 Ops & Remaining Edge-Case Playbooks
 ops_specs = [
     (
         "D01",
@@ -133,7 +142,7 @@ ops_specs = [
     (
         "D03",
         "knowledge/ops/03_incident_runbook_slo_postmortems.md",
-        "インシデント初動Runbook・SLO/Error Budget・Burn Rateアラート設計 ＋ 有名公開Postmortem（Cloudflare/GitHub/AWS/Stripe等、一次公式URLが確認できる実例のみ）から学ぶ運用原則",
+        "インシデント初動Runbook・SLO/Error Budget・Burn Rateアラート設計 ＋ 有名公開Postmortemの一般的教訓（不確かなURL・日付は出さないこと）",
     ),
     (
         "D04",
@@ -145,8 +154,9 @@ for tid, out_file, topic in ops_specs:
     prompt = (
         f"あなたは本番運用（SRE/Cloud Ops）プレイブック制作担当（タスク {tid}）です。\n"
         f"テーマ: {topic}\n"
-        f"既存の `knowledge/bible/production_engineering_bible_v3.0.md` の末尾「OSSコード外に残る領域」を確認し、重複を避けつつ**個人〜少人数SaaS/AIアプリ開発者が実際に本番で踏む致命傷と具体的コマンド・設定例・公開前チェック項目**を、読みやすく噛み砕いた日本語でまとめてください。\n"
-        f"不確かなURLや架空の障害日付は絶対に出さず、実在が確認できない外部事例は一般的な障害パターンとして明記してください。\n"
+        f"{OVERPROTECTIVE_NOTE}\n"
+        f"既存の `knowledge/bible/production_engineering_bible_v3.0.md` の末尾「OSSコード外に残る領域」を確認し、個人〜少人数SaaS/AIアプリ開発者が本番で踏む致命傷・具体的コマンド・設定例・公開前チェック項目を過保護にわかりやすくまとめてください。\n"
+        f"不確かなURLや架空の障害日付は絶対に出さないこと。\n"
         f"出力: `{out_file}` のみを新規作成してください（他ファイルは一切編集禁止）。確認質問せず自律完走し、PRを作成してください。"
     )
     manifest.append(
@@ -160,7 +170,7 @@ for tid, out_file, topic in ops_specs:
         }
     )
 
-# Group E: 2 Executable Weapons (Semgrep/ESLint/RLS Guardrails + Generic AI Review Skill)
+# Group E: 2 Executable Weapons
 e_specs = [
     (
         "E01",
@@ -169,8 +179,8 @@ e_specs = [
         "1. `semgrep/production_ts.yml` & `semgrep/production_py.yml` ＋ 対応する `ruleid:` / `ok:` テストfixture\n"
         "2. `eslint/eslint.production.config.mjs`（`no-misused-promises` / `no-floating-promises` 等の必須ルール）\n"
         "3. `postgres/rls_test_template.sql`（他テナント・匿名ロールでのRLS検証SQLテンプレート）\n"
-        "4. `github_actions/production-gate.yml`（PRマージゲート雛形）と `README.md`。\n"
-        "手元で可能な構文検証（YAML/JS/Pythonパース等）を必ず通してから完了すること。`standards_pack/ci_guardrails/` 以外は一切編集禁止。",
+        "4. `github_actions/production-gate.yml`（PRマージゲート雛形）と超やさしい導入 `README.md`。\n"
+        "手元で可能な構文検証を必ず通してから完了すること。`standards_pack/ci_guardrails/` 以外は一切編集禁止。",
     ),
     (
         "E02",
@@ -198,26 +208,90 @@ for tid, out_dir, body in e_specs:
         }
     )
 
+# Group F: 10 Hands-on "Break & Fix" Reproduction Labs
+lab_specs = [
+    ("F01", "labs/01_await_auth_bypass", "PE-0001", "Node.js", "await忘れによるPromise truthy認証バイパス＋チーム認可漏れの再現と修正"),
+    ("F02", "labs/02_truthiness_oidc_false", "PE-0002", "Python", "OIDC email_verified 文字列 'false' が truthy になる認証バイパスの再現と厳格型検証"),
+    ("F03", "labs/03_stale_cache_permission_leak", "PE-0003", "Python", "権限変更時のキャッシュ無効化漏れ（ISR/メモリキャッシュ）による非公開データ露出の再現と修正"),
+    ("F04", "labs/04_db_pool_exhaustion_io", "PE-0004", "Python", "外部HTTP待ちでDBコネクションを握り続けてプールが枯渇する障害の再現とIO前解放"),
+    ("F05", "labs/05_circuit_breaker_cascade", "PE-0005", "Python", "副次ストレージ(S3相当)遅延でメインAPIまで全滅するカスケード障害の再現とサーキットブレーカー"),
+    ("F06", "labs/06_concurrent_quota_cas", "PE-0006", "Python", "SELECT→UPDATEの競合で同時リクエストが残枠1を突破・二重処理する再現とSQLite原子的CAS修正"),
+    ("F07", "labs/07_webhook_crlf_injection", "PE-0007", "Python", "ユーザー入力の改行文字によるHTTPヘッダ注入(CRLF Injection)の再現とサニタイズ"),
+    ("F08", "labs/08_webhook_idempotency_billing", "PE-0041", "Python", "決済Webhookの二重配送・順不同到着による二重課金/状態巻き戻しの再現と冪等台帳修正"),
+    ("F09", "labs/09_ai_budget_race_finops", "PE-0052", "Python", "AI APIの同時呼び出しで予算上限を突き抜けるレースの再現と送信前予約＋完了後精算"),
+    ("F10", "labs/10_realtime_interrupt_race", "PE-0167", "Python", "リアルタイムAI音声の割り込みキャンセル漏れによる旧世代出力混線の再現と世代番号ガード"),
+]
+for tid, out_dir, pe, lang, topic in lab_specs:
+    prompt = (
+        f"あなたは Production Engineering Dojo の「実際に壊して直すハンズオン再現ラボ」制作担当（タスク {tid}）です。\n"
+        f"まず `knowledge/parallel_v2/SCHEMA_AND_RULES.md` の Group F 規約を熟読してください。\n"
+        f"{OVERPROTECTIVE_NOTE}\n"
+        f"担当テーマ: {topic}（出典事例: {pe} / 言語: {lang}・標準ライブラリのみ・外部パッケージ禁止）。\n"
+        f"出力先ディレクトリ: `{out_dir}/` のみ（他ファイルは一切編集禁止）。\n"
+        f"必須ファイル: `README.md`（超やさしい解説＆実行手順）、`buggy`実装、`fixed`実装、`test_repro`（`buggy`で実際に問題が再現してFAILし、`fixed`で全件PASSすることを手元コマンドで実測確認すること）。\n"
+        f"確認質問せず自律完走し、PRを作成してください。"
+    )
+    manifest.append(
+        {
+            "task_id": tid,
+            "group": "F_hands_on_labs",
+            "title": f"Hands-on Lab ({pe}: {topic[:42]})",
+            "target_ids": [pe],
+            "output_path": out_dir + "/",
+            "prompt": prompt,
+        }
+    )
+
+# Group G: 300-item Pilot Independent Gold Labeling (6 batches x 50)
+for bnum in range(1, 7):
+    start_i = (bnum - 1) * 50 + 1
+    end_i = bnum * 50
+    tid = f"G{bnum:02d}"
+    out_file = f"data/pilot/shards/gold_{bnum:02d}.jsonl"
+    prompt = (
+        f"あなたは 300件パイロットデータセットの独立Gold審査担当（タスク {tid}）です。\n"
+        f"まず `knowledge/parallel_v2/SCHEMA_AND_RULES.md` の Group G 規約を熟読してください。\n"
+        f"入力: `data/pilot/pilot_300.jsonl` のうち `PILOT-{start_i:04d}` 〜 `PILOT-{end_i:04d}` の50件を1件ずつ精読してください。\n"
+        f"判定基準: 「他の商用SaaS開発者にも転用できる本番運用・セキュリティ・データ整合性・信頼性・課金の設計判断と一次証拠があるか」を厳密に評価し、`is_production_gold`（true/false）・`confidence`・`primary_domain`・`vibe_coder_risk`(1..5)・`educational_value`(1..5)・`reason`（日本語1〜2文）を付けてください。\n"
+        f"出力: `{out_file}` のみを新規作成してください（ちょうど50行のJSONL・他ファイルは一切編集禁止）。\n"
+        f"完了前に必ず `python3 app/validate_shards.py {out_file}` を実行してエラー0件を確認してください。確認質問せず自律完走し、PRを作成してください。"
+    )
+    manifest.append(
+        {
+            "task_id": tid,
+            "group": "G_pilot_gold_labels",
+            "title": f"Pilot Gold Labeling (PILOT-{start_i:04d}..PILOT-{end_i:04d})",
+            "target_ids": [f"PILOT-{start_i:04d}..PILOT-{end_i:04d}"],
+            "output_path": out_file,
+            "prompt": prompt,
+        }
+    )
+
 (OUT_DIR / "tasks_manifest.json").write_text(
     json.dumps({"total_tasks": len(manifest), "tasks": manifest}, ensure_ascii=False, indent=2),
     encoding="utf-8",
 )
 
-# Also render human/bot-friendly markdown dispatch list
 lines = [
     f"# Dojo v2.0 並列ディスパッチ指示一覧（全 {len(manifest)} 並列・衝突率 0%）",
     "",
-    "すべて1タスク＝1専用ファイル（または専用サブディレクトリ）のため、**全61タスクを一斉に並列投入してもマージコンフリクトしません**。",
-    "JSON系タスク（Group A〜C：55本）は `python3 app/validate_shards.py <file>` による自動検算が組み込まれています。",
+    "すべて1タスク＝1専用ファイル（または専用サブディレクトリ）のため、**全77タスクを一斉並列投入してもマージコンフリクトしません**。",
+    "PR作成時に GitHub Actions（`.github/workflows/validate-shards.yml`）が自動でスキーマ・SVG安全・他ファイル無編集を検証します。",
+    "",
+    "### おすすめの2段ロケット発射",
+    "1. **第1波（テスト3本）**: まず `A01`, `B01`, `C01` の3本だけ走らせ、過保護トーンとSVGの見た目を1回目視確認。",
+    "2. **第2波（全弾発射）**: 品質に納得したら残り74本を一斉並列投入！",
     "",
     "| Group | 件数 | 内容 | 出力先 |",
     "| :--- | ---: | :--- | :--- |",
-    "| **Group A** (`A01`〜`A36`) | 36 | 全178事例のやさしい解説＋たとえ話＋3ステップ事故＋専用SVG図解 | `app/data/shards/cases_friendly/batch_01..36.json` |",
-    "| **Group B** (`B01`〜`B13`) | 13 | 全52問の段階的3ヒント＋噛み砕き解説＋専用SVG図解 | `app/data/shards/questions_friendly/batch_01..13.json` |",
-    "| **Group C1** (`C01`〜`C04`) | 4 | クリック式「危険行当て PR Diffレビュー」20問 | `app/data/shards/pr_review/batch_01..04.json` |",
-    "| **Group C2** (`C05`〜`C06`) | 2 | 本番インシデント対応シミュレーション 10本 | `app/data/shards/incidents/batch_01..02.json` |",
+    "| **Group A** (`A01`〜`A36`) | 36 | 全178事例の超・過保護解説＋前提＋ミニ用語集＋専用SVG図解 | `app/data/shards/cases_friendly/batch_01..36.json` |",
+    "| **Group B** (`B01`〜`B13`) | 13 | 全52問の段階的3ヒント＋過保護解説＋ミニ用語集＋専用SVG図解 | `app/data/shards/questions_friendly/batch_01..13.json` |",
+    "| **Group C1** (`C01`〜`C04`) | 4 | クリック式「バグ行当て」PRレビュー間違い探し 20問 | `app/data/shards/pr_review/batch_01..04.json` |",
+    "| **Group C2** (`C05`〜`C06`) | 2 | 深夜2時の障害対応シミュレーションRPG 10本 | `app/data/shards/incidents/batch_01..02.json` |",
     "| **Group D** (`D01`〜`D04`) | 4 | コード外の本番運用・インフラ・不正対策・現場診断プレイブック | `knowledge/ops/01..04.md` |",
     "| **Group E** (`E01`〜`E02`) | 2 | 実動Semgrep/ESLint/RLSガードレール集 ＋ 汎用AIレビューSkill | `standards_pack/` |",
+    "| **Group F** (`F01`〜`F10`) | 10 | 実際に壊して直すハンズオン再現ラボ（外部依存ゼロ） | `labs/01_...` 〜 `labs/10_...` |",
+    "| **Group G** (`G01`〜`G06`) | 6 | 300件パイロット全件の独立Gold正解ラベリング | `data/pilot/shards/gold_01..06.jsonl` |",
     f"| **合計** | **{len(manifest)}** | **全件マージ後に `FINAL_MERGE_DOJO_V2.md` を1本実行** | — |",
     "",
 ]
@@ -231,34 +305,33 @@ for t in manifest:
 
 (OUT_DIR / "DISPATCH_PROMPTS.md").write_text("\n".join(lines), encoding="utf-8")
 
-final_merge = """# Final Merge Task: Dojo v2.0 完全統合（全61シャードマージ後に1本だけ実行）
+final_merge = """# Final Merge Task: Dojo v2.0 完全統合（全77シャードマージ後に1本だけ実行）
 
 ## 実行ルール（厳守）
-- **前提**: Group A〜E（全61本、または完了済みの全シャード）が `main` ブランチにマージされた後に実行すること。
+- **前提**: Group A〜G（全77本、または完了済みの全シャード）が `main` ブランチにマージされた後に実行すること。
 - 確認質問をせず、ビルド・フロントエンド実装・全ユニットテスト・構文チェック・HTTP疎通確認まで自律完走すること。
 - 外部パッケージ（npm/pip/CDN）ゼロ、`file://` と `http://` の両方で完全オフライン動作を維持すること。
 
 ## 作業内容
 1. **データビルダー拡張（`app/build_data.py`）**
-   - `python3 app/validate_shards.py` の検証ロジックを通過した全シャードを自動読み込みし、`app/data/kb_data.json` と `app/data/kb_data.js` に統合する：
-     - `cases_friendly`（178件）→ 各 `case` に `friendly` フィールドとして結合
-     - `questions_friendly`（52件）→ 各 `question` に `friendly` フィールドとして結合
+   - `python3 app/validate_shards.py` の検証を通過した全シャードを自動読み込みし、`app/data/kb_data.json` と `app/data/kb_data.js` に統合する：
+     - `cases_friendly`（178件）→ 各 `case` に `friendly`（前提・例え話・3ステップ事故・ミニ用語集・SVG図解）として結合
+     - `questions_friendly`（52件）→ 各 `question` に `friendly`（段階的3ヒント・過保護解説・ミニ用語集・SVG図解）として結合
      - `pr_review`（20問）→ `pr_reviews` 配列として追加
      - `incidents`（10本）→ `incidents` 配列として追加
      - `knowledge/ops/01..04.md` → `ops_playbooks` 配列として追加
+     - `labs/01..10/README.md` → `labs` 配列として追加
 2. **Dojo v2.0 UI アップグレード（`app/index.html`, `app/styles.css`, `app/app.js`）**
-   - **ヘッダーに「やさしい / 技術仕様」切替トグルを追加**（デフォルトは **やさしい**、`localStorage` 保存）。
-     - やさしいモードでは、178事例詳細と52問演習の上部に「1行超訳・たとえ話・Vibe Coderの思い込み・3ステップ事故・専用SVG図解・先輩の確認フレーズ」を美しく表示し、下部に技術仕様（原文Diff・一次出典）を展開表示。
-     - 52問演習では段階的ヒント（1→2→3）を1つずつ開けるボタンを追加。
-   - **Anki式 SRS（SM-2 間隔反復）復習キュー**をコードレビュー道場へ搭載（`1`習得 / `2`要復習 / `3`見落とし に応じて次回出題日を自動計算し、「今日の復習」バッジ・連続学習ストリークを表示）。
-   - **新タブ「PRレビュー道場（クリック式20問）」**：コードの各行をクリックして危険行を選択＋4択で原因指摘→採点＆修正コード表示（`localStorage` に成績保存）。
-   - **新タブ「障害対応 ＆ 本番運用」**：10本の3段階インシデント対応シミュレーション（スコア・振り返り付き）＋ `knowledge/ops/01..04.md` の4本の運用プレイブック閲覧。
-   - **標準ガイドタブ内に「スタック別 処方箋ビルダー」を追加**：自分が作る構成（Next.js / Python-Django / Supabase RLS / Stripe課金 / AI-LLM FinOps / iOS RevenueCat / LiveKit音声 など）を複数チェックすると、該当する Layer 1＋Layer 2＋Layer 3 を組み合わせた **専用 `AGENTS.md` ＆ チェックリスト Markdown** を1クリック生成・コピー・ダウンロード可能にする。
-   - SVG挿入時は必ず安全検証（禁止タグ無し）を通した上で描画し、XSSを完全に防ぐこと。
+   - **ヘッダーに「やさしい解説 / 技術仕様」切替トグルを追加**（デフォルトは **やさしい解説**、`localStorage` 保存）。
+     - やさしいモードでは、178事例詳細と52問演習の上部に「1行超訳・そもそも何の話？（前提）・日常のたとえ話・Vibe Coderの思い込み・3ステップ事故・専用SVG図解・ミニ用語集・先輩の確認フレーズ」を見やすく表示し、下部に技術仕様（原文Diff・一次出典）を配置。
+     - 52問演習では **段階的ヒント（ヒント1 → ヒント2 → ヒント3）** を1つずつ開けるボタンを追加。
+   - **Anki式 SRS（SM-2 間隔反復）復習キュー**をコードレビュー道場へ搭載（次回出題日・今日の復習バッジ・連続学習ストリーク表示）。
+   - **新タブ「間違い探しPR道場（20問）」**：コードの行をクリックして危険行を選択＋4択で原因指摘→即時採点＆修正コード表示。
+   - **新タブ「障害対応RPG ＆ 本番運用」**：10本の3段階インシデント対応シミュレーション＋4本の運用プレイブック＋10本のハンズオン再現ラボ一覧。
+   - **標準ガイドタブ内に「スタック別 処方箋ビルダー」を追加**：作るアプリの構成をチェックすると専用 `AGENTS.md`＋チェックリストMarkdownを1クリック生成・コピー。
+   - SVG挿入時は必ず安全検証を通した上で描画し、XSSを完全に防ぐこと。
 3. **テスト拡張 ＆ 動作確認**
-   - `app/test_build_data.py` を拡張し、全シャード統合（178事例のfriendly結合・52問のfriendly結合・20 PRレビュー・10インシデント・4 Opsプレイブック）を機械検証して PASS させること。
-   - `python3 app/validate_shards.py`、`python3 -m unittest app/test_build_data.py -v`、`python3 -m unittest discover -s tests -v`、`node --check app/app.js` がすべて PASS すること。
-   - ローカルHTTPサーバーで200応答を確認し、完了サマリーを報告してPRを作成すること。
+   - `app/test_build_data.py` を拡張して全シャード統合を機械検証し、既存 `tests/`・`validate_shards.py`・`node --check app/app.js` すべて PASS を確認してPRを作成すること。
 """
 (OUT_DIR / "FINAL_MERGE_DOJO_V2.md").write_text(final_merge, encoding="utf-8")
 print(f"Generated {len(manifest)} parallel tasks in {OUT_DIR}")
