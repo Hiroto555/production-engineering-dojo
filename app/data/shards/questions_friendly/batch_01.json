@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "batch_id": "B01",
+  "kind": "questions_friendly",
+  "items": [
+    {
+      "id": "Q01",
+      "warm_intro": "大きなファイルを送っている途中で、電車がトンネルに入ったとしよう。続きから送れると助かるよね。Papermarkでは、本人確認の返事を待ち忘れ、再開のときにも所属を確かめていなかったんだ。",
+      "hints": [
+        "まずは紙に「誰が送る？」「どのチームの分？」と二つ書こう。最初の行で調べようとしているのはどっちかな？",
+        "セッション（＝今使っている人が誰かを覚えておく情報のこと）を問い合わせたところだよ。受付票をもらった時点で、その人の名前まで分かるかな？",
+        "本人が分かったら、新しく送るときと、途中から送るときに分けよう。途中のファイルがどのチームのものかは、保存してある記録から分かるよ。"
+      ],
+      "plain_explanation": "設問の判定が見ているのは、Promise（＝あとで結果を受け取る仕組みのこと）だよ。たとえるなら、答えが「本人だと確認できません」でも、受付票は手元にあるよね。そこで、await（＝結果が届くまでここで待つ書き方のこと）を使い、利用者ID（＝一人ずつを見分ける番号や記号のこと）が得られなければ止めよう。新しく送るときは、そのチームの一員か、契約が止まっていないか、件数と大きさが上限に収まるかを順に見よう。再開、進み具合の確認、取り消しのたびに、保存記録から持ち主のチームを調べ直すよ。今の利用者がそのチームの一員だと確かめてから、操作を受け付けようね。",
+      "common_trap": "「残りは１件」と読めたら、もうその枠は自分のものだと思いがちだよ。二人が同時に申し込んでも、最後の１枠を取れるのは一人だけか確かめよう。",
+      "memory_hook": "返事を待って本人確認、続きのたびに所属確認。",
+      "glossary": [
+        {
+          "term": "セッション",
+          "meaning": "ページを移っても、さっきと同じ人が使っていると分かるようにする情報だよ。"
+        },
+        {
+          "term": "Promise",
+          "meaning": "あとで届く結果を受け取る仕組みだよ。問い合わせが失敗に終わることもあるんだ。"
+        },
+        {
+          "term": "await",
+          "meaning": "ここでいったん待って、届いた答えを次の行で使えるようにする書き方だよ。"
+        },
+        {
+          "term": "利用者ID",
+          "meaning": "同じ名前の人が二人いても、それぞれを区別できる目印だよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"本人確認の返事を待ち、新規と続きで所属の確認先を分ける\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><rect x=\"16\" y=\"14\" width=\"248\" height=\"60\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><path d=\"M36 39l10 10m0-10-10 10\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"152\" y=\"39\" font-weight=\"700\">受付票だけを見て進む</text><text x=\"152\" y=\"60\">誰の操作かはまだ不明</text><path d=\"M278 44h26m-6 -6 6 6-6 6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"318\" y=\"14\" width=\"306\" height=\"60\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><path d=\"M338 44l5 5 9-11\" fill=\"none\" stroke=\"#047857\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"480\" y=\"39\" font-weight=\"700\">本人確認の返事を待つ</text><text x=\"480\" y=\"60\">利用者IDがあるときだけ次へ</text><path d=\"M471 74V91H164V108m-6-6 6 6 6-6M476 91V108m-6-6 6 6 6-6M471 91h5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"115\" width=\"296\" height=\"132\" rx=\"9\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"24\" y=\"123\" width=\"280\" height=\"32\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"164\" y=\"144\" font-weight=\"700\">新しく送る</text><text x=\"164\" y=\"178\" font-weight=\"700\">送り先のチームに所属？</text><text x=\"164\" y=\"203\">契約は有効？</text><text x=\"164\" y=\"227\">件数も大きさも上限内？</text><rect x=\"328\" y=\"115\" width=\"296\" height=\"132\" rx=\"9\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"336\" y=\"123\" width=\"280\" height=\"32\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"476\" y=\"144\" font-weight=\"700\">再開・進み具合の確認・取り消し</text><text x=\"476\" y=\"178\" font-weight=\"700\">保存記録で持ち主を確認</text><text x=\"476\" y=\"203\">そのチームに今も所属？</text><text x=\"476\" y=\"227\">操作のたびに確かめる</text></g></svg>"
+    },
+    {
+      "id": "Q02",
+      "warm_intro": "Zulipでは、メールアドレスを「まだ確認していない」という返事を「確認済み」と読み違えていたんだ。ここで返事をくれるのは、IdP（＝代わりに本人確認をしてくれるサービスのこと）だよ。返事の用紙を一緒に読んでみようか。",
+      "hints": [
+        "用紙の email_verified（＝その人のメールアドレスだと確認できたかを示す欄のこと）を指で囲もう。そもそも、その欄がない用紙は横に置いておこうね。",
+        "次は型（＝データの種類のこと）を見よう。「はい・いいえ」の二択と、自由に文字を書ける欄を分けてみてね。",
+        "二択ならどちらを、文字ならどのつづりを認めるか、先に書き出そう。横に置いた用紙には、送り主とどんな取り決めが必要かな？"
+      ],
+      "plain_explanation": "設問の bool（＝値を「はい」か「いいえ」に変える働きのこと）は、文字が一つでもあれば「はい」にするんだ。たとえば「いいえ」を表す「false」も５文字あるから、確認済みの山に入ってしまうんだね。Zulipが認めた答えは、真偽値（＝二択の答えのこと）の true と、文字列（＝文字を並べたデータのこと）の「true」だけだよ。はっきりした否定も、取り決めにない値も、確認済みにはしないよ。欄の省略を認めたのは、管理者が指定した一つのIdPを信頼する設定での話なんだ。自分たちにその取り決めがなければ、別の方法で本人のアドレスだと確かめようね。",
+      "common_trap": "「いいえと書いてある紙」と「質問の欄がない紙」を一緒にしがちなんだ。欄がないときの特別な約束を、はっきり届いた「いいえ」にまで広げないでね。",
+      "memory_hook": "二択か文字か、答えは何か、欄の省略は別に考える。",
+      "glossary": [
+        {
+          "term": "IdP",
+          "meaning": "本人かどうかを調べて、その結果を利用先に伝えてくれるサービスだよ。"
+        },
+        {
+          "term": "email_verified",
+          "meaning": "送り主が、その人のメールアドレスだと確認したかを伝える欄だよ。"
+        },
+        {
+          "term": "型",
+          "meaning": "文字なのか、数なのか、二択の答えなのかを見分けるための分類だよ。"
+        },
+        {
+          "term": "bool",
+          "meaning": "設問の言語では、文字の意味を読まずに、文字が入っているかで二択に変えるよ。"
+        },
+        {
+          "term": "真偽値",
+          "meaning": "「はい」に当たる true と「いいえ」に当たる false のどちらかを表す値だよ。"
+        },
+        {
+          "term": "文字列",
+          "meaning": "言葉や記号を文字として持つよ。以前から文字で答えていた相手に合わせて、ここでは「true」も受け付けるんだ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Zulipのメール確認で、二択・文字・否定や未知の値・欄の省略を区別する\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><text x=\"105\" y=\"29\" font-weight=\"700\">返事の種類</text><text x=\"306\" y=\"29\" font-weight=\"700\">用紙にあるもの</text><text x=\"531\" y=\"29\" font-weight=\"700\">Zulipでの扱い</text><rect x=\"14\" y=\"42\" width=\"182\" height=\"38\" rx=\"7\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"105\" y=\"66\" font-weight=\"700\">二択の答え</text><rect x=\"204\" y=\"42\" width=\"204\" height=\"38\" rx=\"7\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"306\" y=\"66\">はい（true）</text><path d=\"M415 61h14m-6 -6 6 6-6 6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"436\" y=\"42\" width=\"190\" height=\"38\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"531\" y=\"66\" font-weight=\"700\">確認済み</text><rect x=\"14\" y=\"88\" width=\"182\" height=\"38\" rx=\"7\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"105\" y=\"112\" font-weight=\"700\">文字での答え</text><rect x=\"204\" y=\"88\" width=\"204\" height=\"38\" rx=\"7\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"306\" y=\"112\">「true」の４文字</text><path d=\"M415 107h14m-6 -6 6 6-6 6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"436\" y=\"88\" width=\"190\" height=\"38\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"531\" y=\"112\" font-weight=\"700\">確認済み（従来用）</text><rect x=\"14\" y=\"134\" width=\"182\" height=\"38\" rx=\"7\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"105\" y=\"158\" font-weight=\"700\">否定・未知の値</text><rect x=\"204\" y=\"134\" width=\"204\" height=\"38\" rx=\"7\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"306\" y=\"158\">いいえ・想定外の答え</text><path d=\"M415 153h14m-6 -6 6 6-6 6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"436\" y=\"134\" width=\"190\" height=\"38\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"531\" y=\"158\" font-weight=\"700\">確認済みにしない</text><rect x=\"14\" y=\"180\" width=\"182\" height=\"38\" rx=\"7\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"105\" y=\"204\" font-weight=\"700\">欄そのものがない</text><rect x=\"204\" y=\"180\" width=\"204\" height=\"38\" rx=\"7\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"306\" y=\"204\">答えは届いていない</text><path d=\"M415 199h14m-6 -6 6 6-6 6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"436\" y=\"180\" width=\"190\" height=\"38\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"531\" y=\"204\" font-weight=\"700\">送り主との約束を確認</text><text x=\"197\" y=\"244\" font-weight=\"700\" font-size=\"13\">省略を認めるのは管理者が指定した</text><text x=\"429\" y=\"244\" font-weight=\"700\" font-size=\"13\">一つのIdPを信頼する設定だけ</text></g></svg>"
+    },
+    {
+      "id": "Q03",
+      "warm_intro": "たとえば、共有ページの「献立」と「住所録」のうち、今日から住所録を非公開にしたとしよう。Papermarkでは、見せてよい範囲を絞ったあとも、前に保存した一覧に文書の名前が残っていたんだ。図の２本の共有リンク（＝人に渡せるページへの入口のこと）を一緒にたどろう。",
+      "hints": [
+        "２行目で保存した一覧を、紙に「献立・住所録」と書こう。３行目で見せてよい範囲を変えたら、手元の紙の文字はどうなるかな？",
+        "キャッシュ（＝次の人にすぐ渡せるように取っておいた写しのこと）が入口ごとにあるとしよう。片方だけ書き直したら、もう片方には何が残るかな？",
+        "２本とも書き直しを頼んだよ。でも、まだ新しい紙が届いていないんだ。今この瞬間、どの文書を見せていいか、何を頼りに決めようか？"
+      ],
+      "plain_explanation": "次の人に古い写しを渡すと、住所録という名前まで見えてしまうんだ。図の２本には同じ権限グループ（＝仲間に見せてよい範囲をまとめた設定のこと）が付いているよ。Papermarkでは、この設定を作る、変える、外す、適用するたびに、関係する全リンクの一覧の更新を頼むようにしたんだ。更新を頼んだ時刻と、写しが新しくなる時刻には差があるかもしれないよね。すぐに隠す必要があるなら、更新中も失敗したときも、今の許可を確かめた文書だけを返そう。どちらの入口でも、住所録の名前も文書ID（＝文書を見分ける目印のこと）も返さなければ安心だね。",
+      "common_trap": "設定画面に「保存しました」と出ると、配っている写しも新しくなった気がするよね。見る人の手元に届く一覧まで思い浮かべると、待ち時間のことにも気づけるよ。",
+      "memory_hook": "入口は全部たどる。写しの更新中も、今の許可で選ぶ。",
+      "glossary": [
+        {
+          "term": "共有リンク",
+          "meaning": "人にページを案内するための行き先だよ。別々の入口に同じ閲覧の決まりを使えるんだ。"
+        },
+        {
+          "term": "キャッシュ",
+          "meaning": "一度作ったものを取っておく仕組みだよ。元の情報が変わっても古い写しが残ることがあるよ。"
+        },
+        {
+          "term": "権限グループ",
+          "meaning": "「この仲間には献立だけを見せよう」のように、まとめて使える閲覧の決まりだよ。"
+        },
+        {
+          "term": "文書ID",
+          "meaning": "同じ題名の文書が何冊あっても、一冊ずつ見分けられる記号や番号だよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"例として住所録を非公開に変更した直後、二つの入口で古い写しと今の許可を比べる\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><rect x=\"16\" y=\"13\" width=\"608\" height=\"36\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"172\" y=\"36\" font-weight=\"700\">例　住所録を非公開に変更</text><path d=\"M299 31h42m-6 -6 6 6-6 6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"471\" y=\"36\" font-weight=\"700\">今の許可は「献立」だけ</text><text x=\"72\" y=\"77\" font-weight=\"700\">共有ページ</text><text x=\"240\" y=\"77\" font-weight=\"700\">古い写しを配ると</text><text x=\"503\" y=\"77\" font-weight=\"700\">今の許可で選ぶと</text><rect x=\"16\" y=\"91\" width=\"110\" height=\"45\" rx=\"9\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"71\" y=\"119\" font-weight=\"700\">入口Ａ</text><rect x=\"135\" y=\"91\" width=\"210\" height=\"45\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"188\" y=\"119\">献立</text><path d=\"M234 100v27\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"289\" y=\"119\" font-weight=\"700\">住所録</text><path d=\"M356 113h22m-6 -6 6 6-6 6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"389\" y=\"91\" width=\"235\" height=\"45\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><path d=\"M459 113l5 5 9-11\" fill=\"none\" stroke=\"#047857\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"516\" y=\"119\" font-weight=\"700\">献立</text><rect x=\"16\" y=\"148\" width=\"110\" height=\"45\" rx=\"9\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"71\" y=\"176\" font-weight=\"700\">入口Ｂ</text><rect x=\"135\" y=\"148\" width=\"210\" height=\"45\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"188\" y=\"176\">献立</text><path d=\"M234 157v27\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"289\" y=\"176\" font-weight=\"700\">住所録</text><path d=\"M356 170h22m-6 -6 6 6-6 6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"389\" y=\"148\" width=\"235\" height=\"45\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><path d=\"M459 170l5 5 9-11\" fill=\"none\" stroke=\"#047857\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"516\" y=\"176\" font-weight=\"700\">献立</text><path d=\"M71 193v31h57m-6-6 6 6-6 6\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"139\" y=\"204\" width=\"485\" height=\"42\" rx=\"9\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"260\" y=\"230\" font-weight=\"700\" font-size=\"13\">更新中も、失敗したときも</text><text x=\"490\" y=\"230\" font-weight=\"700\" font-size=\"13\">非公開の名前とIDは返さない</text></g></svg>"
+    },
+    {
+      "id": "Q04",
+      "warm_intro": "通知を送るワーカー（＝裏で仕事を引き受ける係のこと）が100人、一斉に働く場面を想像してね。ところが、返事に30秒かかる相手がいると、関係のない仕事まで待たされるんだ。ここは、みんなで借りる道具を絵にしてみよう。",
+      "hints": [
+        "DB（＝情報を整理して保存する場所のこと）に通じる接続（＝情報を読み書きするために借りる通り道のこと）を、鉛筆１本にたとえよう。通知の文章を書くのに借りたよ。",
+        "プール（＝みんなで使う接続を貸し出す場所のこと）に鉛筆が１本しかないとしよう。手紙を書き終えても、返事が来るまで握っていたら、次の人はいつ書けるかな？",
+        "with（＝ここでは接続を借りる範囲を決める書き方のこと）の内側を指でなぞってみよう。送信の行を外に出すなら、どこまで準備を済ませておくといいかな？"
+      ],
+      "plain_explanation": "図の上段では、送信先の返事を待つ30秒間も、通知係が鉛筆を持ったままだよ。接続が全部こうして出払うと、別の人が情報を１件読むだけでも、誰かが返すまで待つんだ。まず、宛先や本文に必要な情報を全部読み、送るものを仕上げよう。次に、トランザクション（＝ひとまとめにして扱う読み書きのこと）を終えて接続を返し、それから送信するよ。結果を記録するときだけ、短く借り直せばいいんだ。実際に返るタイミングは設定にもよるから、返事を待つ間に別の仕事が借りられるかまで確かめようね。",
+      "common_trap": "本文を作ったつもりでも、送る瞬間に初めて宛先を読み出す作りだと、また接続が要るよ。送信中にもう一度借りに行っていないかも見ておこう。",
+      "memory_hook": "書き終えたら鉛筆を返す。返事を待つのはそのあと。",
+      "glossary": [
+        {
+          "term": "ワーカー",
+          "meaning": "ここでは、通知を作って送り、結果を受け取る係だよ。"
+        },
+        {
+          "term": "DB",
+          "meaning": "データベースの略だよ。必要な情報を後から探せるように、整理して記録しておく場所なんだ。"
+        },
+        {
+          "term": "接続",
+          "meaning": "情報を読み書きするための通り道だよ。使い終わったら次の人に回せるよ。"
+        },
+        {
+          "term": "プール",
+          "meaning": "通り道をいくつか用意して貸し借りする仕組みだよ。全部貸し出すと、次の人は返却待ちになるんだ。"
+        },
+        {
+          "term": "with",
+          "meaning": "ここでは、下の行の字下げが元に戻るところで、借りたものを返すための後片付けをするよ。"
+        },
+        {
+          "term": "トランザクション",
+          "meaning": "関連する作業をひとまとまりにするよ。途中で失敗したら、まとめて変更を取り消せるんだ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"鉛筆１本を接続１本にたとえ、通知係が返事を待つ間に別の仕事が借りられるかを比べる\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><path d=\"M18 33l17-17 7 7-17 17-10 3 3-10M31 20l7 7M18 33l7 7\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"141\" y=\"35\" font-weight=\"700\">例　接続は鉛筆１本</text><text x=\"391\" y=\"35\" font-weight=\"700\">時間の流れ</text><path d=\"M455 30h158m-6 -6 6 6-6 6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"181\" y=\"65\" font-weight=\"700\">通知の準備</text><text x=\"381\" y=\"65\" font-weight=\"700\">送信先の返事を待つ30秒</text><text x=\"566\" y=\"65\" font-weight=\"700\">結果の保存</text><rect x=\"15\" y=\"78\" width=\"98\" height=\"71\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"64\" y=\"107\" font-weight=\"700\">返すのが</text><text x=\"64\" y=\"128\" font-weight=\"700\">遅いと</text><rect x=\"122\" y=\"78\" width=\"494\" height=\"33\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"369\" y=\"100\" font-weight=\"700\">通知係が鉛筆を借りたまま</text><rect x=\"249\" y=\"117\" width=\"263\" height=\"32\" rx=\"6\" fill=\"#fff\" stroke=\"#cbd5e1\"/><path d=\"M268 128l10 10m0-10-10 10\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"389\" y=\"139\">別の仕事は返却待ち</text><path d=\"M16 161h608\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"15\" y=\"174\" width=\"98\" height=\"71\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"64\" y=\"203\" font-weight=\"700\">送信前に</text><text x=\"64\" y=\"224\" font-weight=\"700\">返すと</text><rect x=\"122\" y=\"174\" width=\"117\" height=\"33\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"181\" y=\"196\" font-weight=\"700\">書いて返す</text><rect x=\"249\" y=\"174\" width=\"263\" height=\"33\" rx=\"6\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"381\" y=\"196\" font-weight=\"700\">通知係は鉛筆なしで待つ</text><rect x=\"522\" y=\"174\" width=\"94\" height=\"33\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"569\" y=\"196\" font-weight=\"700\">借り直す</text><rect x=\"249\" y=\"213\" width=\"263\" height=\"32\" rx=\"6\" fill=\"#fff\" stroke=\"#cbd5e1\"/><path d=\"M267 229l5 5 9-11\" fill=\"none\" stroke=\"#047857\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"390\" y=\"235\">別の仕事が借りられる</text></g></svg>"
+    }
+  ]
+}
