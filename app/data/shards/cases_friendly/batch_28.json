@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "batch_id": "A28",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0136",
+      "tldr_one_liner": "アプリの更新後に古い保存場所を見落とすと、電波のない所で買った機能が消えたように見えるよ。",
+      "background_for_beginners": "スマホで買った商品と、その商品で使える機能を、線で結んでみよう。アプリはこの対応表をキャッシュ（＝あとですぐ使えるように端末に置く情報の控えのこと）にしておくよ。以前の置き場所だと、共有の設定によっては利用者からファイルが見えてしまうんだ。そこで置き場所を変えるとき、すでに端末にある控えをどう引き継ぐかが今回の話だよ。",
+      "analogy": "たとえば、図書室で貸出カードの箱を新しくしたとしよう。新しい箱が空でも、古い箱には昨日のカードが入っているかもしれないよね。古い箱にカードがない場合と、カードはあっても水で文字がにじんでいる場合も、分けて考えてみよう。",
+      "vibe_coder_thought": "「保存先を書き換えたし、これで引っ越しはおしまいだよね！」",
+      "crash_story_3steps": [
+        "使っていたアプリを更新して、電波の届かない場所で開いたとするよ。対応表はまだ古い場所にあるんだ。",
+        "新しい場所を見ただけで探すのをやめると、手元にあるはずの商品と機能を結び付けられないね。",
+        "その場で表を取り直すこともできず、買った機能が消えたように見えるかもしれないよ。ここで買い直しを勧めるのは早いんだ。"
+      ],
+      "fix_in_plain_japanese": "新しい場所で読めないときは、古い場所も探すようにしたよ。ロック（＝同時に引っ越しを進めないように順番を守る仕組みのこと）を取ってから、もう一度新しい場所を見て、先に誰かが移していればそちらを使うんだ。まだなら、古いファイルをデコード（＝保存した形から元の表に読み戻すこと）できてから移すよ。古いファイルの読み取りとデコードのどちらで失敗しても、そのファイルの削除を試みるんだ。移動に失敗しても今回は表を返せる場合があるから、自分のアプリでは次の起動でも読めるか確かめようね。",
+      "senior_check_phrase": "控えがないときと壊れているときを見分けて、次に開いたときも同じ人の表を読めるかな？",
+      "glossary": [
+        {
+          "term": "キャッシュ",
+          "meaning": "毎回取りに行かずに済むように残す控えだよ。ここの控えが消えても、それだけで買った事実が消えたとは言えないよ。"
+        },
+        {
+          "term": "ロック",
+          "meaning": "一度に一人だけが使える鍵を思い浮かべてね。自分の番が来たら、前の人がどこまで済ませたかを見直すんだ。"
+        },
+        {
+          "term": "デコード",
+          "meaning": "ファイルにしまった情報を、アプリで使える形に戻す作業だよ。ファイルを開けても、中身が壊れていると表に戻せないんだ。"
+        }
+      ],
+      "diagram_caption": "左右とも、出発点では新しい場所が空だよ。右は自分の番で新しい場所を見直し、まだ空なら古い表を読んでから移すところに注目してね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g><rect x=\"8\" y=\"8\" width=\"304\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"31\" font-weight=\"700\">危険　新しい場所だけを見る</text></g><g><rect x=\"16\" y=\"56\" width=\"288\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"79\">新しい場所に対応表がない</text></g><path d=\"M160 96v12m-5 -5 5 5 5 -5\" stroke=\"#dc2626\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"16\" y=\"114\" width=\"288\" height=\"58\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"138\">古い場所に表が残っていても</text><text x=\"160\" y=\"158\">ここで探すのをやめる</text></g><path d=\"M160 177v12m-5 -5 5 5 5 -5\" stroke=\"#dc2626\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"16\" y=\"196\" width=\"288\" height=\"52\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"217\" font-weight=\"700\">電波がないと取り直せず</text><text x=\"160\" y=\"237\" font-weight=\"700\">機能が消えたように見える</text></g><g><rect x=\"328\" y=\"8\" width=\"304\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"480\" y=\"31\" font-weight=\"700\">修正後　古い場所も探す</text></g><g><rect x=\"336\" y=\"56\" width=\"288\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"480\" y=\"79\">新しい場所に対応表がない</text></g><path d=\"M480 96v12m-5 -5 5 5 5 -5\" stroke=\"#059669\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"336\" y=\"114\" width=\"288\" height=\"58\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"480\" y=\"138\">鍵を取って新しい場所を再確認</text><text x=\"480\" y=\"158\">まだ空なら古い表を読み戻す</text></g><path d=\"M480 177v12m-5 -5 5 5 5 -5\" stroke=\"#059669\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"336\" y=\"196\" width=\"288\" height=\"52\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"480\" y=\"217\" font-weight=\"700\">読めた表を新しい場所へ移す</text><text x=\"480\" y=\"237\" font-weight=\"700\">次の起動でも読めるか確認</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0137",
+      "tldr_one_liner": "家族でスマホを使い回すと、前の人の購入情報が遅れて届いて、次の人の会員表示が変わる恐れがあるよ。",
+      "background_for_beginners": "家族で使う端末に、今は誰の有料機能を表示したらいいかな？ アプリは利用者ID（＝誰の情報かを見分けるための目印のこと）ごとに購入状況を問い合わせるよ。復元（＝前に買った機能をまた使えるように購入状況を確かめ直すこと）にも時間がかかるんだ。返事を待つ間に、端末を使う人が交代することもあるよね。",
+      "analogy": "たとえば、写真屋さんで家族が順番に写真を受け取るとしよう。お姉さんが頼んだ写真が仕上がったとき、店頭にはもう弟しかいないよ。写真はお姉さんの袋に入れて、弟の引換券で渡す分とは分けておきたいね。",
+      "vibe_coder_thought": "「返事が届いたら、そのとき開いている会員画面に出せばいいよね！」",
+      "crash_story_3steps": [
+        "会員として入る前の利用者をAと呼ぼう。Aの購入状況の問い合わせが、順番待ちになったよ。",
+        "待っている間に会員Bへの切り替えが完了したんだ。そこへAの返事が届き、Bの情報に混じってしまったよ。",
+        "たとえばBがすでに支払いを済ませていても、Aの情報で無料会員の表示に戻ってしまう恐れがあるんだ。"
+      ],
+      "fix_in_plain_japanese": "復元を始めるときや、購入の記録を送る直前に、その処理の利用者IDを控えておくようにしたよ。購入記録を送っている途中で来た問い合わせを一緒に扱うのも、同じ人の分だけなんだ。Aの返事は、元の問い合わせに返してAの分として保存できるよ。ここでもう一度、今の利用者IDを調べて、Bだと分かったら、最後に知らせた値は書き換えず、画面側へのお知らせも見送るんだ。",
+      "senior_check_phrase": "返事を待っていた人、保存先の人、今お知らせを受け取る人を一人ずつ指させるかな？",
+      "glossary": [
+        {
+          "term": "利用者ID",
+          "meaning": "アプリが人を見分けるために付ける名札だよ。同じ端末でも、使う人が替われば名札も替わるんだ。"
+        },
+        {
+          "term": "復元",
+          "meaning": "以前の購入記録をもとに、今も使える機能を確認し直すことだよ。誰の分を調べ始めたかを覚えておこうね。"
+        }
+      ],
+      "diagram_caption": "Aの返事が届いた時点で、端末を使っているのはBだよ。右の下段で、Aの分を保存してもBには知らせないところを見てね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g><rect x=\"8\" y=\"8\" width=\"304\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"31\" font-weight=\"700\">危険　今いる人に渡す</text></g><g><rect x=\"16\" y=\"56\" width=\"288\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"79\">Aの問い合わせ中にBに交代</text></g><path d=\"M160 96v12m-5 -5 5 5 5 -5\" stroke=\"#dc2626\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"16\" y=\"114\" width=\"288\" height=\"58\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"138\">遅れて届いたAの返事が</text><text x=\"160\" y=\"158\">今いるBの情報に混じる</text></g><path d=\"M160 177v12m-5 -5 5 5 5 -5\" stroke=\"#dc2626\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"16\" y=\"196\" width=\"288\" height=\"52\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"217\" font-weight=\"700\">支払い済みのBまで</text><text x=\"160\" y=\"237\" font-weight=\"700\">無料と表示される恐れ</text></g><g><rect x=\"328\" y=\"8\" width=\"304\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"480\" y=\"31\" font-weight=\"700\">修正後　元の人を覚えておく</text></g><g><rect x=\"336\" y=\"56\" width=\"288\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"480\" y=\"79\">Aの問い合わせ中にBに交代</text></g><path d=\"M480 96v12m-5 -5 5 5 5 -5\" stroke=\"#059669\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"336\" y=\"114\" width=\"288\" height=\"58\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"480\" y=\"138\">A宛ての返事が到着</text><text x=\"480\" y=\"158\">今いるBと名札が違う</text></g><path d=\"M480 172v6h-75m75 0h75\" stroke=\"#059669\" fill=\"none\"/><path d=\"M405 178v12m-5 -5 5 5 5 -5\" stroke=\"#059669\" stroke-width=\"2\" fill=\"none\"/><path d=\"M555 178v12m-5 -5 5 5 5 -5\" stroke=\"#059669\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"336\" y=\"196\" width=\"138\" height=\"52\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"405\" y=\"217\">Aの記録</text><text x=\"405\" y=\"237\">Aの分を保存</text></g><g><rect x=\"486\" y=\"196\" width=\"138\" height=\"52\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"555\" y=\"217\">Bの画面</text><text x=\"555\" y=\"237\">Aの分は通知せず</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0138",
+      "tldr_one_liner": "購入情報を保存する係と画面を動かす係がお互いの作業を待つと、支払い後の画面が固まる恐れがあるよ。",
+      "background_for_beginners": "支払いのあと、スマホの中で働く二人の係を描いてみよう。画面を動かすのがメインスレッド（＝画面の表示やタップへの対応を受け持つ仕事の流れのこと）だよ。裏で働く係は、UserDefaults（＝アプリの設定などを端末に覚えておく場所のこと）に書き込むよ。会員情報を扱うときには、ロック（＝同じ情報を同時にいじらないようにする鍵のこと）を使っていたんだ。",
+      "analogy": "たとえば、店長が伝票棚の鍵を持ったまま、店員の確認印を待っているとするよ。店員が印を押すには、その棚を開けて伝票を見る必要があるんだ。店長が鍵を持ったままだと、二人ともずっと待つことになるよね。",
+      "vibe_coder_thought": "「念のため、保存が全部終わるまで鍵をかけておけば安心だよね！」",
+      "crash_story_3steps": [
+        "購入後、裏の係が会員情報の鍵を持って保存を始めるよ。書き込みの途中で、画面の係の作業を待つことがあるんだ。",
+        "ところが画面の係も、会員情報を読むためにその鍵を待っているよ。これがデッドロック（＝お互いに相手を待って動けなくなること）なんだ。",
+        "支払いが済んでいても、画面が動かないと完了したか分からないね。心配になって、もう一度購入しようとする人が出るかもしれないよ。"
+      ],
+      "fix_in_plain_japanese": "端末への保存を受け持つ部分には、読み書きの順番を守る仕組みがすでにあるよ。そこで、会員情報を管理する側の鍵を持たずに、端末の記録を直接読み書きするようにしたんだ。その鍵で守るのは、直前に知らせた内容と、お知らせを受け取る人の一覧だよ。確かめるときは書き込みを止めたまま、別の係が前の値を3秒以内に読めるか調べたんだ。この3秒は読み取りの試験で待つ上限だよ。",
+      "senior_check_phrase": "書き込みを途中で止めたままでも、別の係は前の値を読みに行けるかな？",
+      "glossary": [
+        {
+          "term": "メインスレッド",
+          "meaning": "画面を描いたり、ボタンを押したことに応えたりする係だよ。この係が待たされると、画面が固まって見えるんだ。"
+        },
+        {
+          "term": "UserDefaults",
+          "meaning": "スマホの中で、アプリが設定などをしまい、あとで取り出せる場所だよ。"
+        },
+        {
+          "term": "ロック",
+          "meaning": "一人が使い終えるまでほかの人を待たせる鍵だよ。どこからどこまで鍵を持つかが大切なんだ。"
+        },
+        {
+          "term": "デッドロック",
+          "meaning": "自分が先に進むには相手の作業が必要で、相手も自分の作業を待っている状態だよ。"
+        }
+      ],
+      "diagram_caption": "左は「誰が誰を待つ？」と矢印をたどると一周するよ。右は保存中も画面の係が会員情報の鍵を待たずに読みに行けるね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g><rect x=\"8\" y=\"8\" width=\"304\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"31\" font-weight=\"700\">危険　鍵を持ったまま待つ</text></g><g><rect x=\"16\" y=\"56\" width=\"288\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"79\">裏の係が会員情報の鍵を持つ</text></g><path d=\"M160 96v12m-5 -5 5 5 5 -5\" stroke=\"#dc2626\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"16\" y=\"114\" width=\"110\" height=\"58\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"71\" y=\"138\">裏の係</text><text x=\"71\" y=\"158\">書き込み中</text></g><g><rect x=\"194\" y=\"114\" width=\"110\" height=\"58\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"249\" y=\"138\">画面の係</text><text x=\"249\" y=\"158\">鍵を待つ</text></g><path d=\"M132 122h56m-6 -5 6 5 -6 5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M188 164h-56m6 -5 -6 5 6 5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"160\" y=\"148\">待つ</text><path d=\"M160 177v12m-5 -5 5 5 5 -5\" stroke=\"#dc2626\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"16\" y=\"196\" width=\"288\" height=\"52\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"217\" font-weight=\"700\">互いに相手を待ち続ける</text><text x=\"160\" y=\"237\" font-weight=\"700\">購入画面が固まる恐れ</text></g><g><rect x=\"328\" y=\"8\" width=\"304\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"480\" y=\"31\" font-weight=\"700\">修正後　保存を鍵の外に出す</text></g><g><rect x=\"336\" y=\"56\" width=\"288\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"480\" y=\"79\">保存に会員情報の鍵は不要</text></g><path d=\"M480 96v12m-5 -5 5 5 5 -5\" stroke=\"#059669\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"336\" y=\"114\" width=\"110\" height=\"58\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"391\" y=\"138\">裏の係</text><text x=\"391\" y=\"158\">書き込み中</text></g><g><rect x=\"514\" y=\"114\" width=\"110\" height=\"58\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"569\" y=\"138\">画面の係</text><text x=\"569\" y=\"158\">読み取りへ</text></g><path d=\"M569 175v14m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\"/><g><rect x=\"336\" y=\"196\" width=\"288\" height=\"52\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"480\" y=\"217\" font-weight=\"700\">書き込みが止まっていても</text><text x=\"480\" y=\"237\" font-weight=\"700\">前の値を読みに行ける</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0139",
+      "tldr_one_liner": "商品をまとめて取り寄せると、頼んでいない商品が混じったり、消したはずの古い価格が戻ったりする恐れがあるよ。",
+      "background_for_beginners": "料金を比べる画面は月額と年額、年払いの案内画面は年額だけを見せたいとしよう。アプリはキャッシュ（＝手元に残しておいた商品情報の控えのこと）にない商品をお店に問い合わせるよ。月額と年額を問い合わせている途中なら、年額だけ知りたい画面も同じ返事を待てば、問い合わせは一度で済むね。",
+      "analogy": "たとえば、二つのクラスの弁当を一人で取りに行く場面を考えよう。まとめて受け取っても、教室では注文票ごとに分けて渡すよね。昨日の注文票が遅れて出てきても、今日の注文表に書き戻さないように、日付も見ようね。",
+      "vibe_coder_thought": "「一緒に問い合わせたんだから、届いた商品を両方の画面に全部渡せばいいよね！」",
+      "crash_story_3steps": [
+        "今度は月額の控えが手元にあるとしよう。比較画面が月額と年額を、案内画面が年額だけを頼むと、どちらも足りないのは年額だね。",
+        "年額の返事を一緒に待つと、案内画面にも比較画面の分の月額が混じることがあったよ。さらに、待つ間に控えを消しても、遅く届いた古い返事が控えを埋め直すことがあったんだ。",
+        "すると、年額だけの案内に別のプランが出たり、次に画面を開いた人に古い価格が見えたりするかもしれないね。"
+      ],
+      "fix_in_plain_japanese": "控えを消すたびに世代（＝どの時点の控えかを区別する番号のこと）を一つ進めるようにしたよ。同じ世代で、足りない商品を全部問い合わせ中のときだけ、その返事を一緒に待つんだ。返事は画面ごとに頼んだ商品に絞り、手元にあった分もその画面が頼んだ分だけ足すよ。前の世代の返事も待っていた画面には渡すけど、控えに書き込めるのは今の世代でうまく取れた分だけだよ。だから画面側でも、注文の直前に選んだ商品をもう一度確かめようね。",
+      "senior_check_phrase": "画面ごとに注文どおりの品だけを返して、古い返事が最後に来ても新しい控えを守れるかな？",
+      "glossary": [
+        {
+          "term": "キャッシュ",
+          "meaning": "次に使うときに、またお店へ聞きに行かずに済むように残す控えだよ。"
+        },
+        {
+          "term": "世代",
+          "meaning": "控えを消すたびに進める番号だよ。問い合わせたときと今の番号を比べれば、古い返事を見分けられるんだ。"
+        }
+      ],
+      "diagram_caption": "上の二つの注文に対して、真ん中で各画面に何を渡すかを見比べよう。下段は、控えを消したあとに古い返事が来たときの違いだよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g><rect x=\"8\" y=\"8\" width=\"304\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"31\" font-weight=\"700\">危険　みんなに全部渡す</text></g><g><rect x=\"16\" y=\"56\" width=\"138\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"85\" y=\"79\">注文① 月額と年額</text></g><g><rect x=\"166\" y=\"56\" width=\"138\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"235\" y=\"79\">注文② 年額だけ</text></g><path d=\"M85 96v12m-5 -5 5 5 5 -5\" stroke=\"#dc2626\" stroke-width=\"2\" fill=\"none\"/><path d=\"M235 96v12m-5 -5 5 5 5 -5\" stroke=\"#dc2626\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"16\" y=\"114\" width=\"138\" height=\"58\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"85\" y=\"138\">画面①</text><text x=\"85\" y=\"158\">月額と年額</text></g><g><rect x=\"166\" y=\"114\" width=\"138\" height=\"58\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"235\" y=\"138\">画面②</text><text x=\"235\" y=\"158\">月額まで混じる</text></g><g><rect x=\"16\" y=\"196\" width=\"288\" height=\"52\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"217\" font-weight=\"700\">控えを消す前の返事が届いたら</text><text x=\"160\" y=\"237\" font-weight=\"700\">古い商品を再び保存してしまう</text></g><g><rect x=\"328\" y=\"8\" width=\"304\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"480\" y=\"31\" font-weight=\"700\">修正後　注文ごとに分ける</text></g><g><rect x=\"336\" y=\"56\" width=\"138\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"405\" y=\"79\">注文① 月額と年額</text></g><g><rect x=\"486\" y=\"56\" width=\"138\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"555\" y=\"79\">注文② 年額だけ</text></g><path d=\"M405 96v12m-5 -5 5 5 5 -5\" stroke=\"#059669\" stroke-width=\"2\" fill=\"none\"/><path d=\"M555 96v12m-5 -5 5 5 5 -5\" stroke=\"#059669\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"336\" y=\"114\" width=\"138\" height=\"58\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"405\" y=\"138\">画面①</text><text x=\"405\" y=\"158\">月額と年額</text></g><g><rect x=\"486\" y=\"114\" width=\"138\" height=\"58\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"555\" y=\"138\">画面②</text><text x=\"555\" y=\"158\">年額だけ</text></g><g><rect x=\"336\" y=\"196\" width=\"288\" height=\"52\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"480\" y=\"217\" font-weight=\"700\">控えを消す前の返事が届いたら</text><text x=\"480\" y=\"237\" font-weight=\"700\">世代が違うので書き戻さない</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0140",
+      "tldr_one_liner": "購入の確認を送り直した回数に、お店からの再通知で始まった別の確認まで足すと、正しく動いても試験に落ちるよ。",
+      "background_for_beginners": "アプリが購入の証明を送ると、送り先から429（＝短い間に届いたお願いが多すぎるという返事のこと）が返ることがあるよ。そこで行う再試行（＝同じお願いをもう一度送ること）を数えてみよう。これとは別に、StoreKit（＝アプリとアップルのお店の間で購入を取り次ぐ仕組みのこと）が、同じ取引をもう一度知らせてくることもあるんだ。",
+      "analogy": "たとえば、お弁当屋さんに電話して、話し中でかけ直した回数を調べたいとしよう。途中で担任の先生にもお店から連絡が入り、先生も確認の電話をかけたよ。学校全体の発信回数を見ても、自分が何回かけ直したかは分からないよね。",
+      "vibe_coder_thought": "「最初の1回と送り直し3回で、送った数が合計4回なら合格でいいよね！」",
+      "crash_story_3steps": [
+        "試験で、購入の証明を何度送っても429が返ってくるようにしたよ。最初の送信と、そのあと何回送り直すかを確かめたいんだ。",
+        "ところが、お店から取引をもう一度知らされて始まった別の送信まで、一緒に数えていたよ。",
+        "最初の分が予定どおり4回でも、別の送信が混じると合計は4回を超えるね。これでは開発者が、送り直しの回数を本当に間違えたのか判断できないよ。"
+      ],
+      "fix_in_plain_japanese": "今回直したのは、試験での数え方だよ。まず、購入をきっかけに始まった最初の送信のnonce（＝ここでは一続きの送信を見分ける目印のこと）を控えるんだ。同じ目印の送信だけを拾い、X-Retry-Count（＝何回目の送り直しかを示す数字のこと）が、初回の0から1、2、3と並ぶかを見るよ。429が続いた末に、失敗がちゃんと伝わるかも確かめるんだ。実際に何回分の機能を付けたかは、取引ID（＝一つの買い物を見分ける番号のこと）ごとに購入記録で別に確かめよう。",
+      "senior_check_phrase": "最初の送信の目印を追って、初回の0と送り直しの1、2、3を順番に数えられているかな？",
+      "glossary": [
+        {
+          "term": "429",
+          "meaning": "送り先が「今はお願いが多すぎるよ」と伝える番号だよ。"
+        },
+        {
+          "term": "再試行",
+          "meaning": "一度でうまくいかなかったときに、同じお願いを送り直すことだよ。ここでは購入の証明を送り直すんだ。"
+        },
+        {
+          "term": "StoreKit",
+          "meaning": "アップルのお店とアプリの間で買い物を取り次ぐ仕組みだよ。前に知らせた買い物をもう一度知らせることもあるよ。"
+        },
+        {
+          "term": "nonce",
+          "meaning": "この試験では、最初の送信とその送り直しをひと組として追うために使う印だよ。"
+        },
+        {
+          "term": "X-Retry-Count",
+          "meaning": "送るときに添える数字だよ。最初は0で、最初の送り直しが1になるんだ。"
+        },
+        {
+          "term": "取引ID",
+          "meaning": "お店で一つの買い物を見分けるための番号だよ。同じ買い物を何度知らされても照らし合わせられるんだ。"
+        }
+      ],
+      "diagram_caption": "最初の購入確認に「甲」、再通知から始まった別の確認に「乙」と印を付けた例だよ。右は甲だけを追うと、初回の0と送り直し3回が見えるね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g><rect x=\"8\" y=\"8\" width=\"304\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"31\" font-weight=\"700\">危険　送信を全部数える</text></g><g><rect x=\"16\" y=\"56\" width=\"138\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"85\" y=\"79\">購入の確認＝甲</text></g><g><rect x=\"166\" y=\"56\" width=\"138\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"235\" y=\"79\">再通知の確認＝乙</text></g><path d=\"M160 96v12m-5 -5 5 5 5 -5\" stroke=\"#dc2626\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"19\" y=\"120\" width=\"50\" height=\"46\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"44\" y=\"148\" font-weight=\"700\">甲 0</text></g><g><rect x=\"77\" y=\"120\" width=\"50\" height=\"46\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"102\" y=\"148\" font-weight=\"700\">甲 1</text></g><g><rect x=\"135\" y=\"120\" width=\"50\" height=\"46\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"148\" font-weight=\"700\">乙 0</text></g><g><rect x=\"193\" y=\"120\" width=\"50\" height=\"46\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"218\" y=\"148\" font-weight=\"700\">甲 2</text></g><g><rect x=\"251\" y=\"120\" width=\"50\" height=\"46\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"276\" y=\"148\" font-weight=\"700\">甲 3</text></g><path d=\"M160 177v12m-5 -5 5 5 5 -5\" stroke=\"#dc2626\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"16\" y=\"196\" width=\"288\" height=\"52\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"217\" font-weight=\"700\">合計5回で試験が失敗</text><text x=\"160\" y=\"237\" font-weight=\"700\">甲は予定どおりでも区別できず</text></g><g><rect x=\"328\" y=\"8\" width=\"304\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"480\" y=\"31\" font-weight=\"700\">修正後　同じ印だけ数える</text></g><g><rect x=\"336\" y=\"56\" width=\"138\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"405\" y=\"79\">購入の確認＝甲</text></g><g><rect x=\"486\" y=\"56\" width=\"138\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"555\" y=\"79\">再通知の確認＝乙</text></g><path d=\"M480 96v12m-5 -5 5 5 5 -5\" stroke=\"#059669\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"347\" y=\"120\" width=\"50\" height=\"46\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"372\" y=\"148\" font-weight=\"700\">甲 0</text></g><g><rect x=\"419\" y=\"120\" width=\"50\" height=\"46\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"444\" y=\"148\" font-weight=\"700\">甲 1</text></g><g><rect x=\"491\" y=\"120\" width=\"50\" height=\"46\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"516\" y=\"148\" font-weight=\"700\">甲 2</text></g><g><rect x=\"563\" y=\"120\" width=\"50\" height=\"46\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"588\" y=\"148\" font-weight=\"700\">甲 3</text></g><path d=\"M480 177v12m-5 -5 5 5 5 -5\" stroke=\"#059669\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"336\" y=\"196\" width=\"288\" height=\"52\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"480\" y=\"217\" font-weight=\"700\">初回の0と再送の1、2、3</text><text x=\"480\" y=\"237\" font-weight=\"700\">甲の順番を確認できる</text></g></g></svg>"
+    }
+  ]
+}
