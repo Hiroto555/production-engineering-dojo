@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "batch_id": "A21",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0101",
+      "tldr_one_liner": "保存した分の合計に、その中身をもう一度足すと、使った量が実際より多く見えてしまうよ。",
+      "background_for_beginners": "まず、AIに渡した文章を小さく区切って数えてみよう。この一つひとつをトークン（＝文章の量を数えるひと区切りのこと）と呼ぶよ。次も使う部分を一時的に取っておく場所がキャッシュ（＝同じ内容をまた使うための置き場のこと）だよ。Langfuseで費用を出すときは、そこに書き込む分を、保存する長さごとに違う値段で計算することがあるんだ。",
+      "analogy": "たとえば、パン屋さんでパンを10個買って、うち6個を箱に詰めてもらったとしよう。箱の中には、あんパンが2個、クリームパンが3個、ほかのパンが1個。「箱入り6個」にあんパンとクリームパンを足したら、同じパンを二度数えちゃうよね。",
+      "vibe_coder_thought": "「合計も細かい数字も全部拾って足せば、数え忘れはないよね！」",
+      "crash_story_3steps": [
+        "AIの利用記録が届いたよ。入力1,000のうち書き込みは600で、その中に「30分が200、12時間が300」と書いてあるんだ。",
+        "受け取り側は数字が横に並ぶ形を想定していたよ。欄の中にさらに内訳があると、いつもと違う読み方に切り替わり、料金計算に必要な項目がそろわなかったんだ。",
+        "費用が空欄や0になったり、合計と内訳を二度数えたりするおそれがあるよ。これでは、使った分が予算に収まっているか判断しづらいね。"
+      ],
+      "fix_in_plain_japanese": "まず、受け取り口から保存時間ごとの内訳を残して、計算まで届けるようにしたよ。入力から書き込み600を引くと通常分は400で、書き込みの共通欄には600−200−300で残った100だけを入れるよ。書き込み合計が届かないときだけ、時間別の合計を代わりに入力から引くんだ。時間別の値段を優先して、設定のない時間だけ共通の書き込み料金を探すよ。すでに費用が示されているときは、ほかの欄を推測で埋めずにおくんだ。",
+      "senior_check_phrase": "合計と内訳が両方届いたときも、分けた数字を足すと元の量に戻るかな？",
+      "glossary": [
+        {
+          "term": "トークン",
+          "meaning": "AIが文章を扱うときの小さなまとまりだよ。ひと文字が必ず一つになるわけではないんだ。"
+        },
+        {
+          "term": "キャッシュ",
+          "meaning": "また使う内容をしばらく取っておく場所だよ。ここでは、そこに保存する量と時間が費用に関わるよ。"
+        }
+      ],
+      "diagram_caption": "左の600には、下の200と300がもう入っているよ。右の共通欄を100にすると、全部でちょうど1,000に戻るね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>入力1,000のうち書き込み600を分けて数える</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"6\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(10 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"9\" width=\"282\" height=\"32\" rx=\"6\" fill=\"#fee2e2\" stroke=\"none\"/><path d=\"M22 19l12 12m0 -12l-12 12\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"158\" y=\"30\" font-size=\"14\" font-weight=\"700\">ダメ｜内訳をもう一度足す</text><text x=\"150\" y=\"63\" font-size=\"14\" font-weight=\"400\">入力1,000のうち書き込み600</text><rect x=\"14\" y=\"78\" width=\"101\" height=\"30\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#0f766e\"/><text x=\"64.5\" y=\"98\" font-size=\"13\" font-weight=\"400\">通常 400</text><rect x=\"121\" y=\"78\" width=\"165\" height=\"30\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"203.5\" y=\"98\" font-size=\"13\" font-weight=\"400\">書き込み 600</text><text x=\"56\" y=\"148\" font-size=\"13\" font-weight=\"400\">さらに＋</text><rect x=\"92\" y=\"128\" width=\"91\" height=\"30\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"137.5\" y=\"148\" font-size=\"13\" font-weight=\"400\">30分 200</text><rect x=\"189\" y=\"128\" width=\"97\" height=\"30\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"237.5\" y=\"148\" font-size=\"13\" font-weight=\"400\">12時間 300</text><rect x=\"9\" y=\"178\" width=\"282\" height=\"53\" rx=\"6\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"199\" font-size=\"14\" font-weight=\"700\">400＋600＋200＋300＝1500</text><text x=\"150\" y=\"220\" font-size=\"13\" font-weight=\"400\">500を二度数えているよ</text></g><g transform=\"translate(330 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"9\" y=\"9\" width=\"282\" height=\"32\" rx=\"6\" fill=\"#d1fae5\" stroke=\"none\"/><path d=\"M21 25l5 5 10 -11\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"158\" y=\"30\" font-size=\"14\" font-weight=\"700\">安全｜内訳を引いて分ける</text><text x=\"150\" y=\"63\" font-size=\"14\" font-weight=\"400\">書き込み600から200と300を引く</text><rect x=\"14\" y=\"78\" width=\"101\" height=\"30\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#0f766e\"/><text x=\"64.5\" y=\"98\" font-size=\"13\" font-weight=\"400\">通常 400</text><rect x=\"121\" y=\"78\" width=\"165\" height=\"30\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"203.5\" y=\"98\" font-size=\"13\" font-weight=\"400\">書き込み 600</text><path d=\"M204 108v9M55 124v-7h183v7M143 117v7\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><rect x=\"14\" y=\"128\" width=\"82\" height=\"30\" rx=\"6\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"55\" y=\"148\" font-size=\"13\" font-weight=\"400\">共通 100</text><rect x=\"102\" y=\"128\" width=\"82\" height=\"30\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"143\" y=\"148\" font-size=\"13\" font-weight=\"400\">30分 200</text><rect x=\"190\" y=\"128\" width=\"96\" height=\"30\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"238\" y=\"148\" font-size=\"13\" font-weight=\"400\">12時間 300</text><rect x=\"9\" y=\"178\" width=\"282\" height=\"53\" rx=\"6\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"199\" font-size=\"14\" font-weight=\"700\">400＋100＋200＋300＝1000</text><text x=\"150\" y=\"220\" font-size=\"13\" font-weight=\"400\">共通欄は残った100だけだね</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0102",
+      "tldr_one_liner": "料金を一度調べて「未登録」と覚えたままだと、値段を登録した後も費用を計算できないよ。",
+      "background_for_beginners": "同じAIを使っても、会社ごとに契約した値段が違うことがあるよ。Langfuseはモデル（＝ここでは、文章を読んで答えを作るAIの種類のこと）に合う料金表を探すんだ。毎回調べ直す手間を減らすために、キャッシュ（＝一度調べた結果をしばらく取っておく場所のこと）も使えるよ。実は「見つからなかった」という答えも、ここに取っておけるんだ。",
+      "analogy": "たとえば、お弁当屋さんで「青空社の幕の内は、まだ値段が決まっていない」と付箋に書いたとしよう。翌日、青空社の値段が決まっても、昨日の付箋を見た人は注文を受けられないよね。会社別のノートで、値段が変わるたびに新しいページを開けば、昨日の付箋と区別できるね。",
+      "vibe_coder_thought": "「一度調べた答えを覚えたし、次も同じ名前ならそれを使おう！」",
+      "crash_story_3steps": [
+        "ある会社が使えるAIの値段を調べたら、まだ登録されていなかったよ。その結果をいったん覚えておくんだ。",
+        "その後に担当者が値段を登録しても、古い答えをそのまま読む仕組みだと「未登録」が返ってしまうよ。",
+        "このままだと、利用にいくらかかったか追えないよ。値段が分からない分を無料と扱ったら、残りの予算も多く見えてしまうね。"
+      ],
+      "fix_in_plain_japanese": "まず、モデル名に合う料金表を一つ選ぶよ。会社専用と共通の両方があれば、会社専用を優先し、選んだ表のどの料金区分にも値段がなければ未登録として扱うんだ。覚えた答えは会社とモデル名に加え、全体と会社それぞれの世代（＝古い答えと新しい答えを分ける目印のこと）で分けたよ。会社の料金設定を変えたら、その会社と、そこに属する各プロジェクト（＝仕事ごとに記録をまとめる単位のこと）の目印を切り替えるんだ。後から当時の金額を確かめたいなら、計算に使った値段と料金表の版も別に記録しておこうね。",
+      "senior_check_phrase": "未登録の答えを覚えた直後に値段を登録しても、その会社の新しい値段が見えるかな？",
+      "glossary": [
+        {
+          "term": "モデル",
+          "meaning": "使いたいAIを選ぶときの種類だよ。名前が同じでも、会社によって使う料金表が変わることがあるよ。"
+        },
+        {
+          "term": "キャッシュ",
+          "meaning": "問い合わせの答えを一時的に覚えておく場所だよ。元の料金表を直した後は、前の答えを使い続けない工夫が要るんだ。"
+        },
+        {
+          "term": "世代",
+          "meaning": "調べた結果を新旧で分ける印だよ。印を切り替えると、遅れて届いた古い答えも古いほうにしまえるんだ。"
+        },
+        {
+          "term": "プロジェクト",
+          "meaning": "一つの会社の中で、仕事やアプリごとに記録をまとめる単位だよ。"
+        }
+      ],
+      "diagram_caption": "同じ会社で同じAIの値段を登録した場面だよ。下の段で、どの目印を見に行ったかを見比べてね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>未登録の結果を覚えた後に料金を登録した場合</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"6\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(10 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"9\" width=\"282\" height=\"32\" rx=\"6\" fill=\"#fee2e2\" stroke=\"none\"/><path d=\"M22 19l12 12m0 -12l-12 12\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"158\" y=\"30\" font-size=\"14\" font-weight=\"700\">ダメ｜古い目印のまま</text><text x=\"150\" y=\"63\" font-size=\"14\" font-weight=\"400\">同じ会社・同じAIの料金を検索</text><rect x=\"14\" y=\"74\" width=\"113\" height=\"30\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"70.5\" y=\"94\" font-size=\"13\" font-weight=\"400\">登録前の目印</text><path d=\"M139 89h20m-5 -5l5 5 -5 5\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><rect x=\"171\" y=\"74\" width=\"115\" height=\"30\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"228.5\" y=\"94\" font-size=\"13\" font-weight=\"400\">未登録</text><text x=\"150\" y=\"122\" font-size=\"13\" font-weight=\"400\">料金を登録した後も…</text><rect x=\"14\" y=\"134\" width=\"113\" height=\"30\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"70.5\" y=\"154\" font-size=\"13\" font-weight=\"400\">登録前の目印</text><path d=\"M139 149h20m-5 -5l5 5 -5 5\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><rect x=\"171\" y=\"134\" width=\"115\" height=\"30\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"228.5\" y=\"154\" font-size=\"13\" font-weight=\"400\">未登録</text><rect x=\"9\" y=\"178\" width=\"282\" height=\"53\" rx=\"6\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"199\" font-size=\"14\" font-weight=\"700\">前の答えをまた読んでしまう</text><text x=\"150\" y=\"220\" font-size=\"13\" font-weight=\"400\">費用が分からないままだよ</text></g><g transform=\"translate(330 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"9\" y=\"9\" width=\"282\" height=\"32\" rx=\"6\" fill=\"#d1fae5\" stroke=\"none\"/><path d=\"M21 25l5 5 10 -11\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"158\" y=\"30\" font-size=\"14\" font-weight=\"700\">安全｜世代を切り替える</text><text x=\"150\" y=\"63\" font-size=\"14\" font-weight=\"400\">会社・AI名・全体と会社の世代で区別</text><rect x=\"14\" y=\"74\" width=\"113\" height=\"30\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"70.5\" y=\"94\" font-size=\"13\" font-weight=\"400\">登録前の目印</text><path d=\"M139 89h20m-5 -5l5 5 -5 5\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><rect x=\"171\" y=\"74\" width=\"115\" height=\"30\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#0f766e\"/><text x=\"228.5\" y=\"94\" font-size=\"13\" font-weight=\"400\">未登録</text><text x=\"150\" y=\"122\" font-size=\"13\" font-weight=\"400\">料金を登録して目印を変更</text><rect x=\"14\" y=\"134\" width=\"113\" height=\"30\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"70.5\" y=\"154\" font-size=\"13\" font-weight=\"400\">登録後の目印</text><path d=\"M139 149h20m-5 -5l5 5 -5 5\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><rect x=\"171\" y=\"134\" width=\"115\" height=\"30\" rx=\"6\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"228.5\" y=\"154\" font-size=\"13\" font-weight=\"400\">値段あり</text><rect x=\"9\" y=\"178\" width=\"282\" height=\"53\" rx=\"6\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"199\" font-size=\"14\" font-weight=\"700\">新しい目印で調べ直せる</text><text x=\"150\" y=\"220\" font-size=\"13\" font-weight=\"400\">登録した値段が見つかるよ</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0103",
+      "tldr_one_liner": "残っている記録だけで先月の利用件数を数え直すと、保存期限が来るたびに先月の数字まで減ってしまうよ。",
+      "background_for_beginners": "たとえば、AIに質問してから答えが届くまでを、一本の線で描いてみよう。この一連の記録がトレース（＝ひと続きの処理をたどれる記録のこと）だよ。Langfuseでは、取り込んだ記録の件数が請求に関わるんだ。でも、利用者が決めた保存期限が来たら、本文は片付けたいよね。",
+      "analogy": "たとえば、クリーニング店で、今月受け付けた服の数を知りたいとしよう。店にある服を数えたら、昨日お客さんに返した分が抜けちゃうね。受け付けたときに控えを付けておけば、服を返した後も件数を確かめられるよ。",
+      "vibe_coder_thought": "「利用件数なら、あとで残っている行を数えればすぐ出せるよ！」",
+      "crash_story_3steps": [
+        "利用者が記録を送り、Langfuseが受け取ったよ。",
+        "後日、保存期限が来たり、利用者が手で消したりして、受け取った記録の一部が元の表からなくなるんだ。",
+        "元の表だけを見て同じ期間を数え直すと、前より少なくなるよ。利用者に『前回の件数はどう出したの？』と聞かれても、消えた分を確かめられないね。"
+      ],
+      "fix_in_plain_japanese": "受け取ったときに、本文と別の課金台帳（＝請求に使う件数を数え直すための控えのこと）へ、見分ける番号や時刻などを残すようにしたよ。途中の作業は別のトレースで同じ番号を使えるから、トレースの番号の長さも添えて、両方の番号を組にするんだ。台帳に入れるときは、作られてから48時間を超えた記録を除くよ。数えるときは、集計開始の直前24時間を振り返り、同じ仕事のまとまりで同じ種類・同じ番号の記録を受け取っていたら外すんだ。あとは集計期間内で同じものを一度だけ数えれば、本文を消した後も件数をたどれるよ。",
+      "senior_check_phrase": "本文を消した後も、同じ期間に受け取った同じ記録を一度ずつ数え直せるかな？",
+      "glossary": [
+        {
+          "term": "トレース",
+          "meaning": "ひとつの依頼を受けてから終えるまで、どんな作業があったかをたどれる記録だよ。"
+        },
+        {
+          "term": "課金台帳",
+          "meaning": "請求する件数を後で確かめるための控えだよ。本文を写さなくても、利用者が付けた番号はここに残るよ。"
+        }
+      ],
+      "diagram_caption": "1件を受け取った例で、本文を消す前と後を追ってみよう。右では、緑の控えが残るから同じ期間を数え直せるね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>本文が期限を迎える前と後で同じ期間を再集計</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"6\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(10 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"9\" width=\"282\" height=\"32\" rx=\"6\" fill=\"#fee2e2\" stroke=\"none\"/><path d=\"M22 19l12 12m0 -12l-12 12\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"158\" y=\"30\" font-size=\"14\" font-weight=\"700\">ダメ｜本文の件数を数える</text><text x=\"150\" y=\"63\" font-size=\"14\" font-weight=\"400\">受け取った記録は1件</text><rect x=\"22\" y=\"75\" width=\"256\" height=\"30\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"95\" font-size=\"13\" font-weight=\"400\">受け取り時　本文が1件ある</text><path d=\"M150 109v14m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><rect x=\"22\" y=\"128\" width=\"256\" height=\"30\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"148\" font-size=\"13\" font-weight=\"400\">期限後　本文は0件</text><rect x=\"9\" y=\"178\" width=\"282\" height=\"53\" rx=\"6\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"199\" font-size=\"14\" font-weight=\"700\">過去の利用まで0件に</text><text x=\"150\" y=\"220\" font-size=\"13\" font-weight=\"400\">消した分が抜けちゃうね</text></g><g transform=\"translate(330 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"9\" y=\"9\" width=\"282\" height=\"32\" rx=\"6\" fill=\"#d1fae5\" stroke=\"none\"/><path d=\"M21 25l5 5 10 -11\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"158\" y=\"30\" font-size=\"14\" font-weight=\"700\">安全｜受け取り時に控える</text><text x=\"150\" y=\"63\" font-size=\"14\" font-weight=\"400\">受け取った記録は1件</text><rect x=\"14\" y=\"75\" width=\"127\" height=\"30\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"77.5\" y=\"95\" font-size=\"13\" font-weight=\"400\">本文 1件</text><rect x=\"159\" y=\"75\" width=\"127\" height=\"30\" rx=\"6\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"222.5\" y=\"95\" font-size=\"13\" font-weight=\"400\">控え 1件</text><path d=\"M77 109v14m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M222 109v14m-5 -5l5 5 5 -5\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><rect x=\"14\" y=\"128\" width=\"127\" height=\"30\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#0f766e\"/><text x=\"77.5\" y=\"148\" font-size=\"13\" font-weight=\"400\">期限後は0件</text><rect x=\"159\" y=\"128\" width=\"127\" height=\"30\" rx=\"6\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"222.5\" y=\"148\" font-size=\"13\" font-weight=\"400\">控えは1件</text><rect x=\"9\" y=\"178\" width=\"282\" height=\"53\" rx=\"6\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"199\" font-size=\"14\" font-weight=\"700\">数え直しても利用は1件</text><text x=\"150\" y=\"220\" font-size=\"13\" font-weight=\"400\">控えに本文は写さないよ</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0104",
+      "tldr_one_liner": "利用件数の報告を二つに分けて送ると、途中で止まったときに片方だけ届いたままになることがあるよ。",
+      "background_for_beginners": "Langfuseは仕事ごとの利用記録を、会社ごとに1時間ずつまとめるよ。送り先はStripe（＝ここでは、利用量の報告を受け取って請求を扱うサービスのこと）だよ。報告には「観測（＝途中の作業を一つずつ記録したもののこと）だけ」と「観測を含む全体」の二つのメーター（＝利用量を種類別に数える欄のこと）があるんだ。たとえば全体14件のうち観測が5件なら、5と14を別々に伝えるよ。",
+      "analogy": "たとえば、遠足の引率で「子ども5人」と「大人も含めて全員で14人」の報告を別々にファクスで送るとしよう。途中で紙が詰まったら、どこまで届いたか心配だよね。最初から『子ども用は1番』『全員用は2番』と紙に書いておこう。送り直しても、先方はその番号で受け取った紙を見分けられるね。",
+      "vibe_coder_thought": "「この会社の分はもう届いたって返事が来たし、次の会社に進もう！」",
+      "crash_story_3steps": [
+        "観測5件の報告をStripeが受け取ったところで送る側が止まったよ。全体14件の報告はまだ届いていないんだ。",
+        "同じ時間分を送り直すと、最初の報告には『受け取り済み』と返ってくるよ。ここで会社の分を丸ごと飛ばすと、次の報告まで飛ばしてしまうんだ。",
+        "全体の欄に14件が届かず、請求に必要な報告が欠けてしまうよ。逆に毎回違う番号で送り直すと、すでに届いた5件を二度数えるおそれがあるね。"
+      ],
+      "fix_in_plain_japanese": "古い表だけに記録する設定では集計を止め、削除されていないプロジェクト（＝仕事ごとに記録をまとめる単位のこと）の利用量を会社別に集めるよ。Stripeで請求する会社について、1件以上の欄には「欄の名前・会社・集計開始時刻」で作った番号を付けて送り、再送でも同じ番号を使うんだ。返事の番号が400で、拒否の種類と文面も重複を示すときだけ、その一通を飛ばして次に進むよ。画面の件数と比べるときは、たとえば10時59分の記録が11時01分にもう一度届く場面を想像してね。時間別の画面には各1件と出ても、請求では時間をまたいだ重複を除くので、順に1件、0件になるよ。",
+      "senior_check_phrase": "一通目だけが届いたところで止まっても、同じ番号でやり直して二通目まで届けられるかな？",
+      "glossary": [
+        {
+          "term": "Stripe",
+          "meaning": "お金のやり取りや請求を扱うサービスだよ。ここでは時間ごとの利用量を受け取る相手だね。"
+        },
+        {
+          "term": "観測",
+          "meaning": "一連の作業の途中で何が起きたかを残した記録だよ。ここでは全体の件数にも含まれるよ。"
+        },
+        {
+          "term": "メーター",
+          "meaning": "何を何件使ったかを報告するための欄だよ。数える対象が重なる欄同士を足すと、同じ分が二度入るね。"
+        },
+        {
+          "term": "プロジェクト",
+          "meaning": "仕事ごとに記録をまとめる単位だよ。同じ会社の分を集めてから利用量を報告するんだ。"
+        }
+      ],
+      "diagram_caption": "一通目の返事を受けた後、二通目の行を見比べてみよう。全体14件の中に観測5件が入っているから、足して19件にはしないよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>観測の受領後に中断して同じ時間分を送り直す例</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"6\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(10 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"9\" width=\"282\" height=\"32\" rx=\"6\" fill=\"#fee2e2\" stroke=\"none\"/><path d=\"M22 19l12 12m0 -12l-12 12\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"158\" y=\"30\" font-size=\"14\" font-weight=\"700\">ダメ｜会社ごと飛ばす</text><text x=\"150\" y=\"63\" font-size=\"14\" font-weight=\"400\">再送時に一通目だけ届いていたら？</text><rect x=\"14\" y=\"78\" width=\"113\" height=\"30\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"70.5\" y=\"98\" font-size=\"13\" font-weight=\"400\">観測 5件</text><path d=\"M139 93h20m-5 -5l5 5 -5 5\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><rect x=\"171\" y=\"78\" width=\"115\" height=\"30\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#0f766e\"/><text x=\"228.5\" y=\"98\" font-size=\"13\" font-weight=\"400\">受領済み</text><rect x=\"14\" y=\"128\" width=\"113\" height=\"30\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"70.5\" y=\"148\" font-size=\"13\" font-weight=\"400\">全体 14件</text><path d=\"M139 143h20m-5 -5l5 5 -5 5\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><rect x=\"171\" y=\"128\" width=\"115\" height=\"30\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"228.5\" y=\"148\" font-size=\"13\" font-weight=\"400\">送らず終了</text><rect x=\"9\" y=\"178\" width=\"282\" height=\"53\" rx=\"6\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"199\" font-size=\"14\" font-weight=\"700\">全体の報告が届かない</text><text x=\"150\" y=\"220\" font-size=\"13\" font-weight=\"400\">二通目はまだ必要だよ</text></g><g transform=\"translate(330 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"9\" y=\"9\" width=\"282\" height=\"32\" rx=\"6\" fill=\"#d1fae5\" stroke=\"none\"/><path d=\"M21 25l5 5 10 -11\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"158\" y=\"30\" font-size=\"14\" font-weight=\"700\">安全｜届いた一通だけ飛ばす</text><text x=\"150\" y=\"63\" font-size=\"14\" font-weight=\"400\">欄ごとに前回と同じ番号で再送</text><rect x=\"14\" y=\"78\" width=\"113\" height=\"30\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"70.5\" y=\"98\" font-size=\"13\" font-weight=\"400\">観測 5件</text><path d=\"M139 93h20m-5 -5l5 5 -5 5\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><rect x=\"171\" y=\"78\" width=\"115\" height=\"30\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#0f766e\"/><text x=\"228.5\" y=\"98\" font-size=\"13\" font-weight=\"400\">重複を確認</text><rect x=\"14\" y=\"128\" width=\"113\" height=\"30\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"70.5\" y=\"148\" font-size=\"13\" font-weight=\"400\">全体 14件</text><path d=\"M139 143h20m-5 -5l5 5 -5 5\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><rect x=\"171\" y=\"128\" width=\"115\" height=\"30\" rx=\"6\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"228.5\" y=\"148\" font-size=\"13\" font-weight=\"400\">送信へ進む</text><rect x=\"9\" y=\"178\" width=\"282\" height=\"53\" rx=\"6\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"199\" font-size=\"14\" font-weight=\"700\">二通目まで届けられる</text><text x=\"150\" y=\"220\" font-size=\"13\" font-weight=\"400\">14件のうち5件が観測だよ</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0105",
+      "tldr_one_liner": "元の記録が期限切れで消えても、後から作った要約や検索用の写しに情報が残ってしまうよ。",
+      "background_for_beginners": "AIとのやり取りを後で探すとき、内容を短くまとめたり、話題ごとに分けたりすると便利だよね。LangfuseのTopics（＝記録を要約して話題ごとに分ける機能のこと）では、その結果を別の表にしまうよ。プロジェクト（＝仕事ごとに記録をまとめる単位のこと）ごとに、記録を何日間取っておくか決められるんだ。さて、元の記録の期限が来たら、別の表はどうなるかな？",
+      "analogy": "たとえば、図書室で相談を受けて、相談用紙のほかに要約メモ、話題別のカード、受付番号からカードを探すための一覧を作ったとしよう。期限が来て相談用紙だけを処分しても、机の引き出しにはメモやカードが残っているね。書き写した日が違っても、元の相談日を見て一緒に片付けたいよね。",
+      "vibe_coder_thought": "「登録するときに自動で写してくれるんだから、消すときも一緒に消えるよね！」",
+      "crash_story_3steps": [
+        "記録を要約して分類すると、元の記録から分類結果を探すための表にも、自動で写しができるよ。",
+        "ところが、この仕組みが写してくれるのは追加したときなんだ。分類の表から古い行を消しても、検索用の表には削除が伝わらないよ。",
+        "期限を過ぎた記録の情報が別の表に残ると、利用者と約束した期間を過ぎても情報を持ち続けることになるね。"
+      ],
+      "fix_in_plain_japanese": "一つずつ片付けるときは実行のたびに最新の保存日数を読み、まとめて片付けるときは開始時に各プロジェクトの期限を決めるよ。要約・分類・元の記録から分類を探す表の三つに、それぞれ同じ条件を当てるんだ。そのプロジェクトで、元の記録の開始時刻が境目より前の行だけを消し、ちょうど境目の行と繰り返し使う分類の決まりは残すよ。元の開始時刻を見るから、昨日要約し直しても保存期間は延びないんだ。確認するときは、検索に出なくなった時刻と、保存先から実際に消えた時刻を別々に追おうね。",
+      "senior_check_phrase": "元の記録から作った要約や検索用の写しまで、同じ開始時刻で片付けられるかな？",
+      "glossary": [
+        {
+          "term": "Topics",
+          "meaning": "長い記録を短くまとめたり、内容がどの話題に当たるか整理したりする機能だよ。"
+        },
+        {
+          "term": "プロジェクト",
+          "meaning": "仕事ごとに記録を分けておく入れ物だよ。ここでは、入れ物ごとに保存する日数を決められるよ。"
+        }
+      ],
+      "diagram_caption": "左の赤い三つの箱は、元の記録を消しても残り得る情報だよ。右は三つとも、元の開始時刻を見て期限切れの行だけを片付けるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>元の開始時刻で要約・分類・検索用の三つの表を片付ける</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"6\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(10 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"9\" width=\"282\" height=\"32\" rx=\"6\" fill=\"#fee2e2\" stroke=\"none\"/><path d=\"M22 19l12 12m0 -12l-12 12\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"158\" y=\"30\" font-size=\"14\" font-weight=\"700\">ダメ｜元の記録だけ消す</text><text x=\"150\" y=\"63\" font-size=\"14\" font-weight=\"400\">元の記録が期限切れ</text><rect x=\"26\" y=\"77\" width=\"248\" height=\"30\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#0f766e\"/><text x=\"150\" y=\"97\" font-size=\"13\" font-weight=\"400\">元の記録を削除</text><text x=\"150\" y=\"126\" font-size=\"13\" font-weight=\"400\">削除は自動で伝わらない</text><rect x=\"14\" y=\"136\" width=\"86\" height=\"30\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"57\" y=\"156\" font-size=\"13\" font-weight=\"400\">要約</text><rect x=\"107\" y=\"136\" width=\"86\" height=\"30\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"156\" font-size=\"13\" font-weight=\"400\">分類</text><rect x=\"200\" y=\"136\" width=\"86\" height=\"30\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"243\" y=\"156\" font-size=\"13\" font-weight=\"400\">検索用</text><rect x=\"9\" y=\"178\" width=\"282\" height=\"53\" rx=\"6\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"199\" font-size=\"14\" font-weight=\"700\">別の表に情報が残り得る</text><text x=\"150\" y=\"220\" font-size=\"13\" font-weight=\"400\">登録時に写した分も見よう</text></g><g transform=\"translate(330 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"9\" y=\"9\" width=\"282\" height=\"32\" rx=\"6\" fill=\"#d1fae5\" stroke=\"none\"/><path d=\"M21 25l5 5 10 -11\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"158\" y=\"30\" font-size=\"14\" font-weight=\"700\">安全｜三つの表を直接確認</text><text x=\"150\" y=\"63\" font-size=\"14\" font-weight=\"400\">同じ仕事の記録に絞る</text><rect x=\"26\" y=\"77\" width=\"248\" height=\"30\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"97\" font-size=\"13\" font-weight=\"400\">元の開始時刻が境目より前？</text><path d=\"M150 107v14M57 132v-11h186v11M150 121v11\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><rect x=\"14\" y=\"136\" width=\"86\" height=\"30\" rx=\"6\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"57\" y=\"156\" font-size=\"13\" font-weight=\"400\">要約</text><rect x=\"107\" y=\"136\" width=\"86\" height=\"30\" rx=\"6\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"156\" font-size=\"13\" font-weight=\"400\">分類</text><rect x=\"200\" y=\"136\" width=\"86\" height=\"30\" rx=\"6\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"243\" y=\"156\" font-size=\"13\" font-weight=\"400\">検索用</text><rect x=\"9\" y=\"178\" width=\"282\" height=\"53\" rx=\"6\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"199\" font-size=\"14\" font-weight=\"700\">各表で期限切れの行を削除</text><text x=\"150\" y=\"220\" font-size=\"13\" font-weight=\"400\">境目ちょうどの行は残すよ</text></g></g></svg>"
+    }
+  ]
+}
