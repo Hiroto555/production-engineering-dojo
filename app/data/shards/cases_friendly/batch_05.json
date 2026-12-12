@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "batch_id": "A05",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0021",
+      "tldr_one_liner": "二つの合図を同時に受け取ると、どちらも記録を読めたのに、いざ書き込むところで片方が失敗することがあったよ。",
+      "background_for_beginners": "毎晩、写真のコピーを自動で作っているとしよう。ちゃんと動いたかを見守るのが、Healthchecksというサービスだよ。作業をする側からPing（＝作業の様子を知らせる合図のこと）が届くと、前の記録を読んで今の状態を書き込むんだ。今回はSQLite（＝一つのファイルに記録をまとめて管理する仕組みのこと）に保存していたよ。",
+      "analogy": "たとえば、当番二人で一冊の日誌をのぞき込んでいるとしよう。読むのは一緒にできるけど、書くためのペンは一本だけなんだ。二人とも読み終えてから同時にペンに手を伸ばすと困るよね。先にペンを取った人から作業を始めれば、次の人は最初から順番を待てるよ。",
+      "vibe_coder_thought": "「一件ずつならちゃんと保存できたし、二件来ても同じだよね！」",
+      "crash_story_3steps": [
+        "ほぼ同時に二つの合図が届いたよ。図では、この二件を受け付ける処理をＡさんとＢさんにたとえているよ。",
+        "二人とも記録を読めたけど、書くにはロック（＝自分が書く間、ほかの人に書くのを待ってもらう仕組みのこと）がいるんだ。途中でそれを取ろうとすると、順番を待てずにすぐ失敗することがあったよ。",
+        "実際に状態の保存に失敗して、送り手にはHTTP 500（＝受け付けた側で処理に失敗したという返事のこと）が返ったんだ。開発者が二件同時に試したときにも起きたよ。"
+      ],
+      "fix_in_plain_japanese": "ペンを取りに行く場所を、作業の入口に移したよ。IMMEDIATE（＝ひとまとまりの作業を始めるときに書く権利を取りに行く設定のこと）にしたんだ。さらにbusy_timeout（＝先客がいるときにどれだけ待つかを決める設定のこと）を5000ミリ秒、つまり5秒にしたよ。これで、待てる場合は最長5秒まで順番を待てるんだ。一度に書けるのは一人だから、先の人が長くかかると後ろの人の返事も遅くなるよ。",
+      "senior_check_phrase": "二人同時に来たら、どの時点で書く順番を取って、何秒まで待てるかな？",
+      "glossary": [
+        {
+          "term": "Ping",
+          "meaning": "見守ってほしい作業から届く短い知らせだよ。届いた時刻などを記録するんだ。"
+        },
+        {
+          "term": "SQLite",
+          "meaning": "ファイルに記録をしまったり、取り出したりする仕組みだよ。同じところに同時に書き込めるのは一人だよ。"
+        },
+        {
+          "term": "ロック",
+          "meaning": "書き込み中の人がいるときに、別の人の書き込みが重ならないようにする決まりだよ。"
+        },
+        {
+          "term": "HTTP 500",
+          "meaning": "お願いを受けた側で何かがうまくいかなかったときに返す番号だよ。"
+        },
+        {
+          "term": "IMMEDIATE",
+          "meaning": "これから書くよ、と作業の初めに申し出る設定だよ。"
+        },
+        {
+          "term": "busy_timeout",
+          "meaning": "ほかの人が使い終わるのを待てる時間だよ。1000で1秒と数えるんだ。"
+        }
+      ],
+      "diagram_caption": "ＡさんとＢさんが、いつ書く順番を取るかを見てね。右ではＢさんが入口で待てるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"7\" fill=\"#f8fafc\" stroke=\"none\"/><g fill=\"#0f172a\" font-size=\"14\" font-family=\"sans-serif\" text-anchor=\"middle\"><g transform=\"translate(8 0)\"><rect x=\"0\" y=\"8\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"15\" width=\"284\" height=\"28\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"34\" font-weight=\"bold\">修正前｜読んだあとで取り合う</text><rect x=\"20\" y=\"50\" width=\"264\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"71\">ＡさんもＢさんも先に読む</text><path d=\"M152 86v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><rect x=\"20\" y=\"103\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"84\" y=\"124\" font-weight=\"bold\">Ａさんが書く</text><rect x=\"156\" y=\"103\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"220\" y=\"124\" font-weight=\"bold\">Ｂさんも書きたい</text><text x=\"152\" y=\"156\">途中で書く順番がぶつかる</text><path d=\"M152 165v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><rect x=\"14\" y=\"184\" width=\"276\" height=\"56\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"207\" font-weight=\"bold\">すぐに保存に失敗することも</text><text x=\"152\" y=\"228\">送り手に失敗の返事が届く</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"8\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"10\" y=\"15\" width=\"284\" height=\"28\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"34\" font-weight=\"bold\">修正後｜入口で順番を取る</text><rect x=\"20\" y=\"50\" width=\"264\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"71\">二人とも最初に書く順番を取る</text><path d=\"M152 86v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><rect x=\"20\" y=\"103\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"84\" y=\"124\" font-weight=\"bold\">Ａさんが先</text><rect x=\"156\" y=\"103\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"220\" y=\"124\" font-weight=\"bold\">Ｂさんは待つ</text><text x=\"152\" y=\"156\">待てる場合は最長５秒</text><path d=\"M152 165v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><rect x=\"14\" y=\"184\" width=\"276\" height=\"56\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"207\" font-weight=\"bold\">順番が来たらＢさんの番</text><text x=\"152\" y=\"228\">書き込むのは一人ずつ</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0022",
+      "tldr_one_liner": "合図が来るたびに記録が増えるのに、別に片付けの作業をしないと、古い合図や通知がたまっていったんだ。",
+      "background_for_beginners": "Healthchecksでは、見守りたい作業ごとにチェック（＝その作業の様子を記録する見守り枠のこと）を作るよ。そこにPing（＝作業の様子を知らせる合図のこと）が届くんだ。あとで経過をたどれるように、受け取った合図も、人に送った通知も記録するよ。",
+      "analogy": "たとえば、クラスごとに連絡票をつづるファイルがあるとしよう。全校分の大掃除を待っていたら、毎日たくさん届くクラスのファイルはパンパンだよね。そこで、各クラスで100枚受け取るたびに、最近の分を残して片付けるんだ。100枚は片付けの合図で、何枚残すかは別に決めていいんだよ。",
+      "vibe_coder_thought": "「古い記録を消す道具は用意したし、これでどんどん保存しても大丈夫！」",
+      "crash_story_3steps": [
+        "見守っている作業から合図が届くたびに、一件ずつ記録が増えるよ。通知を送ったときには、その記録も増えるね。",
+        "以前は、古い記録をまとめて消す作業を、合図の受け付けとは別に動かす必要があったんだ。",
+        "片付けをしない間は、古い記録がたまり続けるよ。しかもSQLite（＝記録を一つのファイルにまとめる仕組みのこと）では、大量に消してもファイルの大きさが変わらなかったという報告もあったんだ。"
+      ],
+      "fix_in_plain_japanese": "今度は、合図を保存した直後に、そのチェックだけの受信回数を見るよ。100回、200回と、100回ごとの節目に、残すと決めた件数を超えた古い合図を消すんだ。次に、残った合図があれば、その中でいちばん古い合図よりも前の通知を消すよ。節目までは決めた件数を超えることがあるし、節目の一回は片付けの分だけ返事が遅くなりうるよ。減らせるのは記録の件数で、ファイル自体を小さくするには別の手当てがいるんだ。",
+      "senior_check_phrase": "どの作業の何回目で片付けて、何件残し、その回の返事にどれだけ時間がかかるかな？",
+      "glossary": [
+        {
+          "term": "チェック",
+          "meaning": "見守る作業一つ分の記録場所だよ。合図を何回受け取ったかも、作業ごとに数えるんだ。"
+        },
+        {
+          "term": "Ping",
+          "meaning": "見守っている作業から来る合図だよ。人に送る通知とは向きが違うよ。"
+        },
+        {
+          "term": "SQLite",
+          "meaning": "記録をファイルにしまっておく仕組みだよ。中に空きができても、ファイルの大きさは変わらないことがあるよ。"
+        }
+      ],
+      "diagram_caption": "一つの作業の受信回数を追ってね。右の100回目は、何件残すかを決めた数ではなく、片付けを始める合図だよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"7\" fill=\"#f8fafc\" stroke=\"none\"/><g fill=\"#0f172a\" font-size=\"14\" font-family=\"sans-serif\" text-anchor=\"middle\"><g transform=\"translate(8 0)\"><rect x=\"0\" y=\"8\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"15\" width=\"284\" height=\"28\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"34\" font-weight=\"bold\">修正前｜別の片付けを待つ</text><rect x=\"20\" y=\"50\" width=\"264\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"71\">ある作業の合図を順に保存</text><path d=\"M152 86v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><rect x=\"20\" y=\"103\" width=\"82.66666666666667\" height=\"32\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"#94a3b8\"/><text x=\"61.333333333333336\" y=\"124\" font-weight=\"bold\">99回目</text><rect x=\"110.66666666666667\" y=\"103\" width=\"82.66666666666667\" height=\"32\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"#94a3b8\"/><text x=\"152\" y=\"124\" font-weight=\"bold\">100回目</text><rect x=\"201.33333333333334\" y=\"103\" width=\"82.66666666666667\" height=\"32\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"#94a3b8\"/><text x=\"242.66666666666669\" y=\"124\" font-weight=\"bold\">101回目</text><text x=\"152\" y=\"156\">受け取るだけでは片付かない</text><path d=\"M152 165v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><rect x=\"14\" y=\"184\" width=\"276\" height=\"56\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"207\" font-weight=\"bold\">古い合図も通知もたまる</text><text x=\"152\" y=\"228\">まとめて消す作業が別に必要</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"8\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"10\" y=\"15\" width=\"284\" height=\"28\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"34\" font-weight=\"bold\">修正後｜作業ごとに片付ける</text><rect x=\"20\" y=\"50\" width=\"264\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"71\">ある作業の合図を順に保存</text><path d=\"M152 86v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><rect x=\"20\" y=\"103\" width=\"82.66666666666667\" height=\"32\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"#94a3b8\"/><text x=\"61.333333333333336\" y=\"124\" font-weight=\"bold\">99回目</text><rect x=\"110.66666666666667\" y=\"103\" width=\"82.66666666666667\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"124\" font-weight=\"bold\">100回目</text><rect x=\"201.33333333333334\" y=\"103\" width=\"82.66666666666667\" height=\"32\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"#94a3b8\"/><text x=\"242.66666666666669\" y=\"124\" font-weight=\"bold\">101回目</text><text x=\"152\" y=\"156\">100回目を保存したら片付け</text><path d=\"M152 165v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><rect x=\"14\" y=\"184\" width=\"276\" height=\"56\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"207\" font-weight=\"bold\">残す件数に合わせて整理</text><text x=\"152\" y=\"228\">残った最古の合図より前の通知も消す</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0023",
+      "tldr_one_liner": "ある作業のいちばん古い合図を一件知りたいだけでも、番号順に探すと、ほかの作業の記録まで大量に読むことがあるよ。",
+      "background_for_beginners": "Healthchecksで、古い通知を片付けるところを見てみよう。ある作業に残っている最古のPing（＝作業から届く合図のこと）よりも前の通知を消したいんだ。そこでPostgreSQL（＝たくさんの記録を保存して、条件に合うものを探してくれる仕組みのこと）に、その作業でいちばん古い合図を一件だけ頼むよ。",
+      "analogy": "たとえば、図書室で「青組の貸出記録でいちばん古い日はいつ？」と聞かれたとしよう。全校の受付番号を順にたどると、赤組や白組のページがずっと続くかもしれないね。クラス別の見出しで青組のページを開いて、そこにある日付を見比べたらどうかな。めくるページをぐっと減らせそうだよね。",
+      "vibe_coder_thought": "「一件だけお願いしたんだから、調べるのも一件分で済むでしょ！」",
+      "crash_story_3steps": [
+        "古い通知を整理するとき、作業を一つ指定して、記録の番号がいちばん小さい合図を頼んだよ。",
+        "ここで索引（＝目当ての記録を探すための見出しのこと）の選び方に注目しよう。全体の番号順の索引を使うと、目的の作業が出てくるまで別の作業の記録も順に調べることがあるんだ。",
+        "目当ての一件がずっと後ろにあったらどうなるかな。ほぼ全部の記録を調べることになって、片付けに時間がかかりかねないよ。"
+      ],
+      "fix_in_plain_japanese": "知りたいのは「いつから記録が残っているか」だよね。そこで、指定した作業の中で、作成時刻がいちばん早い合図を頼むように変えたよ。開発者の環境では、作業別の索引で候補を先に絞って、その中で時刻を比べられたんだ。どの探し方が選ばれるかは、作業ごとの件数の偏りでも変わるよ。自分のところでも、普段に近い件数で実際に何件読んだかを比べてみようね。",
+      "senior_check_phrase": "欲しい一件の「古さ」は何で決めて、その一件にたどり着くまで実際には何件読んだかな？",
+      "glossary": [
+        {
+          "term": "Ping",
+          "meaning": "作業が様子を知らせてくれる合図だよ。いつ記録を作ったかが今回の手がかりだね。"
+        },
+        {
+          "term": "PostgreSQL",
+          "meaning": "記録をしまい、お願いに合わせて探し方を選んでくれる仕組みだよ。"
+        },
+        {
+          "term": "索引",
+          "meaning": "どの記録がどこにあるかを引ける見出しだよ。番号から引くものも、作業から引くものもあるんだ。"
+        }
+      ],
+      "diagram_caption": "図の例では青組の分を探すよ。左は番号順に四件をたどる例、右は青組の二件だけで時刻を比べる例だよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"7\" fill=\"#f8fafc\" stroke=\"none\"/><g fill=\"#0f172a\" font-size=\"14\" font-family=\"sans-serif\" text-anchor=\"middle\"><g transform=\"translate(8 0)\"><rect x=\"0\" y=\"8\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"15\" width=\"284\" height=\"28\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"34\" font-weight=\"bold\">修正前｜番号順に探す例</text><rect x=\"20\" y=\"50\" width=\"264\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"71\">青組でいちばん小さい番号は？</text><path d=\"M152 86v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><rect x=\"20\" y=\"103\" width=\"60\" height=\"32\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"#94a3b8\"/><text x=\"50\" y=\"124\" font-weight=\"bold\">赤組</text><rect x=\"88\" y=\"103\" width=\"60\" height=\"32\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"#94a3b8\"/><text x=\"118\" y=\"124\" font-weight=\"bold\">白組</text><rect x=\"156\" y=\"103\" width=\"60\" height=\"32\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"#94a3b8\"/><text x=\"186\" y=\"124\" font-weight=\"bold\">赤組</text><rect x=\"224\" y=\"103\" width=\"60\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"254\" y=\"124\" font-weight=\"bold\">青組</text><text x=\"152\" y=\"156\">番号の小さい順に左から読む</text><path d=\"M152 165v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><rect x=\"14\" y=\"184\" width=\"276\" height=\"56\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"207\" font-weight=\"bold\">四件目で青組に到着</text><text x=\"152\" y=\"228\">ほかの組も三件読んだね</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"8\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"10\" y=\"15\" width=\"284\" height=\"28\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"34\" font-weight=\"bold\">修正後｜時刻順で頼んだ例</text><rect x=\"20\" y=\"50\" width=\"264\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"71\">青組でいちばん早い時刻は？</text><path d=\"M152 86v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><rect x=\"20\" y=\"103\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"84\" y=\"124\" font-weight=\"bold\">青組　７時</text><rect x=\"156\" y=\"103\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"220\" y=\"124\" font-weight=\"bold\">青組　８時</text><text x=\"152\" y=\"156\">先に青組に絞って時刻を比べる</text><path d=\"M152 165v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><rect x=\"14\" y=\"184\" width=\"276\" height=\"56\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"207\" font-weight=\"bold\">二件を見て７時と分かる</text><text x=\"152\" y=\"228\">件数の偏りで探し方は変わるよ</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0024",
+      "tldr_one_liner": "成功の記録に二通りの書き方があり、見たことのない印まで画面に「成功」と出しかねなかったんだ。",
+      "background_for_beginners": "HealthchecksはPing（＝見守っている作業から届く合図のこと）に、開始や失敗などの種類を添えて記録するよ。成功のときの決まりは、種類の欄をNULL（＝値が入っていないことを表す印のこと）にすることなんだ。ところが昔の記録には、空文字（＝一文字も入っていない文字の並びのこと）で成功を表したものもありえたよ。どちらも見た目は空っぽでも、後者は「文字がゼロ個」という値を入れているんだ。",
+      "analogy": "たとえば、提出箱に「欠席」などの札を入れる学校を想像してね。出席なら札を入れない約束だけど、昔は白紙の札を入れる人もいたんだ。箱が空なのと、白紙が一枚あるのとでは、中身が違うよね。「知っている札が出なければ出席」と決めると、読めない札が出ても出席にしちゃうよ。",
+      "vibe_coder_thought": "「開始や失敗とか、知ってる種類は全部分けたし、残りは成功でいいよね！」",
+      "crash_story_3steps": [
+        "利用者が過去の合図を画面で見るとき、表示係が種類の欄を読むよ。",
+        "以前は開始や失敗など、知っている種類を順に確かめて、どれにも当てはまらなければ「成功」と表示していたんだ。",
+        "これだと、あとで思いがけない値が紛れたときも「成功」と出るおそれがあるよ。見る人は、記録におかしなところがあっても気づけないよね。"
+      ],
+      "fix_in_plain_japanese": "まず、保存済みの記録から、種類が空文字のものだけを選んでNULLにそろえたよ。すでにNULLのものや、失敗の記録はそのままだよ。次に、画面で「成功」と出す直前に、assert（＝決めた条件に合わなければそこで異常を知らせる確認のこと）を置いて、値がNone（＝ここでNULLを読み出したときのプログラム上の表し方のこと）か確かめるようにしたんだ。この確認が働くのは表示するときだよ。移行を巻き戻しても、どれが元は空文字だったかは戻らないよ。",
+      "senior_check_phrase": "成功と表示する条件をはっきり決めて、昔の記録もその条件に合わせてから確かめているかな？",
+      "glossary": [
+        {
+          "term": "Ping",
+          "meaning": "作業から届く合図だよ。あとでどんな合図だったかを画面で見返せるんだ。"
+        },
+        {
+          "term": "NULL",
+          "meaning": "その欄に値がないことを示すよ。この事例では種類の欄がこうなっていれば成功だよ。"
+        },
+        {
+          "term": "空文字",
+          "meaning": "一文字も含まない文字の並びだよ。白紙の札と同じで、札そのものはあるんだ。"
+        },
+        {
+          "term": "assert",
+          "meaning": "ここまで来たら必ずこうなっているはず、と確かめるための書き方だよ。"
+        },
+        {
+          "term": "None",
+          "meaning": "値がないことをプログラムの中で表す書き方だよ。ここでは空文字と区別するよ。"
+        }
+      ],
+      "diagram_caption": "左の「？」は、もし知らない印が来たら、という例だよ。右では昔の白紙の札を片付けてから、札がないことを確かめるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"7\" fill=\"#f8fafc\" stroke=\"none\"/><g fill=\"#0f172a\" font-size=\"14\" font-family=\"sans-serif\" text-anchor=\"middle\"><g transform=\"translate(8 0)\"><rect x=\"0\" y=\"8\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"15\" width=\"284\" height=\"28\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"34\" font-weight=\"bold\">修正前｜残りを全部成功にする</text><rect x=\"20\" y=\"50\" width=\"264\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"71\">開始や失敗などを分けたあと</text><path d=\"M152 86v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><rect x=\"20\" y=\"103\" width=\"82.66666666666667\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"61.333333333333336\" y=\"124\" font-weight=\"bold\">札なし</text><rect x=\"110.66666666666667\" y=\"103\" width=\"82.66666666666667\" height=\"32\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"#94a3b8\"/><text x=\"152\" y=\"124\" font-weight=\"bold\">白紙</text><rect x=\"201.33333333333334\" y=\"103\" width=\"82.66666666666667\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"242.66666666666669\" y=\"124\" font-weight=\"bold\">？</text><text x=\"152\" y=\"156\">どれも知っている札に当たらない</text><path d=\"M152 165v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><rect x=\"14\" y=\"184\" width=\"276\" height=\"56\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"207\" font-weight=\"bold\">どれも「成功」と出てしまう</text><text x=\"152\" y=\"228\">知らない印まで通りうるよ</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"8\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"10\" y=\"15\" width=\"284\" height=\"28\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"34\" font-weight=\"bold\">修正後｜成功の条件を確かめる</text><rect x=\"20\" y=\"50\" width=\"264\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"71\">昔の白紙だけを札なしに直す</text><path d=\"M152 86v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><rect x=\"20\" y=\"103\" width=\"82.66666666666667\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"61.333333333333336\" y=\"124\" font-weight=\"bold\">札なし</text><rect x=\"110.66666666666667\" y=\"103\" width=\"82.66666666666667\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"124\" font-weight=\"bold\">札なし</text><rect x=\"201.33333333333334\" y=\"103\" width=\"82.66666666666667\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"242.66666666666669\" y=\"124\" font-weight=\"bold\">？</text><text x=\"152\" y=\"156\">表示の直前に札がないことを確認</text><path d=\"M152 165v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><rect x=\"14\" y=\"184\" width=\"276\" height=\"56\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"207\" font-weight=\"bold\">札なしなら「成功」</text><text x=\"152\" y=\"228\">知らない印なら異常に気づける</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0025",
+      "tldr_one_liner": "相手には通知が届いているのに、返事を待つのを早く切り上げると、送った側の画面には失敗と出ることがあるよ。",
+      "background_for_beginners": "Healthchecksは、見守っている作業の様子が変わったら、ほかのサービスに知らせることができるよ。こうして決めた送り先に自動で知らせる仕組みをWebhook（＝何かが起きたら相手のサービスに連絡する仕組みのこと）と呼ぶんだ。送った側は相手の返事を待つよ。相手に届いた時刻と、返事がこちらに戻る時刻は違うんだね。",
+      "analogy": "たとえば電話でピザを注文したら、お店の人が厨房に注文を伝えに行ったとしよう。電話口に戻ってくる前に、待ちきれずに切ってしまったらどうかな。こちらには注文が通ったか分からないけど、厨房ではもう焼き始めているかもしれないよね。そこで同じ注文をもう一度すると、二枚届くかもしれないよ。",
+      "vibe_coder_thought": "「返事が来なかったなら届いてないよね、もう一回送っちゃおう！」",
+      "crash_story_3steps": [
+        "利用者が画面からお試しの通知を送ったよ。受け取る側にはちゃんと届いていたんだ。",
+        "ところが、返事が遅いとタイムアウト（＝決めた時間になって返事を待つのをやめること）が先に来てしまうんだ。",
+        "実際に、相手は受け取っているのに試した画面では失敗と出る、という報告があったよ。これでは送り先の設定が合っているか判断に迷うよね。"
+      ],
+      "fix_in_plain_japanese": "この報告を受けて以前に待ち時間を5秒から10秒に延ばし、今回の修正では一回あたり30秒に延ばしたよ。失敗したときに、全体で15秒を超えていたら次をやめる、という決まりも外したんだ。通常の通知は一時的な失敗なら初回を含めて最大3回で、通信を待つ時間は最大で30秒ずつの計90秒になるよ。やり直しても直らない失敗ならそこで終了し、手動のお試しは一回だけだよ。待つ間は送信係の手がふさがるし、返事が来なくて送り直すと二重に届くこともあるから、受け取り側の扱いも考えておこうね。",
+      "senior_check_phrase": "相手に届いたか分からないとき、一回何秒、全部で何回まで待って、二重に届いたらどうするかな？",
+      "glossary": [
+        {
+          "term": "Webhook",
+          "meaning": "ある出来事をきっかけに、あらかじめ決めておいた相手のサービスに知らせる仕組みだよ。"
+        },
+        {
+          "term": "タイムアウト",
+          "meaning": "時間が来たので待つのをやめることだよ。相手が受け取ったかどうかは、これだけでは分からないんだ。"
+        }
+      ],
+      "diagram_caption": "たとえば成功の返事が12秒後に戻るとしよう。青緑の丸が返事の時点、縦線が一回の待ち時間の限度だよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"7\" fill=\"#f8fafc\" stroke=\"none\"/><g fill=\"#0f172a\" font-size=\"14\" font-family=\"sans-serif\" text-anchor=\"middle\"><g transform=\"translate(8 0)\"><rect x=\"0\" y=\"8\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"15\" width=\"284\" height=\"28\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"34\" font-weight=\"bold\">修正前｜一回10秒まで</text><rect x=\"20\" y=\"50\" width=\"264\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"71\">例を見よう。相手には届いたよ</text><rect x=\"32\" y=\"113\" width=\"240\" height=\"12\" rx=\"4\" fill=\"#f1f5f9\" stroke=\"#94a3b8\"/><rect x=\"32\" y=\"113\" width=\"80\" height=\"12\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><path d=\"M112 110v21\" stroke=\"#dc2626\" stroke-width=\"3\"/><circle cx=\"128\" cy=\"119\" r=\"6\" fill=\"#0f766e\"/><text x=\"32\" y=\"103\">送信</text><text x=\"87\" y=\"103\">10秒</text><text x=\"164\" y=\"103\">返事は12秒後</text><text x=\"152\" y=\"156\">10秒の線よりあとに返事が来る</text><path d=\"M152 165v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><rect x=\"14\" y=\"184\" width=\"276\" height=\"56\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"207\" font-weight=\"bold\">待ち切れずに失敗扱い</text><text x=\"152\" y=\"228\">相手には届いていても起きるよ</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"8\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"10\" y=\"15\" width=\"284\" height=\"28\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"34\" font-weight=\"bold\">修正後｜一回30秒まで</text><rect x=\"20\" y=\"50\" width=\"264\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"71\">同じ例で待ち時間を延ばすと？</text><rect x=\"32\" y=\"113\" width=\"240\" height=\"12\" rx=\"4\" fill=\"#f1f5f9\" stroke=\"#94a3b8\"/><rect x=\"32\" y=\"113\" width=\"240\" height=\"12\" rx=\"4\" fill=\"#d1fae5\" stroke=\"#059669\"/><path d=\"M272 110v21\" stroke=\"#059669\" stroke-width=\"3\"/><circle cx=\"128\" cy=\"119\" r=\"6\" fill=\"#0f766e\"/><text x=\"32\" y=\"103\">送信</text><text x=\"259\" y=\"103\">30秒</text><text x=\"164\" y=\"103\">返事は12秒後</text><text x=\"152\" y=\"156\">30秒の線より前に返事が来る</text><path d=\"M152 165v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><rect x=\"14\" y=\"184\" width=\"276\" height=\"56\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"207\" font-weight=\"bold\">成功の返事を受け取れる</text><text x=\"152\" y=\"228\">通常は最大３回、手動は１回</text></g></g></svg>"
+    }
+  ]
+}
