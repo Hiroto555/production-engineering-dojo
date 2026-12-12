@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "batch_id": "A36",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0176",
+      "tldr_one_liner": "みんなが一度に通話に入ると、誰の声を聞きたいかは記録に残っていても、声が届き始めるまでに待たされることがあるんだ。",
+      "background_for_beginners": "LiveKitの通話で、あなたが「ここからは花子さんの声も聞きたい」と思ったとしよう。購読（＝選んだ相手の声や映像などを受け取ること）の希望は一覧に残るよ。それとは別に「花子さんの分を確認してね」という通知がキュー（＝順番に仕事を待つ列のこと）に並ぶんだ。係は通知を見て、希望どおりに届くよう配信を調整するよ。",
+      "analogy": "たとえば、給食のおかわり係を思い浮かべてね。先生が希望者の名前を黒板に書いて、配る係の箱に一人ずつメモを入れるよ。箱がいっぱいでメモが入らなくても、黒板には名前があるよね。箱に「あふれたよ」と旗を立てれば、係は次の一皿を配ったあとに黒板を見直せるんだ。",
+      "vibe_coder_thought": "「希望は全部書いてあるし、たまに通知が抜けてもすぐ聞こえるよね！」",
+      "crash_story_3steps": [
+        "大勢が続けて入室して、聞きたい声や見たい映像が一気に増えるよ。音声と映像の通知は合わせて50件、別のデータ用の通知は5件まで並べるんだ。",
+        "列がいっぱいになると、次の通知は捨てられていたよ。ここで消えたのは「確認してね」のメモだけで、聞きたいという希望は残っているんだ。",
+        "通知が抜けた分は、3秒ごとに希望の一覧全体を見直す機会まで待つことがあったよ。通話に入れたのに、聞きたい相手の声がすぐには届かないんだ。"
+      ],
+      "fix_in_plain_japanese": "列に入らなかったら、音声・映像用とデータ用の列にそれぞれ用意した「あふれたよ」の印を、該当する側につけるよ。係は同じ列の次の1件を処理したあと、印を読み取ると同時に消すんだ。印があれば、その種類の希望を全部読み直して、実際の配信と見比べるよ。こうすれば、続けてこぼれた通知もまとめて拾えるね。3秒ごとの見直しも続けているよ。",
+      "senior_check_phrase": "通知をまとめても、あとから一覧を読み直せば、今届けるべきものが全部分かるかな？",
+      "glossary": [
+        {
+          "term": "購読",
+          "meaning": "通話の中で、この人の声を聞く、この人の映像を見る、と選んで受け取ることだよ。"
+        },
+        {
+          "term": "キュー",
+          "meaning": "係が次に取りかかる仕事を並べておく場所だよ。ここに並ぶのは確認のお願いで、声そのものは入っていないよ。"
+        }
+      ],
+      "diagram_caption": "満杯になった列の右に注目してね。右図の旗が立つと、次の1件を終えたところで一覧を見に行けるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>通知があふれたとき、希望の一覧をいつ見直す？</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"19\" width=\"280\" height=\"32\" rx=\"9\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"40\" font-weight=\"700\">修正前　通知がこぼれる</text><rect x=\"24\" y=\"64\" width=\"150\" height=\"42\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"99\" y=\"90\" font-weight=\"700\">通知の列は満杯</text><path d=\"M183 85h22m-6 -6 6 6 -6 6\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"214\" y=\"64\" width=\"62\" height=\"42\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><path d=\"M236 76l18 18m0 -18l-18 18\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"150\" y=\"131\">個別の通知は列に入らない</text><path d=\"M150 142v16m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"171\" width=\"272\" height=\"65\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"197\" font-weight=\"700\">３秒ごとの見直し待ち</text><text x=\"150\" y=\"220\">希望は残っても配信が遅れる</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"10\" y=\"19\" width=\"280\" height=\"32\" rx=\"9\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"40\" font-weight=\"700\">修正後　あふれた印を残す</text><rect x=\"24\" y=\"64\" width=\"150\" height=\"42\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"99\" y=\"90\" font-weight=\"700\">通知の列は満杯</text><path d=\"M183 85h22m-6 -6 6 6 -6 6\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"214\" y=\"64\" width=\"62\" height=\"42\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><path d=\"M237 98V73l19 6 -19 7\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"150\" y=\"131\">同じ種類の次の１件を処理</text><path d=\"M150 142v16m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"171\" width=\"272\" height=\"65\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"197\" font-weight=\"700\">印を読み取って消す</text><text x=\"150\" y=\"220\">その種類の希望を全部見直す</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0177",
+      "tldr_one_liner": "通話の引き継ぎ中に前の担当が片づけを急ぐと、まだ話している人の退室を仲間に知らせてしまうことがあるよ。",
+      "background_for_beginners": "LiveKitでは、ノード（＝通話を受け持つコンピューターのこと）が参加者の出入りを扱うよ。通信がうまくいかなくなると、元の担当はタイマー（＝時間が来たら仕事を始める目覚ましのこと）をセットするんだ。普段は5秒待ってから、その人の接続を片づけるよ。ここで、ちょうど別の担当に通話を引き継いでいたらどうなるかな？",
+      "analogy": "たとえば、運動会で白組の子が別のテントに移ったとしよう。前の係が空席を見て「帰りました」と放送したら、隣のテントで応援している子はびっくりするよね。移動中かを尋ねている間に放送の依頼が取り消されたら、返事が来てもマイクを置こう。",
+      "vibe_coder_thought": "「通信が切れてから5秒も待ったんだから、もう退室って知らせていいよね！」",
+      "crash_story_3steps": [
+        "参加者の通信に問題が起きて、元の担当が片づけの予約を入れるよ。その人の通話は、別の担当に移る途中なんだ。",
+        "元の担当は引き継ぎ中でも、いつもと同じように時間が来たら接続を閉じていたよ。",
+        "本人は移った先で話し続けているのに、仲間には「退室した」「声や映像の配信が終わった」と伝わるおそれがあったんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、タイマーをセットしたときに「ここから75秒後が待つ期限」と決めるよ。5秒後に移行中かを調べ、ロック（＝一度に一人だけが記録を触れるようにする鍵のこと）を取り直して、同じ予約がまだ有効か確かめるんだ。調べている間に取り消されていたら、接続を閉じず、予約も入れ直さずに終わるよ。予約が有効なら、移行中で期限前のときだけもう5秒待ち、それ以外は予約を外して鍵を返してから接続を閉じるんだ。ただし、出典の版で部屋を管理する係は必ず「移行中ではない」と答えるので、その係を使う場合は待ち時間を延ばせないよ。",
+      "senior_check_phrase": "引き継ぎを調べたあとも同じ予約が有効で、最初に決めた待ち時間の範囲内かな？",
+      "glossary": [
+        {
+          "term": "ノード",
+          "meaning": "何台かで通話を受け持つときの1台だよ。担当が替わると、元の1台には片づけの仕事が残るんだ。"
+        },
+        {
+          "term": "タイマー",
+          "meaning": "あとで仕事を始めるための予約だよ。鳴って調べ物をしている間にも、その予約が取り消されることがあるんだ。"
+        },
+        {
+          "term": "ロック",
+          "meaning": "同じ記録を同時に書き換えないための鍵だよ。鍵をいったん返したら、その間に誰かが記録を変えたかもしれないね。"
+        }
+      ],
+      "diagram_caption": "右図は「移行中」と答えが返る場合だよ。75秒は最初の設定から数える待機の期限で、ぴったりその瞬間に片づける約束ではないよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>移行中と判定できた場合、古い担当はいつまで待つ？</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"19\" width=\"280\" height=\"32\" rx=\"9\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"40\" font-weight=\"700\">修正前　移行中でも終了</text><text x=\"42\" y=\"78\">設定</text><text x=\"134\" y=\"78\">５秒後</text><text x=\"247\" y=\"78\">終了</text><path d=\"M42 96H134\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M134 96H247\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"42\" cy=\"96\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"134\" cy=\"96\" r=\"6\" fill=\"#dc2626\"/><circle cx=\"247\" cy=\"96\" r=\"6\" fill=\"#dc2626\"/><text x=\"150\" y=\"128\">元の担当が退室を知らせる</text><path d=\"M150 140v16m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"169\" width=\"272\" height=\"68\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"195\" font-weight=\"700\">新しい担当のもとで会話中</text><text x=\"150\" y=\"219\">仲間には退室と伝わり得る</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"10\" y=\"19\" width=\"280\" height=\"32\" rx=\"9\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"40\" font-weight=\"700\">修正後　移行中と分かったら</text><text x=\"42\" y=\"78\">設定</text><text x=\"134\" y=\"78\">５秒後</text><text x=\"247\" y=\"78\">計75秒</text><path d=\"M42 96H134\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M134 96H247\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"42\" cy=\"96\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"134\" cy=\"96\" r=\"6\" fill=\"#059669\"/><circle cx=\"247\" cy=\"96\" r=\"6\" fill=\"#059669\"/><text x=\"150\" y=\"128\">待つ期限は最初の設定から</text><path d=\"M150 140v16m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"169\" width=\"272\" height=\"68\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"195\" font-weight=\"700\">解除済みなら何もしない</text><text x=\"150\" y=\"219\">有効なら期限内だけ再び待つ</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0178",
+      "tldr_one_liner": "配信の入口を保存できなかったのに「できたよ」と答えたり、消した入口が古い控えから復活したりするおそれがあったよ。",
+      "background_for_beginners": "外から届く映像や音声をLiveKitの部屋に流し込む入口を、Ingress（＝外の配信を部屋に取り込むための通り道のこと）と呼ぶよ。まず紙を2枚描いてみよう。1枚目は「どの部屋へ送る？」という設定、2枚目は「今は動いている？」という状態だよ。この2枚をRedis（＝複数の係が記録を読み書きできる保管場所のこと）に別々に保存するんだ。",
+      "analogy": "たとえば、貸し会議室の予約台帳と、使用中かどうかを示す札を想像してね。台帳に予約を書けなかったのに札だけ用意して「予約できました」と言われたら、当日困るよね。あとから時間を変更するときも、手元の古い控えで、すでに取り消した予約を書き戻したくないよね。",
+      "vibe_coder_thought": "「5回も保存を試したし、手元に設定も残っているから、もう成功でいいよね！」",
+      "crash_story_3steps": [
+        "配信する人が入口を作ろうとするよ。ところが、競合（＝保存が決まる前に別の係が先に記録を書き換えて、こちらの書き込みが通らないこと）が続くんだ。",
+        "以前は5回とも競合しても、保存を試した係は失敗を知らせなかったよ。だから設定を書けなかったのに、次の状態だけを書いてしまうことがあったんだ。",
+        "配信する人には「作れた」と返っても、肝心の入口の設定が見つからないよ。別の場面では、設定の変更中に誰かが入口を消しても、変更する係が古い控えで入口を作り直すおそれもあったんだ。"
+      ],
+      "fix_in_plain_japanese": "設定も状態も、それぞれ5回続けて競合したら、保存に失敗したと伝えるようにしたよ。新しく作るときに設定の保存でつまずいたら、状態は書かずにそこで止めるんだ。変更するときは、ほかの書き込みを見張りながら設定を読み直し、もう消えていたら「見つからない」と返すよ。読み直した直後に消されても競合になるので、古い控えで書き戻さずに済むね。2枚は別々に書くから、設定が保存できたあとに状態だけ失敗することは今もあるよ。",
+      "senior_check_phrase": "保存が本当にできたか、変更する入口が今もあるか、それぞれ確かめたかな？",
+      "glossary": [
+        {
+          "term": "Ingress",
+          "meaning": "外の配信を部屋に届ける入口だよ。ここで保存するのは入口の設定や動き具合だよ。"
+        },
+        {
+          "term": "Redis",
+          "meaning": "複数の係が同じ記録を取り出したり、書き直したりできる保管場所だよ。"
+        },
+        {
+          "term": "競合",
+          "meaning": "記録を読んでから書き終えるまでに、別の係が先に書き換えたときに起こるよ。ここでは古い内容で上書きしないよう、後からの書き込みが止まるんだ。"
+        }
+      ],
+      "diagram_caption": "上の段では5回とも書けなかったときの返事を、下の段では変更中に消された入口の行方を、左から右へ見比べてね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>保存できないときの返事と、更新中に消えた設定の扱い</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"19\" width=\"280\" height=\"32\" rx=\"9\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"40\" font-weight=\"700\">修正前　成功と誤報・入口の復活</text><rect x=\"16\" y=\"64\" width=\"268\" height=\"30\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"84\">設定の保存で５回とも競合</text><path d=\"M150 98v16m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"118\" width=\"268\" height=\"30\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"138\" font-weight=\"700\">成功と返し、状態だけ残り得る</text><rect x=\"16\" y=\"158\" width=\"268\" height=\"30\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"178\">更新の途中に設定が消えた</text><path d=\"M150 192v16m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"212\" width=\"268\" height=\"30\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"232\" font-weight=\"700\">古い控えから設定が復活し得る</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"10\" y=\"19\" width=\"280\" height=\"32\" rx=\"9\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"40\" font-weight=\"700\">修正後　保存結果を確かめる</text><rect x=\"16\" y=\"64\" width=\"268\" height=\"30\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"84\">設定の保存で５回とも競合</text><path d=\"M150 98v16m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"118\" width=\"268\" height=\"30\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"138\" font-weight=\"700\">失敗と返し、状態は書かない</text><rect x=\"16\" y=\"158\" width=\"268\" height=\"30\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"178\">更新の途中に設定が消えた</text><path d=\"M150 192v16m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"212\" width=\"268\" height=\"30\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"232\" font-weight=\"700\">読み直して更新を打ち切る</text></g></g></svg>"
+    }
+  ]
+}
