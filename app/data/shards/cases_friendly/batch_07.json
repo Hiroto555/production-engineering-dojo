@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "batch_id": "A07",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0031",
+      "tldr_one_liner": "同じ案内を開いたのに、入室を確かめた部屋と、閲覧を記録して知らせる部屋がずれるおそれがあったんだ。",
+      "background_for_beginners": "まず、Papermarkのデータルーム（＝いくつもの資料をまとめて見せる部屋のこと）を一つ描いてみよう。お客さんにはリンク（＝押すとその部屋に進める案内のこと）を渡すよ。閲覧セッション（＝その人がどの部屋を見ているかを覚えておく仕組みのこと）にも、部屋を見分ける番号が要るね。じゃあ、その番号はどこから取るといいかな？",
+      "analogy": "たとえば、見学会の受付で案内券を出すと、係の人が台帳を見て「青の間ですね」と言ってくれたよ。ところが、来場者数を数える係は、お客さんが申込用紙に書いた「白の間」を見ているんだ。これだと、青の間に一人来たのに白の間の人数が増えちゃうよね。",
+      "vibe_coder_thought": "「入室のところで確認したし、あとの記録には画面から届いた部屋の番号を使っていいよね！」",
+      "crash_story_3steps": [
+        "お客さんが案内を開くよ。すでにある閲覧セッションを確かめるときは、保存してあるリンクの所属先を見るんだ。",
+        "ところが、新しい閲覧セッションを作るときや、見たことを知らせたり数えたりするときは、画面から届いた部屋の情報を使っていたよ。",
+        "その情報に書き漏れや食い違いがあると、記録やお知らせの行き先がずれかねないね。一部の文書では、手元に保存してよいかを違う部屋に問い合わせるおそれもあったよ。"
+      ],
+      "fix_in_plain_japanese": "図の右で、部屋の番号の出どころを一つにしよう。リンクの情報を渡すときに、そのリンクがどの部屋に属するかも残すようにしたよ。新しい閲覧セッションも、通知も、回数の集計も、文書の保存を許すかの確認も、そこに登録された部屋にそろえたんだ。さらに先輩からの宿題が一つあるよ。案内の種類が違ったり所属先が空だったりしたら、最初に止めようというのは、今回の修正後にも残った指摘だよ。",
+      "senior_check_phrase": "開いていいか確かめた部屋と、記録やお知らせに使う部屋は、同じ台帳の同じ欄から取ったかな？",
+      "glossary": [
+        {
+          "term": "データルーム",
+          "meaning": "複数の文書をひとまとめにして、招いた相手に見せる場所だよ。"
+        },
+        {
+          "term": "リンク",
+          "meaning": "押すと決まった場所に進める案内だよ。今回はどの部屋の案内かが登録されているんだ。"
+        },
+        {
+          "term": "閲覧セッション",
+          "meaning": "資料を見ている間、誰がどの部屋を利用中かを覚えておくよ。続けて見るときに、その記録を確かめられるんだ。"
+        }
+      ],
+      "diagram_caption": "例として、台帳には青の間、画面には白の間と書かれた場合を描いたよ。右では二つの矢印が同じ台帳から出ているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>閲覧の確認と記録で使う部屋の出どころ</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"8\" width=\"300\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"12\" y=\"18\" width=\"276\" height=\"30\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"38\" fill=\"#0f172a\" font-weight=\"700\">改善前｜二つの欄を使う</text><rect x=\"16\" y=\"64\" width=\"128\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"80\" y=\"84\" fill=\"#0f172a\" font-weight=\"700\">台帳　青の間</text><rect x=\"156\" y=\"64\" width=\"128\" height=\"30\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"220\" y=\"84\" fill=\"#0f172a\" font-weight=\"700\">画面　白の間</text><path d=\"M80 94V130m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M220 94V130m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"16\" y=\"136\" width=\"128\" height=\"52\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><rect x=\"156\" y=\"136\" width=\"128\" height=\"52\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"80\" y=\"156\" fill=\"#0f172a\">閲覧の確認</text><text x=\"220\" y=\"156\" fill=\"#0f172a\">記録・通知</text><text x=\"80\" y=\"177\" fill=\"#0f172a\" font-weight=\"700\">青の間</text><text x=\"220\" y=\"177\" fill=\"#0f172a\" font-weight=\"700\">白の間</text><rect x=\"12\" y=\"202\" width=\"276\" height=\"40\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"227\" fill=\"#0f172a\" font-weight=\"700\">確認と記録が別の部屋に</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"8\" width=\"300\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"12\" y=\"18\" width=\"276\" height=\"30\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"38\" fill=\"#0f172a\" font-weight=\"700\">改善後｜台帳の部屋に統一</text><rect x=\"28\" y=\"64\" width=\"244\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"84\" fill=\"#0f172a\" font-weight=\"700\">案内の台帳　青の間</text><path d=\"M150 94V112H80M150 112H220\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 112V130m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M220 112V130m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"16\" y=\"136\" width=\"128\" height=\"52\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><rect x=\"156\" y=\"136\" width=\"128\" height=\"52\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"80\" y=\"156\" fill=\"#0f172a\">閲覧の確認</text><text x=\"220\" y=\"156\" fill=\"#0f172a\">記録・通知</text><text x=\"80\" y=\"177\" fill=\"#0f172a\" font-weight=\"700\">青の間</text><text x=\"220\" y=\"177\" fill=\"#0f172a\" font-weight=\"700\">青の間</text><rect x=\"12\" y=\"202\" width=\"276\" height=\"40\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"227\" fill=\"#0f172a\" font-weight=\"700\">確認も記録も青の間</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0032",
+      "tldr_one_liner": "取り寄せ先の住所がきれいに書けていても、そこに取りに行ってよいか、届いたものを保存してよいかは別々に確かめたいね。",
+      "background_for_beginners": "Papermarkに資料を入れる道を二本描くね。一本目はアップロード（＝手元のファイルをサービスに送ること）だよ。二本目はWebhook（＝別のサービスから自動でお知らせが届く仕組みのこと）を使う道だよ。こちらは、お知らせにあるURL（＝取りに行く場所を示す住所のこと）を見て、Papermarkが資料を取りに行くんだ。",
+      "analogy": "たとえば、お店に本を預けるときは、置く棚と本の種類を書いてもらうよね。取り寄せなら、まず店員さんが取りに行っていい場所かを調べるよ。戻ってきたら、箱に品名が書いてあるか、本の代わりに案内チラシが届いていないかも見てから棚に置こう。",
+      "vibe_coder_thought": "「こんな形で届くって書いてあるし、取り寄せ先も住所の形なら大丈夫だよね！」",
+      "crash_story_3steps": [
+        "利用者が資料を送ったり、新しい版や同意書を登録したりするよ。別のサービスから取り寄せの連絡が来ることもあるね。",
+        "手元から送る道では、こういう形で来るはずと決めて、実際に届いた情報を十分に確かめていなかったよ。取り寄せる道でも、住所の書き方を見ているだけだったんだ。",
+        "すると、置き場所と種類が合わない資料を受け付けたり、行ってほしくない場所へ取りに行ったりしかねないよ。文書のつもりで案内ページを保存する心配もあるね。"
+      ],
+      "fix_in_plain_japanese": "まず手元から届く分は、保存先の書き方と種類を調べ、文書の種類と中身の種類の申告が合うかも確かめるようにしたよ。取り寄せる分は、HTTPS（＝途中で中身を読まれにくくする通信のこと）を使うか、相手の名前やその先の場所が安全かを調べるんだ。届いたら、Content-Type（＝相手が付ける中身の種類の札のこと）を見よう。札がないときと、HTML（＝ウェブページを書くための形式のこと）を示すときは、保存する前に断るよ。それ以外の種類の食い違いは警告にとどめているんだ。",
+      "senior_check_phrase": "送られた資料の置き場所と種類、取り寄せに行く先、届いた荷物の札を、それぞれ使う前に見たかな？",
+      "glossary": [
+        {
+          "term": "アップロード",
+          "meaning": "手元の資料を、預かってくれる相手に送ることだよ。"
+        },
+        {
+          "term": "Webhook",
+          "meaning": "何かが起きたとき、別のサービスに自動で連絡が届く仕組みだよ。ここでは資料の取り寄せ先が届くんだ。"
+        },
+        {
+          "term": "URL",
+          "meaning": "どこに何を取りに行くかを書いた住所だよ。住所として読めても、行っていい場所かは別に確かめよう。"
+        },
+        {
+          "term": "HTTPS",
+          "meaning": "やり取りの中身を、途中の人に読まれにくい形にして送る方法だよ。"
+        },
+        {
+          "term": "Content-Type",
+          "meaning": "送った側が「これはこんな種類のものです」と添える札だよ。"
+        },
+        {
+          "term": "HTML",
+          "meaning": "ウェブページの見出しや本文の並びなどを書き表す方法だよ。"
+        }
+      ],
+      "diagram_caption": "取り寄せの道を拡大したよ。右は出発前に住所を見て、到着後には札に応じて扱いを分けているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>外部から文書を取り寄せる前と後の確認</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"8\" width=\"300\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"12\" y=\"18\" width=\"276\" height=\"30\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"38\" fill=\"#0f172a\" font-weight=\"700\">改善前｜住所の書き方だけ</text><rect x=\"20\" y=\"60\" width=\"260\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"80\" fill=\"#0f172a\" font-weight=\"700\">出発前　住所の書き方</text><path d=\"M150 90V108m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"150\" y=\"126\" fill=\"#0f172a\" font-weight=\"700\">荷物が届いたよ</text><path d=\"M150 134V149m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"20\" y=\"158\" width=\"260\" height=\"30\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"178\" fill=\"#0f172a\" font-weight=\"700\">種類の札を十分に見ていない</text><rect x=\"12\" y=\"202\" width=\"276\" height=\"40\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"227\" fill=\"#0f172a\" font-weight=\"700\">案内ページも保存しかねない</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"8\" width=\"300\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"12\" y=\"18\" width=\"276\" height=\"30\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"38\" fill=\"#0f172a\" font-weight=\"700\">改善後｜出発前と到着後に確認</text><rect x=\"20\" y=\"60\" width=\"260\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"80\" fill=\"#0f172a\" font-weight=\"700\">出発前　通信方法と行き先</text><path d=\"M150 90V108m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"150\" y=\"126\" fill=\"#0f172a\" font-weight=\"700\">荷物が届いたよ</text><path d=\"M150 134V149m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"20\" y=\"158\" width=\"260\" height=\"30\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"178\" fill=\"#0f172a\" font-weight=\"700\">札なし・HTMLは保存前に拒否</text><rect x=\"12\" y=\"202\" width=\"276\" height=\"40\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"227\" fill=\"#0f172a\" font-weight=\"700\">それ以外の不一致は警告</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0033",
+      "tldr_one_liner": "同じ回線を使う人たちの操作をまとめて数えると、普通に使っている人までわずか数回で止まりかねなかったんだ。",
+      "background_for_beginners": "Papermarkに入るときの認証（＝本人かどうかを確かめること）と、料金の手続きを思い浮かべてね。短い時間に同じ操作が集中しないよう、レート制限（＝一定の時間に受け付ける回数に上限をつけること）があるよ。ここでは送信元IP（＝通信がどこから来たかを示す住所のこと）ごとに数えるんだ。同じ会社の何人かが、外から見ると同じ住所になることもあるよ。",
+      "analogy": "たとえば、クラスごとに図書室の貸し出し券を三枚だけもらうとしよう。三人が一枚ずつ使ったら、次の子は今日初めて来ても借りられないね。何人で券を分け合うかを考えると、三枚で足りるかなって気づけるよ。",
+      "vibe_coder_thought": "「どっちも三回までにしておけば、普通に使う人には十分でしょ！」",
+      "crash_story_3steps": [
+        "たとえば、同じ送信元IPを使う同僚が続けて本人確認をするよ。料金の手続きにも、そちら専用の回数の枠があるんだ。",
+        "以前は本人確認が直近20分で3回まで、料金の手続きが直近30分で3回までだったよ。どちらも、それぞれの枠で4回目になると止まるんだ。",
+        "本人は一度しか試していなくても、仲間が同じ枠を使い切っていたら、入れなかったり料金の手続きが進まなかったりするね。"
+      ],
+      "fix_in_plain_japanese": "本人確認は直近20分で10回まで、料金の手続きは直近30分で5回までに広げたよ。図の丸を、二段に分けて数えてみてね。上限を超えたら、本人確認のほうは入室を断り、料金のほうは429（＝短い間に操作が多すぎたと伝える番号のこと）を返すんだ。回数を調べる仕組み自体が故障したときは、失敗を記録してこの回数チェックを通す決まりだよ。説明のメモと実際の設定に違いが残っていたから、何分で何回かは動く設定のほうで確かめようね。",
+      "senior_check_phrase": "この回数の枠を誰と共有するか、枠がいっぱいのときと数えられないときにどうなるか、説明できるかな？",
+      "glossary": [
+        {
+          "term": "認証",
+          "meaning": "サービスを使おうとしている人が、名乗ったとおりの本人かどうかを確かめることだよ。"
+        },
+        {
+          "term": "レート制限",
+          "meaning": "今から一定の時間だけさかのぼって、何回まで受け付けるかを決めるよ。古い分が数える範囲から外れると、また枠が空くんだ。"
+        },
+        {
+          "term": "送信元IP",
+          "meaning": "通信の送り主を見分けるための住所だよ。ひとつの住所を何人かで共有することがあるんだ。"
+        },
+        {
+          "term": "429",
+          "meaning": "操作が短い時間に集中したときに、受け付ける側が「今は多すぎるよ」と知らせる番号だよ。"
+        }
+      ],
+      "diagram_caption": "丸一つが受け付けられる一回分だよ。左右で時間は同じまま、上の本人確認と下の料金で丸の増え方が違うね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>同じ送信元IPで使える回数の比較</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"8\" width=\"300\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"12\" y=\"18\" width=\"276\" height=\"30\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"38\" fill=\"#0f172a\" font-weight=\"700\">改善前｜どちらも３回まで</text><rect x=\"16\" y=\"59\" width=\"268\" height=\"62\" rx=\"8\" fill=\"#f8fafc\" stroke=\"none\"/><text x=\"150\" y=\"81\" fill=\"#0f172a\" font-weight=\"700\">本人確認　直近20分で3回</text><circle cx=\"126\" cy=\"102\" r=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"102\" r=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><circle cx=\"174\" cy=\"102\" r=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"16\" y=\"130\" width=\"268\" height=\"62\" rx=\"8\" fill=\"#f8fafc\" stroke=\"none\"/><text x=\"150\" y=\"152\" fill=\"#0f172a\" font-weight=\"700\">料金　直近30分で3回</text><circle cx=\"126\" cy=\"173\" r=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"173\" r=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><circle cx=\"174\" cy=\"173\" r=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"12\" y=\"202\" width=\"276\" height=\"40\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"227\" fill=\"#0f172a\" font-weight=\"700\">仲間の分で枠が埋まりやすい</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"8\" width=\"300\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"12\" y=\"18\" width=\"276\" height=\"30\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"38\" fill=\"#0f172a\" font-weight=\"700\">改善後｜手続きごとに枠を拡大</text><rect x=\"16\" y=\"59\" width=\"268\" height=\"62\" rx=\"8\" fill=\"#f8fafc\" stroke=\"none\"/><text x=\"150\" y=\"81\" fill=\"#0f172a\" font-weight=\"700\">本人確認　直近20分で10回</text><circle cx=\"42\" cy=\"102\" r=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"66\" cy=\"102\" r=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"90\" cy=\"102\" r=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"114\" cy=\"102\" r=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"138\" cy=\"102\" r=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"102\" r=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"186\" cy=\"102\" r=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"210\" cy=\"102\" r=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"234\" cy=\"102\" r=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"258\" cy=\"102\" r=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><rect x=\"16\" y=\"130\" width=\"268\" height=\"62\" rx=\"8\" fill=\"#f8fafc\" stroke=\"none\"/><text x=\"150\" y=\"152\" fill=\"#0f172a\" font-weight=\"700\">料金　直近30分で5回</text><circle cx=\"102\" cy=\"173\" r=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"126\" cy=\"173\" r=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"173\" r=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"174\" cy=\"173\" r=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"198\" cy=\"173\" r=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><rect x=\"12\" y=\"202\" width=\"276\" height=\"40\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"227\" fill=\"#0f172a\" font-weight=\"700\">共有する人の分にもゆとり</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0034",
+      "tldr_one_liner": "見せていい文書が一つもないときに、一覧を絞る条件まで外すと、見せるつもりのない文書が並びかねないよ。",
+      "background_for_beginners": "Papermarkのデータルーム（＝資料をまとめて置く部屋のこと）で、資料を見せる相手ごとに案内を分けたいとしよう。リンク（＝押すと資料のある場所に進める案内のこと）ごとに、どの文書やフォルダー（＝文書をまとめる入れ物のこと）を見せるか決めたいね。そこで使うのがACL（＝どの資料にどんな操作を許すかを書いた表のこと）だよ。読むことと、ダウンロード（＝手元に写しを保存すること）は別々に決められるんだ。",
+      "analogy": "たとえば、遠足の写真を渡す係になったつもりで考えよう。先生に「この紙に番号がある写真だけ見せてね」と言われたよ。紙が白紙なら、見せていい写真は何枚かな？番号が一つもないから、出すのはゼロ枚だね。",
+      "vibe_coder_thought": "「許可の表が空っぽなら、一覧を絞る手間は省いちゃっていいよね！」",
+      "crash_story_3steps": [
+        "前からあるグループを使う案内に加えて、新しいグループの表で文書ごとに許可を決める案内も扱いたいよ。",
+        "ここで落とし穴になるのが、新しいグループだけを指定し、許可がまだ一行もない場合だよ。古いグループの有無と許可の行数だけを見ると、絞り込みが要ることを見落とすんだ。",
+        "絞り込みを外してしまうと、見せていい文書はゼロ件のはずなのに、一覧にほかの資料まで並びかねないよ。"
+      ],
+      "fix_in_plain_japanese": "まず、一覧を出すときも、一つずつ、フォルダーごと、まとめて保存するときも、新旧どちらの設定も読めるようにしたよ。たとえば一覧では、前からのグループがあればそちらを優先し、新しいほうだけならその表を見るんだ。次に、グループが指定されていたら、許可した文書の番号だけに絞るよ。表が空でも「この番号だけ」という条件を残すから、一致する文書はきちんとゼロ件になるね。",
+      "senior_check_phrase": "グループを決めて許可を一行も書いていないとき、一覧にも保存の対象にも余分な文書が入らないかな？",
+      "glossary": [
+        {
+          "term": "データルーム",
+          "meaning": "資料を集めて、相手に見せるための部屋だよ。"
+        },
+        {
+          "term": "リンク",
+          "meaning": "相手に渡す案内だよ。どのグループの決まりを使うかを案内ごとに選べるんだ。"
+        },
+        {
+          "term": "フォルダー",
+          "meaning": "いくつかの文書をまとめて入れられる箱のようなものだよ。"
+        },
+        {
+          "term": "ACL",
+          "meaning": "たとえば「資料Ａは読むだけ、資料Ｂは保存もいいよ」と、資料と許す操作を組にして書いた表だよ。"
+        },
+        {
+          "term": "ダウンロード",
+          "meaning": "預けてある資料の写しを自分の端末に保存することだよ。"
+        }
+      ],
+      "diagram_caption": "左右とも新しいグループだけが指定され、許可はゼロ件だよ。空の表を見たあと、右では絞り込みを残しているところを追ってね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>新しいグループだけが指定され許可が空のときの一覧</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"8\" width=\"300\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"12\" y=\"18\" width=\"276\" height=\"30\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"38\" fill=\"#0f172a\" font-weight=\"700\">改善前｜古い指定だけを見る</text><rect x=\"46\" y=\"60\" width=\"208\" height=\"64\" rx=\"8\" fill=\"#ffffff\" stroke=\"#0f766e\"/><rect x=\"47\" y=\"61\" width=\"206\" height=\"26\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"150\" y=\"80\" fill=\"#0f172a\" font-weight=\"700\">新グループの許可表</text><path d=\"M46 88H254M46 106H254M96 88V124M204 88V124\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"150\" y=\"102\" fill=\"#0f172a\">０件</text><path d=\"M150 124V147m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"26\" y=\"157\" width=\"248\" height=\"30\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"177\" fill=\"#0f172a\" font-weight=\"700\">絞り込みが外れる</text><rect x=\"12\" y=\"202\" width=\"276\" height=\"40\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"227\" fill=\"#0f172a\" font-weight=\"700\">余分な文書が並ぶおそれ</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"8\" width=\"300\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"12\" y=\"18\" width=\"276\" height=\"30\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"38\" fill=\"#0f172a\" font-weight=\"700\">改善後｜新しい指定も見る</text><rect x=\"46\" y=\"60\" width=\"208\" height=\"64\" rx=\"8\" fill=\"#ffffff\" stroke=\"#0f766e\"/><rect x=\"47\" y=\"61\" width=\"206\" height=\"26\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"150\" y=\"80\" fill=\"#0f172a\" font-weight=\"700\">新グループの許可表</text><path d=\"M46 88H254M46 106H254M96 88V124M204 88V124\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"150\" y=\"102\" fill=\"#0f172a\">０件</text><path d=\"M150 124V147m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"26\" y=\"157\" width=\"248\" height=\"30\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"177\" fill=\"#0f172a\" font-weight=\"700\">許可した番号だけに絞る</text><rect x=\"12\" y=\"202\" width=\"276\" height=\"40\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"227\" fill=\"#0f172a\" font-weight=\"700\">一覧に出る文書は０件</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0035",
+      "tldr_one_liner": "同じ人をいくつもの案内に一人ずつ登録していると、異動のときに一か所だけ古い名前が残りかねないよ。",
+      "background_for_beginners": "Papermarkで、同じ取引先に文書を一つとデータルーム（＝資料をまとめて見せる部屋のこと）を案内してみよう。リンク（＝押すと文書や部屋に進める案内のこと）は二本だね。どちらも、誰を招くかをメールアドレスなどで決められるよ。相手の担当者が替わったら、二本とも忘れずに直したいよね。",
+      "analogy": "たとえば、同じ委員会の人が図書室と音楽室を使うとしよう。名簿を二部手書きしたら、一人が委員を辞めたとき、片方だけ消し忘れそうだね。両方の受付が同じ委員名簿を見に行けば、書き直す場所が一つで済むよ。",
+      "vibe_coder_thought": "「さっきの名簿をそのまま写したし、次に人が替わっても両方直せばいいよね！」",
+      "crash_story_3steps": [
+        "担当者が異動したので、案内を管理する人が、招く相手のメールアドレスを書き替えるよ。",
+        "リンクごとに手で名簿を直すから、文書のほうだけ直して、資料の部屋のほうを忘れてしまうかもしれないね。",
+        "そうなると、同じ取引先に出した二本の案内で招く人が食い違うよ。前の担当者が片方の名簿にだけ残るおそれがあるんだ。"
+      ],
+      "fix_in_plain_japanese": "そこで訪問者グループ（＝複数の案内で一緒に使える招待名簿のこと）を用意したよ。リンクを作るときも直すときも、名簿が同じチームのものかを調べ、更新後はどの名簿と結び付いたかを読み直して返すんだ。文書でも部屋でも、開くときに個別の許可と共通名簿のメールアドレスを合わせて、招く候補を決めるよ。全体で断る決まりと案内ごとに断る決まりも、ここで確かめるんだ。入っていい人が決まったら、どの資料まで見せていいかは別に考えようね。",
+      "senior_check_phrase": "案内を直したあと、返ってきた名簿と、文書や部屋を開くときに使う名簿は、同じチームの最新のものかな？",
+      "glossary": [
+        {
+          "term": "データルーム",
+          "meaning": "いくつもの資料を置いて、招いた相手に見せられる場所だよ。"
+        },
+        {
+          "term": "リンク",
+          "meaning": "文書や部屋まで案内してくれる入口だよ。入口ごとに招く人を決められるんだ。"
+        },
+        {
+          "term": "訪問者グループ",
+          "meaning": "招きたい人たちをまとめた名簿だよ。一つの名簿を何本もの案内で使えるし、一つの案内に複数の名簿を付けることもできるよ。"
+        }
+      ],
+      "diagram_caption": "共通の招待先に注目しよう。左では二冊に書き写していた名簿を、右では文書と部屋の両方から見に行くよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>文書と部屋で共通の招待先を管理する方法</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"8\" width=\"300\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"12\" y=\"18\" width=\"276\" height=\"30\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"38\" fill=\"#0f172a\" font-weight=\"700\">改善前｜名簿を二か所で手直し</text><rect x=\"16\" y=\"64\" width=\"128\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"80\" y=\"84\" fill=\"#0f172a\" font-weight=\"700\">文書の案内</text><rect x=\"156\" y=\"64\" width=\"128\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"220\" y=\"84\" fill=\"#0f172a\" font-weight=\"700\">部屋の案内</text><path d=\"M80 94V137m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M220 94V137m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"16\" y=\"145\" width=\"128\" height=\"44\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><rect x=\"156\" y=\"145\" width=\"128\" height=\"44\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"80\" y=\"172\" fill=\"#0f172a\" font-weight=\"700\">新しい担当者</text><text x=\"220\" y=\"172\" fill=\"#0f172a\" font-weight=\"700\">前の担当者</text><rect x=\"12\" y=\"202\" width=\"276\" height=\"40\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"227\" fill=\"#0f172a\" font-weight=\"700\">片方に前の担当者が残るかも</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"8\" width=\"300\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"12\" y=\"18\" width=\"276\" height=\"30\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"38\" fill=\"#0f172a\" font-weight=\"700\">改善後｜同じチームの名簿を共有</text><rect x=\"16\" y=\"64\" width=\"128\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"80\" y=\"84\" fill=\"#0f172a\" font-weight=\"700\">文書の案内</text><rect x=\"156\" y=\"64\" width=\"128\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"220\" y=\"84\" fill=\"#0f172a\" font-weight=\"700\">部屋の案内</text><path d=\"M80 94V114H220V94\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M150 114V137m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"35\" y=\"145\" width=\"230\" height=\"44\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"172\" fill=\"#0f172a\" font-weight=\"700\">共通名簿　新しい担当者</text><rect x=\"12\" y=\"202\" width=\"276\" height=\"40\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"227\" fill=\"#0f172a\" font-weight=\"700\">共通の招待先は一か所で更新</text></g></g></svg>"
+    }
+  ]
+}
