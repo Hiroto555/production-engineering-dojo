@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "batch_id": "A13",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0061",
+      "tldr_one_liner": "書き込み担当が交代した道筋をたどれないと、交代後の取引が抜けたまま動き出すことがあるよ。",
+      "background_for_beginners": "まず、CloudNativePGでデータベース（＝取引などを整理して保存する仕組みのこと）を別の場所に作り直す場面を考えよう。土台はベースバックアップ（＝ある時点のデータを丸ごと保存した控えのこと）だよ。その続きは、WAL（＝何をどう書き換えたかを順番に残す記録のこと）を古い順にたどって戻すんだ。途中で書き込み担当が交代したら、タイムライン（＝変更の履歴が枝分かれしたときの一本一本の道筋のこと）も乗り換えるよ。",
+      "analogy": "たとえば、部活の会計係が交代して、前の人のノートに「続きは青いノートへ」と付箋を貼ったとしよう。どのノートを使うかまだ決まっていないのに、新しいノートへの案内を全部捨てたらどうなるかな。前の係の分は写せても、青いノートに書いた部費の入金が抜けちゃうね。",
+      "vibe_coder_thought": "「今の番号より大きい履歴を全部はじけば、いつでも安心だよね！」",
+      "crash_story_3steps": [
+        "外に保存しておいた控えから新しく作り直すよ。まだ書き込み担当が履歴を報告していないので、タイムラインの番号は「未確定」を表す0なんだ。",
+        "ところが、この0を今の番号として比べていたんだ。1以上の番号が付いた、枝分かれの場所を教える案内が全部「先の履歴だ」と断られてしまうよ。",
+        "すると、控えを取ったときの枝から先へ進めないんだ。動き出したように見えても、交代後に確定した取引が見つからないことがあるよ。"
+      ],
+      "fix_in_plain_japanese": "番号が0のときだけ、案内を受け取る前の大小比べをお休みするようにしたよ。これで担当の交代をまたいで、途切れずに保存できたWALの末尾までたどれるんだ。番号が決まっている稼働中の予備機では、今より先の番号の案内を引き続き断るよ。開発チームは別の場所に復元して、交代前に書いた表と交代後に書いた表にそれぞれ2行あることまで確かめたんだ。",
+      "senior_check_phrase": "その0は本当に比べていい番号かな、それともまだ番号が決まっていない印かな？",
+      "glossary": [
+        {
+          "term": "データベース",
+          "meaning": "たくさんの記録を整理して蓄え、必要なものを探したり書き直したりできる仕組みだよ。"
+        },
+        {
+          "term": "ベースバックアップ",
+          "meaning": "復元の出発点になる、ひとまとまりの控えだよ。控えを取った後の取引は別にたどるんだ。"
+        },
+        {
+          "term": "WAL",
+          "meaning": "変更を実際の保存先に書き込む前に残しておく記録だよ。途中が抜けると、その先まで順番に戻せないんだ。"
+        },
+        {
+          "term": "タイムライン",
+          "meaning": "変更の履歴がどの枝を通ったかを区別するための道筋だよ。担当の交代で新しい枝ができるんだ。"
+        }
+      ],
+      "diagram_caption": "分かれ道の印を見てね。右では案内を受け取れるから、下の枝にある交代後の表までたどれるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"13\" fill=\"#fff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"19\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"40\" fill=\"#0f172a\" font-weight=\"700\">注意｜0を今の番号と扱う</text><text x=\"150\" y=\"74\" fill=\"#0f172a\">交代先への案内を断る</text><rect x=\"16\" y=\"94\" width=\"94\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"63\" y=\"115\" fill=\"#0f172a\" font-weight=\"700\">交代前の表</text><path d=\"M110 110H264\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M110 110H136L174 152H186\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"136\" cy=\"110\" r=\"5\" fill=\"#0f766e\"/><rect x=\"186\" y=\"136\" width=\"98\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"235\" y=\"157\" fill=\"#0f172a\" font-weight=\"700\">交代後の表</text><path d=\"M148 125l12 12m0 -12l-12 12\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"10\" y=\"184\" width=\"280\" height=\"56\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"206\" fill=\"#0f172a\" font-weight=\"700\">元の枝で復元が止まる</text><text x=\"150\" y=\"228\" fill=\"#0f172a\">交代後の取引が抜ける恐れ</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"13\" fill=\"#fff\" stroke=\"#059669\"/><rect x=\"10\" y=\"19\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"40\" fill=\"#0f172a\" font-weight=\"700\">対策｜0はまだ未確定</text><text x=\"150\" y=\"74\" fill=\"#0f172a\">交代先への案内を受け取る</text><rect x=\"16\" y=\"94\" width=\"94\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"63\" y=\"115\" fill=\"#0f172a\" font-weight=\"700\">交代前の表</text><path d=\"M110 110H264\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M110 110H136L174 152H186\" fill=\"none\" stroke=\"#059669\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"136\" cy=\"110\" r=\"5\" fill=\"#0f766e\"/><rect x=\"186\" y=\"136\" width=\"98\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"235\" y=\"157\" fill=\"#0f172a\" font-weight=\"700\">交代後の表</text><path d=\"M147 131l5 5 10 -12\" fill=\"none\" stroke=\"#059669\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"10\" y=\"184\" width=\"280\" height=\"56\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"206\" fill=\"#0f172a\" font-weight=\"700\">枝をまたいで復元できる</text><text x=\"150\" y=\"228\" fill=\"#0f172a\">試験では両方の表に各2行</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0062",
+      "tldr_one_liner": "間違って消す直前に戻したくても、指定した時刻を通り過ぎたら、消した操作までやり直してしまうよ。",
+      "background_for_beginners": "たとえば、注文の一覧をうっかり消してしまったら、消す直前の状態が欲しいよね。そこで使うのがPITR（＝保存した控えにその後の変更を順番に加えて、指定した時点まで戻す仕組みのこと）だよ。今回は「ここで止めて」と伝える時刻の書き方に注目しよう。",
+      "analogy": "たとえば、料理の動画で卵を割る直前を見たいとしよう。再生ボタンが動いても、卵がもう割れていたら行き過ぎだよね。「ボウルは置いてある」「卵はまだ割れていない」の両方を見ると、止めたい場所がわかるよ。",
+      "vibe_coder_thought": "「時刻の書き方が違うだけだし、片方で試しておけば大丈夫だよね！」",
+      "crash_story_3steps": [
+        "運用担当が、RFC 3339（＝日付と時刻に世界の基準時とのずれも添えて書く決まりのこと）で、戻したい時刻を指定するよ。",
+        "以前の試験では、この書き方を渡して狙った時刻に止まるかを確かめていなかったんだ。仮に最後まで進んでも、起動できたかどうかだけでは気づけないよ。",
+        "もし削除の時刻まで過ぎてしまったら、取り戻したかった注文は復元先でも消えたままだね。"
+      ],
+      "fix_in_plain_japanese": "開発チームは、実際に復元して止まった場所を調べる試験を追加したよ。保存した控えの後に値1と2を書き、従来の書き方とRFC 3339でそれぞれ時刻を控えてから、値3と4も書くんだ。変更の記録を保存し、二通りの時刻指定で別々に復元して、どちらの表も2行なら合格にしたよ。ここで数えたのは行数までだよ。自分たちの練習では、時刻の前の注文番号は見つかって、後の番号は見つからないところまで確かめてみよう。",
+      "senior_check_phrase": "普段使っている時刻の書き方で戻したとき、残したい注文と入れたくない注文を見分けられるかな？",
+      "glossary": [
+        {
+          "term": "PITR",
+          "meaning": "指定した時点の状態に戻す方法だよ。その時点より前の控えと、そこから途切れずに残った変更の記録を使うよ。"
+        },
+        {
+          "term": "RFC 3339",
+          "meaning": "時刻をやり取りするための書き方の決まりだよ。たとえば日本時間なら、末尾の「+09:00」で世界の基準時より9時間進んでいると伝えるよ。"
+        }
+      ],
+      "diagram_caption": "縦線が止めたい時刻だよ。左は行き過ぎた場合の例で、右は二通りの試験で狙った止まり方だよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"13\" fill=\"#fff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"19\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"40\" fill=\"#0f172a\" font-weight=\"700\">注意｜最後まで進んだら？</text><text x=\"150\" y=\"74\" fill=\"#0f172a\">値1と2の後が目標時刻</text><text x=\"150\" y=\"97\" fill=\"#0f172a\">目標</text><path d=\"M150 105V169\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"25\" y=\"110\" width=\"46\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"48\" y=\"131\" fill=\"#0f172a\" font-weight=\"700\">1</text><rect x=\"93\" y=\"110\" width=\"46\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"116\" y=\"131\" fill=\"#0f172a\" font-weight=\"700\">2</text><rect x=\"161\" y=\"110\" width=\"46\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"184\" y=\"131\" fill=\"#0f172a\" font-weight=\"700\">3</text><rect x=\"229\" y=\"110\" width=\"46\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"252\" y=\"131\" fill=\"#0f172a\" font-weight=\"700\">4</text><path d=\"M25 157H275l-7 -6m7 6l-7 6\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"10\" y=\"184\" width=\"280\" height=\"56\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"206\" fill=\"#0f172a\" font-weight=\"700\">4行まで戻すと行き過ぎ</text><text x=\"150\" y=\"228\" fill=\"#0f172a\">後の操作も含まれてしまう</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"13\" fill=\"#fff\" stroke=\"#059669\"/><rect x=\"10\" y=\"19\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"40\" fill=\"#0f172a\" font-weight=\"700\">対策｜二通りの時刻で試す</text><text x=\"150\" y=\"74\" fill=\"#0f172a\">値1と2の後が目標時刻</text><text x=\"150\" y=\"97\" fill=\"#0f172a\">目標</text><path d=\"M150 105V169\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"25\" y=\"110\" width=\"46\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"48\" y=\"131\" fill=\"#0f172a\" font-weight=\"700\">1</text><rect x=\"93\" y=\"110\" width=\"46\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"116\" y=\"131\" fill=\"#0f172a\" font-weight=\"700\">2</text><rect x=\"161\" y=\"110\" width=\"46\" height=\"32\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\"/><text x=\"184\" y=\"131\" fill=\"#0f172a\" font-weight=\"700\">3</text><rect x=\"229\" y=\"110\" width=\"46\" height=\"32\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\"/><text x=\"252\" y=\"131\" fill=\"#0f172a\" font-weight=\"700\">4</text><path d=\"M25 157H139l-7 -6m7 6l-7 6\" fill=\"none\" stroke=\"#059669\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"10\" y=\"184\" width=\"280\" height=\"56\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"206\" fill=\"#0f172a\" font-weight=\"700\">目標のところで止める</text><text x=\"150\" y=\"228\" fill=\"#0f172a\">どちらの復元先も2行か確認</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0063",
+      "tldr_one_liner": "書き込み担当の表示だけを見ていると、「保存できた」と返事をもらった取引が後で見つからなくても気づけないよ。",
+      "background_for_beginners": "まず、何台かで取引を守っていて、書き込みを受ける担当は一度に1台と考えてね。この担当をプライマリ（＝取引を書き込む中心の1台のこと）と呼ぶよ。交代するときに元の担当が書き込みを受け続けないようにするのが、フェンシング（＝前の担当が書き込めないように切り離すこと）なんだ。ちゃんと効いたか、利用者が受け取った返事から確かめよう。",
+      "analogy": "たとえば、予約係の交代中に、前の係と次の係が別々の台帳で予約を受けたら困るよね。「担当はこの人」と名札を付け替えても、お客さんに渡した予約票が全部台帳に載っているかはわからないよ。渡した票の控えと最後の台帳を一枚ずつ突き合わせてみよう。",
+      "vibe_coder_thought": "「画面で担当の印が付いているのは1台だし、交代もうまくいったよね！」",
+      "crash_story_3steps": [
+        "書き込み担当を管理する仕組みが止まっても、取引を記録する仕組み自体は動き続けることがあるよ。",
+        "元の担当がACK（＝書き込みに成功したという返事のこと）を返せるうちに、次の担当も受け付け始めたら、記録が二手に分かれてしまうね。",
+        "すると「確かに保存できたはずなのに、注文が見当たらない」ということが起こり得るんだ。役割の表示だけでは見落としてしまうよ。"
+      ],
+      "fix_in_plain_japanese": "開発チームは、担当を管理する仕組みが止まる場合と、管理先との通信が切れる場合を試したよ。3台それぞれに番号付きの書き込みを送り、どの台がどの番号にいつACKを返したかを控えるんだ。実際に担当が交代したときだけ、元の担当の最後の返事が、新しい担当の最初の返事より早いかを比べるんだ。元の担当が続けた場合も含めて、成功した番号が最後のプライマリに全部そろうか確かめるよ。実際、今回の標準設定で試した二つの障害では、どちらも元の担当が復帰するか、そのまま担当を続けたんだ。",
+      "senior_check_phrase": "交代があれば返事の順番を比べて、最後に必ず成功した番号を全部探したかな？",
+      "glossary": [
+        {
+          "term": "プライマリ",
+          "meaning": "複数の機械で同じ記録を持つときに、新しい書き込みを受け持つ1台だよ。"
+        },
+        {
+          "term": "フェンシング",
+          "meaning": "交代前の担当が書き込みを続けて、記録が二つに分かれるのを防ぐ仕組みだよ。"
+        },
+        {
+          "term": "ACK",
+          "meaning": "ここでは、取引を保存できたと利用者側が受け取った返事だよ。後で取引を探せるように、番号と一緒に控えるんだ。"
+        }
+      ],
+      "diagram_caption": "横向きの線は、交代する場合の成功の返事を時間順に並べた例だよ。交代の有無にかかわらず、最後に取引の番号も全部照らし合わせよう。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"13\" fill=\"#fff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"19\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"40\" fill=\"#0f172a\" font-weight=\"700\">注意｜担当の表示だけで判断</text><text x=\"150\" y=\"74\" fill=\"#0f172a\">もし返事の時期が重なったら</text><text x=\"50\" y=\"109\" fill=\"#0f172a\">前の担当</text><text x=\"50\" y=\"150\" fill=\"#0f172a\">次の担当</text><path d=\"M95 104H217M148 145H272\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"95\" cy=\"104\" r=\"5\" fill=\"#dc2626\"/><circle cx=\"217\" cy=\"104\" r=\"5\" fill=\"#dc2626\"/><circle cx=\"148\" cy=\"145\" r=\"5\" fill=\"#dc2626\"/><circle cx=\"272\" cy=\"145\" r=\"5\" fill=\"#dc2626\"/><path d=\"M217 115V131M148 118V134\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M176 119l12 12m0 -12l-12 12\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"220\" y=\"174\" fill=\"#0f172a\">時間の流れ →</text><rect x=\"10\" y=\"184\" width=\"280\" height=\"56\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"206\" fill=\"#0f172a\" font-weight=\"700\">記録が二手に分かれる恐れ</text><text x=\"150\" y=\"228\" fill=\"#0f172a\">表示だけでは見抜けない</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"13\" fill=\"#fff\" stroke=\"#059669\"/><rect x=\"10\" y=\"19\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"40\" fill=\"#0f172a\" font-weight=\"700\">対策｜成功の返事を記録</text><text x=\"150\" y=\"74\" fill=\"#0f172a\">交代時は前の最後が先か確認</text><text x=\"50\" y=\"109\" fill=\"#0f172a\">前の担当</text><text x=\"50\" y=\"150\" fill=\"#0f172a\">次の担当</text><path d=\"M95 104H153M201 145H272\" fill=\"none\" stroke=\"#059669\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"95\" cy=\"104\" r=\"5\" fill=\"#059669\"/><circle cx=\"153\" cy=\"104\" r=\"5\" fill=\"#059669\"/><circle cx=\"201\" cy=\"145\" r=\"5\" fill=\"#059669\"/><circle cx=\"272\" cy=\"145\" r=\"5\" fill=\"#059669\"/><path d=\"M153 115V131M201 118V134\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M170 125l5 5 10 -12\" fill=\"none\" stroke=\"#059669\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"220\" y=\"174\" fill=\"#0f172a\">時間の流れ →</text><rect x=\"10\" y=\"184\" width=\"280\" height=\"56\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"206\" fill=\"#0f172a\" font-weight=\"700\">交代しなくても全件を照合</text><text x=\"150\" y=\"228\" fill=\"#0f172a\">最後の担当に全部あるかな？</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0064",
+      "tldr_one_liner": "予備の機械が元気でも、最後の取引が届く前に担当を替えると、確定したはずの取引が見えなくなるよ。",
+      "background_for_beginners": "今日は、今の書き込み担当を予定どおりに止めて、予備機に引き継ぐ話だよ。予備機は、WAL（＝データをどう変えたかを順番に残す記録のこと）を受け取って追いついていくんだ。どこまで届いたかは、タイムライン（＝枝分かれした履歴のどの枝かを示す道筋のこと）とLSN（＝その記録の中での位置を表す番号のこと）を組にして読もう。",
+      "analogy": "たとえば、注文帳を別の店員が書き写しているとしよう。「10ページまで写したよ」と言われたら、まず同じ日の帳面か確かめたいね。今日の注文が11ページまであるなら、最後のページを写し終わるまで交代は待ってあげよう。",
+      "vibe_coder_thought": "「予備機はちゃんと動いてるって表示だし、もう任せていいよね！」",
+      "crash_story_3steps": [
+        "元の担当が最後の注文を確定して、予定どおりに仕事を終えるよ。その注文の記録が、まだ予備機に届いていないとしよう。",
+        "予備機が元気に動いているかだけを見て担当を替えると、追いつく前に新しい注文を受け始めてしまうんだ。",
+        "利用者がさっきの注文を探しても、新しい担当の手元にはないよ。確定したのに注文が消えたように見えるんだ。"
+      ],
+      "fix_in_plain_japanese": "元の担当が正常に止まったときに残したタイムラインと最後のLSNを、予備機のものと比べるようにしたよ。元の終点がわかっていて、予備機の位置が不明、記録が未着、または古い枝にいるときは待つんだ。予備機が先の別の枝にいたら、道が分かれた恐れがあるので交代を止めるよ。同じ枝で終点まで届いていたら、交代していいんだ。障害で急いで引き継ぐときや、元の終点がわからないときは、この確認で交代を待たせないよ。",
+      "senior_check_phrase": "計画どおりの交代なら、同じ枝で元の担当の最後の位置まで届いたと確かめたかな？",
+      "glossary": [
+        {
+          "term": "WAL",
+          "meaning": "書き換える内容を先に記しておくものだよ。予備機はこの記録を受け取って、元の担当と同じ変更をたどるよ。"
+        },
+        {
+          "term": "タイムライン",
+          "meaning": "履歴の枝を見分けるための道筋だよ。帳面の例なら、どの日の帳面を開いているかに当たるよ。"
+        },
+        {
+          "term": "LSN",
+          "meaning": "変更の記録の中で、どこまで進んだかを示す目印だよ。違う帳面のページ数だけを比べても、同じ注文まで写せたかはわからないね。"
+        }
+      ],
+      "diagram_caption": "同じ枝で、上が元の担当、下が予備機だよ。下の帯が縦線まで伸びたところで交代しよう。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"13\" fill=\"#fff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"19\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"40\" fill=\"#0f172a\" font-weight=\"700\">注意｜元気ならすぐ交代</text><text x=\"150\" y=\"74\" fill=\"#0f172a\">同じ枝でも最後の記録が未着</text><text x=\"57\" y=\"115\" fill=\"#0f172a\">元の担当</text><text x=\"57\" y=\"155\" fill=\"#0f172a\">予備機</text><rect x=\"101\" y=\"101\" width=\"139\" height=\"18\" rx=\"4\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><rect x=\"101\" y=\"141\" width=\"139\" height=\"18\" rx=\"4\" fill=\"#f1f5f9\" stroke=\"#64748b\"/><rect x=\"101\" y=\"141\" width=\"93\" height=\"18\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><path d=\"M240 94V168\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M211 144l12 12m0 -12l-12 12\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"260\" y=\"91\" fill=\"#0f172a\">終点</text><rect x=\"10\" y=\"184\" width=\"280\" height=\"56\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"206\" fill=\"#0f172a\" font-weight=\"700\">終点の手前で交代</text><text x=\"150\" y=\"228\" fill=\"#0f172a\">最後の取引が見えなくなる</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"13\" fill=\"#fff\" stroke=\"#059669\"/><rect x=\"10\" y=\"19\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"40\" fill=\"#0f172a\" font-weight=\"700\">対策｜終点を確かめて交代</text><text x=\"150\" y=\"74\" fill=\"#0f172a\">同じ枝で届くまで待つ</text><text x=\"57\" y=\"115\" fill=\"#0f172a\">元の担当</text><text x=\"57\" y=\"155\" fill=\"#0f172a\">予備機</text><rect x=\"101\" y=\"101\" width=\"139\" height=\"18\" rx=\"4\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><rect x=\"101\" y=\"141\" width=\"139\" height=\"18\" rx=\"4\" fill=\"#f1f5f9\" stroke=\"#64748b\"/><rect x=\"101\" y=\"141\" width=\"139\" height=\"18\" rx=\"4\" fill=\"#d1fae5\" stroke=\"#059669\"/><path d=\"M240 94V168\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M255 150l5 5 10 -12\" fill=\"none\" stroke=\"#059669\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"260\" y=\"91\" fill=\"#0f172a\">終点</text><rect x=\"10\" y=\"184\" width=\"280\" height=\"56\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"206\" fill=\"#0f172a\" font-weight=\"700\">元の終点まで届いた</text><text x=\"150\" y=\"228\" fill=\"#0f172a\">ここで予備機に引き継ぐ</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0065",
+      "tldr_one_liner": "大きな更新に失敗したとき、設定を元に戻しても、途中の作業と新しい版を指す記録が残ると再起動できないよ。",
+      "background_for_beginners": "PostgreSQL（＝注文などのデータを保存して取り出せるソフトのこと）を新しい世代に入れ替える話だよ。まず、新しいイメージ（＝起動に使うソフト一式のこと）を用意するよ。更新を任されたJob（＝ひとまとまりの作業を実行する仕組みのこと）が、保存済みのデータを新版で使えるようにするよ。",
+      "analogy": "たとえば、パン屋さんで新しいオーブンへの交換中に、必要な部品が足りないとわかったとしよう。元のオーブンがまだ使えるなら、店長が「元に戻そう」と決めるよね。交換作業も止めて、厨房に残った「新しい方を使う」という指示書も直してあげよう。",
+      "vibe_coder_thought": "「設定で元の版を選び直したし、これでまた使えるはずだよね！」",
+      "crash_story_3steps": [
+        "新しいイメージに、今のデータを使うのに必要な追加機能が入っていなかったよ。同じ中身で更新をやり直しても、足りないものは増えないね。",
+        "元のイメージを選び直しても、更新のJobが残っていたんだ。しかも、起動に使う版を示す内部の記録は新版を指したままだったよ。",
+        "これでは、まだ元のデータを使える段階でも、旧版で再起動できずに利用者を待たせてしまうんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、失敗した更新の自動やり直しを0回にして、成功済みのJobは先に完了扱いにしたよ。未完了のまま、指定した世代が保存データの世代と同じかそれ以前に戻ったら、実行中でもJobとその配下の作業を片づけるんだ。起動用の記録も保存データに対応するイメージに戻して、旧版での再起動につなげるよ。ただし、リンク方式（＝新旧の版で同じデータのファイルを使う方法のこと）で新版を起動すると、旧版が使う中身も変わるんだ。そこまで進んだら、更新前に取っておいた独立した控えから戻す計画を立て、新版で受けた取引の扱いも決めよう。",
+      "senior_check_phrase": "今はまだ元のデータで再開できる段階かな、それとも別に取った控えが必要な段階かな？",
+      "glossary": [
+        {
+          "term": "PostgreSQL",
+          "meaning": "取引などを表に整理して保存し、後で探したり書き換えたりできるソフトだよ。"
+        },
+        {
+          "term": "イメージ",
+          "meaning": "起動に使うソフトをまとめて届ける箱のようなものだよ。使いたい追加機能も箱に入っている必要があるよ。"
+        },
+        {
+          "term": "Job",
+          "meaning": "ここでは、版を入れ替える作業を受け持つ仕組みだよ。使いたい版の設定を変えても、始めた作業が残ることがあるんだ。"
+        },
+        {
+          "term": "リンク方式",
+          "meaning": "古い版と新しい版の両方から同じ実体を使う方法だよ。片方が書き換えるともう片方にも変更が及ぶよ。"
+        }
+      ],
+      "diagram_caption": "元のデータがまだ使える間の話だよ。右では、設定を戻した後に更新作業と起動の記録も片づけているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"13\" fill=\"#fff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"19\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"40\" fill=\"#0f172a\" font-weight=\"700\">注意｜設定だけ旧版に戻す</text><text x=\"150\" y=\"74\" fill=\"#0f172a\">更新は未完了・旧データあり</text><text x=\"75\" y=\"103\" fill=\"#0f172a\">使いたい版</text><rect x=\"133\" y=\"84\" width=\"138\" height=\"26\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"202\" y=\"102\" fill=\"#0f172a\" font-weight=\"700\">旧版</text><text x=\"75\" y=\"135\" fill=\"#0f172a\">更新作業</text><rect x=\"133\" y=\"116\" width=\"138\" height=\"26\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"202\" y=\"134\" fill=\"#0f172a\" font-weight=\"700\">残ったまま</text><text x=\"75\" y=\"167\" fill=\"#0f172a\">起動の記録</text><rect x=\"133\" y=\"148\" width=\"138\" height=\"26\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"202\" y=\"166\" fill=\"#0f172a\" font-weight=\"700\">新版</text><rect x=\"10\" y=\"184\" width=\"280\" height=\"56\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"150\" y=\"206\" fill=\"#0f172a\" font-weight=\"700\">作業と起動の記録が残る</text><text x=\"150\" y=\"228\" fill=\"#0f172a\">旧版の再起動を邪魔する</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"13\" fill=\"#fff\" stroke=\"#059669\"/><rect x=\"10\" y=\"19\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"40\" fill=\"#0f172a\" font-weight=\"700\">対策｜未完了の作業も整理</text><text x=\"150\" y=\"74\" fill=\"#0f172a\">更新は未完了・旧データあり</text><text x=\"75\" y=\"103\" fill=\"#0f172a\">使いたい版</text><rect x=\"133\" y=\"84\" width=\"138\" height=\"26\" rx=\"6\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"202\" y=\"102\" fill=\"#0f172a\" font-weight=\"700\">旧版</text><text x=\"75\" y=\"135\" fill=\"#0f172a\">更新作業</text><rect x=\"133\" y=\"116\" width=\"138\" height=\"26\" rx=\"6\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"202\" y=\"134\" fill=\"#0f172a\" font-weight=\"700\">片づける</text><text x=\"75\" y=\"167\" fill=\"#0f172a\">起動の記録</text><rect x=\"133\" y=\"148\" width=\"138\" height=\"26\" rx=\"6\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"202\" y=\"166\" fill=\"#0f172a\" font-weight=\"700\">旧版</text><rect x=\"10\" y=\"184\" width=\"280\" height=\"56\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"150\" y=\"206\" fill=\"#0f172a\" font-weight=\"700\">起動の記録も旧版に戻す</text><text x=\"150\" y=\"228\" fill=\"#0f172a\">元のデータで再起動へ</text></g></g></svg>"
+    }
+  ]
+}
