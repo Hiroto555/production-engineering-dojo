@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "batch_id": "A27",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0131",
+      "tldr_one_liner": "一度の買い物でも同じお知らせがまた届くので、完了を頼んだ回数だけでは、商品を一度だけ渡せたか分からないよ。",
+      "background_for_beginners": "アプリで「写真を解析できる回数をあと10回分」買うとしよう。この10回分は、消耗品（＝使うと減って、また買い足せる商品のこと）だよ。AppleのStoreKit 1（＝アプリ内の買い物を取り次ぐ仕組みのこと）は、購入をアプリに知らせてくれるんだ。アプリ側からは「この買い物は完了にしてね」と頼めるよ。",
+      "analogy": "たとえば、食堂で食券の番号を二度呼ばれたとしよう。呼び出しが二度でも、食券が一枚なら渡す定食は一つだよね。同じ定食の食券をもう一枚買ったときは、今度はちゃんと二つ目を渡してほしいよね。",
+      "vibe_coder_thought": "「一度の買い物なら、『完了を頼んだ』って記録も一行のはずだよね！」",
+      "crash_story_3steps": [
+        "消耗品を一度買ったときに、StoreKit 1が同じ買い物をもう一度知らせることがあるよ。",
+        "すると完了を頼んだログ（＝アプリが何をしたかを書き残した記録のこと）が複数行になることがあるんだ。検査は「ぴったり一行」を合格の条件にしていたよ。",
+        "そのせいで、同じ検査が通ったり落ちたりしたんだ。これでは開発者が、本当に商品の受け渡しで困っている人がいるのか判断しづらいよね。"
+      ],
+      "fix_in_plain_japanese": "RevenueCatが今回直したのは検査だよ。StoreKit 1では回数を決めず、該当するログが出るのを待つようにしたんだ。別の検査では、取引ID（＝一回の買い物を見分ける番号のこと）と商品番号の組が未完了の一覧から消えるまで、最長5秒待つよ。自分たちのアプリでは、渡した分を記録した帳簿も開こうね。たとえば同じ取引IDの再通知なら合計10回分のまま、別の取引IDでもう一度買えば合計20回分になるかな？",
+      "senior_check_phrase": "同じ買い物の再通知と、本当にもう一度買ったときを、取引IDと帳簿で見分けられるかな？",
+      "glossary": [
+        {
+          "term": "消耗品",
+          "meaning": "たとえば、使うたびに残りが減る回数券だよ。同じものを何度でも買えるんだ。"
+        },
+        {
+          "term": "StoreKit 1",
+          "meaning": "Appleが用意した買い物の仕組みの一つだよ。アプリに購入を知らせたり、まだ完了していない買い物を管理したりするよ。"
+        },
+        {
+          "term": "ログ",
+          "meaning": "アプリの行動をあとで読み返せるメモだよ。「完了を頼んだ」と書いてあっても、渡した商品の数までは分からないよ。"
+        },
+        {
+          "term": "取引ID",
+          "meaning": "同じ商品を二度買えば、買い物ごとに違う番号が付くよ。同じ買い物のお知らせがもう一度届いたら番号は同じだよ。"
+        }
+      ],
+      "diagram_caption": "上の二つの通知は、どちらも買い物「ア」についてのお知らせだよ。右では、完了を頼んだ記録と、未完了の一覧から消えたことを別々に確かめているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>同じ買い物の再通知で検査が落ちる理由</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" fill=\"#0f172a\" font-size=\"14\" text-anchor=\"middle\"><rect x=\"9\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"20\" y=\"16\" width=\"280\" height=\"30\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"160\" y=\"36\" font-weight=\"700\">ダメ　記録の行数を固定</text><rect x=\"20\" y=\"56\" width=\"136\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"88\" y=\"79\">購入アの通知</text><path d=\"M88 93V102H160V111\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><path d=\"M155 108h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"164\" y=\"56\" width=\"136\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"232\" y=\"79\">アの再通知</text><path d=\"M232 93V102H160V111\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><path d=\"M155 108h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"20\" y=\"117\" width=\"280\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"141\">完了を頼んだ記録が二行</text><path d=\"M160 156V175\" stroke=\"#dc2626\" fill=\"none\" stroke-width=\"2\"/><path d=\"M155 172h10l-5 7Z\" fill=\"#dc2626\"/><rect x=\"20\" y=\"181\" width=\"280\" height=\"58\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"204.5\">一行のはずが二行</text><text x=\"160\" y=\"225.5\" font-weight=\"700\">同じ買い物でも検査が落ちる</text><rect x=\"329\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"340\" y=\"16\" width=\"280\" height=\"30\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"480\" y=\"36\" font-weight=\"700\">修正後　確認を二つに分ける</text><rect x=\"340\" y=\"56\" width=\"136\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"408\" y=\"79\">購入アの通知</text><path d=\"M408 93V102H480V111\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><path d=\"M475 108h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"484\" y=\"56\" width=\"136\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"552\" y=\"79\">アの再通知</text><path d=\"M552 93V102H480V111\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><path d=\"M475 108h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"340\" y=\"117\" width=\"280\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"480\" y=\"141\">完了を頼んだ記録を待つ</text><path d=\"M480 156V175\" stroke=\"#059669\" fill=\"none\" stroke-width=\"2\"/><path d=\"M475 172h10l-5 7Z\" fill=\"#059669\"/><rect x=\"340\" y=\"181\" width=\"280\" height=\"58\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"480\" y=\"204.5\">別に未完了の一覧も確認</text><text x=\"480\" y=\"225.5\" font-weight=\"700\">アと商品番号の組は消えた？</text></g></svg>"
+    },
+    {
+      "id": "PE-0132",
+      "tldr_one_liner": "月額プランが画面で使えるように見えても、最初の購入に続く翌月の更新がまだ片付いていないことがあるよ。",
+      "background_for_beginners": "月額プランを買って、次の月に自動で更新されたとしよう。使うプランは一つでも、AppleのStoreKit 2（＝アプリ内の買い物や更新を知らせる仕組みのこと）には二つの記録ができるよ。ここで考えるのは、買い物を確認するRevenueCatのサーバー（＝アプリからの問い合わせに答えるコンピューターのこと）が止まった場面だよ。",
+      "analogy": "たとえば、図書館の窓口がお休みの間に、本を二冊、返却箱に入れたとしよう。係の人がどちらを先に棚に戻すかは分からないよね。最初に二冊の番号を控えておけば、戻す順が前後しても、最後に返却待ちが残っていないか確かめられるね。",
+      "vibe_coder_thought": "「画面に有料プランって出たし、購入も更新も全部片付いたよね！」",
+      "crash_story_3steps": [
+        "サーバーを止めた検査で、月額プランの初回購入と更新が続いたよ。二つの買い物には別々の取引ID（＝一件ずつを見分ける番号のこと）が付くんだ。",
+        "復旧すると、片方の結果を返したあとでもう一方の処理が続くことがあるよ。検査で一件ずつ順番に終了の知らせを待つと、先に終わった分を見逃すことがあったんだ。",
+        "これだと二件とも片付いたかを安定して確かめられないね。画面の表示だけで安心すると、まだ処理を待っている更新にも気づけないよ。"
+      ],
+      "fix_in_plain_japanese": "RevenueCatが直した検査では、まず復旧前に、購入と更新の取引IDが未完了の一覧とぴったり合うか見たよ。次にサーバーを復旧させて、最新の情報を取り直してプランが使えるか確かめたんだ。それとは別に、未完了がゼロになるまで最長15秒待ったよ。初回分とそれ以外を送ろうとした記録も調べたけれど、それだけではサーバーが更新を受け取ったかまでは分からないね。自分たちのサービスでは、受け取った側の帳簿にも二つの番号が一件ずつ載ったか見よう。",
+      "senior_check_phrase": "プランが使えるかと、購入も更新も未完了の一覧から消えたかを、別々に確認したかな？",
+      "glossary": [
+        {
+          "term": "StoreKit 2",
+          "meaning": "Appleが用意した、買い物の情報をアプリが受け取る仕組みだよ。まだ完了していない分を一覧で調べられるよ。"
+        },
+        {
+          "term": "サーバー",
+          "meaning": "アプリから届いた購入の情報を確認したり、使えるプランを答えたりするコンピューターだよ。"
+        },
+        {
+          "term": "取引ID",
+          "meaning": "初めて買ったときと次の月の更新とで、それぞれに付く番号だよ。番号を見ればどちらが残っているか分かるね。"
+        }
+      ],
+      "diagram_caption": "左では、待っている順と実際の終了順が違うね。右の上段と下段で、復旧の前後に未完了が何件あるか追ってみよう。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>購入と更新の終了順が変わっても二件を追える検査</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" fill=\"#0f172a\" font-size=\"14\" text-anchor=\"middle\"><rect x=\"9\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"20\" y=\"16\" width=\"280\" height=\"30\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"160\" y=\"36\" font-weight=\"700\">ダメ　終了を順番に待つ</text><rect x=\"20\" y=\"56\" width=\"280\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"79\">まず初回購入の終了を待つ</text><path d=\"M160 93V102H88V111\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><path d=\"M83 108h10l-5 7Z\" fill=\"#0f766e\"/><path d=\"M160 93V102H232V111\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><path d=\"M227 108h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"20\" y=\"117\" width=\"136\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"88\" y=\"141\">更新が先に終了</text><path d=\"M88 156V165.5H160V175\" stroke=\"#dc2626\" fill=\"none\" stroke-width=\"2\"/><path d=\"M155 172h10l-5 7Z\" fill=\"#dc2626\"/><rect x=\"164\" y=\"117\" width=\"136\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"232\" y=\"141\">初回は未完了</text><path d=\"M232 156V165.5H160V175\" stroke=\"#dc2626\" fill=\"none\" stroke-width=\"2\"/><path d=\"M155 172h10l-5 7Z\" fill=\"#dc2626\"/><rect x=\"20\" y=\"181\" width=\"280\" height=\"58\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"204.5\">次に更新を待ち始める</text><text x=\"160\" y=\"225.5\" font-weight=\"700\">もう終わった分を見逃す</text><rect x=\"329\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"340\" y=\"16\" width=\"280\" height=\"30\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"480\" y=\"36\" font-weight=\"700\">修正後　未完了の一覧を照合</text><rect x=\"340\" y=\"56\" width=\"136\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"408\" y=\"79\">初回購入が残る</text><path d=\"M408 93V102H480V111\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><path d=\"M475 108h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"484\" y=\"56\" width=\"136\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"552\" y=\"79\">更新も残る</text><path d=\"M552 93V102H480V111\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><path d=\"M475 108h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"340\" y=\"117\" width=\"280\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"480\" y=\"141\">復旧後にプランの利用を確認</text><path d=\"M480 156V175\" stroke=\"#059669\" fill=\"none\" stroke-width=\"2\"/><path d=\"M475 172h10l-5 7Z\" fill=\"#059669\"/><rect x=\"340\" y=\"181\" width=\"280\" height=\"58\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"480\" y=\"204.5\">未完了は二件からゼロへ</text><text x=\"480\" y=\"225.5\" font-weight=\"700\">最長15秒待って確認</text></g></svg>"
+    },
+    {
+      "id": "PE-0133",
+      "tldr_one_liner": "古い買い物の記録を一時的に断られたとき、アプリに戻るたびに同じ記録を送ると、通信も待ち時間も増えるよ。",
+      "background_for_beginners": "買い物のあと、別のアプリを開いてから戻ってきたところを想像してね。ここではObserver Mode（＝購入の完了は自分のアプリが受け持ち、RevenueCatは買い物の動きを見守る使い方のこと）を使っているよ。戻ってきたとき、確認の済んだ購入履歴の中から、買った日時がいちばん新しい一件を選ぶんだ。送るのはその記録と、JWS（＝発行元の電子的な印が付いた購入証明のこと）だよ。",
+      "analogy": "たとえば、クリーニング店で「青い引換券の服はあと5分待ってね」と言われたとしよう。お店に出入りするたびに同じ券を出しても、お互いに手間だよね。青い券にだけ受け取り時刻をメモすれば、仕上がった赤い券の服はすぐに受け取れるよ。",
+      "vibe_coder_thought": "「まだ受け取ってもらえてないなら、アプリに戻るたびに送り直せばいいよね！」",
+      "crash_story_3steps": [
+        "アプリに戻ったとき、購入証明を送った先から「この古い記録は今は受け取れないよ」という特定の返事が来たよ。返事の番号は7934だよ。",
+        "またアプリに戻ると、まだ終わっていない同じ買い物が選ばれ、すぐに同じ証明を送り直すことがあったんだ。",
+        "何度も断られると通信も待ち時間も増えるよ。でも、ここで「受け取り済み」にしてしまうと、あとで送り直す機会を失うね。"
+      ],
+      "fix_in_plain_japanese": "まず、取引ID（＝一回の買い物を見分ける番号のこと）に送信中の印を付け、返事を待つ間に同じ分を重ねて送らないようにしたよ。送信が終わったら印を外すんだ。7934のときだけ、その番号と5分後の時刻を一組、端末に残すよ。同じ番号は5分たてば再び送れるし、別の番号は今すぐ送れるよ。もし時計が戻って待ち時間が5分を超えてしまったら、そのまま待たせずに送り直せるようにしたんだ。",
+      "senior_check_phrase": "今は送信中かな、それとも7934でこの取引IDだけが待っているのかな？",
+      "glossary": [
+        {
+          "term": "Observer Mode",
+          "meaning": "アプリが買い物を完了させ、RevenueCatがその情報を受け取る使い方だよ。ここではアプリに戻ったときの履歴を見ているよ。"
+        },
+        {
+          "term": "JWS",
+          "meaning": "ここでは、Appleが発行した購入の証明に、内容が書き換わっていないか確かめられる印を付けたものだよ。"
+        },
+        {
+          "term": "7934",
+          "meaning": "古い購入証明を再び送ったときに、受け取り先が返すことのある特別な断りの番号だよ。普通の通信切れにはこの5分待ちを使わないよ。"
+        },
+        {
+          "term": "取引ID",
+          "meaning": "どの買い物を送っているか見分ける番号だよ。別の買い物まで一緒に待たせずに済むね。"
+        }
+      ],
+      "diagram_caption": "アとイは別々の買い物だよ。右の枝分かれを指でたどって、7934が返ったアだけに待ち時間が付くのを見てね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>古い購入証明を一時的に断られたあとの送り直し</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" fill=\"#0f172a\" font-size=\"14\" text-anchor=\"middle\"><rect x=\"9\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"20\" y=\"16\" width=\"280\" height=\"30\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"160\" y=\"36\" font-weight=\"700\">ダメ　戻るたびに再送</text><rect x=\"20\" y=\"56\" width=\"280\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"79\">アに拒否の返事（7934）</text><path d=\"M160 93V111\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><path d=\"M155 108h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"20\" y=\"117\" width=\"280\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"141\">アプリに戻り、すぐアを送る</text><path d=\"M160 156V175\" stroke=\"#dc2626\" fill=\"none\" stroke-width=\"2\"/><path d=\"M155 172h10l-5 7Z\" fill=\"#dc2626\"/><rect x=\"20\" y=\"181\" width=\"280\" height=\"58\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"204.5\">また断られると再び送る</text><text x=\"160\" y=\"225.5\" font-weight=\"700\">通信と待ち時間が増える</text><rect x=\"329\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"340\" y=\"16\" width=\"280\" height=\"30\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"480\" y=\"36\" font-weight=\"700\">修正後　アだけに待ち時間</text><rect x=\"340\" y=\"56\" width=\"280\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"480\" y=\"79\">アに拒否の返事（7934）</text><path d=\"M480 93V111\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><path d=\"M475 108h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"340\" y=\"117\" width=\"280\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"480\" y=\"141\">アの番号と5分後の時刻を保存</text><path d=\"M480 156V165.5H408V175\" stroke=\"#059669\" fill=\"none\" stroke-width=\"2\"/><path d=\"M403 172h10l-5 7Z\" fill=\"#059669\"/><path d=\"M480 156V165.5H552V175\" stroke=\"#059669\" fill=\"none\" stroke-width=\"2\"/><path d=\"M547 172h10l-5 7Z\" fill=\"#059669\"/><rect x=\"340\" y=\"181\" width=\"136\" height=\"58\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"408\" y=\"204.5\">同じア</text><text x=\"408\" y=\"225.5\" font-weight=\"700\">5分後から再送可</text><rect x=\"484\" y=\"181\" width=\"136\" height=\"58\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"552\" y=\"204.5\">別のイ</text><text x=\"552\" y=\"225.5\" font-weight=\"700\">今すぐ送れる</text></g></svg>"
+    },
+    {
+      "id": "PE-0134",
+      "tldr_one_liner": "支払いが済んでも、どの画面を見て買ったかは、アプリが手元に控えて送り直さないと分からなくなるよ。",
+      "background_for_beginners": "同じ月額プランでも、どの案内を見て買ったかを知りたいときがあるよね。たとえば、Offering（＝そのときに並べた商品の組み合わせのこと）やPaywall（＝有料プランを案内する購入画面のこと）だよ。Appleから買い物の記録を取り直しても、この二つの情報までは戻ってこないんだ。",
+      "analogy": "たとえば、文化祭で二つの売り場が同じお菓子を売っているとしよう。レジの控えにお菓子の名前しかなかったら、あとでどっちの売り場の分か迷うよね。売れたときに売り場名も添えておけば、集計係が留守でもあとでまとめて渡せるよ。",
+      "vibe_coder_thought": "「買った記録はあとで取り直せるんだから、どの画面から来たかも分かるよね！」",
+      "crash_story_3steps": [
+        "支払いが済んで、アプリがレシート（＝買い物の内容を示す電子の控えのこと）と購入画面の情報を送ろうとしたよ。",
+        "通信に失敗したり、途中でアプリが閉じたりすると、送り切れなかった情報が端末に残ることがあるんだ。",
+        "残った情報を届けないままだと、買ったことが分かっても、どの案内がきっかけだったかを集計する人がたどれなくなるよ。"
+      ],
+      "fix_in_plain_japanese": "まず送る前に、必要なレシートと購入画面などの情報を買い物ごとに端末に保存するよ。アプリを起動したときや、別の画面からアプリが表に戻るときに、残った分を一件ずつ送り直すようにしたんだ。送り直している最中にまたアプリに戻っても、同じ作業を重ねて始めないよ。検査では一件目の通信に失敗しても二件目を試し、両方とも通信に失敗したら二件とも残ることを確かめたよ。送り直すときは作業開始時の会員番号を使うから、自分たちのアプリでは購入時の会員と合うかも確認しようね。",
+      "senior_check_phrase": "一件目の通信が失敗しても、控えを残したまま二件目を届けに行けるかな？",
+      "glossary": [
+        {
+          "term": "Offering",
+          "meaning": "その場でお客さんに見せた商品の組み合わせだよ。たとえば月ごとのプランと年ごとのプランを並べた一組だね。"
+        },
+        {
+          "term": "Paywall",
+          "meaning": "有料で何ができるか、どのプランを選べるかを見せる画面だよ。"
+        },
+        {
+          "term": "レシート",
+          "meaning": "何を買ったか確認するための電子の控えだよ。アプリでどの案内を見たかは別に控えておくんだ。"
+        }
+      ],
+      "diagram_caption": "左は買い物の記録だけを取り直した場合だよ。右は、送り直しで二件とも通信に失敗したとき、次のために何が手元に残るかを見てね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>購入画面の控えを残して一件ずつ送り直す</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" fill=\"#0f172a\" font-size=\"14\" text-anchor=\"middle\"><rect x=\"9\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"20\" y=\"16\" width=\"280\" height=\"30\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"160\" y=\"36\" font-weight=\"700\">ダメ　買い物の記録だけに頼る</text><rect x=\"20\" y=\"56\" width=\"280\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"79\">支払い後に通信が途切れる</text><path d=\"M160 93V111\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><path d=\"M155 108h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"20\" y=\"117\" width=\"280\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"141\">買った商品をあとで調べる</text><path d=\"M160 156V175\" stroke=\"#dc2626\" fill=\"none\" stroke-width=\"2\"/><path d=\"M155 172h10l-5 7Z\" fill=\"#dc2626\"/><rect x=\"20\" y=\"181\" width=\"280\" height=\"58\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"204.5\">商品名は分かる</text><text x=\"160\" y=\"225.5\" font-weight=\"700\">どの案内を見たかは不明</text><rect x=\"329\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"340\" y=\"16\" width=\"280\" height=\"30\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"480\" y=\"36\" font-weight=\"700\">修正後　購入時の控えを使う</text><rect x=\"340\" y=\"56\" width=\"136\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"408\" y=\"79\">画面の控えア</text><path d=\"M408 93V102H480V111\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><path d=\"M475 108h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"484\" y=\"56\" width=\"136\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"552\" y=\"79\">画面の控えイ</text><path d=\"M552 93V102H480V111\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><path d=\"M475 108h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"340\" y=\"117\" width=\"280\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"480\" y=\"141\">復帰後にア、次にイを再送</text><path d=\"M480 156V165.5H408V175\" stroke=\"#059669\" fill=\"none\" stroke-width=\"2\"/><path d=\"M403 172h10l-5 7Z\" fill=\"#059669\"/><path d=\"M480 156V165.5H552V175\" stroke=\"#059669\" fill=\"none\" stroke-width=\"2\"/><path d=\"M547 172h10l-5 7Z\" fill=\"#059669\"/><rect x=\"340\" y=\"181\" width=\"136\" height=\"58\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"408\" y=\"204.5\">アは通信失敗</text><text x=\"408\" y=\"225.5\" font-weight=\"700\">控えを残す</text><rect x=\"484\" y=\"181\" width=\"136\" height=\"58\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"552\" y=\"204.5\">イも通信失敗</text><text x=\"552\" y=\"225.5\" font-weight=\"700\">控えを残す</text></g></svg>"
+    },
+    {
+      "id": "PE-0135",
+      "tldr_one_liner": "「前と同じだよ」という返事に中身が付いていないだけで、手元にある正しい購入画面の設定まで使えなくなるおそれがあったよ。",
+      "background_for_beginners": "アプリが購入画面の設定を取りに行くとき、前に受け取った設定を手元に残しておけるよ。ここで見るのは、いつもの取り寄せ先の代わりに使う予備の配り先だよ。前と同じ設定なら、304（＝前回から変更がないと知らせる返事の番号のこと）が返ってくるんだ。この返事には設定の本文が付いていないよ。",
+      "analogy": "たとえば、学校から「明日の時間割は前に配った紙と同じです」と連絡が来たとしよう。時間割の紙がもう一枚入っていなくても自然だよね。連絡が本当に学校から来たかと、手元の紙がその日付の時間割かは、両方とも確かめようね。",
+      "vibe_coder_thought": "「ちゃんと届いた設定なら、毎回、返事の中に本文があるはずだよね！」",
+      "crash_story_3steps": [
+        "アプリが予備の配り先に設定を問い合わせると、本文のない304が返ってきたよ。",
+        "署名（＝返事の送り主や内容が正しいか確かめるための電子的な印のこと）を調べる準備で、設定の本文を探していたんだ。本文がないので、印を確かめる前に止まってしまったよ。",
+        "そのせいで、手元に有効な設定が残っていても、それを使って購入画面を表示できなくなるおそれがあったんだ。"
+      ],
+      "fix_in_plain_japanese": "予備の配り先から304が来たときだけ、本文なしで署名を調べられるようにしたよ。確認には日時やETag（＝手元の設定がどの版かを見分ける札のこと）も使うんだ。署名の確認を必須にした検査では、正しい返事なら確認済みの保存内容を取り出せて、署名が合わない返事なら失敗することを確かめたよ。本文が必要な普通の返事で本文が抜けていたら、これまでどおりそこで止めるよ。購入画面の設定が使えても、その人が有料機能を使えるかは別に確かめようね。",
+      "senior_check_phrase": "304の返事に付いた印と、手元にある確認済みの設定の版は、両方とも確かめたかな？",
+      "glossary": [
+        {
+          "term": "304",
+          "meaning": "設定が前の版から変わっていないときの返事だよ。設定の本文をもう一度送らずに済むんだ。"
+        },
+        {
+          "term": "署名",
+          "meaning": "受け取った返事が本物かを確かめるための印だよ。設定の本文がなくても、返事の印を確認するよ。"
+        },
+        {
+          "term": "ETag",
+          "meaning": "保存した内容がどの版かを見分ける札だよ。前の版から変わったか配り先に聞くときに使うよ。"
+        }
+      ],
+      "diagram_caption": "左右とも、予備の配り先から同じ304が来ているよ。右では、本文がなくても返事の印を調べてから、確認済みの設定を取り出せるね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>予備の配り先から本文なしの304が来たとき</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" fill=\"#0f172a\" font-size=\"14\" text-anchor=\"middle\"><rect x=\"9\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"20\" y=\"16\" width=\"280\" height=\"30\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"160\" y=\"36\" font-weight=\"700\">ダメ　毎回本文を探す</text><rect x=\"20\" y=\"56\" width=\"280\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"79\">304「前と同じです」</text><path d=\"M160 93V111\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><path d=\"M155 108h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"20\" y=\"117\" width=\"280\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"141\">本文が見つからずに停止</text><path d=\"M160 156V175\" stroke=\"#dc2626\" fill=\"none\" stroke-width=\"2\"/><path d=\"M155 172h10l-5 7Z\" fill=\"#dc2626\"/><rect x=\"20\" y=\"181\" width=\"280\" height=\"58\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"204.5\">署名の確認に進めない</text><text x=\"160\" y=\"225.5\" font-weight=\"700\">保存した設定を使えない</text><rect x=\"329\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"340\" y=\"16\" width=\"280\" height=\"30\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"480\" y=\"36\" font-weight=\"700\">修正後　本文なしで確認</text><rect x=\"340\" y=\"56\" width=\"280\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"480\" y=\"79\">304「前と同じです」</text><path d=\"M480 93V111\" stroke=\"#0f766e\" fill=\"none\" stroke-width=\"2\"/><path d=\"M475 108h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"340\" y=\"117\" width=\"280\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"480\" y=\"141\">日時や版の札も使って署名を確認</text><path d=\"M480 156V175\" stroke=\"#059669\" fill=\"none\" stroke-width=\"2\"/><path d=\"M475 172h10l-5 7Z\" fill=\"#059669\"/><rect x=\"340\" y=\"181\" width=\"280\" height=\"58\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"480\" y=\"204.5\">確認に合格したら</text><text x=\"480\" y=\"225.5\" font-weight=\"700\">確認済みの保存内容を使う</text></g></svg>"
+    }
+  ]
+}
