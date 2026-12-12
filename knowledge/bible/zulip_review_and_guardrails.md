@@ -172,7 +172,7 @@ ORDER BY review_comments_count DESC, number DESC
 LIMIT 25
 ```
 
-同数の場合はPR番号の降順。25位と同じ14件のPRは #39735 と #38850 で、この順序では #39735 が入る。収集コードは各PRのレビューを先頭15件、各レビューのインラインコメントを先頭10件まで取得し、レビュー本文とコメント本文は各1,200文字まで保存する。`review_comments_count` は取得したレビュー内の `totalCount` の合計。上位25件では保存済みの空欄でないレビュー本文50件、インラインコメント497件を読み、#39683の保存上限による差分3件を、同じレビューに属する公開コメントで照合して補った。件数の順位はSQLiteの保存値を使用した。 [収集クエリ](</Users/shiroto/Documents/Codex/2026-12-09/https-chatgpt-com-c-6b177500-a1ec/outputs/Software Venture Playbook/oss-production-lab/src/ingest_github.py:19>) · [保存処理](</Users/shiroto/Documents/Codex/2026-12-09/https-chatgpt-com-c-6b177500-a1ec/outputs/Software Venture Playbook/oss-production-lab/src/ingest_github.py:135>) · [#39683のレビュー](https://github.com/zulip/zulip/pull/39683)
+同数の場合はPR番号の降順。25位と同じ14件のPRは #39735 と #38850 で、この順序では #39735 が入る。収集コードは各PRのレビューを先頭15件、各レビューのインラインコメントを先頭10件まで取得し、レビュー本文とコメント本文は各1,200文字まで保存する。`review_comments_count` は取得したレビュー内の `totalCount` の合計。上位25件では保存済みの空欄でないレビュー本文50件、インラインコメント497件を読み、#39683の保存上限による差分3件を、同じレビューに属する公開コメントで照合して補った。件数の順位はSQLiteの保存値を使用した。 [収集クエリ](../../src/ingest_github.py#L19) · [保存処理](../../src/ingest_github.py#L135) · [#39683のレビュー](https://github.com/zulip/zulip/pull/39683)
 
 | 順位 | PR | 集計値 | 保存本文 | 保存インライン |
 | ---: | ---: | ---: | ---: | ---: |
