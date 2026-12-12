@@ -143,6 +143,7 @@ def read_bible(knowledge: Path) -> dict:
     return {
         "cases": list(cases.values()), "domains": domains,
         "advisories": _read_advisories(rows), "principles": principles,
+        "limits": bible.split('<a id="limits"></a>', 1)[1].strip(),
     }
 
 
@@ -277,6 +278,17 @@ def _read_shards(cases, questions):
     return shards
 
 
+def _discourse_excerpt(knowledge):
+    """Keep the two appendix entries cited by the operations playbook available offline."""
+    source = knowledge / "records/discourse_security_cache_10.md"
+    table = source.read_text(encoding="utf-8").split("| JSON順 |", 1)[1]
+    lines = ("| JSON順 |" + table).splitlines()
+    entries = [line for line in lines if line.startswith(("| 70 |", "| 71 |"))]
+    if len(entries) != 2:
+        raise ValueError(f"{source}: expected Discourse entries 70 and 71")
+    return "\n".join(lines[:2] + entries)
+
+
 def _guides(paths, prefix, count):
     guides = []
     for number, path in enumerate(sorted(paths), start=1):
@@ -303,6 +315,7 @@ def build_data() -> dict:
             record["friendly"] = shards[kind][record["id"]]
     return {
         "version": "3.0", **bible, **lessons,
+        "discourse_excerpt": _discourse_excerpt(knowledge),
         "pr_reviews": [shards["pr_review"][key] for key in sorted(shards["pr_review"])],
         "incidents": [shards["incidents"][key] for key in sorted(shards["incidents"])],
         "ops_playbooks": _guides(knowledge.glob("ops/[0-9][0-9]*.md"), "D", 4),

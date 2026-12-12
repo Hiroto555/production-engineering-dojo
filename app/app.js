@@ -87,6 +87,16 @@ const markdown = (() => {
     if (/^https?:\/\/[^\s<>"'\\]+$/i.test(url)) {
       return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
     }
+    if (url === '../records/discourse_security_cache_10.md') {
+      return `<a href="#ops/discourse">${label}</a>`;
+    }
+    if (/^\.\.\/bible\/production_engineering_bible_v3\.0\.md(?:#limits)?$/.test(url)) {
+      return `<a href="#ops/limits">${label}</a>`;
+    }
+    if (url.startsWith('../../knowledge/')) {
+      const id = url.split('#')[1]?.match(/^pe-\d{4}/i)?.[0] || label.match(/PE-\d{4}/)?.[0];
+      if (id && byCase.has(id.toUpperCase())) return `<a href="#case/${id.toUpperCase()}">${label}</a>`;
+    }
     const ref = url.match(/^(?:(?:\.\.\/)?(?:bible|drills|standards)\/[\w.-]+\.md)?#([\w-]+)$/i);
     if (!ref) return label;
     const id = ref[1].toLowerCase();
@@ -861,6 +871,13 @@ function renderIncident(item) {
     ${incidentChoices.length ? '<button data-action="restart">初動からやり直す</button>' : ''}`;
 }
 function renderOps() {
+  if (location.hash === '#ops/limits' || location.hash === '#ops/discourse') {
+    const limits = location.hash === '#ops/limits';
+    const source = limits ? window.__KB_DATA__.limits : window.__KB_DATA__.discourse_excerpt;
+    return `<div class="heading"><h1>${limits ? '本番開発バイブル' : 'Discourse の記録 70・71'}</h1>
+      <a href="#ops">運用教材に戻る</a></div>
+      <article class="panel detail prose">${markdown(source)}</article>`;
+  }
   const documents = shelves[shelf], item = current[shelf];
   return `<div class="heading"><h1>障害対応RPG ＆ 本番運用</h1>
     ${segments({incident: '障害対応 10本', playbook: 'プレイブック 4本', lab: 'ラボ 10本'}, shelf, 'shelf')}</div>
@@ -874,7 +891,11 @@ function renderOps() {
 const stack = new Set();
 function prescription() {
   const selected = groups.filter(g => stack.has(g.id));
-  const rules = selected.map(g => `## ${g.title}\n${g.items.map(text => '- [ ] ' + text).join('\n')}`);
+  const handbook = 'https://github.com/Hiroto555/production-engineering-dojo/blob/main/knowledge/bible/';
+  const rules = selected.map(g => {
+    const items = g.items.map(text => '- [ ] ' + text.replaceAll('](../bible/', '](' + handbook));
+    return `## ${g.title}\n${items.join('\n')}`;
+  });
   return ['# AGENTS.md', '', '対象機能　' + selected.map(g => g.title).join('、'), '',
     '変更前に対象機能と影響範囲を確認してください。変更後は次の項目を確認し、PRにテスト結果と根拠を記載してください。',
     '', '# 本番リリース前チェックリスト', '', rules.join('\n\n')].join('\n');
