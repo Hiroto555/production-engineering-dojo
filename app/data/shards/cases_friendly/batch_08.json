@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "batch_id": "A08",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0036",
+      "tldr_one_liner": "連携を始めたときの名簿だけを頼りにすると、もうチームを離れた人の手続きまで通しかねないよ。",
+      "background_for_beginners": "Papermarkのチームで、連絡に使うSlackをつなぐ場面を見てみよう。OAuth（＝別のサービスに、自分が許した範囲で仕事を頼む仕組みのこと）を使うよ。いったんSlack側で許可してから、Papermarkに戻ってくるんだ。この行き帰りの間にも、チームの顔ぶれは変わり得るよね。",
+      "analogy": "たとえば、部の備品を受け取るために、部員が職員室で引換券をもらったとしよう。券には、どの部の荷物かが書いてあるよ。受け取りの日には、その券がまだ有効か、持ってきた子が今もその部にいるかを確かめたいよね。",
+      "vibe_coder_thought": "「最初にメンバーだって確認したし、戻ってきたらそのまま保存していいよね！」",
+      "crash_story_3steps": [
+        "ある人がＡチームの一員としてSlackとの連携を始めるよ。ここで、手続きの途中でその人がチームを離れたと考えてみよう。",
+        "戻ってきたときに開始時の確認だけを頼りにすると、今の名簿から名前が消えたことに気づけないんだ。",
+        "そのまま進めると、もうチームの一員ではない人の手続きで、Ａチームの連携が有効になりかねないよ。"
+      ],
+      "fix_in_plain_japanese": "開始時に本人と所属を確かめて、state（＝行きと帰りを結ぶ引換番号のこと）とチームの番号を期限付きで預かるよ。戻ったときに番号からチームが分からなければ、そこで止めるんだ。分かったら引換番号を消して、今の利用者がそのチームにいるか、もう一度確かめるよ。許可を確認できたら、Slackから受け取るアクセストークン（＝連携先で仕事をするための秘密の通行証のこと）を暗号化（＝鍵がないと読めない形に変えること）して保存するんだ。引換番号を読む作業と消す作業は別々だから、同時に手続きが終わっても一度しか使えないかは、さらに確認しようね。",
+      "senior_check_phrase": "戻ってきた今も、引換番号が指すチームにこの人はいるかな？",
+      "glossary": [
+        {
+          "term": "OAuth",
+          "meaning": "今回はSlack側で許可を出して、Papermarkに仕事を任せるための取り決めだよ。"
+        },
+        {
+          "term": "state",
+          "meaning": "始めた手続きを見つける目印だよ。今回は期限内にどのチームが連携を始めたかを調べるのに使うんだ。"
+        },
+        {
+          "term": "アクセストークン",
+          "meaning": "許された仕事をするときにSlackに見せる大切な通行証だよ。人目に触れる場所には出さないようにしよう。"
+        },
+        {
+          "term": "暗号化",
+          "meaning": "秘密の情報を、正しい鍵を使うと元に戻せる形に変えておくことだよ。"
+        }
+      ],
+      "diagram_caption": "途中でＡチームを離れた人の例だよ。右では帰ってきたところで、もう一度名簿を開いているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>Slackから戻るまでに所属が変わった例</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M24 21l8 8m0 -8l-8 8\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">危険　行きの確認だけ</text><rect x=\"14\" y=\"52\" width=\"84\" height=\"36\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"56\" y=\"75\" font-size=\"13\" font-weight=\"700\">開始</text><path d=\"M98 70h10\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"108\" y=\"52\" width=\"182\" height=\"36\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"none\"/><text x=\"199\" y=\"75\" font-size=\"13\" font-weight=\"700\">Ａチームの一員だと確認</text><path d=\"M56 90v13m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"106\" width=\"84\" height=\"36\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"56\" y=\"129\" font-size=\"13\" font-weight=\"700\">途中</text><path d=\"M98 124h10\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"108\" y=\"106\" width=\"182\" height=\"36\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"199\" y=\"129\" font-size=\"13\" font-weight=\"700\">Ａチームを離れる</text><path d=\"M56 144v13m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"160\" width=\"84\" height=\"36\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"56\" y=\"183\" font-size=\"13\" font-weight=\"700\">戻った時</text><path d=\"M98 178h10\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"108\" y=\"160\" width=\"182\" height=\"36\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"199\" y=\"183\" font-size=\"13\" font-weight=\"700\">古い確認のまま進む</text><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">離れた人の連携が通るおそれ</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M23 25l4 4 6 -8\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">安全　帰りも名簿を確認</text><rect x=\"14\" y=\"52\" width=\"84\" height=\"36\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"56\" y=\"75\" font-size=\"13\" font-weight=\"700\">開始</text><path d=\"M98 70h10\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"108\" y=\"52\" width=\"182\" height=\"36\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"none\"/><text x=\"199\" y=\"75\" font-size=\"13\" font-weight=\"700\">Ａチームの一員だと確認</text><path d=\"M56 90v13m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"106\" width=\"84\" height=\"36\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"56\" y=\"129\" font-size=\"13\" font-weight=\"700\">途中</text><path d=\"M98 124h10\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"108\" y=\"106\" width=\"182\" height=\"36\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"none\"/><text x=\"199\" y=\"129\" font-size=\"13\" font-weight=\"700\">Ａチームを離れる</text><path d=\"M56 144v13m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"160\" width=\"84\" height=\"36\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"56\" y=\"183\" font-size=\"13\" font-weight=\"700\">戻った時</text><path d=\"M98 178h10\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"108\" y=\"160\" width=\"182\" height=\"36\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"199\" y=\"183\" font-size=\"13\" font-weight=\"700\">今の名簿に名前がない</text><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">連携を保存する前に止める</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0037",
+      "tldr_one_liner": "資料室を閉じる作業だけを取り消すと、裏で動き続ける荷造りの中身と、開き直した部屋の中身がずれるかもしれないよ。",
+      "background_for_beginners": "データルーム（＝大切な資料をまとめて見せる部屋のこと）を閉じる日を想像してね。その時点の資料を残すために、まず凍結（＝部屋の中身をこれ以上変えられないようにすること）するよ。それから、裏で動く係に、資料や質問と回答をまとめたZIP（＝たくさんのファイルを一つにまとめた包みのこと）を作ってもらうんだ。",
+      "analogy": "たとえば、図書室を閉めて、業者さんに本の箱詰めを頼んだとしよう。注文は届いたけれど、進み具合を見るための伝票だけが届かなかったよ。注文も届いていないと思って貸し出しを再開したら、箱詰めの途中で本が棚からなくなっちゃうよね。",
+      "vibe_coder_thought": "「進み具合が見えないなら、まだ荷造りも始まってないはずだよね！」",
+      "crash_story_3steps": [
+        "管理する人が部屋を凍結するよ。裏の係はもうZIP作りの依頼を受け付けたところだよ。",
+        "ここで、進み具合を確認するための通行証だけが発行できなかったとしよう。部屋と共有用リンク（＝資料を開くための案内先のこと）を元に戻しても、受け付け済みの依頼は動き続けるかもしれないんだ。",
+        "部屋で資料が更新される一方で荷造りが続くと、配るZIPが閉じたときの中身と合わなくなるおそれがあるよ。"
+      ],
+      "fix_in_plain_japanese": "部屋を凍結して共有用リンクを休止するところは、トランザクション（＝いくつかの変更を全部まとめて確定するか、全部取り消す仕組みのこと）でそろえたよ。ZIP作りの依頼や通行証の発行で失敗したら、部屋とリンクの状態を戻す処理も入れたんだ。ZIPの保存先と、内容を見分けるための印は、保存が終わるのを待ってから記録するよ。ただし、裏の係への依頼は別に進むんだ。取り消しの後も依頼が動いていないか、できた包みと記録が合っているかまで確かめようね。",
+      "senior_check_phrase": "進み具合を見る通行証が届かなかったとき、裏の係がもう受け付けた仕事はどうなるかな？",
+      "glossary": [
+        {
+          "term": "データルーム",
+          "meaning": "資料を集めて、許可した人に見せるためのインターネット上の部屋だよ。"
+        },
+        {
+          "term": "凍結",
+          "meaning": "閉じた時点の資料を残せるように、部屋の変更を止めることだよ。"
+        },
+        {
+          "term": "ZIP",
+          "meaning": "複数の資料をひとまとまりにして、まとめて受け渡せるようにしたものだよ。"
+        },
+        {
+          "term": "共有用リンク",
+          "meaning": "受け取った人が資料を開くためにたどる案内先だよ。"
+        },
+        {
+          "term": "トランザクション",
+          "meaning": "二つの記録を一緒に書き換えるとき、片方だけが変わった状態を残さないための仕組みだよ。"
+        }
+      ],
+      "diagram_caption": "左は荷造りの受付と通行証の発行で結果が分かれた例だよ。右下は、部屋を元に戻したあとにも必要な確認だよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>資料室を閉じた後に荷造りの依頼だけが残る場合</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M24 21l8 8m0 -8l-8 8\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">危険　依頼も消えたと思う</text><rect x=\"16\" y=\"53\" width=\"272\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"152\" y=\"74\" font-size=\"14\" font-weight=\"700\">部屋とリンクを止める</text><path d=\"M152 87v13m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"103\" width=\"128\" height=\"35\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"none\"/><text x=\"80\" y=\"125.5\" font-size=\"13\" font-weight=\"700\">荷造りは受付済み</text><rect x=\"160\" y=\"103\" width=\"128\" height=\"35\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"224\" y=\"125.5\" font-size=\"13\" font-weight=\"700\">通行証は発行失敗</text><path d=\"M224 140v13m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"156\" width=\"272\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"178\" font-size=\"14\" font-weight=\"700\">部屋とリンクが元に戻る</text><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">再開後も荷造りが続くかも</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M23 25l4 4 6 -8\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">安全のための確認</text><rect x=\"16\" y=\"53\" width=\"272\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"152\" y=\"74\" font-size=\"14\" font-weight=\"700\">部屋とリンクが元に戻る</text><path d=\"M152 87v13m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"103\" width=\"272\" height=\"35\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"none\"/><text x=\"152\" y=\"125.5\" font-size=\"14\" font-weight=\"700\">受付済みの荷造りは動いている？</text><path d=\"M152 140v13m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"156\" width=\"272\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"178\" font-size=\"14\" font-weight=\"700\">保存した包みと記録は合っている？</text><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">部屋の外の仕事まで確かめよう</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0038",
+      "tldr_one_liner": "部屋をいくつでも作れる契約を買ったのに、部屋を作る窓口で「もう上限です」と止められたら困るよね。",
+      "background_for_beginners": "Papermarkには、資料を置く部屋をいくつでも作れるUnlimited（＝部屋数に上限がないプランのこと）があるよ。Stripe（＝支払いや契約の変更を扱うサービスのこと）からは、購入が済んだときにも契約が更新されたときにも知らせが来るんだ。その知らせを受け取ったら、部屋を作る窓口でも同じ約束を守りたいよね。",
+      "analogy": "たとえば、回数を気にせず泳げるプールの通い放題券を買ったとしよう。券の残り回数の欄には「制限なし」の印があるよ。その印を受付の人が「残り０回」と読んだら、せっかくの券が使えないよね。",
+      "vibe_coder_thought": "「契約画面で通い放題を選べたし、部屋も好きなだけ作れるはず！」",
+      "crash_story_3steps": [
+        "チームが部屋数に制限のない契約を選んで、新しい部屋を作ろうとするよ。",
+        "この契約で部屋数の上限に入れるのは、null（＝ここでは上限なしを表す特別な値のこと）だよ。以前の窓口は、この値でも今の部屋数と比べてしまい、上限が０室のときと同じ判定になっていたんだ。",
+        "すると、まだ１部屋も作っていないチームまで、上限に達したと判定されかねないよ。"
+      ],
+      "fix_in_plain_japanese": "購入完了と契約更新のどちらの知らせでも、Unlimitedなら同じ上限のひな型を使うようにしたよ。部屋を作る窓口では、上限がnullなら部屋数の比較を飛ばすんだ。数字の０ならきちんと比べるから、０室と無制限を区別できるね。もう一つ、上限の記録全体が空だったり読めなかったりすると、会話機能を使えなくする処理が残っているよ。以前から使っているチームでも、契約どおりの機能を使えるか確かめようね。",
+      "senior_check_phrase": "購入でも更新でも、作成の窓口で「上限なし」と「上限０室」を区別できるかな？",
+      "glossary": [
+        {
+          "term": "Unlimited",
+          "meaning": "この事例で追加された契約の名前だよ。資料を置く部屋の数を制限しないんだ。"
+        },
+        {
+          "term": "Stripe",
+          "meaning": "支払いを受け付けたり、契約内容が変わったことをお店に知らせたりするサービスだよ。"
+        },
+        {
+          "term": "null",
+          "meaning": "数字が入っていないことを表す値だよ。今回は部屋数の上限にこれが入っていたら「いくつでも」と読む約束なんだ。"
+        }
+      ],
+      "diagram_caption": "通い放題の印が窓口でどう読まれるかを追ってみよう。右は購入でも更新でも、上限なしなら部屋数の比較を飛ばすよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>部屋数の上限なしと０室の違い</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M24 21l8 8m0 -8l-8 8\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">危険　上限なしも数と比べる</text><rect x=\"16\" y=\"53\" width=\"272\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"152\" y=\"74\" font-size=\"14\" font-weight=\"700\">部屋数の上限なしで契約</text><path d=\"M152 87v17m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"107\" width=\"272\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"128\" font-size=\"14\" font-weight=\"700\">上限なしの印を０室と同じ扱いに</text><path d=\"M152 141v13m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"157\" width=\"272\" height=\"33\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"178.5\" font-size=\"14\" font-weight=\"700\">現在０室でも上限に到達</text><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">最初の部屋も作れないおそれ</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M23 25l4 4 6 -8\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">安全　上限の印を先に見る</text><rect x=\"16\" y=\"53\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"80\" y=\"74\" font-size=\"14\" font-weight=\"700\">購入完了</text><rect x=\"160\" y=\"53\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"224\" y=\"74\" font-size=\"14\" font-weight=\"700\">契約更新</text><path d=\"M80 86v10h144V86\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 96v9m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"107\" width=\"272\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"none\"/><text x=\"152\" y=\"128\" font-size=\"14\" font-weight=\"700\">同じひな型で上限なしを記録</text><path d=\"M152 141v13m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"157\" width=\"272\" height=\"33\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"178.5\" font-size=\"14\" font-weight=\"700\">上限なしなら比較を飛ばす</text><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">部屋数の制限では止まらない</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0039",
+      "tldr_one_liner": "コピーした案内先だけを編集したつもりが、元の案内先から来た人まで資料を持ち帰れなくなることがあったんだ。",
+      "background_for_beginners": "資料を見せるための共有リンク（＝資料を開くために相手に渡す案内先のこと）を、別の相手用にコピーしてみよう。資料を見るだけでいい人もいれば、手元に保存したい人もいるよね。どの資料に何をしていいかは、ACL（＝見る、保存するといった許可を書いた一覧表のこと）に載っているんだ。",
+      "analogy": "たとえば、二つの教室の扉に「貸し出しの決まりは職員室の１番の紙を見てね」と貼ってあるとしよう。片方の教室用に１番の紙を書き換えると、両方の決まりが変わっちゃうよね。別々に変えたいなら、紙ももう１枚コピーして、片方の扉には２番と書こう。",
+      "vibe_coder_thought": "「リンクが二つできたから、片方の設定は好きに変えていいよね！」",
+      "crash_story_3steps": [
+        "担当者が共有リンクをコピーして、コピー側だけ資料の保存を禁止しようとするよ。",
+        "以前は、どの許可表を使うかを示す番号まで写していたんだ。だから、二つのリンクは同じ表を見ていて、片方で編集するとその１枚が書き換わったよ。",
+        "元のリンクを使う人にも変更が及ぶんだ。この例だと、昨日まで保存できた資料を手元に置けなくなってしまうよ。"
+      ],
+      "fix_in_plain_japanese": "まず、元の許可表の番号を丸ごと写すのをやめたよ。元に許可表があるときは新しいグループ（＝許可表の各行をひとまとめにする入れ物のこと）を作り、資料ごとに「見る」「保存する」「元のファイルを保存する」の三つの許可を写すんだ。コピーしたリンクには、新しいグループの番号を持たせるよ。グループと表の各行とリンクは、トランザクション（＝一連の作業が全部成功したときだけ変更を残す仕組みのこと）で一緒に作るんだ。これで最初の中身は同じでも、あとから別々に編集できるね。",
+      "senior_check_phrase": "コピーの許可表を１行変えたら、元のリンクの同じ行はどうなるかな？",
+      "glossary": [
+        {
+          "term": "共有リンク",
+          "meaning": "資料を見てほしい人に渡す案内先だよ。開いた先でできることは、許可の内容で決まるよ。"
+        },
+        {
+          "term": "ACL",
+          "meaning": "資料ごとに、読むだけでいいか、手元にも保存していいかといった決まりを並べた表だよ。"
+        },
+        {
+          "term": "グループ",
+          "meaning": "どの許可表を使うかは、このまとまりの番号で分かるよ。元とコピーで番号を分けると、別々に編集できるんだ。"
+        },
+        {
+          "term": "トランザクション",
+          "meaning": "たとえば最後のリンク作りで失敗したら、その直前に作った許可表も残さずに済む仕組みだよ。"
+        }
+      ],
+      "diagram_caption": "上の二つのリンクから線をたどってみてね。右は表が２枚あるから、コピー側で保存を禁止しても元の表は変わらないよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>コピー側だけ資料の保存を禁止した例</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M24 21l8 8m0 -8l-8 8\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">危険　表の番号もコピー</text><rect x=\"16\" y=\"53\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"80\" y=\"74\" font-size=\"14\" font-weight=\"700\">元のリンク</text><rect x=\"160\" y=\"53\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"224\" y=\"74\" font-size=\"14\" font-weight=\"700\">コピー</text><path d=\"M80 86v10h144V86\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 96v9m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"107\" width=\"272\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"128\" font-size=\"14\" font-weight=\"700\">同じ許可表を２本で共有</text><path d=\"M152 141v13m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"157\" width=\"272\" height=\"33\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"178.5\" font-size=\"14\" font-weight=\"700\">１枚しかない表を保存禁止に</text><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">元のリンクでも保存できない</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M23 25l4 4 6 -8\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">安全　表の中身を別の紙に</text><rect x=\"16\" y=\"53\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"80\" y=\"74\" font-size=\"14\" font-weight=\"700\">元のリンク</text><rect x=\"160\" y=\"53\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"224\" y=\"74\" font-size=\"14\" font-weight=\"700\">コピー</text><path d=\"M80 87v17m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M224 87v17m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"107\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"none\"/><text x=\"80\" y=\"128\" font-size=\"14\" font-weight=\"700\">元の許可表</text><rect x=\"160\" y=\"107\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"none\"/><text x=\"224\" y=\"128\" font-size=\"14\" font-weight=\"700\">新しい許可表</text><path d=\"M80 141v13m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M224 141v13m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"157\" width=\"128\" height=\"33\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"80\" y=\"178.5\" font-size=\"14\" font-weight=\"700\">保存できる</text><rect x=\"160\" y=\"157\" width=\"128\" height=\"33\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"224\" y=\"178.5\" font-size=\"14\" font-weight=\"700\">保存を禁止</text><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">コピー側だけ決まりが変わる</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0040",
+      "tldr_one_liner": "会話に入れる人でも、答えを探す範囲が広すぎると、その人には見せられない資料の中身が返事に混じるおそれがあるよ。",
+      "background_for_beginners": "PapermarkのAIチャット（＝質問すると資料から答えを探してくれる会話機能のこと）を使ってみよう。まず「この人がこの会話を使っていいかな」と確かめるよ。次に「答えを作るために、この人の代わりにどの資料を読んでいいかな」と考えるんだ。この二つは別々に確かめる必要があるよ。",
+      "analogy": "たとえば、図書室の先生に調べ物を頼む場面だよ。図書カードであなたの名前を確かめても、先生用の本まで読んで聞かせていいわけじゃないよね。探してほしい本の中から、あなたに貸せる本だけを机に置いてもらおう。",
+      "vibe_coder_thought": "「この人の会話だって確認したし、答えは本棚全部から探していいよね！」",
+      "crash_story_3steps": [
+        "資料を共有してもらった人が、その資料について会話で質問するよ。答えを探す場所には、ほかの人向けの資料も一緒に置いてあるんだ。",
+        "ここで、会話を使う許可だけで先へ進んでしまうとしよう。資料ごとの許可が検索に反映されず、普段は開けない資料も答えの候補に入るかもしれないよ。",
+        "その資料をもとに返事が作られたら、本人には見せられない内容まで伝わるおそれがあるんだ。"
+      ],
+      "fix_in_plain_japanese": "会話の詳細を見るとき、削除するとき、やり取りをするときに、共通の認可（＝その人にその操作を許してよいかを確かめること）を入れたよ。チーム内の人ならチームの一員かを確かめ、会話の持ち主が決まっていれば本人かも見るんだ。外から来た人なら、会話に記録された閲覧者とチームを照らし合わせるよ。検索には、読んでいい資料の番号を集めて検索フィルター（＝探す範囲を絞る条件のこと）に渡す処理を加えたんだ。ただ、資料の指定と許可の一覧には優先順があるから、両方あるときは両方に載る資料だけが残るか確かめようね。",
+      "senior_check_phrase": "指定した資料のうち読めるものが１件もないとき、検索に使う資料も０件になるかな？",
+      "glossary": [
+        {
+          "term": "AIチャット",
+          "meaning": "人が書いた質問に、コンピューターが文章で答える仕組みだよ。今回は資料を調べて答えるよ。"
+        },
+        {
+          "term": "認可",
+          "meaning": "たとえば、その人がこの会話を開いたり消したりしてよいかを、決まりと照らして判断することだよ。"
+        },
+        {
+          "term": "検索フィルター",
+          "meaning": "たくさんの資料の中から、条件に合うものだけを探すための絞り込みだよ。"
+        }
+      ],
+      "diagram_caption": "右は検索範囲を確かめるための例だよ。ＡとＢを指定しても、読めるのがＢとＣなら、両方にあるＢだけになっているかな？",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>会話を使える人の文書検索で確かめたい範囲</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M24 21l8 8m0 -8l-8 8\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">危険　会話の確認だけ</text><rect x=\"16\" y=\"52\" width=\"272\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"152\" y=\"73\" font-size=\"14\" font-weight=\"700\">会話を使える本人だと確認</text><path d=\"M152 86v14m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"103\" width=\"272\" height=\"34\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"none\"/><text x=\"152\" y=\"125\" font-size=\"14\" font-weight=\"700\">共有の棚に資料Ａ・Ｂ・Ｃ</text><path d=\"M152 139v14m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"156\" width=\"272\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"178\" font-size=\"14\" font-weight=\"700\">棚全体から答えを探す</text><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">読めない資料Ａも候補に入る</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M23 25l4 4 6 -8\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">安全の目安　両方にある資料</text><rect x=\"16\" y=\"52\" width=\"272\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"152\" y=\"73\" font-size=\"14\" font-weight=\"700\">会話を使える本人だと確認</text><path d=\"M152 85v6M80 100v-9h144v9m-4 -4l4 4 4 -4M76 96l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"103\" width=\"128\" height=\"34\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"none\"/><text x=\"80\" y=\"125\" font-size=\"14\" font-weight=\"700\">指定はＡ・Ｂ</text><rect x=\"160\" y=\"103\" width=\"128\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"224\" y=\"125\" font-size=\"14\" font-weight=\"700\">許可はＢ・Ｃ</text><path d=\"M80 138v8h144v-8\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 146v9m-4 -4l4 4 4 -4\" stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"157\" width=\"272\" height=\"33\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"178.5\" font-size=\"14\" font-weight=\"700\">両方にあるのはＢだけ</text><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">検索対象もＢだけか確認しよう</text></g></g></svg>"
+    }
+  ]
+}
