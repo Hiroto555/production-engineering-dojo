@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "batch_id": "A31",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0151",
+      "tldr_one_liner": "画面で秘密を伏せても、先に検索語として送り出していたら、検索先や履歴に中身が伝わりかねないよ。",
+      "background_for_beginners": "Difyで、質問に合う資料を探す場面を考えよう。検索係は、前の作業から受け取った言葉を使って資料を探すんだ。受け取る値には型（＝どんな種類のデータかを示す目印のこと）があるよ。たとえば秘密型（＝中身を見せないよう特別な印を付けた値のこと）なら、普通の文とは扱いを分けたいね。",
+      "analogy": "たとえば図書館で、本の題名を取り寄せ用紙に書くとするね。もし「係員だけが読むメモ」まで用紙に写したらどうなるかな？ 手元の控えを黒塗りにしても、もう送った用紙の文字は消えないよね。",
+      "vibe_coder_thought": "「画面では秘密が伏せ字になったし、これで安心だよね！」",
+      "crash_story_3steps": [
+        "資料を探す処理に、秘密の印が付いた値が渡る。以前の動きにも合わせるため、検索係はこれも受け取っていたんだ。",
+        "画面に結果を出すより先に、その値で検索の依頼が作られる。後から表示を伏せても、依頼はもう取り消せないよ。",
+        "秘密が検索履歴に残ったり、外部の検索先に届いたりしかねない。さらに、動作の記録や画面への途中経過でも、一部で秘密の印が見落とされていたんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、二つの検索の入口で、普通の文字列（＝文字をひと続きにしたデータのこと）だけを受け付けるようにしたよ。秘密の印が付いていたら、検索を一度も始めずに止めるんだ。次に、OTel（＝処理の足取りを記録する仕組みのこと）では、文字に直す前に、奥に入った値まで秘密の印を見て伏せるよ。SSE（＝途中経過を画面へ順に送る仕組みのこと）に渡す値も、同じように印を見て伏せるんだ。先に普通の文字に変えて印を落とすと、この見分け方が使えなくなるから気をつけようね。",
+      "senior_check_phrase": "秘密の印があるうちに検索を止めて、記録と配信の両方でも中身を伏せているかな？",
+      "glossary": [
+        {
+          "term": "型",
+          "meaning": "値をどう扱うか決めるための名札だよ。見た目が同じ文字でも名札が違うことがあるんだ。"
+        },
+        {
+          "term": "秘密型",
+          "meaning": "外に見せない値だと分かる名札を付けたものだよ。"
+        },
+        {
+          "term": "文字列",
+          "meaning": "「貸出時間」のように、文字を並べてひとまとまりにしたものだよ。"
+        },
+        {
+          "term": "OTel",
+          "meaning": "どの処理を通ったかなどを記録する仕組みだよ。後で動きを振り返るときに使うんだ。"
+        },
+        {
+          "term": "SSE",
+          "meaning": "画面とのつながりを保ち、作業の進み具合などを順に届ける方法だよ。"
+        }
+      ],
+      "diagram_caption": "上段で検索が始まる前に止まるか、下段で記録と配信にも伏せ字が届くかを見比べてね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>秘密の印を見る場所は検索の入口と記録・配信の出口</title><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, Yu Gothic, sans-serif\"><g transform=\"translate(10 8)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"244\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"10\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"31\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">危険　画面だけで伏せる</text><rect x=\"16\" y=\"56\" width=\"108\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"70\" y=\"77\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">秘密の値</text><path d=\"M130 72h32m-6-6 6 6-6 6\" stroke=\"#dc2626\" stroke-width=\"2\" fill=\"none\"/><rect x=\"168\" y=\"56\" width=\"116\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"226\" y=\"77\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">検索へ送る</text><text x=\"150\" y=\"118\" font-size=\"13\" fill=\"#0f172a\" text-anchor=\"middle\">動作の記録と途中経過の配信</text><path fill=\"#0f766e\" d=\"M79 126h2v10h5l-6 6-6-6h5Z\"/><path fill=\"#0f766e\" d=\"M219 126h2v10h5l-6 6-6-6h5Z\"/><rect x=\"16\" y=\"150\" width=\"128\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"80\" y=\"171\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">記録に残る恐れ</text><rect x=\"156\" y=\"150\" width=\"128\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"220\" y=\"171\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">配信に出る恐れ</text><rect x=\"10\" y=\"202\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"223\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">検索先に秘密が届くおそれ</text></g><g transform=\"translate(330 8)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"244\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"10\" y=\"10\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"31\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">修正後　入口と出口で印を見る</text><rect x=\"16\" y=\"56\" width=\"108\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"70\" y=\"77\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">秘密の値</text><path d=\"M130 72h32m-6-6 6 6-6 6\" stroke=\"#059669\" stroke-width=\"2\" fill=\"none\"/><rect x=\"168\" y=\"56\" width=\"116\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"226\" y=\"77\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">検索を止める</text><text x=\"150\" y=\"118\" font-size=\"13\" fill=\"#0f172a\" text-anchor=\"middle\">動作の記録と途中経過の配信</text><path fill=\"#0f766e\" d=\"M79 126h2v10h5l-6 6-6-6h5Z\"/><path fill=\"#0f766e\" d=\"M219 126h2v10h5l-6 6-6-6h5Z\"/><rect x=\"16\" y=\"150\" width=\"128\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"80\" y=\"171\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">記録も伏せ字</text><rect x=\"156\" y=\"150\" width=\"128\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"220\" y=\"171\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">配信も伏せ字</text><rect x=\"10\" y=\"202\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"223\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">検索は０回、出口でも伏せる</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0152",
+      "tldr_one_liner": "答えの書き方を直すたびに使った回数を忘れると、同じお願いで何度も外部の仕事を頼めてしまうよ。",
+      "background_for_beginners": "Difyには、文章を作るAI（＝ここでは質問に合わせて答えを書く仕組みのこと）が、ツール（＝調べ物などを頼める別の機能のこと）を使って答える場面があるよ。次の作業が答えを読めるように、書く項目や形を決めておくんだ。形が違ったときに、もう一度答えを作ってもらうのが再試行（＝うまくいかなかった作業をやり直すこと）だよ。",
+      "analogy": "たとえば、遠足の取材で使える電話券が３枚あって、もう２枚使ったとしよう。先生に「レポートの日付を直してね」と言われたら、残りは何枚かな？ 書き直しても残りは１枚だし、取材メモもそのまま使えるよね。",
+      "vibe_coder_thought": "「答えの形が違うなら、最初から全部やり直せばいいよね！」",
+      "crash_story_3steps": [
+        "AIが外部に仕事を頼んで答えを書く。ところが、答えの形が決まりに合わず、書き直しになったよ。",
+        "書き直すたびに新しい作業として始めたので、使用回数はゼロに戻った。会話も作業前に戻り、前に得た結果や直すべき箇所を見失ったんだ。",
+        "同じ仕事をまた頼み、予定より費用が膨らみかねない。たとえば毎回３回分を使い切ると、初回とやり直し２回で計９回になる計算だよ。"
+      ],
+      "fix_in_plain_japanese": "１件の作業に回数帳を１冊置くつもりで考えよう。答えを作り終えるたびに、それまでに使った回数を更新して、最新の会話があれば取っておくんだ。書き直すときは、その回数と会話に加えて、何が合わなかったかも渡すよ。さらに、同じ呼び出しを二度受け付けず、枠を使い切ったら新しい依頼も止めるんだ。だから３回のうち２回使っていたら、書き直しでも残りは１回だね。",
+      "senior_check_phrase": "書き直すときに、使った回数、前に得た答え、直したい箇所の三つを渡せているかな？",
+      "glossary": [
+        {
+          "term": "AI",
+          "meaning": "ここでは会話を読んで答えの文章を作ったり、別の機能に仕事を頼んだりする仕組みだよ。"
+        },
+        {
+          "term": "ツール",
+          "meaning": "文章を作る係が呼び出せるお助け機能だよ。一度頼むたびに回数を数えるよ。"
+        },
+        {
+          "term": "再試行",
+          "meaning": "同じ仕事をもう一度試すことだよ。前回の途中までに済んだ仕事も覚えておこう。"
+        }
+      ],
+      "diagram_caption": "たとえば３枠のうち２枠を使った直後だよ。書き直しのときに「空き」が何個あるか数えてみよう。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>３枠の例で見る書き直し前後の残り回数</title><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, Yu Gothic, sans-serif\"><g transform=\"translate(10 8)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"244\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"10\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"31\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">危険　毎回ゼロに戻す</text><rect x=\"18\" y=\"56\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#64748b\"/><text x=\"60\" y=\"77\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">使用済み</text><rect x=\"108\" y=\"56\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#64748b\"/><text x=\"150\" y=\"77\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">使用済み</text><rect x=\"198\" y=\"56\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"240\" y=\"77\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">空き</text><path fill=\"#dc2626\" d=\"M149 94h2v9h5l-6 6-6-6h5Z\"/><text x=\"150\" y=\"129\" font-size=\"13\" fill=\"#0f172a\" text-anchor=\"middle\">作業前の会話に戻る</text><rect x=\"18\" y=\"146\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"60\" y=\"167\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">空き</text><rect x=\"108\" y=\"146\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"167\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">空き</text><rect x=\"198\" y=\"146\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"240\" y=\"167\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">空き</text><rect x=\"10\" y=\"202\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"223\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">書き直しでまた３枠</text></g><g transform=\"translate(330 8)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"244\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"10\" y=\"10\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"31\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">修正後　同じ回数帳を使う</text><rect x=\"18\" y=\"56\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#64748b\"/><text x=\"60\" y=\"77\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">使用済み</text><rect x=\"108\" y=\"56\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#64748b\"/><text x=\"150\" y=\"77\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">使用済み</text><rect x=\"198\" y=\"56\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"240\" y=\"77\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">空き</text><path fill=\"#059669\" d=\"M149 94h2v9h5l-6 6-6-6h5Z\"/><text x=\"150\" y=\"129\" font-size=\"13\" fill=\"#0f172a\" text-anchor=\"middle\">会話と失敗の理由も引き継ぐ</text><rect x=\"18\" y=\"146\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#64748b\"/><text x=\"60\" y=\"167\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">使用済み</text><rect x=\"108\" y=\"146\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#64748b\"/><text x=\"150\" y=\"167\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">使用済み</text><rect x=\"198\" y=\"146\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"240\" y=\"167\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">空き</text><rect x=\"10\" y=\"202\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"223\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">書き直しには残り１枠</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0153",
+      "tldr_one_liner": "途中経過が画面に届かないときは、裏の受付が混んでいるのか、途中で知らせがたまっているのかを見よう。",
+      "background_for_beginners": "Difyで長い作業を待つとき、途中経過が少しずつ見えると安心だよね。これを届けるのがSSE（＝画面に向けてお知らせを順に送る仕組みのこと）だよ。裏では次の仕事に備え、待機接続（＝今は使っていないけれど、つないだままの通り道のこと）を残すんだ。画面までの途中にはプロキシ（＝お知らせを受け取って中継する係のこと）もいるよ。",
+      "analogy": "たとえば電話注文のお店で、話し終えた人が次の注文に備えて電話をつないだままだと、新しい電話が入りにくいよね。一方、厨房が「焼けたよ」と伝えても、店員さんが何件分もまとめてから呼び出せば、お客さんにはなかなか届かない。どこで待ったかを分けて考えてみよう。",
+      "vibe_coder_thought": "「進み具合が出ないってことは、答えを作るのが遅いだけでしょ！」",
+      "crash_story_3steps": [
+        "利用者が長い作業を頼んで、進み具合が画面に出るのを待つ。報告された環境では、裏の受付には１０本分の枠があったよ。",
+        "待機中のつながりも枠を使って、新しい仕事が入りにくくなった。さらに中継係が途中経過をまとめて送るので、できた分もすぐには届かなかったんだ。",
+        "利用者には作業が止まったように見える。待ちきれずに頼み直すと、また受付の枠が必要になって、ますます混みかねないよ。"
+      ],
+      "fix_in_plain_japanese": "まず、裏で待機させる本数と時間の初期設定を、最大２０本・３０秒から最大４本・５秒に変えたよ。４本は待機分だけで、作業中も含めた全体の上限は１００本だよ。処理の足取りを送る側でも、待機分を２本・５秒に抑えたんだ。次に、途中経過には「ため込まずに送ってね」という指示を付けたよ。中継係が指示をどう扱うかにもよるから、受付で待った時間と画面に届く間隔を別々に測ろうね。",
+      "senior_check_phrase": "裏で受付を待った時間と、途中経過が画面に届くまでの時間を分けて見たかな？",
+      "glossary": [
+        {
+          "term": "SSE",
+          "meaning": "一度つないだ通り道で、作業の途中でも新しいお知らせが来るたびに送れる仕組みだよ。"
+        },
+        {
+          "term": "待機接続",
+          "meaning": "次の用事でまた使えるように、用事が済んだ後もしばらく残すつながりだよ。"
+        },
+        {
+          "term": "プロキシ",
+          "meaning": "送り手と受け手の間に入る中継係だよ。届いたものをまとめてから渡す場合もあるよ。"
+        }
+      ],
+      "diagram_caption": "上は使い終えたつながりを何本、何秒残すかの設定だよ。下は画面への中継で、別の場所に注目してね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>受付での待機設定と画面までの中継を分けて見る</title><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, Yu Gothic, sans-serif\"><g transform=\"translate(10 8)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"244\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"10\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"31\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">危険　二か所で待つ</text><text x=\"150\" y=\"68\" font-size=\"13\" fill=\"#0f172a\" text-anchor=\"middle\">裏の受付　待機分の上限と時間</text><rect x=\"20\" y=\"79\" width=\"260\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"100\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">最大２０本　３０秒</text><path d=\"M20 123H280\" stroke=\"#cbd5e1\"/><text x=\"150\" y=\"145\" font-size=\"13\" fill=\"#0f172a\" text-anchor=\"middle\">画面へ届ける中継係</text><rect x=\"20\" y=\"154\" width=\"260\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"175\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">まとめてから届ける</text><rect x=\"10\" y=\"202\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"223\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">進んでいても画面は静か</text></g><g transform=\"translate(330 8)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"244\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"10\" y=\"10\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"31\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">修正後　待機と中継を見直す</text><text x=\"150\" y=\"68\" font-size=\"13\" fill=\"#0f172a\" text-anchor=\"middle\">裏の受付　待機分の上限と時間</text><rect x=\"20\" y=\"79\" width=\"260\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"100\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">最大４本　５秒</text><path d=\"M20 123H280\" stroke=\"#cbd5e1\"/><text x=\"150\" y=\"145\" font-size=\"13\" fill=\"#0f172a\" text-anchor=\"middle\">画面へ届ける中継係</text><rect x=\"20\" y=\"154\" width=\"260\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"175\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">ためずに送るよう指示</text><rect x=\"10\" y=\"202\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"223\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">受付と到着を別々に計測</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0154",
+      "tldr_one_liner": "停止ボタンを押しても外で頼んだ仕事は続いているかもしれず、すぐに頼み直すと仕事が重なるおそれがあるよ。",
+      "background_for_beginners": "Difyは、外部エージェント（＝別のサービスで仕事を引き受ける係のこと）に作業を頼めるよ。相手が返すタスクID（＝どの仕事かを見分ける受付番号のこと）を使って、その仕事の取り消しを頼むんだ。ここで、番号が届くより先に「停止」が押されたらどうなるか、一緒に追ってみよう。",
+      "analogy": "たとえば、お弁当を注文した直後に取り消したくなったけど、まだ注文番号が届いていないとするね。電話を切っても、厨房では作り続けているかもしれない。「取り消しの伝言を預かりました」と「厨房で作るのを止めました」も違うよね。",
+      "vibe_coder_thought": "「こっちの画面が止まったから、相手の仕事も終わってるよね！」",
+      "crash_story_3steps": [
+        "仕事を頼んだ人が、相手から受付番号が届く前に停止ボタンを押すよ。",
+        "手元で待つのをやめただけだと、後から番号が届いても取り消しを頼み損ねる。相手の作業は続いているかもしれないんだ。",
+        "止まったと思って同じ仕事を頼み直すと、先の仕事と重なり、同じ処理が二度行われかねないよ。"
+      ],
+      "fix_in_plain_japanese": "番号を待つ間も「利用者が停止を希望した」と覚えておくようにしたよ。追いかける期限内に番号が届いて、仕事がまだ終わっていれば、その番号で取り消しを手配できるんだ。取り消しを送った記録と、相手が止めたと確認できた記録は分け、期限までに分からなければ未確認（＝相手が止まったか分からない状態のこと）と残すよ。利用者が止めた仕事は自動でやり直さないんだ。時間切れでやり直す場合も、取り消しの確認、やり直しの許可、残り回数、次の開始が期限に間に合うかを確かめるよ。",
+      "senior_check_phrase": "番号が後から届いても取り消しを頼めて、相手が止まったかどうかを記録から見分けられるかな？",
+      "glossary": [
+        {
+          "term": "外部エージェント",
+          "meaning": "手元の仕組みからお願いを受けて、別の場所で作業を進める係だよ。"
+        },
+        {
+          "term": "タスクID",
+          "meaning": "相手に「あの仕事だよ」と伝えるための番号だよ。頼んだ直後にはまだ手元にないことがあるんだ。"
+        },
+        {
+          "term": "未確認",
+          "meaning": "相手が止まったと言えるだけの返事がそろっていない状態だよ。"
+        }
+      ],
+      "diagram_caption": "丸を上からたどってね。右では番号が後から届いても、最初に押した「停止」を覚えているよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>停止を押した後、遅れて届く受付番号をどう扱うか</title><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, Yu Gothic, sans-serif\"><g transform=\"translate(10 8)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"244\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"10\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"31\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">危険　手元だけで終了</text><path d=\"M33 66V176\" stroke=\"#dc2626\" stroke-width=\"2\"/><circle cx=\"33\" cy=\"66\" r=\"6\" fill=\"#0f766e\"/><text x=\"165\" y=\"71\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">番号が届く前に停止</text><circle cx=\"33\" cy=\"102\" r=\"6\" fill=\"#dc2626\"/><text x=\"165\" y=\"107\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">手元で待つのをやめる</text><circle cx=\"33\" cy=\"138\" r=\"6\" fill=\"#0f766e\"/><text x=\"165\" y=\"143\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">後から受付番号が届く</text><circle cx=\"33\" cy=\"174\" r=\"6\" fill=\"#dc2626\"/><text x=\"165\" y=\"179\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">取消依頼が届かない</text><rect x=\"10\" y=\"202\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"223\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">外で仕事が続くおそれ</text></g><g transform=\"translate(330 8)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"244\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"10\" y=\"10\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"31\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">修正後　停止の希望を記録</text><path d=\"M33 66V176\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"33\" cy=\"66\" r=\"6\" fill=\"#0f766e\"/><text x=\"165\" y=\"71\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">番号が届く前に停止</text><circle cx=\"33\" cy=\"102\" r=\"6\" fill=\"#059669\"/><text x=\"165\" y=\"107\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">停止の希望を残す</text><circle cx=\"33\" cy=\"138\" r=\"6\" fill=\"#0f766e\"/><text x=\"165\" y=\"143\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">後から受付番号が届く</text><circle cx=\"33\" cy=\"174\" r=\"6\" fill=\"#059669\"/><text x=\"165\" y=\"179\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">期限内で未完了なら取消依頼</text><rect x=\"10\" y=\"202\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"223\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">停止を確認？　期限切れは未確認</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0155",
+      "tldr_one_liner": "更新の返事を受け取れなかった人は助けたいけれど、古い証明をいつまでも認めると、なくした端末の利用を止めにくいよ。",
+      "background_for_beginners": "Supabase Authでは、端末ごとの利用状態をセッション（＝本人として利用を続けている記録のこと）で管理するよ。更新トークン（＝利用を続けるために新しい証明をもらう引換券のこと）を使うと、毎回パスワードを入れずに済むんだ。ここではカウンター（＝引換券が何代目かを表す数字のこと）で新しさを見分ける方式を見てみよう。",
+      "analogy": "たとえば会員証の更新で、窓口の台帳だけが新しくなり、新しい引換券が郵便で届かなかったとしよう。本人の手元にはひとつ前の券しかないよね。窓口で次の更新を止めても、すでに渡した入場券を別の入口でいつまで使えるかは、そちらでも確かめる必要があるよ。",
+      "vibe_coder_thought": "「古い券は全部断ろう！ ログアウトしたら渡した入場券もすぐ使えなくなるよね？」",
+      "crash_story_3steps": [
+        "端末が更新を頼み、受付では更新に成功した。ところが返事だけが届かず、端末にはひとつ前の券が残ったよ。",
+        "もう一度頼んだとき、古いというだけで全部断ると、本人まで締め出してしまう。逆に、何代前でも認めると、なくした端末からの更新を止めにくくなるよ。",
+        "さらに、別のサービスが発行済みのJWT（＝利用できる期間などが書かれた、発行元を確かめられる電子の入場券のこと）だけを見ると、ログアウト（＝利用を続けていた状態を終わらせること）の後もしばらく利用できる場合があるんだ。"
+      ],
+      "fix_in_plain_japanese": "新しい方式では、今の代の券なら数字を一つ進め、ひとつ前の券なら今の数字のまま更新できるよ。同時の更新とみなす時間内か、特別に許可された場合も今の数字を使うんだ。許可外の古い券は断り、ローテーション（＝更新のたびに券を新しくする仕組みのこと）が有効なら、そのセッションを確実に終了させてから、断ったことを伝えるよ。無効ならその依頼だけを断るんだ。自分のサービスでも、どの端末の更新が止まったかを確かめ、大事な操作では入場券に加えて利用の記録もまだ有効か見ようね。",
+      "senior_check_phrase": "返事を失った本人は続けられて、止めたい端末の更新と、渡し済みの入場券の効き目を別々に確認できたかな？",
+      "glossary": [
+        {
+          "term": "セッション",
+          "meaning": "一度本人と確かめた後、利用を続けていることを管理する記録だよ。同じ人でも端末ごとに別の記録を持てるよ。"
+        },
+        {
+          "term": "更新トークン",
+          "meaning": "新しい利用証明を受け取るための引換券だよ。実際にサービスを使うための入場券とは役割が違うよ。"
+        },
+        {
+          "term": "カウンター",
+          "meaning": "何回更新が進んだかを数える数字だよ。手元と受付の数字の差で何代前かが分かるんだ。"
+        },
+        {
+          "term": "JWT",
+          "meaning": "発行元と内容の正しさを確かめられる電子の証明だよ。すでに渡したものは、受け取る側の確かめ方によっては期限まで効くことがあるよ。"
+        },
+        {
+          "term": "ローテーション",
+          "meaning": "更新のたびに引換券を新しいものに替えていく仕組みだよ。"
+        },
+        {
+          "term": "ログアウト",
+          "meaning": "利用を終える手続きだよ。今の利用記録が分かる場合は、この端末での利用だけ、ほかの利用だけ、全部という範囲を選べるよ。"
+        }
+      ],
+      "diagram_caption": "券を毎回新しくする設定が有効な場合だよ。右の上段は返事を失った人、下段は許可の範囲を外れた古い券の扱いを示しているよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>券の入れ替えが有効なときの二つの判断</title><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, Yu Gothic, sans-serif\"><g transform=\"translate(10 8)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"244\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"10\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"31\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">危険　一律に決めると？</text><text x=\"150\" y=\"68\" font-size=\"13\" fill=\"#0f172a\" text-anchor=\"middle\">返事が届かず、ひとつ前の券</text><rect x=\"16\" y=\"80\" width=\"268\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"101\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">全部断ると本人が困る</text><text x=\"150\" y=\"146\" font-size=\"13\" fill=\"#0f172a\" text-anchor=\"middle\">許可の範囲を外れた古い券</text><rect x=\"16\" y=\"156\" width=\"268\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"177\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">全部通すと更新が続いてしまう</text><rect x=\"10\" y=\"202\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"223\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">本人の救済と利用停止が両立せず</text></g><g transform=\"translate(330 8)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"244\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"10\" y=\"10\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"31\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">修正後　券の世代と許可を見る</text><text x=\"150\" y=\"68\" font-size=\"13\" fill=\"#0f172a\" text-anchor=\"middle\">返事が届かず、ひとつ前の券</text><rect x=\"16\" y=\"80\" width=\"268\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"101\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">今の世代を使って続けられる</text><text x=\"150\" y=\"146\" font-size=\"13\" fill=\"#0f172a\" text-anchor=\"middle\">許可の範囲を外れた古い券</text><rect x=\"16\" y=\"156\" width=\"268\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"177\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">更新を断り、その利用記録も終了</text><rect x=\"10\" y=\"202\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"223\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\">渡した入場券の期限も別に確認</text></g></g></svg>"
+    }
+  ]
+}
