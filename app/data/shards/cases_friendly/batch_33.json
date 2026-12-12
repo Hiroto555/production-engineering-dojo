@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "batch_id": "A33",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0161",
+      "tldr_one_liner": "利用者の役割を取り違えると、本来は見せてはいけないファイルの記録まで見えてしまうおそれがあるよ。",
+      "background_for_beginners": "Supabase Storageで、ファイルの一覧を開くところから見てみよう。データベース（＝ファイルの名前や持ち主などを表にして保管する仕組みのこと）につなぐときは、何人もの利用者が交代で同じ通信路を使うよ。そこで、JWT（＝発行元の印が付いた電子の身分証のこと）に書かれたロール（＝できることをまとめた役割のこと）に切り替えるんだ。RLS（＝表の一行ごとに読み書きを許すか決める仕組みのこと）が、今の役割や本人の情報を使って判定するよ。",
+      "analogy": "たとえば、図書室で係の先生と生徒が同じ端末を使うとしよう。学校の印が本物でも、名札の役割欄が機械にとって特別な合図だったら、先生用の画面に戻ってしまうかもしれないね。先生に途中で作業を頼んだときも、生徒に席を譲る前に画面を戻してほしいよね。",
+      "vibe_coder_thought": "「身分証の印は確かめたし、役割欄もそのまま使っていいよね！」",
+      "crash_story_3steps": [
+        "利用者が一覧を開くよ。この事例では、信頼している発行元が役割欄に特別な意味を持つ値を書いていたことが前提だよ。",
+        "データベースはその値を「接続したときの役割に戻す」と読むんだ。ここで、接続した人が表の持ち主で、行ごとの制限を受けない場合を考えてね。",
+        "すると、利用者のつもりで一覧を調べても、その人に見せてよい行だけに絞れないおそれがあるんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、特別な意味を持つ値は役割を切り替える前に断るようにしたよ。次に、接続を次の人に貸す場面も見てみよう。役割と本人の情報は、同じ接続のトランザクション（＝まとめて確定したり取り消したりする一まとまりの作業のこと）の中だけで使うんだ。途中で強い権限を借りたら、その作業が成功しても失敗しても、元の利用者の設定に戻すよ。",
+      "senior_check_phrase": "役割欄の意味を確かめて、途中の作業が失敗した後も本人に許された行だけが見えるかな？",
+      "glossary": [
+        {
+          "term": "データベース",
+          "meaning": "たくさんの記録を整理して、必要な分を探したり書き換えたりできる保管場所だよ。"
+        },
+        {
+          "term": "JWT",
+          "meaning": "利用者の情報と、発行後に書き換わっていないか確かめるための印が入っているよ。"
+        },
+        {
+          "term": "ロール",
+          "meaning": "たとえば「読む係」「書く係」のように、どんな仕事を任せるか決めるための役割だよ。"
+        },
+        {
+          "term": "RLS",
+          "meaning": "同じ一覧を開いても、行ごとに今の人が読んだり書いたりしていいかを調べるよ。"
+        },
+        {
+          "term": "トランザクション",
+          "meaning": "一緒に成功させたい作業をまとめたひと区切りだよ。今回の役割の設定も、この区切りが終わると効かなくなるよ。"
+        }
+      ],
+      "diagram_caption": "左右の役割欄は同じだよ。右では、表を調べに行く前に特別な値に気づいて止まるね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>接続時の役割が行の制限を受けない場合の確認</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(0 0)\"><rect x=\"10\" y=\"9\" width=\"300\" height=\"242\" rx=\"14\" fill=\"#ffffff\" stroke=\"#dc2626\"/><circle cx=\"41\" cy=\"30\" r=\"11\" fill=\"#dc2626\"/><path d=\"M36 26l9 9M45 26l-9 9\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"174\" y=\"35\" font-weight=\"700\">役割欄をそのまま使う</text><rect x=\"26\" y=\"50\" width=\"268\" height=\"40\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"75\">身分証に特別な値</text><path d=\"M160 92v14m-5 0h10l-5 6z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"26\" y=\"114\" width=\"268\" height=\"46\" rx=\"9\" fill=\"#ffffff\" stroke=\"#64748b\"/><text x=\"160\" y=\"142\">接続時の役割に戻る</text><path d=\"M160 162v14m-5 0h10l-5 6z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"26\" y=\"184\" width=\"268\" height=\"54\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"206\" font-weight=\"700\">表の持ち主として調べると</text><text x=\"160\" y=\"226\" font-weight=\"700\">行の制限が効かないおそれ</text></g><g transform=\"translate(320 0)\"><rect x=\"10\" y=\"9\" width=\"300\" height=\"242\" rx=\"14\" fill=\"#ffffff\" stroke=\"#059669\"/><circle cx=\"41\" cy=\"30\" r=\"11\" fill=\"#059669\"/><path d=\"M36 30l4 4 7 -8\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"174\" y=\"35\" font-weight=\"700\">切り替える前に確認</text><rect x=\"26\" y=\"50\" width=\"268\" height=\"40\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"75\">身分証に特別な値</text><path d=\"M160 92v14m-5 0h10l-5 6z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"26\" y=\"114\" width=\"268\" height=\"46\" rx=\"9\" fill=\"#ffffff\" stroke=\"#64748b\"/><text x=\"160\" y=\"142\">役割欄の意味を調べる</text><path d=\"M160 162v14m-5 0h10l-5 6z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"26\" y=\"184\" width=\"268\" height=\"54\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"160\" y=\"206\" font-weight=\"700\">この値は受け付けない</text><text x=\"160\" y=\"226\" font-weight=\"700\">一覧を調べる前に止める</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0162",
+      "tldr_one_liner": "非公開の資料を渡すリンクが期限切れになっても、途中に残った写しが届くことがあるよ。",
+      "background_for_beginners": "非公開の資料を、少しの間だけ相手に見せたいとしよう。署名URL（＝受け取った人に特定のファイルの操作を許す、電子の印付きのリンクのこと）を渡すと、受け取った人はその範囲で操作できるよ。途中の配信場所には、次にすぐ渡せるようにキャッシュ（＝一時的に取っておく写しのこと）が残る場合もあるんだ。",
+      "analogy": "たとえば、資料室で今日だけ使える引換券を渡したとしよう。翌日、資料室は券を見て「もう期限だね」と断るよね。でも、出張窓口が手元のコピーをいつまで配っていいか知らなければ、そちらでは翌日も渡してしまうかもしれないよ。",
+      "vibe_coder_thought": "「リンクに期限を付けておいたから、時間が来たらどこでも配信が止まるよね！」",
+      "crash_story_3steps": [
+        "受け取った人が期限内に資料を開くよ。途中の配信場所にも、そのリンクに対応する写しが残ることがあるんだ。",
+        "期限が過ぎてからもう一度開くと、配信場所が手元の写しを返す場合があるよ。そのとき、元の保管場所には問い合わせが届かないんだ。",
+        "元の保管場所ではもう断るはずの資料が、途中から新たに届いてしまうことがあるよ。"
+      ],
+      "fix_in_plain_japanese": "まず、リンクを出す前に、頼んだ人がその資料を読めるか、送るなら新しく作ったり上書きしたりできるかを調べるよ。使うときは、リンク用の鍵（＝電子の印が正しいかを確かめる情報のこと）で印を確かめ、用途と保存場所とファイル名も照らし合わせるんだ。期限の記載を必須にして、期限切れなら断るようにしたよ。ここで、途中の写しを配れる期間も別に確かめようね。すぐに配信を止めたい資料なら、共有の写しを使わず、渡すたびに本人と今の権限を確かめる設計にしよう。",
+      "senior_check_phrase": "リンクで許した操作と資料は合っていて、期限後は途中の配信場所からも新しく届かないかな？",
+      "glossary": [
+        {
+          "term": "署名URL",
+          "meaning": "どの資料に何をしていいかを示す印付きのリンクだよ。読む用と送る用を分けて扱うよ。"
+        },
+        {
+          "term": "キャッシュ",
+          "meaning": "同じ資料をすぐに返すための写しだよ。元の保管場所まで毎回取りに行く手間を省けるんだ。"
+        },
+        {
+          "term": "鍵",
+          "meaning": "ここでは、リンクに付いた印を調べるための情報だよ。リンク用に決めたものを使うよ。"
+        }
+      ],
+      "diagram_caption": "期限が過ぎた後の二つの窓口を見比べよう。右は、すぐに配信を止めたい資料向けの設計例だよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>期限後に元の保管場所と配信場所から届くもの</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(0 0)\"><rect x=\"10\" y=\"9\" width=\"300\" height=\"242\" rx=\"14\" fill=\"#ffffff\" stroke=\"#dc2626\"/><circle cx=\"41\" cy=\"30\" r=\"11\" fill=\"#dc2626\"/><path d=\"M36 26l9 9M45 26l-9 9\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"174\" y=\"35\" font-weight=\"700\">元の場所だけで期限を確認</text><rect x=\"26\" y=\"50\" width=\"268\" height=\"38\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"74\">期限が過ぎてから開く</text><path d=\"M160 88v10H89v6M160 98h71v6\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><path d=\"M89 103v4m-5 0h10l-5 6z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><path d=\"M231 103v4m-5 0h10l-5 6z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"24\" y=\"115\" width=\"130\" height=\"56\" rx=\"9\" fill=\"#ffffff\" stroke=\"#64748b\"/><text x=\"89\" y=\"138\">元の場所</text><text x=\"89\" y=\"158\">期限切れで拒否</text><rect x=\"166\" y=\"115\" width=\"130\" height=\"56\" rx=\"9\" fill=\"#ffffff\" stroke=\"#64748b\"/><text x=\"231\" y=\"138\">途中の窓口</text><text x=\"231\" y=\"158\">写しが残る</text><path d=\"M89 173v10m-5 0h10l-5 6z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><path d=\"M231 173v10m-5 0h10l-5 6z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"24\" y=\"191\" width=\"272\" height=\"47\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"219.5\" font-weight=\"700\">途中から届くことがある</text></g><g transform=\"translate(320 0)\"><rect x=\"10\" y=\"9\" width=\"300\" height=\"242\" rx=\"14\" fill=\"#ffffff\" stroke=\"#059669\"/><circle cx=\"41\" cy=\"30\" r=\"11\" fill=\"#059669\"/><path d=\"M36 30l4 4 7 -8\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"174\" y=\"35\" font-weight=\"700\">すぐに止めたい資料の例</text><rect x=\"26\" y=\"50\" width=\"268\" height=\"38\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"74\">期限が過ぎてから開く</text><path d=\"M160 88v10H89v6M160 98h71v6\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><path d=\"M89 103v4m-5 0h10l-5 6z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><path d=\"M231 103v4m-5 0h10l-5 6z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"24\" y=\"115\" width=\"130\" height=\"56\" rx=\"9\" fill=\"#ffffff\" stroke=\"#64748b\"/><text x=\"89\" y=\"138\">元の場所</text><text x=\"89\" y=\"158\">毎回確認し拒否</text><rect x=\"166\" y=\"115\" width=\"130\" height=\"56\" rx=\"9\" fill=\"#ffffff\" stroke=\"#64748b\"/><text x=\"231\" y=\"138\">途中の窓口</text><text x=\"231\" y=\"158\">写しを共有せず</text><path d=\"M89 173v10m-5 0h10l-5 6z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><path d=\"M231 173v10m-5 0h10l-5 6z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"24\" y=\"191\" width=\"272\" height=\"47\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"160\" y=\"219.5\" font-weight=\"700\">新たな配信を止められる</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0163",
+      "tldr_one_liner": "ファイルの続きを送るときに許可の確認が抜けると、書いてはいけない場所まで変えてしまうおそれがあるよ。",
+      "background_for_beginners": "動画を送っている途中で通信が切れても、続きから送れると助かるよね。TUS（＝ファイルを途中から送り直せるようにする取り決めのこと）では、再開用の目印を手がかりに、どこまで届いたかを調べるよ。ここで見るのは、署名（＝どのファイルに何をしていいかを確かめるための電子の印のこと）を使って続きを受け付ける窓口だよ。",
+      "analogy": "たとえば、写真屋さんで昨日の注文に写真を足すとしよう。控えの番号で封筒は見つかるけど、その人が中身を差し替えていいかは分からないよね。だから、受付の人は許可証を確かめてから、そこに書かれた封筒を取り出すんだ。",
+      "vibe_coder_thought": "「途中まで届いた分が見つかったし、続きを書いていいってことだよね！」",
+      "crash_story_3steps": [
+        "動画の続きを送るお願いが、署名を必要とする窓口に届くよ。この窓口は、保存先の情報を調べるために強い権限を持っているんだ。",
+        "以前は、窓口が決まった後に、宛先の文字をもう一度読んで署名が必要か決めていたよ。二つの判断が食い違うと、署名の確認が抜けることがあったんだ。",
+        "すると、誰にどこまで書く許可があるかを確かめないまま、強い権限で保存先を調べたり、書き込みに進んだりするおそれがあるよ。"
+      ],
+      "fix_in_plain_japanese": "署名が必要かどうかは、実際に選ばれたルート（＝届いたお願いを受け持つ窓口のこと）の設定で決めるようにしたよ。署名が必要な窓口では、再開のたびに送信用の印と保存先の箱とファイル名を確かめるんだ。持ち主と上書きの可否も、確認した印の情報から受け継ぐよ。容量を調べるために強い権限で箱を見に行くのも、その後だよ。別の修正で、機械の中に直接保存する場合は、実際の書き込み先が指定のフォルダー内に収まるかも調べるようにしたよ。",
+      "senior_check_phrase": "続きを受け付けるたびに、強い権限で調べる前に印を確かめ、最後に書く場所まで照らし合わせたかな？",
+      "glossary": [
+        {
+          "term": "TUS",
+          "meaning": "どこまで受け取ったかを送り手と受け手で確かめ、残りの分から送れるようにする決まりだよ。"
+        },
+        {
+          "term": "署名",
+          "meaning": "許した内容が途中で変わっていないかを調べるための印だよ。ここでは送り先や上書きの可否が大事だね。"
+        },
+        {
+          "term": "ルート",
+          "meaning": "お願いの種類や宛先に合わせて選ばれる受付だよ。どんな確認が必要かを受付ごとに決められるんだ。"
+        }
+      ],
+      "diagram_caption": "上から順に指でたどってみよう。右では、容量を調べる前に、選ばれた窓口の決まりに沿って印を確かめているよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>署名が必要な窓口での再開と容量確認の順序</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(0 0)\"><rect x=\"10\" y=\"9\" width=\"300\" height=\"242\" rx=\"14\" fill=\"#ffffff\" stroke=\"#dc2626\"/><circle cx=\"41\" cy=\"30\" r=\"11\" fill=\"#dc2626\"/><path d=\"M36 26l9 9M45 26l-9 9\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"174\" y=\"35\" font-weight=\"700\">宛先を読んで再び判断</text><rect x=\"26\" y=\"50\" width=\"268\" height=\"40\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"75\">署名が必要な窓口で再開</text><path d=\"M160 92v14m-5 0h10l-5 6z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"26\" y=\"114\" width=\"268\" height=\"46\" rx=\"9\" fill=\"#ffffff\" stroke=\"#64748b\"/><text x=\"160\" y=\"142\">別の判断と食い違う</text><path d=\"M160 162v14m-5 0h10l-5 6z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"26\" y=\"184\" width=\"268\" height=\"54\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"206\" font-weight=\"700\">印を確認しないまま</text><text x=\"160\" y=\"226\" font-weight=\"700\">容量を調べるおそれ</text></g><g transform=\"translate(320 0)\"><rect x=\"10\" y=\"9\" width=\"300\" height=\"242\" rx=\"14\" fill=\"#ffffff\" stroke=\"#059669\"/><circle cx=\"41\" cy=\"30\" r=\"11\" fill=\"#059669\"/><path d=\"M36 30l4 4 7 -8\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"174\" y=\"35\" font-weight=\"700\">窓口の決まりを使う</text><rect x=\"26\" y=\"50\" width=\"268\" height=\"40\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"160\" y=\"75\">署名が必要な窓口で再開</text><path d=\"M160 92v14m-5 0h10l-5 6z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"26\" y=\"114\" width=\"268\" height=\"46\" rx=\"9\" fill=\"#ffffff\" stroke=\"#64748b\"/><text x=\"160\" y=\"132\">送信用の印と保存先を確認</text><text x=\"160\" y=\"152\">上書きの可否を引き継ぐ</text><path d=\"M160 162v14m-5 0h10l-5 6z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"26\" y=\"184\" width=\"268\" height=\"54\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"160\" y=\"216\" font-weight=\"700\">確認できてから容量を調べる</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0164",
+      "tldr_one_liner": "送信を再開するときに容量の決まりを守れなかったり、返事が届かず保存済みのファイルを消したりするおそれがあるよ。",
+      "background_for_beginners": "途中からファイルを送れるTUS（＝届いた分の続きから送るための取り決めのこと）で、二つの場面を見てみよう。まず、再開する時点でどれだけ送っていいかを確かめるよ。最後には、S3（＝ファイル本体を預ける保管場所のこと）に本体を置いて、どの版を使うか台帳に記録するんだ。台帳に記録し終えてから、返事が届くまでにも少し間があるよ。",
+      "analogy": "たとえば、荷物の預かり所で「重さの上限はゼロ」を「いくらでも預かれる」と読んだら困るよね。今度は、預けた荷物が台帳に載ったのに、受取証だけ届かなかったとしよう。受取証が見つからないからといって、荷物を捨てたら大変だよね。",
+      "vibe_coder_thought": "「上限は数字を渡せば伝わるし、完了の返事がなければ片付けちゃおう！」",
+      "crash_story_3steps": [
+        "ファイルを途中まで送った後、保存先の上限がゼロに変わったとしよう。続きを送るときに、今の上限が大事になるよ。",
+        "再開を担当する部品は、ゼロを「制限なし」と読むんだ。そのまま任せると、空のファイルだけにしたいのに、中身のあるものまで受け付けかねないよ。",
+        "もう一つは、保存が済んだ後の話だよ。台帳への記録が済んで返事だけが途切れたとき、失敗だと決めつけて本体を消すと、台帳に名前はあるのに開けなくなるんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、全体と保存先の上限のうち、小さい方を使うよ。保存先の上限がゼロなら、長さもゼロと明記した場合だけ通し、長さがまだ分からないものは断るんだ。次に、完了の知らせがもう一度来たら、台帳の今の版と比べて、同じ版なら完了済みとして通知も繰り返さないよ。失敗の知らせが来ても、台帳を調べ直し、その版が確定していないと分かったときだけ本体を片付けるんだ。調べられないときは、何が起きたか記録して本体を残すよ。",
+      "senior_check_phrase": "再開時のゼロを正しく読み、片付ける前にその版が台帳で使われていないと確かめたかな？",
+      "glossary": [
+        {
+          "term": "TUS",
+          "meaning": "通信が切れても、送信済みのところから再開できる決まりだよ。再開前に容量の上限が変わる場合にも気をつけよう。"
+        },
+        {
+          "term": "S3",
+          "meaning": "ファイル本体を預かる場所だよ。どの版が今使われているかを書き込む台帳とは別に動くよ。"
+        }
+      ],
+      "diagram_caption": "上の段は再開時の上限、下の段は保存後の返事を見てね。右下では、台帳で確認できない間も本体を残すよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>再開時のゼロと完了の返事がないときの二つの判断</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(0 0)\"><rect x=\"10\" y=\"9\" width=\"300\" height=\"242\" rx=\"14\" fill=\"#ffffff\" stroke=\"#dc2626\"/><circle cx=\"41\" cy=\"30\" r=\"11\" fill=\"#dc2626\"/><path d=\"M36 26l9 9M45 26l-9 9\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"174\" y=\"35\" font-weight=\"700\">数字や返事で早合点</text><rect x=\"24\" y=\"52\" width=\"102\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"75\" y=\"82\">上限ゼロ</text><path d=\"M130 77h18m0 -5v10l6 -5z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"158\" y=\"52\" width=\"138\" height=\"50\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"227\" y=\"72\">制限なしと</text><text x=\"227\" y=\"92\">読み違える</text><rect x=\"24\" y=\"119\" width=\"102\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"75\" y=\"149\">返事なし</text><path d=\"M130 144h18m0 -5v10l6 -5z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"158\" y=\"119\" width=\"138\" height=\"50\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"227\" y=\"139\">失敗と決めて</text><text x=\"227\" y=\"159\">本体を削除</text><rect x=\"24\" y=\"187\" width=\"272\" height=\"50\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"207\" font-weight=\"700\">上限を超えたり</text><text x=\"160\" y=\"227\" font-weight=\"700\">保存済みの版を失ったりする</text></g><g transform=\"translate(320 0)\"><rect x=\"10\" y=\"9\" width=\"300\" height=\"242\" rx=\"14\" fill=\"#ffffff\" stroke=\"#059669\"/><circle cx=\"41\" cy=\"30\" r=\"11\" fill=\"#059669\"/><path d=\"M36 30l4 4 7 -8\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"174\" y=\"35\" font-weight=\"700\">上限の意味と台帳を確認</text><rect x=\"24\" y=\"52\" width=\"102\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"75\" y=\"82\">上限ゼロ</text><path d=\"M130 77h18m0 -5v10l6 -5z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"158\" y=\"52\" width=\"138\" height=\"50\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"227\" y=\"72\">長さゼロと</text><text x=\"227\" y=\"92\">明記した分だけ</text><rect x=\"24\" y=\"119\" width=\"102\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"75\" y=\"149\">返事なし</text><path d=\"M130 144h18m0 -5v10l6 -5z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"158\" y=\"119\" width=\"138\" height=\"50\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"227\" y=\"139\">台帳でその版を</text><text x=\"227\" y=\"159\">調べ直す</text><rect x=\"24\" y=\"187\" width=\"272\" height=\"50\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"160\" y=\"207\" font-weight=\"700\">確定済みでも判断不能でも</text><text x=\"160\" y=\"227\" font-weight=\"700\">本体を残す</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0165",
+      "tldr_one_liner": "本物の印が付いたお願いでも、期限を過ぎて使えたり、頼んでいない読み取りまで起きたりするおそれがあるよ。",
+      "background_for_beginners": "ファイルを預けるとき、「この時間まで、この場所に送っていいよ」と人に任せる場面を考えよう。S3（＝ここではファイルを預けたり取り出したりするための窓口のこと）には、SigV4（＝お願いの内容に電子の印を付けて確かめ合う方法のこと）があるよ。署名（＝送り手が選んだ部分に書き換えがないか確かめるための電子の印のこと）が正しくても、いつまで何を任せたかを確かめたいね。",
+      "analogy": "たとえば、写真屋さんで「今日だけ、写真を預けていいよ」という委任状を使うとしよう。お店の人は、今日の日付と、任せた仕事の欄をそれぞれ見るよね。預けるだけのつもりが、別の写真の焼き増しまで引き受けられたら困るよね。",
+      "vibe_coder_thought": "「ちゃんと印を確かめたし、今やろうとしている作業も許可済みだよね！」",
+      "crash_story_3steps": [
+        "ある人が、自分にできることのうち、ファイルを送る作業だけを期限付きで人に任せたとしよう。",
+        "報告された問題は二つあるよ。一つは、使える期間を過ぎたお願いがもう一度通り得たこと。もう一つは、操作を決める情報の一部が印の確認から漏れていたことだよ。",
+        "後者では、送るだけのはずが、別のファイルを読んでコピーする作業に変わるおそれがあったんだ。影響は、印を付けた人自身に許された範囲までだよ。"
+      ],
+      "fix_in_plain_japanese": "まず、ヘッダー（＝お願いに添える情報の欄のこと）で署名を送る方式では、時刻のずれが過去か未来のどちらかに15分を超えたら断るよ。事前署名URL（＝先に印を付けて人に渡すリンクのこと）には、1秒から7日までの有効期間を必ず書いてもらい、期限を過ぎたら断るんだ。こちらも未来への時刻のずれには上限があるよ。次に、どの作業をするか決める大事な欄が届いたら、作業を選ぶ前に、その欄まで印が付いているか確かめるよ。コピーを担当するところでも、必要な欄が署名に含まれていなければ断るんだ。",
+      "senior_check_phrase": "今も使える時間内で、実際に行う作業を決める欄まで印が付いているかな？",
+      "glossary": [
+        {
+          "term": "S3",
+          "meaning": "ここでは、ファイルを送る、読む、コピーするといったお願いを受け付ける窓口だよ。"
+        },
+        {
+          "term": "SigV4",
+          "meaning": "送り手と受け手で、お願いのどの部分に印を付けたかを確かめられる取り決めだよ。"
+        },
+        {
+          "term": "署名",
+          "meaning": "送り手が決まった情報をもとに作る電子の印だよ。印を付けた範囲が大事なんだ。"
+        },
+        {
+          "term": "ヘッダー",
+          "meaning": "ファイル本体に添える伝票のようなものだよ。時刻や作業を決める情報が書かれるよ。"
+        },
+        {
+          "term": "事前署名URL",
+          "meaning": "先に操作と有効期間を決めて渡せるリンクだよ。7日は指定できる最長の期間だよ。"
+        }
+      ],
+      "diagram_caption": "上の段は「いつまで」、下の段は「何を」の確認だよ。右ではどちらか一つでも合わなければ作業を始めないよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>署名の時間と操作範囲を別々に確認する</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(0 0)\"><rect x=\"10\" y=\"9\" width=\"300\" height=\"242\" rx=\"14\" fill=\"#ffffff\" stroke=\"#dc2626\"/><circle cx=\"41\" cy=\"30\" r=\"11\" fill=\"#dc2626\"/><path d=\"M36 26l9 9M45 26l-9 9\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"174\" y=\"35\" font-weight=\"700\">本物の印だけで安心</text><rect x=\"24\" y=\"52\" width=\"102\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"75\" y=\"82\">いつまで</text><path d=\"M130 77h18m0 -5v10l6 -5z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"158\" y=\"52\" width=\"138\" height=\"50\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"227\" y=\"72\">期限後も</text><text x=\"227\" y=\"92\">使えるおそれ</text><rect x=\"24\" y=\"119\" width=\"102\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"75\" y=\"149\">何を</text><path d=\"M130 144h18m0 -5v10l6 -5z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"158\" y=\"119\" width=\"138\" height=\"50\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"227\" y=\"139\">予定外の読取が</text><text x=\"227\" y=\"159\">起きるおそれ</text><rect x=\"24\" y=\"187\" width=\"272\" height=\"50\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"217\" font-weight=\"700\">任せた範囲を超えかねない</text></g><g transform=\"translate(320 0)\"><rect x=\"10\" y=\"9\" width=\"300\" height=\"242\" rx=\"14\" fill=\"#ffffff\" stroke=\"#059669\"/><circle cx=\"41\" cy=\"30\" r=\"11\" fill=\"#059669\"/><path d=\"M36 30l4 4 7 -8\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"174\" y=\"35\" font-weight=\"700\">時間も作業も確認</text><rect x=\"24\" y=\"52\" width=\"102\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"75\" y=\"82\">いつまで</text><path d=\"M130 77h18m0 -5v10l6 -5z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"158\" y=\"52\" width=\"138\" height=\"50\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"227\" y=\"72\">時刻のずれや</text><text x=\"227\" y=\"92\">期限を確認</text><rect x=\"24\" y=\"119\" width=\"102\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"75\" y=\"149\">何を</text><path d=\"M130 144h18m0 -5v10l6 -5z\" stroke=\"#475569\" stroke-width=\"2\" fill=\"#475569\"/><rect x=\"158\" y=\"119\" width=\"138\" height=\"50\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"227\" y=\"139\">操作を決める欄の</text><text x=\"227\" y=\"159\">印を確認</text><rect x=\"24\" y=\"187\" width=\"272\" height=\"50\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"160\" y=\"217\" font-weight=\"700\">どちらも合えば次へ進む</text></g></g></svg>"
+    }
+  ]
+}
