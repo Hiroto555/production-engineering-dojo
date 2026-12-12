@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "batch_id": "A35",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0171",
+      "tldr_one_liner": "通話を終えて部屋を消しても、順番待ちだった仕事が後から動き出して、部屋を作り直すおそれがあったんだ。",
+      "background_for_beginners": "LiveKitの通話に、声で応対する係を呼ぶところを想像してね。ここで頼むひとまとまりの仕事をジョブ（＝この通話を担当してね、という一件の依頼のこと）と呼ぶよ。実際に働くのはプロセス（＝コンピューターの中で仕事を引き受ける担当のこと）なんだ。依頼を受け付けても、担当が空くまで少し待つことがあるよ。",
+      "analogy": "たとえば、お店に出前を頼んだけど、配達員が決まる前に注文を取り消したとしよう。店員さんが配達中の人だけに声をかけても、厨房に残った注文票はそのままだよね。後から来た配達員がその票を見たら、もういらない料理を届けに行っちゃうよ。",
+      "vibe_coder_thought": "「動いている担当を全部調べて止めるように書いたし、これで終わりだね！」",
+      "crash_story_3steps": [
+        "通話の仕事が割り当てられたよ。担当がまだ空かないうちに、利用者は退出して部屋を消したんだ。",
+        "「この仕事は終了だよ」という知らせが来たよ。でも、実行中の担当を探しても、この仕事を引き受けた人はまだいないよね。待っている依頼が残ってしまったんだ。",
+        "そこへ担当が空いたよ。残っていた依頼が動き出すと、消したはずの通話の部屋をもう一度作ってしまうおそれがあったんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、起動を頼むとすぐに、待っている仕事にも取り消しを伝えられる札を返すようにしたよ。初めて担当を待つときも、やり直しで待つときも、空きと取り消しの両方に耳を澄ますんだ。両方が同時に来ることもあるから、担当を確保した直後にもう一度、札を見るよ。取り消し済みなら仕事を始めず、まだ動ける担当だけを空きの列に戻すんだ。",
+      "senior_check_phrase": "担当が空くのと取り消しが同時でも、仕事を渡す直前に札を見直しているかな？",
+      "glossary": [
+        {
+          "term": "ジョブ",
+          "meaning": "一件ずつ追いかけられる仕事のことだよ。順番待ちの間にも、その依頼を取り消したくなることがあるよね。"
+        },
+        {
+          "term": "プロセス",
+          "meaning": "コンピューターの中でプログラムが動いている一つのまとまりだよ。ここでは空いた担当が次の仕事を受け持つよ。"
+        }
+      ],
+      "diagram_caption": "真ん中の「終了」の行を見てみよう。右は担当が決まる前でも、待っている依頼の札に取り消しを残せるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>通話終了の知らせを担当待ちの仕事にも届ける</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"35\" rx=\"7\" fill=\"#fee2e2\"/><circle cx=\"29\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M25 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"31\" font-size=\"14\" font-weight=\"700\">修正前　動いている担当を探す</text><rect x=\"43\" y=\"52\" width=\"218\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"152\" y=\"74\" font-size=\"13\">依頼は担当の空きを待っている</text><path d=\"M152 89v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"104\" width=\"74\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"53\" y=\"126\" font-size=\"13\">終了</text><path d=\"M94 121h22m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"121\" y=\"104\" width=\"167\" height=\"34\" rx=\"7\" fill=\"#fee2e2\"/><text x=\"204.5\" y=\"126\" font-size=\"13\">まだ担当がいない</text><path d=\"M152 141v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"43\" y=\"156\" width=\"218\" height=\"34\" rx=\"7\" fill=\"#fee2e2\"/><text x=\"152\" y=\"178\" font-size=\"13\">担当が空いて依頼が動き出す</text><rect x=\"8\" y=\"200\" width=\"288\" height=\"36\" rx=\"7\" fill=\"#fee2e2\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">消した部屋を作り直すおそれ</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"35\" rx=\"7\" fill=\"#d1fae5\"/><circle cx=\"29\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M24 25l4 4 6 -8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"31\" font-size=\"14\" font-weight=\"700\">修正後　依頼に札を付ける</text><rect x=\"43\" y=\"52\" width=\"218\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"152\" y=\"74\" font-size=\"13\">担当待ちの依頼に札がある</text><path d=\"M152 89v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"104\" width=\"74\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"53\" y=\"126\" font-size=\"13\">終了</text><path d=\"M94 121h22m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"121\" y=\"104\" width=\"167\" height=\"34\" rx=\"7\" fill=\"#d1fae5\"/><text x=\"204.5\" y=\"126\" font-size=\"13\">札に取り消しを記録</text><path d=\"M152 141v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"43\" y=\"156\" width=\"218\" height=\"34\" rx=\"7\" fill=\"#d1fae5\"/><text x=\"152\" y=\"178\" font-size=\"13\">担当を確保して札を再確認</text><rect x=\"8\" y=\"200\" width=\"288\" height=\"36\" rx=\"7\" fill=\"#d1fae5\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">取り消し済みなら始めない</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0172",
+      "tldr_one_liner": "前の返事を途中で止めたときに、調べ終えた料金まで会話に伝わらず、次の返事が止まることがあったよ。",
+      "background_for_beginners": "LiveKitで、声で質問に答えてくれる案内係に「料金はいくら？」と聞いてみよう。モデル（＝会話を読んで次の返事を考える頭脳のこと）は、ツール（＝料金を調べるなど、頼まれた作業をする道具のこと）に調査を頼めるよ。「お調べします」と言い終えた後も、料金を調べる仕事は続くんだ。",
+      "analogy": "たとえば、旅行案内所の窓口で、奥の係に運賃を調べてもらうとしよう。お客さんが別の質問を始めたら、前の案内はいったん口に出すのをやめるよね。それでも奥から届いた運賃の紙は、窓口の手元に挟んでおきたいね。紙まで捨てたら、窓口の人はずっと返事待ちだよ。",
+      "vibe_coder_thought": "「前の案内はもう読まないから、残りの仕事もまとめて止めちゃっていいよね！」",
+      "crash_story_3steps": [
+        "案内係が別の話をしている間に、先ほど頼んだ料金の答えが届いたよ。前の返事を担当する処理は、今の話も順番待ちの話も終わるのを待ったんだ。",
+        "割り込み（＝それまでの読み上げを途中で止めること）が入っても、待ち続けていたよ。そこから5秒たつと、料金を会話に書き込む前に、待っていた処理ごと打ち切られることがあったんだ。",
+        "料金はもう分かっているのに、モデルから見ると答えが届いていないよ。その答えを待ち続けるモデルだと、次の返事まで止まってしまうんだ。"
+      ],
+      "fix_in_plain_japanese": "前の返事に割り込みが入ったら、ほかの話が終わるのを待つのはそこまでにしたよ。待ち始める前でも待っている途中でも、割り込みに気づけるようにしたんだ。今の話はそのまま続けてもらい、戻ってきた料金は会話の記録に書き込むよ。次の返事をこちらから頼む仕組みなら、割り込まれた返事の続きは頼まないんだ。",
+      "senior_check_phrase": "読み上げを止めても、届いている答えを会話に書き込むところまで進めるかな？",
+      "glossary": [
+        {
+          "term": "モデル",
+          "meaning": "ここでは会話の流れや調べ物の結果をもとに、何と答えるかを考える役だよ。"
+        },
+        {
+          "term": "ツール",
+          "meaning": "案内係が必要に応じて呼び出す道具だよ。調べ物を頼んでから答えが戻るまでに、話が先へ進むこともあるよ。"
+        },
+        {
+          "term": "割り込み",
+          "meaning": "たとえば利用者が話し始めて、案内係がそれまでの読み上げを中断することだよ。"
+        }
+      ],
+      "diagram_caption": "料金が届いた後、今の話が長引いた場面を見てね。右では今の話を止めずに、前の調べ物の答えを記録に回せるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>割り込みが入った後の料金の行き先</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"35\" rx=\"7\" fill=\"#fee2e2\"/><circle cx=\"29\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M25 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"31\" font-size=\"14\" font-weight=\"700\">修正前　別の話が終わるまで待つ</text><rect x=\"16\" y=\"53\" width=\"120\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"76\" y=\"75\" font-size=\"13\">別の話が続く</text><rect x=\"148\" y=\"53\" width=\"140\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"218\" y=\"75\" font-size=\"13\">料金の答えが届く</text><path d=\"M76 91v80m-4 -5l4 5 4 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M218 90v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"148\" y=\"105\" width=\"140\" height=\"34\" rx=\"7\" fill=\"#fee2e2\"/><text x=\"218\" y=\"127\" font-size=\"13\">待ったまま5秒</text><path d=\"M218 142v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"148\" y=\"157\" width=\"140\" height=\"34\" rx=\"7\" fill=\"#fee2e2\"/><text x=\"218\" y=\"179\" font-size=\"13\">処理が打ち切りに</text><text x=\"76\" y=\"190\" font-size=\"13\">話は進行中</text><rect x=\"8\" y=\"200\" width=\"288\" height=\"36\" rx=\"7\" fill=\"#fee2e2\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">答え待ちで次の返事が止まり得る</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"35\" rx=\"7\" fill=\"#d1fae5\"/><circle cx=\"29\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M24 25l4 4 6 -8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"31\" font-size=\"14\" font-weight=\"700\">修正後　割り込みで待つのをやめる</text><rect x=\"16\" y=\"53\" width=\"120\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"76\" y=\"75\" font-size=\"13\">別の話が続く</text><rect x=\"148\" y=\"53\" width=\"140\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"218\" y=\"75\" font-size=\"13\">料金の答えが届く</text><path d=\"M76 91v80m-4 -5l4 5 4 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M218 90v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"148\" y=\"105\" width=\"140\" height=\"34\" rx=\"7\" fill=\"#d1fae5\"/><text x=\"218\" y=\"127\" font-size=\"13\">待つのをやめる</text><path d=\"M218 142v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"148\" y=\"157\" width=\"140\" height=\"34\" rx=\"7\" fill=\"#d1fae5\"/><text x=\"218\" y=\"179\" font-size=\"13\">料金を記録へ</text><text x=\"76\" y=\"190\" font-size=\"13\">話は進行中</text><rect x=\"8\" y=\"200\" width=\"288\" height=\"36\" rx=\"7\" fill=\"#d1fae5\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">今の話も料金の記録も続けられる</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0173",
+      "tldr_one_liner": "通話の部屋から人を退出させても、前に渡した入室証が使えるままだと、また入れてしまうおそれがあるよ。",
+      "background_for_beginners": "LiveKitの通話の部屋を思い浮かべてね。入るときに見せるのがトークン（＝その人が部屋に入れることを示す電子の入室証のこと）だよ。今の通話を切るのが強制退出（＝管理する人が参加者を部屋から出すこと）だね。もう一つ、失効（＝渡してある入室証を使えなくすること）も別に考えよう。",
+      "analogy": "たとえば、体育館で係の人があるお客さんを外に案内したとするね。入り口の別の係は、手元の入場券を見て案内するよね。「この人に前に渡した券はここまで」と受付にも記録して、次の入場時に確認してもらう必要があるんだ。",
+      "vibe_coder_thought": "「退出できたって表示が出たし、前の入室証も使えなくなったはず！」",
+      "crash_story_3steps": [
+        "管理する人が参加者を部屋から出したよ。その人の今の通話はここで終わるね。",
+        "ところが、退出できたという返事だけでは、古い入室証をいつから断るかが受付に記録されたかまでは分からないんだ。",
+        "古い入室証がまだ有効だと、退出させた人が再び部屋に入れるおそれがあるよ。管理する人の「これで入れなくなったはず」という期待と食い違うね。"
+      ],
+      "fix_in_plain_japanese": "LiveKitには、部屋と参加者の組み合わせごとに、古い入室証を見分ける基準時刻を残せる仕組みが加わったよ。設定例では最初は切れているので、使うには有効にしよう。次に入るときは、入室証が本物かを確かめてから、使い始められる時刻を基準と比べるよ。その時刻がなければ発行時刻を使い、失効の記録があるのに両方ともなければ断るんだ。通常は時計のずれを1分まで見込むから、退出の成功と、対象の古い証で入室を断れたことをそれぞれ確かめようね。",
+      "senior_check_phrase": "今の通話が切れたことと、失効が記録されて対象の入室証が断られることを別々に確かめたかな？",
+      "glossary": [
+        {
+          "term": "トークン",
+          "meaning": "部屋に入るときに見せる電子の入室証だよ。いつから使えるか、いつ作られたかといった情報を載せられるんだ。"
+        },
+        {
+          "term": "強制退出",
+          "meaning": "管理する人の操作で、参加者の今の通話を終わらせることだよ。"
+        },
+        {
+          "term": "失効",
+          "meaning": "前に渡した入室証を、受付で使えない扱いにすることだよ。どの部屋の誰の証かも大事だね。"
+        }
+      ],
+      "diagram_caption": "上は今の通話、下は次の入室だよ。右は失効の設定を有効にして、受付にも記録が残った場合を追っているよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>強制退出と入室証の失効を別々に確認する</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"35\" rx=\"7\" fill=\"#fee2e2\"/><circle cx=\"29\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M25 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"31\" font-size=\"14\" font-weight=\"700\">修正前　退出だけを確認</text><rect x=\"16\" y=\"54\" width=\"105\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"68.5\" y=\"76\" font-size=\"13\">今の通話</text><path d=\"M126 71h22m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"154\" y=\"54\" width=\"134\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"221\" y=\"76\" font-size=\"13\">退出を確認</text><path d=\"M152 91v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"23\" y=\"106\" width=\"258\" height=\"34\" rx=\"7\" fill=\"#fee2e2\"/><text x=\"152\" y=\"128\" font-size=\"13\">古い証の扱いが決まっていない</text><path d=\"M152 143v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"158\" width=\"105\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"68.5\" y=\"180\" font-size=\"13\">次の入室</text><path d=\"M126 175h22m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"154\" y=\"158\" width=\"134\" height=\"34\" rx=\"7\" fill=\"#fee2e2\"/><text x=\"221\" y=\"180\" font-size=\"13\">失効の確認なし</text><rect x=\"8\" y=\"200\" width=\"288\" height=\"36\" rx=\"7\" fill=\"#fee2e2\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">古い証で再入室できるおそれ</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"35\" rx=\"7\" fill=\"#d1fae5\"/><circle cx=\"29\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M24 25l4 4 6 -8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"31\" font-size=\"14\" font-weight=\"700\">修正後　失効の設定を有効に</text><rect x=\"16\" y=\"54\" width=\"105\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"68.5\" y=\"76\" font-size=\"13\">今の通話</text><path d=\"M126 71h22m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"154\" y=\"54\" width=\"134\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"221\" y=\"76\" font-size=\"13\">退出を確認</text><path d=\"M152 91v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"23\" y=\"106\" width=\"258\" height=\"34\" rx=\"7\" fill=\"#d1fae5\"/><text x=\"152\" y=\"128\" font-size=\"13\">部屋と人ごとに基準時刻を記録</text><path d=\"M152 143v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"158\" width=\"105\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"68.5\" y=\"180\" font-size=\"13\">次の入室</text><path d=\"M126 175h22m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"154\" y=\"158\" width=\"134\" height=\"34\" rx=\"7\" fill=\"#d1fae5\"/><text x=\"221\" y=\"180\" font-size=\"13\">証の時刻と比較</text><rect x=\"8\" y=\"200\" width=\"288\" height=\"36\" rx=\"7\" fill=\"#d1fae5\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">失効に該当する証を断る</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0174",
+      "tldr_one_liner": "通話で受け取りの許可を外しても、音や映像だけを止めると、すでにつないだ別の道から情報が届き続けるんだ。",
+      "background_for_beginners": "LiveKitの部屋で、相手の声を聞きながら字幕も読む場面を考えてみてね。購読（＝相手が送るものを続けて受け取ること）には、音や映像を受け取る道があるよ。字幕などを別に送る場合に使えるのがデータトラック（＝音や映像とは別に情報を流す道のこと）だよ。部屋に残ったままでも、受け取りの許可だけを外せるんだ。",
+      "analogy": "たとえば、学校からのお知らせが放送と配り物の両方で届くとしよう。放送を切っても、配布係の名簿に名前があれば紙は届くよね。しかも名簿を書き写している途中に取り消しが来たらどうかな。書き終えた人も、今の配布先と見比べてくれると安心だね。",
+      "vibe_coder_thought": "「新しい申し込みは断るし、今の音も映像も止めたから、もう何も届かないよね！」",
+      "crash_story_3steps": [
+        "参加者が音や映像と、別の道を通る情報を受け取っているよ。ここで管理する人が、その参加者の受け取り許可を外したんだ。",
+        "音や映像の道は閉じたけど、すでにつないだデータトラックでは、送り手の配信先にその人が残っていたんだ。新しい申し込みを断っても、この道は開いたままだよ。",
+        "そのため、許可を外した後も情報が届き続けたんだ。たとえば、この道で字幕を送るサービスなら、会話の内容まで伝わってしまうおそれがあるよ。"
+      ],
+      "fix_in_plain_japanese": "まず、許可を外すときに、記録済みのデータトラックも一つずつたどって、送り手の配信先からその人を外したよ。でも、送り手が名前を加えてから、管理する側の名簿に載るまでに取り消しが来ると、まだ名簿には見当たらないよね。そこで次の修正では、音や映像もデータも、管理する側が登録した直後にもう一度、今の許可を見るようにしたんだ。許可が消えていたら送り手の配信先から外して、受け付けられないと知らせるよ。",
+      "senior_check_phrase": "許可を外すときに、つながっている道も、ちょうどつないでいる途中の道も閉じられるかな？",
+      "glossary": [
+        {
+          "term": "購読",
+          "meaning": "届くたびに受け取れるようにしておくことだよ。ここでは相手の声や、相手が送る情報が届くよ。"
+        },
+        {
+          "term": "データトラック",
+          "meaning": "音や映像とは別に、情報を続けて届ける道だよ。何を送るかはサービスによって違うよ。"
+        }
+      ],
+      "diagram_caption": "上の二行で、許可を外したときにどの道が閉じるか見比べよう。右の下段は、後の修正で加わった登録直後の確認だよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>許可を取り消したときに既存の配信と登録途中の配信を確かめる</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"35\" rx=\"7\" fill=\"#fee2e2\"/><circle cx=\"29\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M25 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"31\" font-size=\"14\" font-weight=\"700\">修正前　音と映像だけを止める</text><rect x=\"16\" y=\"53\" width=\"105\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"68.5\" y=\"75\" font-size=\"13\">音・映像</text><path d=\"M126 70h22m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"154\" y=\"53\" width=\"134\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"221\" y=\"75\" font-size=\"13\">配信を止める</text><rect x=\"16\" y=\"96\" width=\"105\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"68.5\" y=\"118\" font-size=\"13\">別のデータ</text><path d=\"M126 113h22m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"154\" y=\"96\" width=\"134\" height=\"34\" rx=\"7\" fill=\"#fee2e2\"/><text x=\"221\" y=\"118\" font-size=\"13\">配信が続く</text><path d=\"M17 141H287\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"153\" width=\"105\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"68.5\" y=\"175\" font-size=\"13\">登録途中</text><path d=\"M126 170h22m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"154\" y=\"153\" width=\"134\" height=\"34\" rx=\"7\" fill=\"#fee2e2\"/><text x=\"221\" y=\"175\" font-size=\"13\">名簿にまだいない</text><rect x=\"8\" y=\"200\" width=\"288\" height=\"36\" rx=\"7\" fill=\"#fee2e2\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">許可を外しても届く道が残る</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"35\" rx=\"7\" fill=\"#d1fae5\"/><circle cx=\"29\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M24 25l4 4 6 -8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"31\" font-size=\"14\" font-weight=\"700\">修正後　配信先から外す</text><rect x=\"16\" y=\"53\" width=\"105\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"68.5\" y=\"75\" font-size=\"13\">音・映像</text><path d=\"M126 70h22m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"154\" y=\"53\" width=\"134\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"221\" y=\"75\" font-size=\"13\">配信を止める</text><rect x=\"16\" y=\"96\" width=\"105\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"68.5\" y=\"118\" font-size=\"13\">別のデータ</text><path d=\"M126 113h22m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"154\" y=\"96\" width=\"134\" height=\"34\" rx=\"7\" fill=\"#d1fae5\"/><text x=\"221\" y=\"118\" font-size=\"13\">配信を止める</text><path d=\"M17 141H287\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"153\" width=\"105\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"68.5\" y=\"175\" font-size=\"13\">登録途中</text><path d=\"M126 170h22m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"154\" y=\"153\" width=\"134\" height=\"34\" rx=\"7\" fill=\"#d1fae5\"/><text x=\"221\" y=\"175\" font-size=\"13\">登録後にも確認</text><rect x=\"8\" y=\"200\" width=\"288\" height=\"36\" rx=\"7\" fill=\"#d1fae5\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">許可のない道を閉じる</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0175",
+      "tldr_one_liner": "通話がつながり直したとき、相手が退出した知らせを送り直す範囲が短すぎて、名簿に相手が残ることがあったよ。",
+      "background_for_beginners": "LiveKitの通話画面に、今いる人の名前が並んでいるね。通信が戻ると、サーバー（＝部屋を管理してみんなに知らせるコンピューターのこと）が、最近の退出をもう一度知らせてくれるよ。端末からの「聞こえる？」をPing（＝つながっているか確かめる合図のこと）、サーバーからの「聞こえるよ」をPong（＝その合図に対する返事のこと）と呼ぶんだ。",
+      "analogy": "たとえば、先生と連絡帳をやり取りしているとしよう。君が何日分かの連絡帳をまとめて今日出しても、先生が昨日配ったお便りを君が読めたかどうかは分からないよね。君が最後に読めた返事の日付も伝えると、先生はどこまでさかのぼってお便りを渡し直せばいいか見当がつくよ。",
+      "vibe_coder_thought": "「今、相手から合図が届いたから、こっちのお知らせも直前まで届いてたよね！」",
+      "crash_story_3steps": [
+        "例として、時計が90秒を指したときにBさんが退出したよ。通信が途切れていたAさんの端末は、その知らせを受け取れなかったんだ。",
+        "通信が戻る直前、たまっていたPingがまとめてサーバーに届いたよ。最後に受けたのが100秒なら、そこから3秒戻って、97秒以降の退出だけを送り直していたんだ。",
+        "90秒の退出は範囲の外だね。Aさんの画面では、もう部屋にいないBさんの名前が名簿に残ってしまったんだ。"
+      ],
+      "fix_in_plain_japanese": "そこで、Aさんの端末が最後に処理したPongの時刻も、つなぎ直すときに伝えられるようにしたよ。たとえばその時刻が90.5秒なら、さらに1秒さかのぼって89.5秒だね。元の97秒と比べて、早いほうの89.5秒から探すんだ。これなら90秒の退出記録が残っていれば、もう一度知らせられるよ。端末から時刻が届かないときは、これまでどおり97秒からだよ。",
+      "senior_check_phrase": "こちらに届いた合図だけで決めず、相手が最後に受け取って処理した返事の時刻も見ているかな？",
+      "glossary": [
+        {
+          "term": "サーバー",
+          "meaning": "ここでは通話の部屋を管理して、入った人や出た人を参加者に知らせるコンピューターだよ。"
+        },
+        {
+          "term": "Ping",
+          "meaning": "端末から「そっちに届いている？」と呼びかける小さな合図だよ。"
+        },
+        {
+          "term": "Pong",
+          "meaning": "呼びかけにサーバーが返す返事だよ。端末がこの返事を読めても、個々の退出のお知らせまで読めたかは別だね。"
+        }
+      ],
+      "diagram_caption": "左右とも丸印は90秒の退出だよ。太い線の始まりを97秒から89.5秒に移すと、丸印が線の中に入るね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>退出を送り直す範囲を時刻の例で比べる</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"35\" rx=\"7\" fill=\"#fee2e2\"/><circle cx=\"29\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M25 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"31\" font-size=\"14\" font-weight=\"700\">修正前　受けた合図から３秒戻る</text><rect x=\"23\" y=\"52\" width=\"258\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"152\" y=\"74\" font-size=\"13\">合図の時刻 100秒 − 3秒</text><text x=\"63\" y=\"111\" font-size=\"13\" font-weight=\"700\">90秒に退出</text><text x=\"252\" y=\"111\" font-size=\"13\">100秒</text><path d=\"M26 134H272m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M192 134H252\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M192 144V157\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M52 116V125M252 116V125\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"52\" cy=\"134\" r=\"6\" fill=\"#0f172a\"/><text x=\"192\" y=\"177\" font-size=\"14\" font-weight=\"700\">97秒から</text><rect x=\"8\" y=\"200\" width=\"288\" height=\"36\" rx=\"7\" fill=\"#fee2e2\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">90秒の退出は範囲の外</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"35\" rx=\"7\" fill=\"#d1fae5\"/><circle cx=\"29\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M24 25l4 4 6 -8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"31\" font-size=\"14\" font-weight=\"700\">修正後　端末が読んだ返事も見る</text><rect x=\"23\" y=\"52\" width=\"258\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\"/><text x=\"152\" y=\"74\" font-size=\"13\">返事の時刻 90.5秒 − 1秒</text><text x=\"63\" y=\"111\" font-size=\"13\" font-weight=\"700\">90秒に退出</text><text x=\"252\" y=\"111\" font-size=\"13\">100秒</text><path d=\"M26 134H272m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M42 134H252\" fill=\"none\" stroke=\"#059669\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M42 144V157\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M52 116V125M252 116V125\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"52\" cy=\"134\" r=\"6\" fill=\"#0f172a\"/><text x=\"69\" y=\"177\" font-size=\"14\" font-weight=\"700\">89.5秒から</text><rect x=\"8\" y=\"200\" width=\"288\" height=\"36\" rx=\"7\" fill=\"#d1fae5\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">記録が残る90秒の退出を拾える</text></g></g></svg>"
+    }
+  ]
+}
