@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "batch_id": "A22",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0106",
+      "tldr_one_liner": "片付ける場所を教えてくれる台帳の行を先に消すと、別の場所にある記録を見つけられなくなるんだ。",
+      "background_for_beginners": "Langfuseで、ひとつのプロジェクトを丸ごと片付けるところを考えよう。台帳役のPostgres（＝プロジェクトの情報を表で管理する仕組みのこと）には、まず「削除済み」の印を付けるよ。このように、行を残して印を付けるのが論理削除（＝記録を残したまま削除扱いにすること）なんだ。この印には、あとで掃除する人に「ここだよ」と教える役目もあるよ。",
+      "analogy": "たとえば、図書館の本を処分するとしよう。台帳に「処分予定」と書いておけば、担当の人は棚の番号を見て本を取りに行けるね。先にそのページを破ったら、棚には本が残っているのに、どこを探せばいいか分からなくなるよ。",
+      "vibe_coder_thought": "「台帳から消しておけば、あとはいつものお掃除がやってくれるよね！」",
+      "crash_story_3steps": [
+        "利用者がプロジェクトを削除するよ。定期的に動く掃除係は、削除済みの行を見てTopics（＝話題の分類や、どの記録がどの話題に属するかを示す情報のこと）を探すんだ。",
+        "ところが、プロジェクトを消す係が先に台帳の行まで消すと、掃除係が来たときには目印がないよ。",
+        "すると、廃止したプロジェクトの話題の情報が残り得るんだ。定期的な掃除を動かしていない環境でも、片付ける人が必要だよね。"
+      ],
+      "fix_in_plain_japanese": "そこで、プロジェクトを消す係自身が、ClickHouse（＝分析用の記録を表にしまう仕組みのこと）にある話題関連の4つの表も片付けるようにしたよ。古い記録だけを消すときには残す話題の定義も、今回は対象だよ。ファイルの記録を付けている場合は、S3（＝ファイルの保管場所のこと）でも日付を絞らずに削除を進めるんだ。削除に成功した分だけ記録に印を付けるから、印を付ける前に止まった分はもう一度削除する必要があるよ。こうしてほかの場所の削除を進めてから、台帳の行を消すんだ。",
+      "senior_check_phrase": "台帳の行を消す前に、ほかの場所にある記録をその行からたどって片付けたかな？",
+      "glossary": [
+        {
+          "term": "Postgres",
+          "meaning": "ここではプロジェクトの台帳だよ。削除済みの印が付いた行も、掃除の手がかりになるんだ。"
+        },
+        {
+          "term": "論理削除",
+          "meaning": "台帳に「削除済み」と書く段階だよ。行そのものを消す作業はあとに残っているよ。"
+        },
+        {
+          "term": "Topics",
+          "meaning": "話題ごとに記録をまとめるための情報だよ。話題の定義も、記録との結び付きも含むよ。"
+        },
+        {
+          "term": "ClickHouse",
+          "meaning": "たくさんの記録を調べるための保管先だよ。ここでは話題に関する情報が4つの表に分かれているんだ。"
+        },
+        {
+          "term": "S3",
+          "meaning": "ファイルを預ける場所だよ。台帳の行を消しても、ここにあるファイルは別に片付ける必要があるよ。"
+        }
+      ],
+      "diagram_caption": "水色の台帳を指で追ってみよう。右では、ほかの保管場所を片付ける間も「削除済み」の行が残っているよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"水色の台帳を指で追ってみよう。右では、ほかの保管場所を片付ける間も「削除済み」の行が残っているよ。\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"9\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Noto Sans JP, sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\"><rect x=\"14\" y=\"7\" width=\"300\" height=\"246\" rx=\"9\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"15\" y=\"8\" width=\"298\" height=\"36\" rx=\"9\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"164\" y=\"31\" font-weight=\"700\">注意　台帳を先に消す</text><rect x=\"54\" y=\"54\" width=\"220\" height=\"36\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"164\" y=\"77\">台帳から行を削除</text><path d=\"M164 93l0 18m-5 -6l5 6 5 -6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"35\" y=\"116\" width=\"258\" height=\"36\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"164\" y=\"139\">掃除係が台帳を探す</text><text x=\"164\" y=\"176\">目印が見つからない</text><path d=\"M164 181l0 18m-5 -6l5 6 5 -6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"25\" y=\"205\" width=\"278\" height=\"37\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"164\" y=\"229\" font-weight=\"700\">話題の情報が残り得る</text><rect x=\"326\" y=\"7\" width=\"300\" height=\"246\" rx=\"9\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"327\" y=\"8\" width=\"298\" height=\"36\" rx=\"9\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"476\" y=\"31\" font-weight=\"700\">対策　台帳は最後に消す</text><rect x=\"366\" y=\"54\" width=\"220\" height=\"36\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"476\" y=\"77\">台帳に削除の印を残す</text><path d=\"M476 93l0 18m-5 -6l5 6 5 -6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"347\" y=\"116\" width=\"258\" height=\"36\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"476\" y=\"139\">話題の４表と対象ファイル</text><text x=\"476\" y=\"176\">各保管先で削除を進める</text><path d=\"M476 181l0 18m-5 -6l5 6 5 -6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"337\" y=\"205\" width=\"278\" height=\"37\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"476\" y=\"229\" font-weight=\"700\">台帳の行を最後に削除</text></g></svg>"
+    },
+    {
+      "id": "PE-0107",
+      "tldr_one_liner": "分析用の記録で名前を伏せても、その前に保存した元のファイルには名前が残り得るんだ。",
+      "background_for_beginners": "アプリがどんな順番で仕事をしたか、あとから調べたいことがあるよね。LangfuseはOTel（＝アプリの動きを共通の形で記録して送る仕組みのこと）で届いた記録を受け取るよ。個人の情報が含まれることもあるから、分析に使う前にマスキング（＝見せたくない部分を伏せること）ができるんだ。ここで、最初に保存するのはいつか、一緒に追ってみよう。",
+      "analogy": "たとえば、アンケートの原紙を引き出しにしまってから、発表用のコピーで名前を黒く塗るとするね。発表を見た人には名前が分からないよね。じゃあ、引き出しの原紙はどうかな？ そこにはまだ名前が読める形で残っているよ。",
+      "vibe_coder_thought": "「分析結果では名前がちゃんと伏せてあるし、保存したものも全部安心だね！」",
+      "crash_story_3steps": [
+        "この機能を導入したときは、届いた記録をまずS3（＝ファイルを預けておく場所のこと）にまとめて保存していたよ。",
+        "加工する係が動くのは、その原本を取り出したあとなんだ。外部の加工先からうまく返事が来れば、返ってきた内容を分析に使うよ。",
+        "分析用の記録で名前が隠れていても、先に保存した原本には残り得るよ。さらに、加工を何度やり直しても失敗したとき、設定によっては原文のまま先へ進むんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、加工が必要なときは、やり直しても失敗したらそこで処理を止める設定を選べるよ。次に、あとから加わった暗号化（＝鍵がないと読めない形に変えること）を有効にすると、保管中の原本も守れるんだ。鍵を使って元に戻せば、名前はまた読めるよね。だから自分のサービスでは、原本を読める人と、いつまで残すかも決めよう。原文を保存してはいけない場合は、最初に預ける前に伏せておこうね。",
+      "senior_check_phrase": "一番先に保存する原本を誰が読めるか、加工に失敗したときに何が先へ進むか、両方確かめたかな？",
+      "glossary": [
+        {
+          "term": "OTel",
+          "meaning": "OpenTelemetryの略だよ。アプリの中で起きたことを、ほかの仕組みでも扱える形で伝えられるよ。"
+        },
+        {
+          "term": "マスキング",
+          "meaning": "名前などを伏せて、加工した記録からは読めないようにすることだよ。手元にある別の原本はそのままだよ。"
+        },
+        {
+          "term": "S3",
+          "meaning": "記録をファイルにして保管する場所だよ。ここではあとで加工するための原本を置くよ。"
+        },
+        {
+          "term": "暗号化",
+          "meaning": "鍵を使って元に戻すまで、内容を読めないようにしておくことだよ。元の内容は復元できるんだ。"
+        }
+      ],
+      "diagram_caption": "上の箱が原本、下の箱が分析用だよ。右は原本の保存が許されていて、保管中の暗号化と加工失敗時の停止を選んだ例だよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"上の箱が原本、下の箱が分析用だよ。右は原本の保存が許されていて、保管中の暗号化と加工失敗時の停止を選んだ例だよ。\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"9\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Noto Sans JP, sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\"><rect x=\"14\" y=\"7\" width=\"300\" height=\"246\" rx=\"9\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"15\" y=\"8\" width=\"298\" height=\"36\" rx=\"9\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"164\" y=\"31\" font-weight=\"700\">注意　分析結果だけを確認</text><rect x=\"39\" y=\"56\" width=\"250\" height=\"36\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"164\" y=\"79\">原本を保存したまま</text><path d=\"M164 95l0 42m-5 -6l5 6 5 -6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"230\" y=\"121\">あとから加工</text><rect x=\"39\" y=\"142\" width=\"250\" height=\"36\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"164\" y=\"165\">加工成功なら名前を伏せる</text><rect x=\"25\" y=\"205\" width=\"278\" height=\"37\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"164\" y=\"229\" font-weight=\"700\">原本には名前が残り得る</text><rect x=\"326\" y=\"7\" width=\"300\" height=\"246\" rx=\"9\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"327\" y=\"8\" width=\"298\" height=\"36\" rx=\"9\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"476\" y=\"31\" font-weight=\"700\">対策　原本と加工を別々に保護</text><rect x=\"351\" y=\"56\" width=\"250\" height=\"36\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"476\" y=\"79\">原本を暗号化して保存</text><path d=\"M476 95l0 42m-5 -6l5 6 5 -6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"542\" y=\"121\">取り出して加工</text><rect x=\"351\" y=\"142\" width=\"250\" height=\"36\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"476\" y=\"165\">加工成功なら名前を伏せる</text><rect x=\"337\" y=\"205\" width=\"278\" height=\"37\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"476\" y=\"229\" font-weight=\"700\">加工失敗が続けば停止</text></g></svg>"
+    },
+    {
+      "id": "PE-0108",
+      "tldr_one_liner": "ファイルを読む人が集中して混雑が続くと、空く前にやり直せる回数を使い切ってしまうことがあるよ。",
+      "background_for_beginners": "Langfuseでは、S3（＝記録のファイルを預けてある場所のこと）からファイルを読んで取り込むよ。読み取りが混み合うと、S3がSlowDown（＝少し間を空けてほしいという合図のこと）を返すことがあるんだ。今回は、通常の取り込みで使う二次キュー（＝最初の待ち列から回ってきた仕事が並ぶ、もうひとつの待ち列のこと）を見てみよう。",
+      "analogy": "たとえば、人気のお店に予約の電話をかける場面だよ。話し中のときに、みんなが時計を見て同じ瞬間にかけ直したら、また混むよね。少しずつ間を空けて、人によってかける時刻もずらすといいよね。でも、番号の書き間違いなら、長く待っても直らないよ。",
+      "vibe_coder_thought": "「5回で足りないなら、どんな失敗でも8回までやり直せばいいよね！」",
+      "crash_story_3steps": [
+        "ファイルを読みたい仕事がいくつも重なり、一斉に「少し待って」と言われたとしよう。",
+        "前は初回を含めて5回までだったよ。混雑が数分続くと、空く前に最後の1回まで使ってしまうことがあったんだ。",
+        "これでは、あと少し待てば読めたかもしれない記録の取り込みが失敗するよ。かといって、ほかの失敗まで長く待つと、待ち列に仕事がたまってしまうね。"
+      ],
+      "fix_in_plain_japanese": "二次キューでは、今回の失敗がSlowDownなら初回込みで最大8回まで試せるようにしたよ。指数バックオフ（＝待つ時間を倍々に延ばすこと）で、待ち時間の目安は5秒、10秒、20秒と伸びるんだ。さらにジッター（＝待つ時間を少しずつばらつかせること）で、みんなが同時に戻ってくるのを防ぎやすくしたよ。通常の失敗なら、通算5回目以降はそこで打ち切るんだ。途中で失敗の理由が変わっても、同じ仕事の回数は最初から数え直さないよ。",
+      "senior_check_phrase": "何が起きたら長く待つのか、初回を含めて何回目で止めるのか、言えるかな？",
+      "glossary": [
+        {
+          "term": "S3",
+          "meaning": "取り込みたいファイルが置いてある場所だよ。ここから読み取って、次の作業に進むよ。"
+        },
+        {
+          "term": "SlowDown",
+          "meaning": "S3から来る「今は読み取りのペースを落としてね」という合図だよ。"
+        },
+        {
+          "term": "二次キュー",
+          "meaning": "仕事を別に並べておくための待ち列だよ。最初の待ち列とは試せる回数が違うんだ。"
+        },
+        {
+          "term": "指数バックオフ",
+          "meaning": "すぐに繰り返すのを避けるために、次までの待ち時間をここでは毎回2倍にしていくよ。"
+        },
+        {
+          "term": "ジッター",
+          "meaning": "待ち時間にばらつきを加える工夫だよ。同じときに失敗した仕事が一斉に戻りにくくなるよ。"
+        }
+      ],
+      "diagram_caption": "丸ひとつが初回を含む1回の試みだよ。右で8個の丸が並ぶのは、読み取りの混雑が続く列だけだね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"丸ひとつが初回を含む1回の試みだよ。右で8個の丸が並ぶのは、読み取りの混雑が続く列だけだね。\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"9\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Noto Sans JP, sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\"><rect x=\"14\" y=\"7\" width=\"300\" height=\"246\" rx=\"9\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"15\" y=\"8\" width=\"298\" height=\"36\" rx=\"9\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"164\" y=\"31\" font-weight=\"700\">注意　一律５回で打ち切り</text><text x=\"164\" y=\"67\">読み取りの混雑が続く場合</text><circle cx=\"100\" cy=\"94\" r=\"13\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"100\" y=\"99\">1</text><circle cx=\"132\" cy=\"94\" r=\"13\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"132\" y=\"99\">2</text><circle cx=\"164\" cy=\"94\" r=\"13\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"164\" y=\"99\">3</text><circle cx=\"196\" cy=\"94\" r=\"13\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"196\" y=\"99\">4</text><circle cx=\"228\" cy=\"94\" r=\"13\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"228\" y=\"99\">5</text><text x=\"164\" y=\"139\">通常の失敗</text><circle cx=\"100\" cy=\"166\" r=\"13\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"100\" y=\"171\">1</text><circle cx=\"132\" cy=\"166\" r=\"13\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"132\" y=\"171\">2</text><circle cx=\"164\" cy=\"166\" r=\"13\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"164\" y=\"171\">3</text><circle cx=\"196\" cy=\"166\" r=\"13\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"196\" y=\"171\">4</text><circle cx=\"228\" cy=\"166\" r=\"13\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"228\" y=\"171\">5</text><rect x=\"25\" y=\"205\" width=\"278\" height=\"37\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"164\" y=\"229\" font-weight=\"700\">空く前に終わることも</text><rect x=\"326\" y=\"7\" width=\"300\" height=\"246\" rx=\"9\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"327\" y=\"8\" width=\"298\" height=\"36\" rx=\"9\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"476\" y=\"31\" font-weight=\"700\">対策　理由によって回数を分ける</text><text x=\"476\" y=\"67\">読み取りの混雑が続く場合</text><circle cx=\"364\" cy=\"94\" r=\"13\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"364\" y=\"99\">1</text><circle cx=\"396\" cy=\"94\" r=\"13\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"396\" y=\"99\">2</text><circle cx=\"428\" cy=\"94\" r=\"13\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"428\" y=\"99\">3</text><circle cx=\"460\" cy=\"94\" r=\"13\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"460\" y=\"99\">4</text><circle cx=\"492\" cy=\"94\" r=\"13\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"492\" y=\"99\">5</text><circle cx=\"524\" cy=\"94\" r=\"13\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"524\" y=\"99\">6</text><circle cx=\"556\" cy=\"94\" r=\"13\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"556\" y=\"99\">7</text><circle cx=\"588\" cy=\"94\" r=\"13\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"588\" y=\"99\">8</text><text x=\"476\" y=\"139\">通常の失敗</text><circle cx=\"412\" cy=\"166\" r=\"13\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"412\" y=\"171\">1</text><circle cx=\"444\" cy=\"166\" r=\"13\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"444\" y=\"171\">2</text><circle cx=\"476\" cy=\"166\" r=\"13\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"476\" y=\"171\">3</text><circle cx=\"508\" cy=\"166\" r=\"13\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"508\" y=\"171\">4</text><circle cx=\"540\" cy=\"166\" r=\"13\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"540\" y=\"171\">5</text><rect x=\"337\" y=\"205\" width=\"278\" height=\"37\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"476\" y=\"229\" font-weight=\"700\">混雑時は待つ間隔もずらす</text></g></svg>"
+    },
+    {
+      "id": "PE-0109",
+      "tldr_one_liner": "新しい取り込み方の答え合わせで両方が本番に書き込むと、料金を数える記録まで余計に増えかねないよ。",
+      "background_for_beginners": "Langfuseで、OTel（＝アプリの動きを共通の形で記録して送る仕組みのこと）から届くファイルの取り込み方を新しくするよ。切り替える前に、同じファイルを渡して今の係と新しい係が同じ答えを出すか知りたいよね。そこで、今の係に本番（＝利用者の実際の記録を扱う場所のこと）を任せながら、新しい係にも一部のファイルを渡して比べるんだ。",
+      "analogy": "たとえば、お弁当屋さんで新人さんにレジの練習をしてもらうよ。先輩と同じ注文を計算しても、練習分まで売上帳に書いたら、お弁当ひとつで売上が2件になっちゃうね。新人さんは練習帳に書いて、先輩の金額と見比べればいいんだよ。",
+      "vibe_coder_thought": "「同じファイルを両方に渡して、いつも通り最後まで動かせば比べられるね！」",
+      "crash_story_3steps": [
+        "今の係がファイルを取り込んで、起きたことを本番の表に書き込むよ。新しい係でも同じ内容を確かめたいんだ。",
+        "もし新しい係も同じ場所に書き込んで、画像の保存や評価の依頼までしたら、答え合わせのために仕事をもう一度増やしてしまうよ。",
+        "料金の計算に使う行まで増えかねないんだ。しかも、答え合わせが追いつかないまま次々に引き受けると、比べるのを待つ記録がたまっていくよ。"
+      ],
+      "fix_in_plain_japanese": "比較するファイルは、同じものをやり直しても選び方がぶれないよう、プロジェクトとファイルの組で選ぶよ。今の係が終わったら、新しい係は画像の番号を計算し、どんな評価を頼むかを控えるだけで、取り込んだ記録は比較専用の表にだけ書くんだ。新しい係が同時に進めるのは最大2件で、比較待ちと作業中の合計が受け付ける時点で1万行以上なら、次の分は引き受けないよ。再投入（＝書けなかった行をもう一度待ち列に戻すこと）にも限度があり、戻せずに捨てた行を数えるよ。比較用の写しは通常のプロジェクト削除では消えないから、写してよいかと保存期限も別に確認しようね。",
+      "senior_check_phrase": "答え合わせ用の記録はどこに書いて、比べられなかった分はどう数えるかな？",
+      "glossary": [
+        {
+          "term": "OTel",
+          "meaning": "OpenTelemetryの略だよ。アプリの中で起きたことを共通の形で受け渡せるんだ。"
+        },
+        {
+          "term": "本番",
+          "meaning": "利用者が実際に使っている場所だよ。ここに書き込んだ記録は料金の計算にも関わることがあるよ。"
+        },
+        {
+          "term": "再投入",
+          "meaning": "書き込めなかった記録を、あとでもう一度試せるように待ち列へ戻すことだよ。"
+        }
+      ],
+      "diagram_caption": "矢印の行き先を追ってみよう。右では今の係だけが本番の表に書き、新しい係は比較専用の表に書いているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"矢印の行き先を追ってみよう。右では今の係だけが本番の表に書き、新しい係は比較専用の表に書いているね。\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"9\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Noto Sans JP, sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\"><rect x=\"14\" y=\"7\" width=\"300\" height=\"246\" rx=\"9\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"15\" y=\"8\" width=\"298\" height=\"36\" rx=\"9\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"164\" y=\"31\" font-weight=\"700\">注意　両方が本番に書く</text><rect x=\"29\" y=\"58\" width=\"128\" height=\"36\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"93\" y=\"81\">今の係</text><rect x=\"171\" y=\"58\" width=\"128\" height=\"36\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"235\" y=\"81\">新しい係</text><path d=\"M93 97v16h142V97\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M164 113l0 25m-5 -6l5 6 5 -6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"43\" y=\"144\" width=\"242\" height=\"36\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"164\" y=\"167\">本番の表</text><rect x=\"25\" y=\"205\" width=\"278\" height=\"37\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"164\" y=\"229\" font-weight=\"700\">料金に関わる行も増え得る</text><rect x=\"326\" y=\"7\" width=\"300\" height=\"246\" rx=\"9\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"327\" y=\"8\" width=\"298\" height=\"36\" rx=\"9\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"476\" y=\"31\" font-weight=\"700\">対策　書く表を分ける</text><rect x=\"341\" y=\"58\" width=\"128\" height=\"36\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"405\" y=\"81\">今の係</text><rect x=\"483\" y=\"58\" width=\"128\" height=\"36\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"547\" y=\"81\">新しい係</text><path d=\"M405 97l0 41m-5 -6l5 6 5 -6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M547 97l0 41m-5 -6l5 6 5 -6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"341\" y=\"144\" width=\"128\" height=\"36\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"405\" y=\"167\">本番の表</text><rect x=\"483\" y=\"144\" width=\"128\" height=\"36\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"547\" y=\"167\">比較専用の表</text><rect x=\"337\" y=\"205\" width=\"278\" height=\"37\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"476\" y=\"229\" font-weight=\"700\">本番に書くのは今の係だけ</text></g></svg>"
+    },
+    {
+      "id": "PE-0110",
+      "tldr_one_liner": "どの組織から来たかが分かっても、どの仕事の記録を読んだり書いたりしてよいかはまだ分からないよ。",
+      "background_for_beginners": "Langfuseでは、MCP（＝アプリから別のサービスの道具を呼び出すための取り決めのこと）を使って、プロジェクトの記録を扱えるよ。ひとつの組織に、いくつもプロジェクトがある場面を考えよう。組織キー（＝組織単位で接続するときに使う身分証の役目をする鍵のこと）だけでは、今回どれを扱いたいのか決まらないんだ。",
+      "analogy": "たとえば、学校の図書室で委員さんが生徒証を確認したとするね。学校の生徒だと分かっても、どのクラスの貸出帳を使うかはまだ分からないよね。自分のクラスの帳面を読める人でも、書き直すには別の許可がいると考えてみよう。",
+      "vibe_coder_thought": "「つなぐときに身元を確認したし、あとは道具に任せれば大丈夫だよね！」",
+      "crash_story_3steps": [
+        "組織キーを使って接続するよ。ここで済むのは認証（＝接続してきた相手が誰かを確かめること）だよ。",
+        "道具を呼ぶたびに、扱いたいプロジェクトは変わり得るんだ。接続時の確認だけでは、今回の対象がその組織のものか、今回の操作を許してよいかが分からないよ。",
+        "そのまま進めたら、読むことだけを許された人の書き込みまで受け付けかねないよ。読む許可と書く許可は別々なんだね。"
+      ],
+      "fix_in_plain_japanese": "通常のプロジェクト操作では、道具を呼ぶたびに認可（＝その人がその対象にその操作をしてよいか確かめること）を行うよ。まず、今回の指定や鍵から対象を選び、所属する組織の範囲で確かめるんだ。範囲内で見つけられなければ、対象が存在するかどうかも知らせずに止めるよ。次に、読み取りや書き込みの許可を確かめて、通ったら元の指定を入力から外し、確認済みの対象を使うんだ。書き込みを断ったときは、実際に表の行が増えていないところまで確かめているよ。",
+      "senior_check_phrase": "呼び出すたびに「誰が、どの記録に、何をするのか」をそろえて許可を決めているかな？",
+      "glossary": [
+        {
+          "term": "MCP",
+          "meaning": "外部の道具に仕事を頼み、結果を受け取るための共通の約束だよ。"
+        },
+        {
+          "term": "組織キー",
+          "meaning": "組織として接続するための鍵だよ。ひとつのプロジェクトに固定されていないよ。"
+        },
+        {
+          "term": "認証",
+          "meaning": "接続してきた相手の身元を確認することだよ。学校で生徒証を確かめる場面を思い出してね。"
+        },
+        {
+          "term": "認可",
+          "meaning": "誰がどれに何をしてよいかを決めることだよ。同じ帳面でも、読む許可と書く許可を分けられるよ。"
+        }
+      ],
+      "diagram_caption": "右の2つの確認を順に見てね。組織の中にある記録でも、読む許可しかなければ書き込みは止まるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"右の2つの確認を順に見てね。組織の中にある記録でも、読む許可しかなければ書き込みは止まるよ。\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"9\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Noto Sans JP, sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\"><rect x=\"14\" y=\"7\" width=\"300\" height=\"246\" rx=\"9\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"15\" y=\"8\" width=\"298\" height=\"36\" rx=\"9\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"164\" y=\"31\" font-weight=\"700\">注意　接続時だけ確認</text><rect x=\"35\" y=\"54\" width=\"258\" height=\"36\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"164\" y=\"77\">組織キーで身元を確認</text><path d=\"M164 93l0 26m-5 -6l5 6 5 -6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"35\" y=\"124\" width=\"258\" height=\"36\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"164\" y=\"147\">どの記録に何をするの？</text><path d=\"M164 164l0 34m-5 -6l5 6 5 -6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"25\" y=\"205\" width=\"278\" height=\"37\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"164\" y=\"229\" font-weight=\"700\">書けるかどうかは未確認</text><rect x=\"326\" y=\"7\" width=\"300\" height=\"246\" rx=\"9\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"327\" y=\"8\" width=\"298\" height=\"36\" rx=\"9\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"476\" y=\"31\" font-weight=\"700\">対策　呼ぶたびに確認</text><rect x=\"347\" y=\"54\" width=\"258\" height=\"36\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"476\" y=\"77\">対象は所属組織の中？</text><path d=\"M476 93l0 26m-5 -6l5 6 5 -6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"347\" y=\"124\" width=\"258\" height=\"36\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"476\" y=\"147\">この操作の許可はある？</text><path d=\"M476 164l0 34m-5 -6l5 6 5 -6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"337\" y=\"205\" width=\"278\" height=\"37\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"476\" y=\"229\" font-weight=\"700\">読む許可だけなら書けない</text></g></svg>"
+    }
+  ]
+}
