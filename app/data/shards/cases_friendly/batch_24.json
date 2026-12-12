@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "batch_id": "A24",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0116",
+      "tldr_one_liner": "同じページで配られていても、品物を一つ確かめただけでは、部品表がどの版のものか分からないよ。",
+      "background_for_beginners": "アプリを決めたとおりに動かすのを手伝う道具、Argo CDを受け取る場面だよ。イメージ（＝動かすのに必要なものをひとまとめにした荷物のこと）と、CLI（＝文字で指示を出す操作用の道具のこと）があるよ。さらに、どんな部品を使ったかを調べるためのSBOM（＝ソフトの部品表のこと）も配っているんだ。",
+      "analogy": "たとえば、お弁当とお箸と原材料表を同じ袋で受け取ったとしよう。お弁当のふたに今日の日付があっても、原材料表まで今日の分だと分かるかな？ 表を作るときにどのお弁当を調べたのかも、確かめたいよね。",
+      "vibe_coder_thought": "「イメージの確認は通ったし、隣にある部品表も同じ版のはずだよね！」",
+      "crash_story_3steps": [
+        "担当者が、いま使う版にどの部品が入っているか調べようとするよ。まず、イメージに付いた署名（＝誰がその中身にお墨付きを与えたかを確かめる印のこと）を確認するんだ。",
+        "その印が付いているのはイメージだよ。CLIや部品表まで確認済みと考えると、それぞれの作り元や版が合っているかが分からないままになるんだ。",
+        "もし別の版の部品表を読んでいたら、いま使う版にどの部品が入っているか、判断を誤りかねないよ。"
+      ],
+      "fix_in_plain_japanese": "Argo CDでは、三つの配布物に別々の来歴証明（＝何をどこから作ったかを示す記録のこと）を用意しているよ。イメージ、各CLI、部品表をまとめたファイルごとに、ハッシュ（＝中身から計算する指紋のような値のこと）を記録に使うんだ。自分たちが使うときは、三つとも手元の指紋と証明を照らし合わせ、予定した作り元と版がそろうまで待とう。もう一つ、部品表を作るとき、調べるイメージをタグ（＝版に付ける名札のこと）で選ぶ箇所があるよ。その名札が指していた中身と、実際に使う中身の指紋も比べようね。",
+      "senior_check_phrase": "三つの証明がそろって、部品表を作るときに調べた中身まで一致したかな？",
+      "glossary": [
+        {
+          "term": "イメージ",
+          "meaning": "アプリ本体と、それを動かすために必要なものを一緒に配れる形にしたものだよ。"
+        },
+        {
+          "term": "CLI",
+          "meaning": "文字で指示を入力して操作する道具だよ。使う機種や環境に合うものを選ぶんだ。"
+        },
+        {
+          "term": "SBOM",
+          "meaning": "使った部品の名前や版を並べた表だよ。どの製品のどの版を調べた表かも大事だね。"
+        },
+        {
+          "term": "署名",
+          "meaning": "決まった相手がその中身に付けた印かどうかを、受け取った人が調べられる仕組みだよ。"
+        },
+        {
+          "term": "来歴証明",
+          "meaning": "配布物の中身と、その作り元や作り方を結び付けた記録だよ。"
+        },
+        {
+          "term": "ハッシュ",
+          "meaning": "同じやり方で同じ中身から計算すると、同じ値になるよ。届いたものと記録にあるものを比べる手掛かりなんだ。"
+        },
+        {
+          "term": "タグ",
+          "meaning": "版を呼び分けるための名前だよ。その名前が調べた時点でどの中身を指していたかも確認しよう。"
+        }
+      ],
+      "diagram_caption": "左で「未確認」と書かれた二つを探してみてね。右では一つずつ証明を確かめて、最後に部品表が何を調べたかまで見ているよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><path d=\"M320 8V248\" stroke=\"#94a3b8\"/><g fill=\"#0f172a\" font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\"><g transform=\"translate(2 0)\"><rect x=\"10\" y=\"8\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"158\" y=\"30\" font-weight=\"700\">要注意｜署名を一つだけ確認</text><rect x=\"20\" y=\"52\" width=\"102\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"71\" y=\"74\">イメージ</text><path d=\"M122 69h38m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"164\" y=\"52\" width=\"132\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"230\" y=\"74\" font-weight=\"700\">署名を確認</text><rect x=\"20\" y=\"97\" width=\"102\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"71\" y=\"119\">CLI</text><path d=\"M122 114h38m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"164\" y=\"97\" width=\"132\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"230\" y=\"119\" font-weight=\"700\">未確認</text><rect x=\"20\" y=\"142\" width=\"102\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"71\" y=\"164\">部品表</text><path d=\"M122 159h38m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"164\" y=\"142\" width=\"132\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"230\" y=\"164\" font-weight=\"700\">未確認</text><path d=\"M158 181v18m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"10\" y=\"208\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"158\" y=\"230\" font-weight=\"700\">部品表の版を取り違える恐れ</text></g><g transform=\"translate(322 0)\"><rect x=\"10\" y=\"8\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"158\" y=\"30\" font-weight=\"700\">対策後｜三つの証明を確認</text><rect x=\"20\" y=\"52\" width=\"102\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"71\" y=\"74\">イメージ</text><path d=\"M122 69h38m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"164\" y=\"52\" width=\"132\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"230\" y=\"74\" font-weight=\"700\">証明と照合</text><rect x=\"20\" y=\"97\" width=\"102\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"71\" y=\"119\">CLI</text><path d=\"M122 114h38m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"164\" y=\"97\" width=\"132\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"230\" y=\"119\" font-weight=\"700\">証明と照合</text><rect x=\"20\" y=\"142\" width=\"102\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"71\" y=\"164\">部品表</text><path d=\"M122 159h38m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"164\" y=\"142\" width=\"132\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"230\" y=\"164\" font-weight=\"700\">証明と照合</text><path d=\"M158 181v18m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"10\" y=\"208\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"158\" y=\"230\" font-weight=\"700\">調べた中身と使う中身も照合</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0117",
+      "tldr_one_liner": "設定を戻したあとに「正常」と表示されても、前に調べた結果が残っているだけかもしれないよ。",
+      "background_for_beginners": "Argo CDがアプリを管理する場所を作り直すときは、バックアップ（＝あとで戻せるように取っておく控えのこと）を使えるよ。そこにはアプリをどう動かしたいかという設定と、前に調べた結果が入るんだ。この結果や過去の作業の履歴が入る欄を、status（＝アプリについて観察したことを記録する欄のこと）と呼ぶよ。",
+      "analogy": "たとえば、昨日の健康カードを持って新しい学校に来たとしよう。昨日の「平熱」を見ても、今朝の体温は分からないよね。しかも、昨日のカードを持ってこなくても、保健室の台帳に前の記録があれば、その数字は残るよ。",
+      "vibe_coder_thought": "「設定を戻す処理が終わって画面も正常だし、もう使えるね！」",
+      "crash_story_3steps": [
+        "担当者が、控えからアプリの設定を戻すよ。いつもの書き出し方なら、前に調べたときの「正常」という記録も付いてくるんだ。",
+        "じゃあ、記録の欄を外して持っていけばいいかな？ 戻し先に同じアプリがすでにあると、そちらの古い欄が書き換わらずに残ることもあるよ。",
+        "古い「正常」を今の結果だと思うと、必要なアプリが全部そろっているか、今も動くかを確かめる前に、復旧したと判断しかねないんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、履歴を持っていくか決めよう。Argo CDには、書き出すときに一番上のstatus欄を外す選択肢があるよ。これを選んでもSecret（＝パスワードなどの大事な情報を入れる箱のこと）の中身は残るから、控えは大切に守ってね。戻したら、名前空間（＝アプリを分けて管理する区画のこと）ごとに、必要なアプリの一覧と見比べよう。最後に、設定と今の動きをもう一度比べてもらって、確認時刻が新しくなったことと、予定した版が動くことを確かめようね。",
+      "senior_check_phrase": "その「正常」は、必要なアプリを全部戻したあとに調べ直した結果かな？",
+      "glossary": [
+        {
+          "term": "バックアップ",
+          "meaning": "元に戻せるように残しておく控えだよ。ここで取っているのは、アプリを管理するための設定などだよ。"
+        },
+        {
+          "term": "status",
+          "meaning": "アプリの様子やこれまでの作業を記録する欄だよ。いつ調べた結果なのかも見てね。"
+        },
+        {
+          "term": "Secret",
+          "meaning": "人に見せたくない設定値をしまう箱だよ。状態の欄だけを外しても、この箱の中身は控えに残るんだ。"
+        },
+        {
+          "term": "名前空間",
+          "meaning": "同じ名前のアプリも別々に管理できる区画だよ。どの区画から何を持ってきたかを確認しよう。"
+        }
+      ],
+      "diagram_caption": "左は控えと戻し先のどちらにも古い記録があり得るよ。右の「確認時刻」がいつのものか、指で追ってみよう。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><path d=\"M320 8V248\" stroke=\"#94a3b8\"/><g fill=\"#0f172a\" font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\"><g transform=\"translate(2 0)\"><rect x=\"10\" y=\"8\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"158\" y=\"30\" font-weight=\"700\">要注意｜前の「正常」を信じる</text><rect x=\"20\" y=\"52\" width=\"276\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"158\" y=\"75\">控えに残る前の「正常」</text><text x=\"158\" y=\"107\">または</text><rect x=\"20\" y=\"116\" width=\"276\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"158\" y=\"139\">欄を外しても戻し先に記録</text><path d=\"M158 157v16m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"158\" y=\"194\" font-weight=\"700\">確認時刻は復元する前</text><rect x=\"10\" y=\"208\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"158\" y=\"230\" font-weight=\"700\">今も動くかは分からない</text></g><g transform=\"translate(322 0)\"><rect x=\"10\" y=\"8\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"158\" y=\"30\" font-weight=\"700\">対策後｜戻した先で再確認</text><rect x=\"20\" y=\"52\" width=\"276\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"158\" y=\"75\">区画ごとにアプリを照合</text><path d=\"M158 93v18m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"20\" y=\"116\" width=\"276\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"158\" y=\"139\">今の動きを調べ直す</text><path d=\"M158 157v16m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"158\" y=\"194\" font-weight=\"700\">確認時刻は復元したあと</text><rect x=\"10\" y=\"208\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"158\" y=\"230\" font-weight=\"700\">予定した版の動きを確認</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0118",
+      "tldr_one_liner": "みんなで見る記録が消えたのに、手元の控えと同じだからと書き直しを省くと、変化のないアプリの欄が空のままになるよ。",
+      "background_for_beginners": "Argo CDで、アプリが何を管理しているかを画面で確認するところを想像してね。毎回一から調べずに済むように、キャッシュ（＝調べた結果をまた使えるように置いておく控えのこと）を使うよ。アプリを調べる係には、手元の控えがあるんだ。これと、Redis（＝みんなで使う控えを置いておく仕組みのこと）にある控えを、二つ並べてみよう。",
+      "analogy": "たとえば、当番さんが自分の手帳を見ながら、教室の黒板に明日の持ち物を書くとしよう。掃除で黒板が消えても、手帳には「体操服」と残っているよね。「昨日と同じだから書かなくていいね」と帰ったら、黒板しか見ない子には伝わらないよ。",
+      "vibe_coder_thought": "「前と同じ内容なら、書くのを一回省いても結果は同じだよね！」",
+      "crash_story_3steps": [
+        "共有のRedisが空になったあと、担当がアプリをもう一度調べるよ。担当の手元には前の控えが残っているんだ。",
+        "アプリに変化がないと、調べ直した結果は手元とぴったり同じだよね。以前はここで、共有のほうに書き直す作業を省いていたんだ。",
+        "すると、調べ直したのに、画面に出す管理対象の一覧やつながりが共有の置き場に戻らないことがあるよ。変更のなかったアプリほど取り残されやすいんだ。"
+      ],
+      "fix_in_plain_japanese": "そこで、Redisに担当ごとの目印を置くようにしたよ。同じ値の書き込みを省こうとするときに目印を調べるんだよ。標準ではこの確認は多くても30秒に一度で、次に書こうとする機会が必要なんだ。通信がうまくいかないだけなら判断を待ち、目印が消えたと分かったら手元の控えを捨てて、目印を作り直し、今回の値を書き込むよ。担当が別の係を経て元に戻ったときも、古い控えを捨てて一覧などを登録し直すんだ。",
+      "senior_check_phrase": "担当が戻ったときも、変化のないアプリまで共有の置き場に書き戻せたかな？",
+      "glossary": [
+        {
+          "term": "キャッシュ",
+          "meaning": "もう一度使うときのために取っておく控えだよ。手元と共有の片方だけに残ることもあるんだ。"
+        },
+        {
+          "term": "Redis",
+          "meaning": "ここでは、複数の担当が調べた結果を持ち寄る場所だよ。アプリが管理するものの一覧などが入るんだ。"
+        }
+      ],
+      "diagram_caption": "左右とも手元の結果は「同じ」だよ。共有の目印が消えたと分かったあと、右では矢印が共有の欄まで届いているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><path d=\"M320 8V248\" stroke=\"#94a3b8\"/><g fill=\"#0f172a\" font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\"><g transform=\"translate(2 0)\"><rect x=\"10\" y=\"8\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"158\" y=\"30\" font-weight=\"700\">要注意｜手元だけで判断</text><rect x=\"20\" y=\"52\" width=\"276\" height=\"35\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"158\" y=\"74.5\">手元の控えと同じ結果</text><path d=\"M158 91v15m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"158\" y=\"126\" font-weight=\"700\">同じだから書き込みを省く</text><path d=\"M158 135v6m-6 1l12 12m0 -12l-12 12\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"20\" y=\"164\" width=\"276\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"158\" y=\"186\">共有欄は空のまま</text><rect x=\"10\" y=\"208\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"158\" y=\"230\" font-weight=\"700\">変化のないアプリが抜ける</text></g><g transform=\"translate(322 0)\"><rect x=\"10\" y=\"8\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"158\" y=\"30\" font-weight=\"700\">対策後｜共有の目印も確認</text><rect x=\"20\" y=\"52\" width=\"276\" height=\"35\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"158\" y=\"74.5\">手元の控えと同じ結果</text><path d=\"M158 91v15m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"158\" y=\"126\" font-weight=\"700\">目印がないので控えを破棄</text><path d=\"M158 135v23m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"20\" y=\"164\" width=\"276\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"158\" y=\"186\">共有欄に目印と今回の値</text><rect x=\"10\" y=\"208\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"158\" y=\"230\" font-weight=\"700\">変化のないアプリも書き戻す</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0119",
+      "tldr_one_liner": "同じ名前のアプリが別々の区画にあるとき、区画を抜いて許可を調べると、別のお客さんの分と取り違えかねないよ。",
+      "background_for_beginners": "Argo CDでは、プロジェクト（＝アプリをまとめて管理するグループのこと）が同じでも、名前空間（＝アプリを置く区画のこと）が違えば同じ名前を使えるよ。拡張プロキシ（＝追加の機能に利用者のお願いを取り次ぐ窓口のこと）にも、どのアプリの話かを伝えるんだ。取り次ぐ前には、認可（＝その人にその対象の操作を許していいか決めること）が必要だよ。",
+      "analogy": "たとえば、同じ学校の松組にも竹組にも、佐藤さんがいるとしよう。学校名と名字だけを書いた封筒を渡されたら、どちらの教室へ届けるか迷うよね。届けていい相手の名簿にも封筒にも、組まで書いてあると照らし合わせられるよ。",
+      "vibe_coder_thought": "「いつもの窓口で区画を見ているから、追加の窓口でも見ているはずだよね！」",
+      "crash_story_3steps": [
+        "同じプロジェクトの別々の区画に、同名のアプリがあるとしよう。利用者が片方のアプリについて追加の機能を使おうとするよ。",
+        "通常の窓口なら区画まで見ていたのに、追加の窓口では許可を調べるときにプロジェクトとアプリ名だけになっていたんだ。二つが同じ名前に見えてしまうね。",
+        "そのため、片方にだけ出したつもりの許可で、別のお客さんのアプリへの取り次ぎまで認めてしまうおそれがあったよ。"
+      ],
+      "fix_in_plain_japanese": "修正後は、Argo CD自身が管理の仕事をする区画を基準にしたよ。その外のアプリなら、プロジェクト、区画、アプリ名の三つをそろえて許可を調べるんだ。管理用の区画の中では、これまでどおりプロジェクトとアプリ名の二つを使うよ。アプリを読む許可と追加機能を呼ぶ許可を確かめ、実際の所属と、届け先が許された場所かも確認するんだ。断る場合は、取り次ぎ先に一件も届かなかったところまで確かめようね。",
+      "senior_check_phrase": "どの窓口でも区画まで見分けられて、断ったお願いは一件も先に届いていないかな？",
+      "glossary": [
+        {
+          "term": "プロジェクト",
+          "meaning": "アプリをまとめ、どこに置いてよいかなどを決めておくグループだよ。"
+        },
+        {
+          "term": "名前空間",
+          "meaning": "同じ名前があっても別のものとして扱える区画だよ。たとえ話のクラスに当たるね。"
+        },
+        {
+          "term": "拡張プロキシ",
+          "meaning": "利用者と追加機能の間に立ち、許されたお願いを先へ取り次ぐ窓口だよ。"
+        },
+        {
+          "term": "認可",
+          "meaning": "誰が、どれに、何をしてよいかを決めることだよ。ここでは「どれに」の区別が大事なんだ。"
+        }
+      ],
+      "diagram_caption": "管理用の区画の外で、松組の「注文」だけを許す例だよ。左右で竹組の行を見比べると、右では区画が残っていて区別できるね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><path d=\"M320 8V248\" stroke=\"#94a3b8\"/><g fill=\"#0f172a\" font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\"><g transform=\"translate(2 0)\"><rect x=\"10\" y=\"8\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"158\" y=\"30\" font-weight=\"700\">要注意｜許可の確認で区画が抜ける</text><text x=\"158\" y=\"66\" font-weight=\"700\">プロジェクト「店」のアプリ</text><rect x=\"16\" y=\"93\" width=\"70\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"51\" y=\"116\">松組</text><path d=\"M86 111h26m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"118\" y=\"93\" width=\"180\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"208\" y=\"116\" font-weight=\"700\">店／注文</text><rect x=\"16\" y=\"150\" width=\"70\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"51\" y=\"173\">竹組</text><path d=\"M86 168h26m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"118\" y=\"150\" width=\"180\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"208\" y=\"173\" font-weight=\"700\">店／注文</text><rect x=\"10\" y=\"208\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"158\" y=\"230\" font-weight=\"700\">二つとも同じ名前に見える</text></g><g transform=\"translate(322 0)\"><rect x=\"10\" y=\"8\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"158\" y=\"30\" font-weight=\"700\">対策後｜区画も含めて確認</text><text x=\"158\" y=\"66\" font-weight=\"700\">プロジェクト「店」のアプリ</text><rect x=\"16\" y=\"93\" width=\"70\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"51\" y=\"116\">松組</text><path d=\"M86 111h26m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"118\" y=\"93\" width=\"180\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"208\" y=\"116\" font-weight=\"700\">店／松組／注文</text><rect x=\"16\" y=\"150\" width=\"70\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"51\" y=\"173\">竹組</text><path d=\"M86 168h26m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"118\" y=\"150\" width=\"180\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"208\" y=\"173\" font-weight=\"700\">店／竹組／注文</text><rect x=\"10\" y=\"208\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"158\" y=\"230\" font-weight=\"700\">松組だけ許可、竹組へは転送なし</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0120",
+      "tldr_one_liner": "消えても作り直せる控えでも、それを見てアプリを動かすなら、書き込める相手を絞っておこう。",
+      "background_for_beginners": "Argo CDは、アプリをどう動かすかを書いたマニフェスト（＝アプリの設計図のこと）を扱うよ。何を管理しているかを画面で見せるための情報もあるんだ。こうした情報をまた使えるように、キャッシュ（＝一時的に取っておく控えのこと）をRedis（＝複数の処理が一緒に使える保管場所のこと）に置いているよ。",
+      "analogy": "たとえば、給食の調理場で、献立表の控えを見て材料を用意するとしよう。控えが消えたら、職員室の原本からまた写せるよね。だけど、調理の直前に誰が書いたか分からない内容が混じったら、そのまま料理に使うのは心配だよね。",
+      "vibe_coder_thought": "「消えても作り直せる控えだし、誰が書けるかまでは気にしなくていいよね！」",
+      "crash_story_3steps": [
+        "アプリを動かす準備をする処理が、みんなで使う控えから設計図を読むよ。ここで、控えを書ける相手を十分に絞れていないとしよう。",
+        "控えの内容が変わっても、鍵を使わないハッシュ（＝中身だけから計算した指紋のような値のこと）だけでは、誰が書いたかまでは確かめられないんだ。",
+        "すると、設計図を使う処理が意図しない内容を受け取ったり、利用者が画面で見た管理対象のつながりを誤解したりするおそれがあるよ。"
+      ],
+      "fix_in_plain_japanese": "Argo CDの標準の構成では、Redisへの接続に認証（＝ここでは、正しい合言葉を持っているか確かめること）を取り入れたよ。Redisと利用する側が、同じ保管先から合言葉を読むんだ。さらに、通信を受け付ける相手も必要なものに絞る設定があるから、自分たちの環境で実際に効いているか確認しようね。共通の合言葉では、通った相手のうち誰が書いたかまでは分からないよ。自分たちのアプリでも、設計図を扱う係だけがその控えを更新できるようにしよう。",
+      "senior_check_phrase": "この控えを使って何ができるかを考えて、書き込める相手を絞ったかな？",
+      "glossary": [
+        {
+          "term": "マニフェスト",
+          "meaning": "どのアプリをどんな状態で動かしたいかを書いた設計図だよ。"
+        },
+        {
+          "term": "キャッシュ",
+          "meaning": "必要なときにすぐ使えるように置いておく控えだよ。作り直せる控えも、使うときは中身を信じられることが大事なんだ。"
+        },
+        {
+          "term": "Redis",
+          "meaning": "ここでは、設計図や画面に出す情報の控えをいくつもの処理で共有する場所だよ。"
+        },
+        {
+          "term": "ハッシュ",
+          "meaning": "中身が同じか比べる手掛かりになる値だよ。中身だけから計算した値には、書いた人の名前を保証する力はないんだ。"
+        },
+        {
+          "term": "認証",
+          "meaning": "相手が決められた証拠を持っているかを確かめることだよ。今回は接続するときに共通の合言葉を確認するんだ。"
+        }
+      ],
+      "diagram_caption": "下の「設計図の控え」を使う仕事は左右で同じだよ。右ではその手前で、通信元と合言葉を確かめているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><path d=\"M320 8V248\" stroke=\"#94a3b8\"/><g fill=\"#0f172a\" font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\"><g transform=\"translate(2 0)\"><rect x=\"10\" y=\"8\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"158\" y=\"30\" font-weight=\"700\">要注意｜書き手を絞らず共有</text><rect x=\"20\" y=\"52\" width=\"276\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"158\" y=\"74\">共有の置き場に接続</text><path d=\"M158 90v13m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"20\" y=\"108\" width=\"276\" height=\"35\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"158\" y=\"131\" font-weight=\"700\">書き手の制限が不十分</text><path d=\"M158 148v14m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"20\" y=\"167\" width=\"276\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"158\" y=\"188\">設計図の控え</text><rect x=\"10\" y=\"208\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"158\" y=\"230\" font-weight=\"700\">意図しない内容を使う恐れ</text></g><g transform=\"translate(322 0)\"><rect x=\"10\" y=\"8\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"158\" y=\"30\" font-weight=\"700\">対策後｜接続できる相手を限定</text><rect x=\"20\" y=\"52\" width=\"276\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"158\" y=\"74\">共有の置き場に接続</text><path d=\"M158 90v13m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"20\" y=\"108\" width=\"276\" height=\"35\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"158\" y=\"131\" font-weight=\"700\">通信元を絞り、合言葉を確認</text><path d=\"M158 148v14m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"20\" y=\"167\" width=\"276\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"158\" y=\"188\">設計図の控え</text><rect x=\"10\" y=\"208\" width=\"296\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"158\" y=\"230\" font-weight=\"700\">接続を許した相手に限定</text></g></g></svg>"
+    }
+  ]
+}
