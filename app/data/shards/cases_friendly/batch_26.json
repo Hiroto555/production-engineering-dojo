@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "batch_id": "A26",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0126",
+      "tldr_one_liner": "記録をまとめて送る係まで仲間と一緒に止まると、預かっていた送信前の記録を失いかねないよ。",
+      "background_for_beginners": "まず、Plausibleがサイトの閲覧をどう記録するか、一緒に追ってみよう。ページが開かれたという記録を、毎回一つずつ保存先に送ると、送る回数が多くなるよね。そこでバッファ（＝送る前の記録をしばらく置く場所のこと）にためて、まとめて送るんだ。バッファに渡した時点では、まだ保存先に届いたとは言えないよ。",
+      "analogy": "たとえば、集めた答案を封筒に入れて職員室に届ける係を想像してね。隣の係が早退したと聞いて、届ける係まで封筒を置いて帰ったらどうなるかな？ 集め終わった答案も先生の手に届かないよね。",
+      "vibe_coder_thought": "「まとめて送る係に渡せたし、もう保存できたと思っていいよね！」",
+      "crash_story_3steps": [
+        "サイトに人が来て、送る係が記録を預かるよ。まだまとめて送る前だね。",
+        "ここで、つながっている別の係から終了の知らせが届くよ。以前はこの知らせを扱えず、送る係まで止まることがあったんだ。",
+        "すると、手元にしかない記録がまとめて失われかねないよ。サイトの持ち主が見る集計から、せっかくの閲覧が抜けてしまうおそれがあるんだ。"
+      ],
+      "fix_in_plain_japanese": "直した後は、仲間が終了した理由を警告として残し、預かった記録を持ったまま仕事を続けるよ。送る目安は、初期設定で合計10万バイト（＝データの大きさを数える単位のこと）だよ。記録を足した後で大きさを見るから、10万を少し超えることもあるんだ。少ししかたまらなくても、5秒ごとの合図で残りを送るよ。送る係自身が手順どおりに仕事を終えるときも、残りを送り出すんだ。",
+      "senior_check_phrase": "仲間の終了を知らせた後、先に預けた記録までちゃんと送り出せたかな？",
+      "glossary": [
+        {
+          "term": "バッファ",
+          "meaning": "まとめて送るための一時置き場だよ。ここで待っている記録は、まだ保存先で確認できないんだ。"
+        },
+        {
+          "term": "バイト",
+          "meaning": "データの大きさを表す単位だよ。同じ一行でも、入っている情報の量で大きさが変わるよ。"
+        }
+      ],
+      "diagram_caption": "送る目安を5バイトにした確認例だよ。右の最初の3バイトが、仲間の終了をまたいで次の2バイトと一緒に送り出されるところを追ってね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>仲間が終了したときに、預かった3バイトはどうなる？</title><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(10 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"20\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"150\" y=\"41\" font-weight=\"700\">ダメ｜送る係も止まる</text><rect x=\"20\" y=\"65\" width=\"116\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.5\"/><text x=\"78\" y=\"87\">3バイト待機</text><rect x=\"164\" y=\"65\" width=\"116\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"222\" y=\"87\">仲間が終了</text><path d=\"M78 102 L78 123\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(78 123) rotate(90.00)\" fill=\"#475569\"/><path d=\"M222 102 L222 123\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(222 123) rotate(90.00)\" fill=\"#475569\"/><rect x=\"20\" y=\"126\" width=\"260\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"150\" y=\"147\">知らせを扱えず停止</text><text x=\"150\" y=\"186\">まだ送っていないよ</text><rect x=\"10\" y=\"206\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"150\" y=\"228\" font-weight=\"700\">最初の3バイトを失うおそれ</text></g><g transform=\"translate(330 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"20\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"150\" y=\"41\" font-weight=\"700\">安全｜記録を持って続ける</text><rect x=\"20\" y=\"65\" width=\"116\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.5\"/><text x=\"78\" y=\"87\">3バイト待機</text><rect x=\"164\" y=\"65\" width=\"116\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"222\" y=\"87\">仲間が終了</text><path d=\"M78 102 L78 123\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(78 123) rotate(90.00)\" fill=\"#475569\"/><path d=\"M222 102 L222 123\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(222 123) rotate(90.00)\" fill=\"#475569\"/><rect x=\"20\" y=\"126\" width=\"260\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"150\" y=\"147\">警告を残し、3バイトを保持</text><path d=\"M150 161 L150 178\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(150 178) rotate(90.00)\" fill=\"#475569\"/><text x=\"150\" y=\"195\">さらに2バイトを預かる</text><rect x=\"10\" y=\"206\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"150\" y=\"228\" font-weight=\"700\">3＋2＝5バイトをまとめて送る</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0127",
+      "tldr_one_liner": "同じ人が続けてページを開いたとき、二つの係が同じ古い記録を取り消すと、訪問の記録が食い違うよ。",
+      "background_for_beginners": "同じ人がサイトを訪れて、続けて3ページ開いたとしよう。セッション（＝ひと続きの訪問のこと）は一つで、PV（＝ページを開いた回数のこと）は3だね。Plausibleでは、前の合計を取り消す行と、新しい合計を載せる行を書き足すんだ。まずは「今の合計はどれ？」に注目してみよう。",
+      "analogy": "たとえば、パンを1個と書いた注文票に、追加の注文が1個ずつ、続けて二つ来たとするね。店員さんが二人とも元の票に取り消し線を引いて「合計2個」の票を出したら、どっちが最新かわからないよね。一人が順に受ければ、2個の票を取り消して、最後は3個の票にできるよ。",
+      "vibe_coder_thought": "「古い分を引いて新しい分を足すんだから、同時に書いても平気だよね！」",
+      "crash_story_3steps": [
+        "最初の1ページを記録したところへ、同じ訪問の2ページ目と3ページ目の知らせがほぼ同時に届くよ。",
+        "二つの処理がどちらも「今は1回」と読んだら、両方とも1回の記録を取り消して、2回の記録を書き足してしまうんだ。",
+        "同じ記録に取り消しが二つ付いて、「2回」の記録も二つ残るよ。これでは、どの記録をその訪問の最後の状態として扱えばいいか困るよね。"
+      ],
+      "fix_in_plain_japanese": "そこで、利用者ごとにワーカー（＝順番に仕事を引き受ける係のこと）を決めたよ。その係がサイトも確かめながら、今の記録を探して新しい記録を書くところまで、一件ずつ進めるんだ。2ページ目で「1を引いて2を足す」と、同じ係が3ページ目のために読むのはもう2だね。次に「2を引いて3を足す」と、全部で5行書いても、取り消しを差し引いた結果は1訪問、3回の閲覧になるよ。返事を待つ時間が切れた後に書き終わることもあるから、送り直す前にどこまで記録されたか確かめようね。",
+      "senior_check_phrase": "次の更新が取り消すのは、すぐ前の更新で書いた記録になっているかな？",
+      "glossary": [
+        {
+          "term": "セッション",
+          "meaning": "同じ人が同じサイトで続けて見て回った分を、一度の訪問としてまとめたものだよ。"
+        },
+        {
+          "term": "PV",
+          "meaning": "ページを開くたびに一つ増える数だよ。一度の訪問で3ページ開けば3だね。"
+        },
+        {
+          "term": "ワーカー",
+          "meaning": "頼まれた仕事を引き受ける係だよ。ここでは同じ人の次の仕事を、前の仕事が済むまで待たせるんだ。"
+        }
+      ],
+      "diagram_caption": "左右の2枚目の札で、どの数字を引いているかな？ 右では最初の札で書いた「2」を、次の札がきちんと取り消しているよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>3ページ見たとき、取り消すのはどの記録？</title><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(10 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"20\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"150\" y=\"41\" font-weight=\"700\">ダメ｜二人が同じ1を読む</text><rect x=\"75\" y=\"63\" width=\"150\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.5\"/><text x=\"150\" y=\"83\">最初の記録 ＋1</text><path d=\"M117 95 L68 118\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(68 118) rotate(154.86)\" fill=\"#475569\"/><path d=\"M183 95 L232 118\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(232 118) rotate(25.14)\" fill=\"#475569\"/><rect x=\"10\" y=\"121\" width=\"112\" height=\"38\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"66\" y=\"145\">−1　＋2</text><rect x=\"178\" y=\"121\" width=\"112\" height=\"38\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"234\" y=\"145\" font-weight=\"700\">−1　＋2</text><text x=\"150\" y=\"187\">どちらも1を取り消す</text><rect x=\"10\" y=\"206\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"150\" y=\"228\" font-weight=\"700\">「2」の記録が二つできる</text></g><g transform=\"translate(330 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"20\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"150\" y=\"41\" font-weight=\"700\">安全｜一人が順に読む</text><rect x=\"75\" y=\"63\" width=\"150\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.5\"/><text x=\"150\" y=\"83\">最初の記録 ＋1</text><path d=\"M85 95 L68 118\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(68 118) rotate(126.47)\" fill=\"#475569\"/><path d=\"M126 140 L173 140\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(173 140) rotate(0.00)\" fill=\"#475569\"/><rect x=\"10\" y=\"121\" width=\"112\" height=\"38\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"66\" y=\"145\">−1　＋2</text><rect x=\"178\" y=\"121\" width=\"112\" height=\"38\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"234\" y=\"145\" font-weight=\"700\">−2　＋3</text><text x=\"150\" y=\"187\">次は2を取り消す</text><rect x=\"10\" y=\"206\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"150\" y=\"228\" font-weight=\"700\">差し引くと1訪問・3回の閲覧</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0128",
+      "tldr_one_liner": "読み込みが終わった後で元のファイルを片付け損ねただけなのに、完成した集計まで消えるおそれがあったよ。",
+      "background_for_beginners": "別の場所にある過去の統計を、Plausibleでも見たいとしよう。インポート（＝外から記録を取り込む作業のこと）が済んだら、今度は片付け係が元のファイルを消すよ。二つの仕事は同じキュー（＝仕事が順番を待つ列のこと）に並ぶんだ。列は一つでも、どこまで終わったかは仕事ごとに違うよね。",
+      "analogy": "たとえば、先生が答案の点数を成績表に書き写したとしよう。その後で古紙回収の箱が満杯になって、下書きを捨てられなかったんだ。そのとき、書き終えた成績表まで消しゴムで消したら困るよね。",
+      "vibe_coder_thought": "「取り込み用の列で何か失敗したら、とりあえず集計を消してやり直そう！」",
+      "crash_story_3steps": [
+        "自分たちでPlausibleを動かしている環境で、取り込みが完了したよ。ところが、片付け係が元のファイルを消せなかったんだ。",
+        "失敗の知らせを受けた側は、同じ列の仕事だったので、取り込みそのものが失敗したと取り違えたよ。",
+        "取り込みをやり直すための処理が動くと、すでに完成した統計まで消えてしまうおそれがあったんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、失敗した係の名前、どの取り込みを担当したかを示す番号、もう一度試せる段階かどうかを確かめるようにしたよ。取り込み係が失敗したときは、対象の統計を消すんだ。やり直せるうちは一時的な失敗を知らせ、最後まで失敗したら失敗を記録してメールも送るよ。片付け係の失敗なら、やり直せるときも、もう試せないときも、統計と完了の印を残すんだ。元のファイルが残ったことは、片付け係の問題として別に扱えるね。",
+      "senior_check_phrase": "片付けだけが最後まで失敗しても、取り込んだ統計と完了の印は両方残るかな？",
+      "glossary": [
+        {
+          "term": "インポート",
+          "meaning": "別の場所の記録を読み込んで、こちらでも使えるようにする作業だよ。ここでは過去の統計を取り込むよ。"
+        },
+        {
+          "term": "キュー",
+          "meaning": "仕事を並べておく待ち行列だよ。違う係が担当する仕事も一緒に並べられるんだ。"
+        }
+      ],
+      "diagram_caption": "上の二つの札は左右で同じだよ。右では失敗した係の名前を確かめるので、片付けの失敗が取り込みの取り消しに進まないんだ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>取り込みが済んだ後に片付けだけが失敗したら？</title><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(10 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"20\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"150\" y=\"41\" font-weight=\"700\">ダメ｜同じ列なら取り消す</text><rect x=\"12\" y=\"65\" width=\"276\" height=\"54\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"20\" y=\"75\" width=\"119\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.5\"/><text x=\"79.5\" y=\"97\">取り込み完了</text><rect x=\"161\" y=\"75\" width=\"119\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"220.5\" y=\"97\">片付け失敗</text><path d=\"M150 122 L150 145\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(150 145) rotate(90.00)\" fill=\"#475569\"/><rect x=\"30\" y=\"148\" width=\"240\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"150\" y=\"171\">取り込み失敗と取り違える</text><path d=\"M150 186 L150 203\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(150 203) rotate(90.00)\" fill=\"#475569\"/><rect x=\"10\" y=\"206\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"150\" y=\"228\" font-weight=\"700\">完成した統計まで消えかねない</text></g><g transform=\"translate(330 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"20\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"150\" y=\"41\" font-weight=\"700\">安全｜失敗した係を確かめる</text><rect x=\"12\" y=\"65\" width=\"276\" height=\"54\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"20\" y=\"75\" width=\"119\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.5\"/><text x=\"79.5\" y=\"97\">取り込み完了</text><rect x=\"161\" y=\"75\" width=\"119\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"220.5\" y=\"97\">片付け失敗</text><path d=\"M221 122 L221 145\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(221 145) rotate(90.00)\" fill=\"#475569\"/><rect x=\"30\" y=\"148\" width=\"240\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"150\" y=\"171\">片付け係だけの失敗だね</text><path d=\"M150 186 L150 203\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(150 203) rotate(90.00)\" fill=\"#475569\"/><rect x=\"10\" y=\"206\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"150\" y=\"228\" font-weight=\"700\">統計も完了の印も残す</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0129",
+      "tldr_one_liner": "契約期間の合計だけを見ていると、短い間に読み出しのお願いが集中しても、その場で抑えられないよ。",
+      "background_for_beginners": "Plausibleで「どれだけ使った？」と聞く前に、何を数えるか決めようね。契約では、請求日で区切って、ページの閲覧回数と自分で決めた操作の回数を足すよ。一方、別の道具から統計を読みに来る入口をAPI（＝プログラム同士がやり取りする窓口のこと）と呼ぶんだ。ここで数えたいのは、短い間に何回読み出しを頼まれたかだよ。",
+      "analogy": "たとえば、給食室が今月作った食事の数を数えているとしよう。それが予定の範囲でも、お昼にみんなが一度におかわりに来ると配り切れないよね。食事の数を記録する帳面と、今どれだけ窓口に人が来たかを見る係の両方がほしいんだ。",
+      "vibe_coder_thought": "「契約の上限をチェックしているから、読み出しが集中しても大丈夫だよね！」",
+      "crash_story_3steps": [
+        "あるチームから、1時間分の読み出しのお願いが短い間に集中したらどうなるか、考えてみよう。",
+        "請求期間ごとの帳面を見ても、今この数秒に何回頼まれたかはわからないよ。1時間の合計だけ見ても、その枠の中で一度に頼めてしまうね。",
+        "そのまま全部を引き受けると、読み出す仕事が一気に積み重なって、結果が届くまでに時間がかかるおそれがあるんだ。"
+      ],
+      "fix_in_plain_japanese": "Plausibleが運営するサービスの一般契約では、初期設定で上限に約1割の余裕を持たせるよ。前々期と前期が両方ともその目安以上なら、所有者と請求担当に知らせて7日間の猶予（＝対応を待ってもらえる期間のこと）を設けるんだ。一方、読み出しの回数は、担当するコンピューターごとに、チームがわかる場合はチーム単位で数えるよ。まず1時間の枠で数え、通ったら短時間の枠でも数えて、どちらかの上限を超えたらそのお願いを断るんだ。短時間の枠で断った分も、先に使った1時間の枠には戻さないよ。",
+      "senior_check_phrase": "契約の量と今の混み具合を分けて数え、断った分がどの枠に残るか説明できるかな？",
+      "glossary": [
+        {
+          "term": "API",
+          "meaning": "ほかのプログラムからお願いを受け取る窓口だよ。ここでは統計を読み出したいというお願いが届くんだ。"
+        },
+        {
+          "term": "猶予",
+          "meaning": "お知らせを受けてから対応を考えられる期間だよ。ここで扱う一般契約の例では7日間あるよ。"
+        }
+      ],
+      "diagram_caption": "右の札を上からたどってね。短時間の枠で2回目を断ったときには、すでに1時間の枠を2回分使っているよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>読み出しが集中したとき、どの枠で数える？</title><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(10 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"20\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"150\" y=\"41\" font-weight=\"700\">ダメ｜契約の合計だけを見る</text><rect x=\"30\" y=\"68\" width=\"240\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.5\"/><text x=\"150\" y=\"89\">請求期間の利用量</text><text x=\"150\" y=\"124\">読み出しが一度に来たら？</text><path d=\"M50 136 L106 157\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(106 157) rotate(20.56)\" fill=\"#dc2626\"/><path d=\"M100 136 L128 157\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(128 157) rotate(36.87)\" fill=\"#dc2626\"/><path d=\"M150 136 L150 157\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(150 157) rotate(90.00)\" fill=\"#dc2626\"/><path d=\"M200 136 L172 157\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(172 157) rotate(143.13)\" fill=\"#dc2626\"/><path d=\"M250 136 L194 157\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(194 157) rotate(159.44)\" fill=\"#dc2626\"/><rect x=\"55\" y=\"161\" width=\"190\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"150\" y=\"182\">読み出しの窓口</text><rect x=\"10\" y=\"206\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"150\" y=\"228\" font-weight=\"700\">今の混み具合がわからない</text></g><g transform=\"translate(330 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"20\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"150\" y=\"41\" font-weight=\"700\">安全｜読み出しにも二つの枠</text><text x=\"150\" y=\"76\">例　1時間に2回・短時間に1回</text><rect x=\"20\" y=\"88\" width=\"260\" height=\"29\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.5\"/><text x=\"150\" y=\"107.5\">1回目　両方の枠を通る</text><path d=\"M150 118 L150 127\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(150 127) rotate(90.00)\" fill=\"#475569\"/><rect x=\"20\" y=\"129\" width=\"260\" height=\"29\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"150\" y=\"148.5\">2回目　短時間の枠で断る</text><path d=\"M150 159 L150 168\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(150 168) rotate(90.00)\" fill=\"#475569\"/><rect x=\"20\" y=\"170\" width=\"260\" height=\"29\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"150\" y=\"189.5\">3回目　1時間の枠で断る</text><rect x=\"10\" y=\"206\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"150\" y=\"228\" font-weight=\"700\">2回目も1時間の枠を使う</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0130",
+      "tldr_one_liner": "開発用の画面を配布版から外しても、ページをめくる目印を本当に自分たちが発行したか、別に確認がいるよ。",
+      "background_for_beginners": "PlausibleのCE（＝自分たちで動かせる配布版のこと）で公表された、二つの問題を一緒に整理しよう。開発中に画面の部品を見るための入口が、配布版に残っていたんだ。もう一つは一覧の続きを見るときに使うカーソル（＝どこから表示を続けるかを示す目印のこと）だよ。利用者を確かめても、戻ってきた目印を本当にこちらが発行したかは、別に確かめる必要があるんだ。",
+      "analogy": "たとえば、図書館で、職員の練習用の窓口を開館前に片付けるとしよう。それで貸し出しの手続きまで済むわけじゃないよね。利用者カードを確かめたら、予約票にも図書館の印があるか、今もその本を渡してよいかを確かめるよね。",
+      "vibe_coder_thought": "「開発用の画面は外したし、利用者を確認しているからページ送りも安心だよね！」",
+      "crash_story_3steps": [
+        "一つ目は、CEの3.0以上、3.2.1未満で、本人確認なしで開発用の画面に入れる状態だったことだよ。",
+        "もう一つは、CEの2.1.0以上、3.2.2未満での問題だよ。連携機能を使うための有効な証明を持つ人から受け取った目印について、誰が発行したかを確認していなかったんだ。",
+        "どちらも外部から意図しない処理を動かされる危険が公表されたよ。最初の問題が直った3.2.1でも、ページ送りの問題は残っていたんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、CEの3.2.1で、配布版から開発用の画面の入口を外したよ。次に3.2.2で、前のページと次のページ、両方の目印に署名（＝自分たちが発行したままの内容かを確かめるための印のこと）を付けたんだ。戻ってきたらその印を確かめ、確認できた目印だけをページ送りに使うよ。自分たちの製品でも、実際に配る版で開発用の入口が残っていないか確認しようね。印が正しくても、今その人にその一覧を見せてよいかは毎回確かめよう。",
+      "senior_check_phrase": "実際に配る版から開発用の入口を外し、前後どちらの目印も発行元を確かめているかな？",
+      "glossary": [
+        {
+          "term": "CE",
+          "meaning": "Plausibleを自分たちの環境で動かすために配られる版だよ。どの修正が入っているかは版の番号で確認しようね。"
+        },
+        {
+          "term": "カーソル",
+          "meaning": "長い一覧を何回かに分けて読むときのしおりだよ。前後のページに移るときに使うんだ。"
+        },
+        {
+          "term": "署名",
+          "meaning": "発行した側が付ける特別な印だよ。後から内容が変わっていないか、発行した側が確認できるんだ。"
+        }
+      ],
+      "diagram_caption": "上の段は開発用の画面、下の段はページ送りだよ。右側の番号を見比べると、二つの修正が別々の版で入ったとわかるね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>開発用の画面とページ送りは、どの版で直った？</title><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(10 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"20\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"150\" y=\"41\" font-weight=\"700\">ダメ｜二つの問題</text><rect x=\"10\" y=\"66\" width=\"115\" height=\"54\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.5\"/><text x=\"67.5\" y=\"98\">開発用の画面</text><path d=\"M127 93 L147 93\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(147 93) rotate(0.00)\" fill=\"#475569\"/><rect x=\"150\" y=\"66\" width=\"140\" height=\"54\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"220\" y=\"89\" font-weight=\"700\">本人確認なし</text><text x=\"220\" y=\"109\">で開けた</text><rect x=\"10\" y=\"137\" width=\"115\" height=\"54\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.5\"/><text x=\"67.5\" y=\"169\">ページ送り</text><path d=\"M127 164 L147 164\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(147 164) rotate(0.00)\" fill=\"#475569\"/><rect x=\"150\" y=\"137\" width=\"140\" height=\"54\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"220\" y=\"160\" font-weight=\"700\">目印の発行元</text><text x=\"220\" y=\"180\">を未確認</text><rect x=\"10\" y=\"206\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"150\" y=\"228\" font-weight=\"700\">3.2.1でも下の問題は残る</text></g><g transform=\"translate(330 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"20\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"150\" y=\"41\" font-weight=\"700\">安全｜修正版を別々に確認</text><rect x=\"10\" y=\"66\" width=\"115\" height=\"54\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.5\"/><text x=\"67.5\" y=\"98\">開発用の画面</text><path d=\"M127 93 L147 93\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(147 93) rotate(0.00)\" fill=\"#475569\"/><rect x=\"150\" y=\"66\" width=\"140\" height=\"54\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"220\" y=\"89\" font-weight=\"700\">3.2.1で</text><text x=\"220\" y=\"109\">入口を削除</text><rect x=\"10\" y=\"137\" width=\"115\" height=\"54\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.5\"/><text x=\"67.5\" y=\"169\">ページ送り</text><path d=\"M127 164 L147 164\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M0 0 L-7 -4 V4 Z\" transform=\"translate(147 164) rotate(0.00)\" fill=\"#475569\"/><rect x=\"150\" y=\"137\" width=\"140\" height=\"54\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"220\" y=\"160\" font-weight=\"700\">3.2.2で</text><text x=\"220\" y=\"180\">前後の署名を確認</text><rect x=\"10\" y=\"206\" width=\"280\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"150\" y=\"228\" font-weight=\"700\">閲覧の許可も毎回確かめよう</text></g></g></svg>"
+    }
+  ]
+}
