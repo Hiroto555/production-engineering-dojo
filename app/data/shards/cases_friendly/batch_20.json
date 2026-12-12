@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "batch_id": "A20",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0096",
+      "tldr_one_liner": "今使う表の古い項目と一緒に、別の表がまだ使う仕組みまで消そうとして、更新が止まったんだ。",
+      "background_for_beginners": "掲示板のDiscourseで、ページを見た記録を表に書き込むところから見てみよう。表にはトリガー（＝書き込みなどを合図に、自動で処理を呼ぶ仕掛けのこと）を付けられるよ。呼び出す先の関数（＝名前を付けてまとめておいた処理のこと）は、いくつもの表で共用できるんだ。ここでは、新旧の仕組みが一緒に動く間、古い側から届く余分な記録を捨てるのに使っていたよ。",
+      "analogy": "たとえば、今の教室と引っ越し前の教室に、同じ職員室につながる呼び鈴があるとしよう。今の教室のボタンを外すときに、職員室のベルまで片付けたらどうなるかな？ 前の教室に残したボタンからも、先生を呼べなくなるよね。",
+      "vibe_coder_thought": "「この表から呼ばなくなるんだし、呼び出し先までまとめて片付けちゃおう！」",
+      "crash_story_3steps": [
+        "保存しておいたデータを戻すとき、前の表を別に取っておくことがあるよ。この退避表（＝後で使えるように、よけておいた表のこと）にもトリガーが残るんだ。",
+        "その後の更新で、今の表から古い項目を外すときに、共用の関数まで消そうとしたよ。ところが、退避表のトリガーはまだその関数を呼ぶ設定だったんだ。",
+        "記録を管理する仕組みが「まだ使う表があるよ」と削除を止めたよ。そのため、退避表があるサイトでは新版への更新に失敗したんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、共用の関数が消えていたら作り直し、残っていたら中身を更新するようにしたよ。切り替え中は、古い側から来る余分な記録を引き続き捨てたいよね。だから、作業を二段階に分けるときは、更新する側で後片付けをいったん見送る設定にするんだ。後半で外すのは、今の表に付いたトリガーと、記録の出どころを表す古い項目だけだよ。退避表と関数を残すから、図の右側の矢印はちゃんとつながったままだね。",
+      "senior_check_phrase": "この処理を呼ぶ表は、復元のために取っておいた分まで全部見たかな？",
+      "glossary": [
+        {
+          "term": "トリガー",
+          "meaning": "表に記録を加えるときなどに、自動で決まった仕事を頼む仕掛けだよ。表ごとに付いているんだ。"
+        },
+        {
+          "term": "関数",
+          "meaning": "名前で呼び出せるようにまとめた仕事だよ。呼び出す側が二つあっても、仕事の中身は一つで済むんだ。"
+        },
+        {
+          "term": "退避表",
+          "meaning": "保存したデータを戻すときに、元の表を別に残したものだよ。ふだん使っていなくても、ほかの処理とのつながりは残るんだ。"
+        }
+      ],
+      "diagram_caption": "退避表から下に伸びる矢印をたどってね。右では、今の表のトリガーを外しても、矢印の先に共用の関数があるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>退避表の呼び出し先を残して今の表を整理する</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"9\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"9\" width=\"286\" height=\"32\" rx=\"9\" fill=\"#fee2e2\"/><path d=\"M22 19l12 12m0 -12l-12 12\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"160\" y=\"30\" font-weight=\"bold\">修正前　共用の関数も削除へ</text><rect x=\"13\" y=\"55\" width=\"130\" height=\"37\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"78\" y=\"78.5\">今の表を整理</text><rect x=\"161\" y=\"55\" width=\"130\" height=\"37\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"226\" y=\"78.5\">退避表</text><path d=\"M226 93v34m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"152\" y=\"117\">まだ呼ぶ</text><rect x=\"80\" y=\"130\" width=\"189\" height=\"36\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"174.5\" y=\"153\">共用の関数を削除？</text><rect x=\"10\" y=\"181\" width=\"284\" height=\"53\" rx=\"9\" fill=\"#fee2e2\"/><text x=\"152\" y=\"203\" font-weight=\"bold\">退避表がまだ使っている</text><text x=\"152\" y=\"223\">削除を拒まれ、更新が止まる</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"9\" y=\"9\" width=\"286\" height=\"32\" rx=\"9\" fill=\"#d1fae5\"/><path d=\"M21 25l5 5 10 -11\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"160\" y=\"30\" font-weight=\"bold\">修正後　今の表だけ整理</text><rect x=\"13\" y=\"55\" width=\"130\" height=\"37\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"78\" y=\"78.5\">今の表を整理</text><rect x=\"161\" y=\"55\" width=\"130\" height=\"37\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"226\" y=\"78.5\">退避表</text><path d=\"M226 93v34m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"78\" y=\"115\">トリガーと</text><text x=\"78\" y=\"136\">古い項目を外す</text><rect x=\"161\" y=\"130\" width=\"130\" height=\"36\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"226\" y=\"153\">共用の関数</text><rect x=\"10\" y=\"181\" width=\"284\" height=\"53\" rx=\"9\" fill=\"#d1fae5\"/><text x=\"152\" y=\"203\" font-weight=\"bold\">退避表の呼び出し先は残る</text><text x=\"152\" y=\"223\">今の表からはもう呼ばない</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0097",
+      "tldr_one_liner": "合言葉が間違っていても次の本人確認の残り回数が減り、本人が入れなくなるおそれがあったんだ。",
+      "background_for_beginners": "Discourseに入るとき、パスワードに加えて、手元の端末に出る番号などを確かめることがあるよ。これが二要素認証（＝知っていることと持っているものなど、種類の違う二つの手がかりで本人を確かめること）だよ。二つ目の確認には、一定時間に何回まで試せるかという枠があるんだ。ここでは「どこから届いたか」で数える枠と「誰の分か」で数える枠を、別々に描いてみよう。",
+      "analogy": "たとえば、プールの入口で会員証を見せた後、個人の回数券を切ってもらうとしよう。会員証が合わずに入れなかったのに、回数券だけ減っていたら困るよね。受付に何人来たかを数えるのと、その人の券を切るのとでは、ちょうどいいタイミングが違うんだ。",
+      "vibe_coder_thought": "「回数を数えるところは、まとめて最初に置けばわかりやすいよね！」",
+      "crash_story_3steps": [
+        "二つ目の確認に使う番号も一緒に届いた場面だよ。まだパスワードが合っているかはわからないね。",
+        "ここで、アカウント（＝その人がサービスに登録した利用者情報のこと）ごとの二つ目の確認枠を先に使っていたんだ。後でパスワードが違うとわかっても、その一回はもう数えているよ。",
+        "本人が正しいパスワードで入ろうとしたときには、次の確認に使える回数が残っていないおそれがあったんだ。"
+      ],
+      "fix_in_plain_japanese": "二つ目の確認に使う番号などが届いたら、まずはIPアドレス（＝通信の送り元を見分けるために使う住所のような番号のこと）ごとの枠で回数を確かめるよ。次に、パスワードが合わなければそこでおしまいだよ。パスワードが合っていて、利用の承認なども済んだ人だけ、二つ目の確認の直前に本人の枠を使うんだ。これなら、パスワードの間違いで本人の次の一回が減らずに済むね。二つ目の確認用の情報が届いていないときは、この二つの枠はどちらも使わないよ。",
+      "senior_check_phrase": "その人の次の確認枠を一回分使う前に、パスワードが合っていると確かめたかな？",
+      "glossary": [
+        {
+          "term": "二要素認証",
+          "meaning": "たとえば、自分だけが知っている合言葉と、自分の持つ端末で確かめられる番号を組み合わせる方法だよ。"
+        },
+        {
+          "term": "アカウント",
+          "meaning": "サービスが一人ひとりを区別するための登録情報だよ。ここでは登録した人ごとに、二つ目の確認の回数を数えるよ。"
+        },
+        {
+          "term": "IPアドレス",
+          "meaning": "通信がどこから来たかを見るための番号だよ。別の人が同じ番号を使うこともあるから、本人ごとの回数とは分けるんだ。"
+        }
+      ],
+      "diagram_caption": "二つ目の確認番号も届いたけれど、パスワードが違った場面だよ。右では送り元の枠を先に確かめ、本人の枠を使う手前で止まるね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>パスワードが違ったときの二つ目の確認枠</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"9\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"9\" width=\"286\" height=\"32\" rx=\"9\" fill=\"#fee2e2\"/><path d=\"M22 19l12 12m0 -12l-12 12\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"160\" y=\"30\" font-weight=\"bold\">修正前　本人の分も先に数える</text><rect x=\"38\" y=\"53\" width=\"228\" height=\"33\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"74.5\">本人の確認枠を１回使う</text><path d=\"M152 88v16m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"38\" y=\"107\" width=\"228\" height=\"33\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"128.5\">パスワードが違う</text><text x=\"152\" y=\"163\">ここで受付を終了</text><rect x=\"10\" y=\"181\" width=\"284\" height=\"53\" rx=\"9\" fill=\"#fee2e2\"/><text x=\"152\" y=\"203\" font-weight=\"bold\">本人の残り回数が減る</text><text x=\"152\" y=\"223\">次の確認まで進んでいないのに</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"9\" y=\"9\" width=\"286\" height=\"32\" rx=\"9\" fill=\"#d1fae5\"/><path d=\"M21 25l5 5 10 -11\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"160\" y=\"30\" font-weight=\"bold\">修正後　送り元の枠が先</text><rect x=\"38\" y=\"53\" width=\"228\" height=\"33\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"74.5\">送り元の枠を確認</text><path d=\"M152 88v16m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"38\" y=\"107\" width=\"228\" height=\"33\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"128.5\">パスワードが違う</text><text x=\"152\" y=\"163\">ここで受付を終了</text><rect x=\"10\" y=\"181\" width=\"284\" height=\"53\" rx=\"9\" fill=\"#d1fae5\"/><text x=\"152\" y=\"203\" font-weight=\"bold\">本人の残り回数はそのまま</text><text x=\"152\" y=\"223\">合言葉が合ってから本人の枠へ</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0098",
+      "tldr_one_liner": "検索する名前の切れ目があいまいで、条件が正しくないとわかるまでに余計な時間がかかっていたんだ。",
+      "background_for_beginners": "Discourseの掲示板では、タグ（＝話題の目印として付ける札のこと）やカテゴリ（＝話題を整理する大きな分類のこと）で読みたい話を絞れるよ。名前をいくつか並べるときは、区切り文字（＝ここで一つの名前が終わると示す記号のこと）が目印になるんだ。書き方が合っているかは、正規表現（＝文字の並び方の決まりを表す書き方のこと）で確かめていたよ。",
+      "analogy": "たとえば、名簿に「ゆきのり」と続けて書いてあったら、「ゆきのり」さん一人かな、それとも「ゆき」さんと「のり」さんかな？ 一人ずつ名前の間に縦線を引く約束なら、どこで切るか迷わずに読めるよね。",
+      "vibe_coder_thought": "「名前をいくつも読めるようにしたし、切れ目は読む側に任せても平気でしょ！」",
+      "crash_story_3steps": [
+        "掲示板がタグやカテゴリの検索条件を受け取って、名前の並び方が決まりに合うかを調べ始めたよ。",
+        "名前を繰り返し読む部分で、同じ文字の並びを何通りにも分けられたんだ。決まりに合わないとき、別の切り方ならどうかと何度も調べ直していたよ。",
+        "そのせいで、条件が長くなるほど、間違いだと判断するまでの手間が急に膨らんだよ。一覧がなかなか出てこないと、読む人も困るよね。"
+      ],
+      "fix_in_plain_japanese": "タグもカテゴリも、次の名前を読む前に、先に使ったのと同じ区切り文字を必ず読むように直したよ。これで、名前の途中を勝手に次の名前の始まりと考えずに済むね。もともと正しい条件の書き方や、名前を付けて取り出していた部分も保つようにしたんだ。開発元の試験では、正規表現に0.1秒の制限を設け、指定した不正な絞り込み条件で空の一覧が返ることを確かめたよ。この秒数はその試験で使った値だよ。",
+      "senior_check_phrase": "正しい条件で同じ一覧を返せて、間違った条件も時間をかけすぎずに断れるかな？",
+      "glossary": [
+        {
+          "term": "タグ",
+          "meaning": "話題の中身がわかるように付ける短い目印だよ。同じ目印の付いた話題を集められるんだ。"
+        },
+        {
+          "term": "カテゴリ",
+          "meaning": "掲示板で話題を整理するための大きな分け方だよ。読みたい分野を選ぶのに使えるよ。"
+        },
+        {
+          "term": "区切り文字",
+          "meaning": "隣り合う名前の境目に置く記号だよ。次の名前がどこから始まるかを教えてくれるんだ。"
+        },
+        {
+          "term": "正規表現",
+          "meaning": "文字がどんな順番でいくつ並ぶか、といった決まりを書き表す方法だよ。ここでは検索条件の書き方を確かめるのに使うよ。"
+        }
+      ],
+      "diagram_caption": "図の縦線は、名簿のたとえで使った名前の境目だよ。左は切る場所に迷い、右は線のある場所だけで区切れるね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>名簿のたとえで見る名前の切れ目</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"9\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"9\" width=\"286\" height=\"32\" rx=\"9\" fill=\"#fee2e2\"/><path d=\"M22 19l12 12m0 -12l-12 12\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"160\" y=\"30\" font-weight=\"bold\">修正前　切れ目があいまい</text><rect x=\"40\" y=\"52\" width=\"224\" height=\"34\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"74\">ゆ　き　の　り</text><path d=\"M152 86v11H81v14M152 97h71v14\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"14\" y=\"111\" width=\"134\" height=\"36\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"81\" y=\"134\">ゆきのり</text><rect x=\"156\" y=\"111\" width=\"134\" height=\"36\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"223\" y=\"134\">ゆき｜のり</text><text x=\"152\" y=\"168\">一人かな？　二人かな？</text><rect x=\"10\" y=\"181\" width=\"284\" height=\"53\" rx=\"9\" fill=\"#fee2e2\"/><text x=\"152\" y=\"203\" font-weight=\"bold\">切り方を何度も検討</text><text x=\"152\" y=\"223\">間違いと判断するまでが長い</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"9\" y=\"9\" width=\"286\" height=\"32\" rx=\"9\" fill=\"#d1fae5\"/><path d=\"M21 25l5 5 10 -11\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"160\" y=\"30\" font-weight=\"bold\">修正後　次の名前の前に印</text><rect x=\"40\" y=\"52\" width=\"224\" height=\"34\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"74\">ゆ　き｜の　り</text><path d=\"M152 86v11H81v14M152 97h71v14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"14\" y=\"111\" width=\"134\" height=\"36\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"81\" y=\"134\">ゆき</text><rect x=\"156\" y=\"111\" width=\"134\" height=\"36\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"223\" y=\"134\">のり</text><text x=\"152\" y=\"168\">縦線の前と後で二人だね</text><rect x=\"10\" y=\"181\" width=\"284\" height=\"53\" rx=\"9\" fill=\"#d1fae5\"/><text x=\"152\" y=\"203\" font-weight=\"bold\">印のところで区切る</text><text x=\"152\" y=\"223\">名前の途中で分けずに済む</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0099",
+      "tldr_one_liner": "会話の部屋が公開されていても、その人が会話の機能を使ってよいかは、どの入口でも確かめようね。",
+      "background_for_beginners": "Discourseのチャット（＝短いメッセージをやり取りする機能のこと）には、チャンネル（＝話題や仲間ごとに分かれた会話の部屋のこと）があるよ。外のアプリからも、MCP（＝ほかのアプリの機能を呼び出すための共通の取り決めのこと）を通じて部屋や発言の一覧を見たり、発言を送ったりできるんだ。「この人はチャットを使えるかな？」と「この部屋でこれをしていいかな？」の二つを一緒に考えてみよう。",
+      "analogy": "たとえば、文化祭で体育館の発表を誰でも見られるとしよう。でも、校内放送で発表を中継する係になれるのは、登録した人だけだよ。放送室の受付では、発表が公開されているかに加えて、来た人が係の名簿に載っているかも見るよね。",
+      "vibe_coder_thought": "「部屋を見ていいかはいつもの処理が確かめるし、新しい入口でもそれで十分だよね！」",
+      "crash_story_3steps": [
+        "見学に来た人にも公開の部屋を見せる設定で、チャットを使う対象に入っていない会員について、発言の一覧を返してよいかを考えてみよう。",
+        "通常の入口ではチャットの利用資格を確かめていたのに、MCPの入口には同じ確認がそろっていなかったんだ。部屋の公開設定だけでは、その会員の利用資格はわからないよね。",
+        "そのため、同じ会員でも入口によって発言の一覧を見せる判断がずれることがあったよ。部屋の一覧や送信でも、利用資格の確認が抜けていたんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、部屋の一覧、発言の一覧、送信の三つの入口すべてで、チャットを使える人か確かめるようにしたよ。資格がなければ、そこで止めるんだ。資格があれば、同じGuardian（＝その人に何を許してよいかを判断する係のこと）を次の処理にも渡すよ。これで、その人が対象の部屋を読めるか、書き込めるかも、頼まれた操作に合わせて確かめられるね。開発元の試験では、送信を断ったときに発言が保存されていないところまで見たよ。",
+      "senior_check_phrase": "部屋の一覧、発言の一覧、送信のどれでも、利用資格とその部屋でできることの両方を見ているかな？",
+      "glossary": [
+        {
+          "term": "チャット",
+          "meaning": "短い文章を送り合って会話する機能だよ。使える人をあらかじめ決められるんだ。"
+        },
+        {
+          "term": "チャンネル",
+          "meaning": "会話をするための部屋だよ。部屋ごとに誰が読めるか、誰が書けるかを確かめようね。"
+        },
+        {
+          "term": "MCP",
+          "meaning": "外のアプリに仕事を頼むときの共通の約束だよ。ここでは部屋の一覧をもらったり、発言を送ったりするのに使うよ。"
+        },
+        {
+          "term": "Guardian",
+          "meaning": "Discourseで「この人にこの操作を許していいかな」と判断する係だよ。次の仕事にも同じ係を引き継ぐんだ。"
+        }
+      ],
+      "diagram_caption": "左右とも、公開の部屋の発言一覧を求めた会員はチャットの利用対象外だよ。右では、部屋の公開設定を調べる前に利用資格で止まるね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>チャットの利用対象外の会員に対する発言一覧の判断</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"9\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"9\" width=\"286\" height=\"32\" rx=\"9\" fill=\"#fee2e2\"/><path d=\"M22 19l12 12m0 -12l-12 12\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"160\" y=\"30\" font-weight=\"bold\">修正前　利用資格の確認が抜ける</text><rect x=\"26\" y=\"52\" width=\"252\" height=\"33\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"73.5\">利用対象外の会員からの依頼</text><path d=\"M152 87v17m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"26\" y=\"107\" width=\"252\" height=\"33\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"128.5\">見学できる公開の部屋</text><path d=\"M152 144v26m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"10\" y=\"181\" width=\"284\" height=\"53\" rx=\"9\" fill=\"#fee2e2\"/><text x=\"152\" y=\"203\" font-weight=\"bold\">発言一覧の判断がずれる</text><text x=\"152\" y=\"223\">部屋の公開と利用資格は別</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"9\" y=\"9\" width=\"286\" height=\"32\" rx=\"9\" fill=\"#d1fae5\"/><path d=\"M21 25l5 5 10 -11\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"160\" y=\"30\" font-weight=\"bold\">修正後　三つの入口で確認</text><rect x=\"26\" y=\"52\" width=\"252\" height=\"33\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"73.5\">利用対象外の会員からの依頼</text><path d=\"M152 87v17m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"26\" y=\"107\" width=\"252\" height=\"33\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"128.5\">チャットの利用資格なし</text><path d=\"M152 141v19M140 160h24\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"10\" y=\"181\" width=\"284\" height=\"53\" rx=\"9\" fill=\"#d1fae5\"/><text x=\"152\" y=\"203\" font-weight=\"bold\">ここで依頼を断る</text><text x=\"152\" y=\"223\">発言の一覧は渡さない</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0100",
+      "tldr_one_liner": "返事を作り直すとき、最初に書いた人が読めた資料でも、今頼んだ人に見せられないものは送らないでね。",
+      "background_for_beginners": "Discourseでは、AI（＝ここでは会話を読んで返事を作る仕組みのこと）に、もう一度返事を作ってもらえるよ。頼むときは、それまでの投稿や添付ファイル（＝投稿などに添えた画像や資料のこと）を集めて、プロンプト（＝返事を作ってもらうために渡す指示や材料のこと）を組み立てるんだ。最初に書いた人と、今「もう一度」と頼んだ人が違うとき、誰が読める資料を入れたらいいかな？",
+      "analogy": "たとえば、先生が図書館に頼んだ調べものを、今度は生徒が頼み直すとしよう。前の依頼票に職員用の資料の名前が残っていても、生徒が読めるとは限らないよね。司書さんは今回の依頼者が今読める本を確かめてから、調べものに使う束を作るよ。",
+      "vibe_coder_thought": "「前のお願いに付いていた資料だし、今回もそのまま使っていいよね！」",
+      "crash_story_3steps": [
+        "ほかの人が始めた会話で、今の閲覧者が返事の作り直しを頼んだよ。前に保存した指示には、添付ファイルの情報が残っていることもあるんだ。",
+        "最初の投稿者に見えた範囲で材料を集めると、今頼んだ人には読めない投稿まで混ざりかねないよ。保存した後で読めなくなった添付ファイルもあるよね。",
+        "そうした材料がAIに渡ってしまうと、後で画面の返事を隠しても、もう送った原文や資料は取り戻せないんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、どのAIを使えるかを判断するときの人と、何を読めるかを確かめるときの人を分けたよ。後で返事を作る係には、それぞれのID（＝誰のことかを見分ける番号のこと）を渡すんだ。係は指定された人を改めて探し、見つからなければ仕事を止めるよ。会話の履歴を集めてプロンプトを作るときは、今頼んだ人の立場で、投稿と添付ファイルを別々に確かめるんだ。前に保存した指示に載っていても、今その人が読めない資料は送る材料から外せるね。",
+      "senior_check_phrase": "作り直しを頼んだ人が今読めるものだけが、実際に送る文章と添付の両方に入っているかな？",
+      "glossary": [
+        {
+          "term": "AI",
+          "meaning": "ここでは、渡された指示やこれまでの会話をもとに返事を書く仕組みだよ。何を渡すかは頼む側で選ぶんだ。"
+        },
+        {
+          "term": "添付ファイル",
+          "meaning": "文章と一緒に付ける画像や資料だよ。文章が見えても、資料も開けるかは別に確かめようね。"
+        },
+        {
+          "term": "プロンプト",
+          "meaning": "返事を作るために渡すお願いと、その参考にする材料だよ。画面に出る返事よりも先に相手に渡るんだ。"
+        },
+        {
+          "term": "ID",
+          "meaning": "人を取り違えないための番号だよ。後から作業する係も、この番号をもとに誰のことか調べ直せるよ。"
+        }
+      ],
+      "diagram_caption": "上の箱は、送る材料を誰の立場で選ぶかを表しているよ。右では、投稿も添付も今頼んだ人が読めるかを確かめてからAIに渡すんだ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>回答を作り直すときに誰が読める資料を使うか</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"9\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"9\" width=\"286\" height=\"32\" rx=\"9\" fill=\"#fee2e2\"/><path d=\"M22 19l12 12m0 -12l-12 12\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"160\" y=\"30\" font-weight=\"bold\">修正前　元の投稿者を基準に</text><rect x=\"48\" y=\"52\" width=\"208\" height=\"34\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"74\">最初に投稿した人</text><path d=\"M152 86v12H81v12M152 98h71v12\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"14\" y=\"110\" width=\"134\" height=\"36\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"81\" y=\"133\">投稿</text><rect x=\"156\" y=\"110\" width=\"134\" height=\"36\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"223\" y=\"133\">保存済みの添付</text><path d=\"M81 147v25m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M223 147v25m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"10\" y=\"181\" width=\"284\" height=\"53\" rx=\"9\" fill=\"#fee2e2\"/><text x=\"152\" y=\"203\" font-weight=\"bold\">今は読めない資料も混ざり得る</text><text x=\"152\" y=\"223\">送った後では取り戻せない</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"9\" y=\"9\" width=\"286\" height=\"32\" rx=\"9\" fill=\"#d1fae5\"/><path d=\"M21 25l5 5 10 -11\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"160\" y=\"30\" font-weight=\"bold\">修正後　今の依頼者を基準に</text><rect x=\"48\" y=\"52\" width=\"208\" height=\"34\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"74\">今、作り直しを頼んだ人</text><path d=\"M152 86v12H81v12M152 98h71v12\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"14\" y=\"110\" width=\"134\" height=\"36\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"81\" y=\"133\">投稿を確認</text><rect x=\"156\" y=\"110\" width=\"134\" height=\"36\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"223\" y=\"133\">添付を確認</text><path d=\"M81 147v25m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M223 147v25m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"10\" y=\"181\" width=\"284\" height=\"53\" rx=\"9\" fill=\"#d1fae5\"/><text x=\"152\" y=\"203\" font-weight=\"bold\">今読めるものだけを選ぶ</text><text x=\"152\" y=\"223\">選んだ材料をＡＩに渡す</text></g></g></svg>"
+    }
+  ]
+}
