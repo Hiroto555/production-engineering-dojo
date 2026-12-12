@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "batch_id": "A06",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0026",
+      "tldr_one_liner": "新しいメールアドレスが申請時に空いていても、確認メールを開く頃には別の人が使っていることがあるんだ。",
+      "background_for_beginners": "Healthchecksで、アカウント（＝サービスが一人分ずつ持っている利用者の登録情報のこと）のメールアドレスを変える場面だよ。まず新しいアドレスに確認メールが届くよね。その中の確認リンク（＝開くと変更の手続きが進む案内のこと）を押すまで、少し時間が空くところに注目してね。",
+      "analogy": "たとえば、映画館で座席表を見たら、窓口の人が「今なら３番が空いてますよ」と教えてくれたとしよう。友だちに相談している間に、隣の窓口で３番が売れたらどうかな。切符を出すときに、もう一度座席表を見てほしいよね。",
+      "vibe_coder_thought": "「申請のときに空きを調べたし、あとは確認メールを開いてもらえば大丈夫だよね！」",
+      "crash_story_3steps": [
+        "利用者がメールアドレスの変更を申し込むよ。その時点では、新しいアドレスはまだ空いていたんだ。",
+        "確認メールを開くまでの間に、別の人がそのアドレスで登録したよ。元の利用者が確認リンクを押すと、今も空いているか確かめずに保存に進んでしまったんだ。",
+        "一意制約（＝同じ値を二重に保存させない決まりのこと）があると、利用者には500エラー（＝サービスの中で処理に失敗したという知らせのこと）が出たよ。この決まりがないと、二人に同じアドレスが登録されてしまうんだ。"
+      ],
+      "fix_in_plain_japanese": "そこで、確認リンクを開いたあと、保存のすぐ前に新しいアドレスが今も空いているか調べ直すようにしたよ。使用中なら元のアドレスを残して、ログイン画面（＝サービスに入るための画面のこと）で失敗を知らせるんだ。これで人がメールを読むまでの間に起きた変化に気づけるよ。ただし、調べ直してから保存するまでの一瞬に、別の登録が入る余地は残るんだ。そこまで守るなら、保存先にも一意制約を設けて、重複で保存できなかったときに利用者に分かる案内を返そうね。",
+      "senior_check_phrase": "人の返事を待ったあと、保存直前の空き確認と、同時に保存しようとしたときの備えはあるかな？",
+      "glossary": [
+        {
+          "term": "アカウント",
+          "meaning": "誰の登録かを見分けるための、ひとまとまりの情報だよ。ここにはメールアドレスも入っているんだ。"
+        },
+        {
+          "term": "確認リンク",
+          "meaning": "メールの中にある、手続きを進めるための押せる部分だよ。届いた時刻と押す時刻はずれることがあるね。"
+        },
+        {
+          "term": "一意制約",
+          "meaning": "保存先が同じ値の二重登録を断る決まりだよ。二人が同時に書き込もうとしたときも役立つんだ。"
+        },
+        {
+          "term": "500エラー",
+          "meaning": "サービスの中で処理を終えられなかったときに返す番号だよ。番号だけではどうやり直せばいいか分かりにくいね。"
+        },
+        {
+          "term": "ログイン画面",
+          "meaning": "自分の登録情報を使ってサービスに入るための画面だよ。今回の修正では手続きがうまくいかなかったこともここで伝えるよ。"
+        }
+      ],
+      "diagram_caption": "左右とも、確認メールを待っている間に空きが埋まったよ。右の最後の丸で、今の状況をもう一度見ているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>メール変更の保存直前に使用状況を確かめる</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Noto Sans JP, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"26\" cy=\"24\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 20l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"29\" font-size=\"14\" font-weight=\"700\">修正前　申請時の空き情報で保存</text><path d=\"M37 66V170\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"37\" cy=\"66\" r=\"7\" fill=\"#0f766e\"/><rect x=\"56\" y=\"50\" width=\"224\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"168\" y=\"71\" font-size=\"14\">申請時はまだ空いていた</text><circle cx=\"37\" cy=\"117\" r=\"7\" fill=\"#0f766e\"/><rect x=\"56\" y=\"101\" width=\"224\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"168\" y=\"122\" font-size=\"14\">待つ間に別の人が登録</text><circle cx=\"37\" cy=\"168\" r=\"7\" fill=\"#dc2626\"/><rect x=\"56\" y=\"152\" width=\"224\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"168\" y=\"173\" font-size=\"14\">確認時も空きとみなす</text><rect x=\"8\" y=\"198\" width=\"288\" height=\"38\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"222\" font-size=\"14\" font-weight=\"700\">保存に失敗、または二重登録</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"26\" cy=\"24\" r=\"10\" fill=\"#059669\"/><path d=\"M21 24l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"29\" font-size=\"14\" font-weight=\"700\">修正後　保存の直前にもう一度確認</text><path d=\"M37 66V170\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"37\" cy=\"66\" r=\"7\" fill=\"#0f766e\"/><rect x=\"56\" y=\"50\" width=\"224\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"168\" y=\"71\" font-size=\"14\">申請時はまだ空いていた</text><circle cx=\"37\" cy=\"117\" r=\"7\" fill=\"#0f766e\"/><rect x=\"56\" y=\"101\" width=\"224\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"168\" y=\"122\" font-size=\"14\">待つ間に別の人が登録</text><circle cx=\"37\" cy=\"168\" r=\"7\" fill=\"#059669\"/><rect x=\"56\" y=\"152\" width=\"224\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"168\" y=\"173\" font-size=\"14\">確認時に使用中と分かる</text><rect x=\"8\" y=\"198\" width=\"288\" height=\"38\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"222\" font-size=\"14\" font-weight=\"700\">使用中なら元のアドレスを保つ</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0027",
+      "tldr_one_liner": "誰でも見られる画面の返事に違いがあると、そのメールアドレスで登録しているかどうかが周りに伝わってしまうんだ。",
+      "background_for_beginners": "Healthchecksには、新規登録とメールログイン（＝届いたメールから自分の登録先に入る方法のこと）があるよ。どちらも、まずメールアドレスを入力するんだ。この時点では、画面の前にいる人がそのアドレスの持ち主か、まだ確かめられていないよね。",
+      "analogy": "たとえば、習い事の受付に人が並んでいるところを想像してね。係の人が「この方はもう会員です」と読み上げたら、周りの人にも通っていることが伝わるよね。窓口では「お手元の案内をご確認ください」と声をかけて、必要な人にだけ個案内Ｂを届けると安心だね。",
+      "vibe_coder_thought": "「登録できたかどうか、受付ですぐに教えてあげるのが親切だよね！」",
+      "crash_story_3steps": [
+        "利用者が、新規登録かメールログインの画面でメールアドレスを送るよ。",
+        "サービスの中で調べた登録の有無が、そのまま誰でも見られる画面の返事に表れていたんだ。",
+        "そのため、アドレスの持ち主だけが知っていればいい「このサービスに登録しているか」という情報が、本人以外にも伝わりかねなかったよ。"
+      ],
+      "fix_in_plain_japanese": "まず、入力の書き方が正しければ、登録の有無にかかわらず「メールを確認してね」と案内するようにしたよ。新規登録とメールログインのそれぞれで、次に開く画面も、Cookie（＝サイトが使う小さなメモを利用者の端末に預ける仕組みのこと）の扱いもそろえたんだ。入力の書き方が違うときは、そこを直せるように知らせるよ。登録を作るか、メールを送るかはサービスの中で決めるんだ。たとえば、登録済みの人の新規登録や、未登録の人のメールログインでは、余分なメールを送らずに済むよ。",
+      "senior_check_phrase": "本人確認前の案内や次の画面、端末に預けるメモをそろえたうえで、必要なときだけメールを送れているかな？",
+      "glossary": [
+        {
+          "term": "メールログイン",
+          "meaning": "登録したメールアドレスで案内を受け取り、そこからサービスに入る方法だよ。"
+        },
+        {
+          "term": "Cookie",
+          "meaning": "サイトが利用者の端末に覚えておいてもらう小さなメモだよ。次にそのサイトにアクセスしたときに、端末がメモを返すんだ。"
+        }
+      ],
+      "diagram_caption": "上の二つの札から線をたどってみよう。右ではどちらも同じ案内に着くけれど、実際にメールを送るかは裏で決めるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>正しい形式の入力に対する公開案内</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Noto Sans JP, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"26\" cy=\"24\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 20l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"29\" font-size=\"14\" font-weight=\"700\">修正前　登録の有無が表に出る</text><rect x=\"15\" y=\"53\" width=\"128\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"79\" y=\"74\" font-size=\"14\">登録済み</text><rect x=\"161\" y=\"53\" width=\"128\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"225\" y=\"74\" font-size=\"14\">未登録</text><path d=\"M79 88v38m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M225 88v38m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"15\" y=\"132\" width=\"128\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"79\" y=\"153\" font-size=\"14\">案内Ａ</text><rect x=\"161\" y=\"132\" width=\"128\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"225\" y=\"153\" font-size=\"14\">案内Ｂ</text><rect x=\"8\" y=\"198\" width=\"288\" height=\"38\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"222\" font-size=\"14\" font-weight=\"700\">本人以外に登録状況が伝わる恐れ</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"26\" cy=\"24\" r=\"10\" fill=\"#059669\"/><path d=\"M21 24l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"29\" font-size=\"14\" font-weight=\"700\">修正後　登録の有無を表に出さない</text><rect x=\"15\" y=\"53\" width=\"128\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"79\" y=\"74\" font-size=\"14\">登録済み</text><rect x=\"161\" y=\"53\" width=\"128\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"225\" y=\"74\" font-size=\"14\">未登録</text><path d=\"M79 85V105H225V85\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 105v21m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"28\" y=\"132\" width=\"248\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"153\" font-size=\"14\">メールを確認してね</text><rect x=\"8\" y=\"198\" width=\"288\" height=\"38\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"222\" font-size=\"14\" font-weight=\"700\">送信の要否は裏で判断する</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0028",
+      "tldr_one_liner": "返金の行に請求と同じように金額と請求書を並べると、お金が戻ったのに、もう一度払うように見えてしまうよ。",
+      "background_for_beginners": "当時のHealthchecksには、課金履歴（＝いつ、どんなお金のやりとりがあったかを並べた一覧のこと）があったよ。お店から見れば、お金を受け取る請求と、お客さんに返す返金では、お金の向きが逆だよね。今回は、その向きを画面でどう伝えるかという話だよ。",
+      "analogy": "たとえば、ノートを買って、そのあと返品したとしよう。家計簿に「ノート 300円」が２行並んでいたら、２冊買ったように見えないかな。下の行に「返品 −300円」と書くと、出ていったお金が戻ったと読めるね。",
+      "vibe_coder_thought": "「お金の額は合ってるし、どの行にも請求書を付けておけば便利だよね！」",
+      "crash_story_3steps": [
+        "お金を返してもらった利用者が、課金履歴を開くよ。",
+        "返金の行にも、請求と同じように金額が並んだよ。そこには請求書を開く案内まで付いていたんだ。",
+        "これでは利用者が「返してもらった分はどれだろう」と迷うよね。どの取引に請求書が対応するのかも見分けにくかったんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、Braintree（＝支払いや返金の処理を引き受けるサービスのこと）が記録した取引の種類を見るようにしたよ。credit（＝ここではお客さんへの返金を表す印のこと）なら金額の前にマイナスを付け、金額の後ろには通貨の種類を添えたんだ。一覧に取引の種類を示す欄も作って、返金の行からは請求書を開く案内を外したよ。これで、すでに済んだお金のやりとりを画面で読み分けられるね。次に表示を確かめるときは、請求と返金を一緒に並べて、一行ずつ見てみよう。",
+      "senior_check_phrase": "請求と返金を隣に並べたら、金額の向き、取引の種類、請求書を開ける行がそれぞれ合っているかな？",
+      "glossary": [
+        {
+          "term": "課金履歴",
+          "meaning": "サービスで扱ったお金の記録を、あとから一件ずつ見返せる一覧だよ。"
+        },
+        {
+          "term": "Braintree",
+          "meaning": "お店に代わって支払いや返金の手続きをするサービスだよ。どんな取引だったかも記録してくれるんだ。"
+        },
+        {
+          "term": "credit",
+          "meaning": "今回の一覧で返金を見分けるための印だよ。お客さんが払った分から引くので、金額にマイナスが付くよ。"
+        }
+      ],
+      "diagram_caption": "例として、10米ドルを請求して同額を返したときの表示を日本語で見てみよう。右の２行目では、マイナスと「返金」が並び、請求書の欄は空いているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>請求と返金の表示例</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Noto Sans JP, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"26\" cy=\"24\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 20l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"29\" font-size=\"14\" font-weight=\"700\">修正前　返金も請求のように見える</text><rect x=\"14\" y=\"54\" width=\"276\" height=\"130\" rx=\"8\" fill=\"#fff\" stroke=\"#0f766e\"/><rect x=\"14\" y=\"54\" width=\"276\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><path d=\"M14 137H290M152 54V184\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"83\" y=\"78\" font-size=\"14\">金額</text><text x=\"221\" y=\"78\" font-size=\"14\">請求書</text><text x=\"83\" y=\"120\" font-size=\"14\">10 米ドル</text><text x=\"221\" y=\"120\" font-size=\"14\">開く</text><text x=\"83\" y=\"166\" font-size=\"14\">10 米ドル</text><text x=\"221\" y=\"166\" font-size=\"14\">開く</text><rect x=\"8\" y=\"198\" width=\"288\" height=\"38\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"222\" font-size=\"14\" font-weight=\"700\">返金の行にも請求書がある</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"26\" cy=\"24\" r=\"10\" fill=\"#059669\"/><path d=\"M21 24l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"29\" font-size=\"14\" font-weight=\"700\">修正後　金額と種類で返金が分かる</text><rect x=\"14\" y=\"54\" width=\"276\" height=\"130\" rx=\"8\" fill=\"#fff\" stroke=\"#0f766e\"/><rect x=\"14\" y=\"54\" width=\"276\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><path d=\"M14 137H290M134 54V184M208 54V184\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"74\" y=\"78\" font-size=\"14\">金額</text><text x=\"171\" y=\"78\" font-size=\"14\">種類</text><text x=\"249\" y=\"78\" font-size=\"14\">請求書</text><text x=\"74\" y=\"120\" font-size=\"14\">10 米ドル</text><text x=\"171\" y=\"120\" font-size=\"14\">請求</text><text x=\"249\" y=\"120\" font-size=\"14\">開く</text><text x=\"74\" y=\"166\" font-size=\"14\" font-weight=\"700\">−10 米ドル</text><text x=\"171\" y=\"166\" font-size=\"14\" font-weight=\"700\">返金</text><rect x=\"8\" y=\"198\" width=\"288\" height=\"38\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"222\" font-size=\"14\" font-weight=\"700\">請求書は請求の行だけ</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0029",
+      "tldr_one_liner": "一つひとつのお知らせは少なくても、いくつもの見張り役が同じ宛先に一斉に送ると、そこに通知が集中してしまうよ。",
+      "background_for_beginners": "Healthchecksは、決まった仕事が順調に動いているかを見張って、変化を知らせてくれるよ。送り先の一つがntfy（＝お知らせを届けてくれるサービスのこと）なんだ。宛先は、サーバーのURL（＝通知を預かる機械の住所のこと）とトピック（＝その中でお知らせを受け取る場所につけた名前のこと）の組み合わせで決まるよ。",
+      "analogy": "たとえば、学校で何人もの先生が同じ放送室にお知らせを持ってくるとしよう。先生ごとに放送券を６枚ずつ配ったら、放送室には何枚集まるかな。みんなで放送室の前の一つの箱から券を取れば、立て続けに使える枚数を抑えられるね。",
+      "vibe_coder_thought": "「それぞれの見張り役は１通ずつしか送っていないから、きっと平気だよね！」",
+      "crash_story_3steps": [
+        "いくつもの見張り役が、ほぼ同じ時刻に仕事の様子が変わったことに気づくよ。",
+        "それぞれがお知らせを送ろうとするんだ。送り先をたどってみると、どれも同じ場所に集まっていたよ。",
+        "受け取る側から見ると、その一つの宛先に短い時間でたくさんの通知が届きかねないんだ。"
+      ],
+      "fix_in_plain_japanese": "そこで、宛先ごとにトークンバケット（＝送るたびに券を使い、時間とともに券が補われる箱のような仕組みのこと）を用意したよ。箱の残り枚数を共通の保存先に置き、どの送信係も送る前に同じ宛先の箱を見るんだ。箱に入るのは最大６枚で、60秒で６枚分が補われるペースだよ。空ならその通知は送らず、上限に達して送れなかったと記録するんだ。同時に残り枚数を書き換えると数え漏れもあり得るから、どの１分間を切り取っても必ず６通まで、とは言えないよ。",
+      "senior_check_phrase": "同じ宛先に送る係はみんな、送る前に同じ箱の残り枚数を見ているかな？",
+      "glossary": [
+        {
+          "term": "ntfy",
+          "meaning": "お知らせを預かって、受け取りたい人に届けるサービスだよ。"
+        },
+        {
+          "term": "サーバーのURL",
+          "meaning": "お知らせを預かる機械の場所を表す住所だよ。どの機械に届けるのかを区別するのに使うよ。"
+        },
+        {
+          "term": "トピック",
+          "meaning": "その機械の中でお知らせをまとめる場所の名前だよ。同じ名前でも、機械の住所が違えば別の宛先になるんだ。"
+        },
+        {
+          "term": "トークンバケット",
+          "meaning": "時間がたつと送信券が補われる箱を思い浮かべてね。ためておける枚数と、補う速さの両方を決める仕組みだよ。"
+        }
+      ],
+      "diagram_caption": "３人の送信係を例に、線がどこに集まるか見てみよう。右の６つの丸は、みんなで使う箱が満杯のときの券だよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>同じ宛先に送る係が共通の箱を見る</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Noto Sans JP, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"26\" cy=\"24\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 20l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"29\" font-size=\"14\" font-weight=\"700\">修正前　通知が一か所に集まる</text><rect x=\"12\" y=\"52\" width=\"88\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"56\" y=\"73\" font-size=\"14\">送信係1</text><rect x=\"108\" y=\"52\" width=\"88\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"73\" font-size=\"14\">送信係2</text><rect x=\"204\" y=\"52\" width=\"88\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"248\" y=\"73\" font-size=\"14\">送信係3</text><path d=\"M56 87L111 138M100 137L111 138L110 127M248 87L193 138M194 127L193 138L204 137\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 87v51m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"42\" y=\"149\" width=\"220\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"170\" font-size=\"14\">同じ宛先</text><rect x=\"8\" y=\"198\" width=\"288\" height=\"38\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"222\" font-size=\"14\" font-weight=\"700\">短い間に通知が集中する恐れ</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"26\" cy=\"24\" r=\"10\" fill=\"#059669\"/><path d=\"M21 24l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"29\" font-size=\"14\" font-weight=\"700\">修正後　宛先ごとに送信券を共有</text><rect x=\"12\" y=\"52\" width=\"88\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"56\" y=\"73\" font-size=\"14\">送信係1</text><rect x=\"108\" y=\"52\" width=\"88\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"73\" font-size=\"14\">送信係2</text><rect x=\"204\" y=\"52\" width=\"88\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"248\" y=\"73\" font-size=\"14\">送信係3</text><path d=\"M56 84V99H248V84M152 84V99\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 99v13m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"28\" y=\"118\" width=\"248\" height=\"66\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"140\" font-size=\"14\">満杯で６枚・60秒で６枚分補充</text><circle cx=\"72\" cy=\"162\" r=\"9\" fill=\"#0f766e\"/><circle cx=\"104\" cy=\"162\" r=\"9\" fill=\"#0f766e\"/><circle cx=\"136\" cy=\"162\" r=\"9\" fill=\"#0f766e\"/><circle cx=\"168\" cy=\"162\" r=\"9\" fill=\"#0f766e\"/><circle cx=\"200\" cy=\"162\" r=\"9\" fill=\"#0f766e\"/><circle cx=\"232\" cy=\"162\" r=\"9\" fill=\"#0f766e\"/><rect x=\"8\" y=\"198\" width=\"288\" height=\"38\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"222\" font-size=\"14\" font-weight=\"700\">空なら送らず、失敗を記録</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0030",
+      "tldr_one_liner": "お知らせを送るとき、使う通信方法と実際の行き先に決まりがないと、内輪だけで使う場所につながるおそれがあるよ。",
+      "background_for_beginners": "Healthchecksには、Webhook（＝変化があったら、あらかじめ指定した宛先に自動で知らせる仕組みのこと）があるよ。宛先を決めるのは利用者で、実際にお知らせを送るのはサーバー（＝サービスの仕事を引き受けるコンピューターのこと）なんだ。送り役のいる場所からは、内輪で使う機械にも手が届くことがあるんだよ。",
+      "analogy": "たとえば、学校の受付で、先生がみんなの手紙を代わりに届けるところを想像してね。先生は職員室の中の棚にも手が届くよね。手紙を届ける前に、学校で決めた届け方かどうかと、実際に入れる棚がみんなの使える場所かどうかを確かめると安心だね。",
+      "vibe_coder_thought": "「送り先は利用者が決めてくれたし、あとは届けるだけだよね！」",
+      "crash_story_3steps": [
+        "利用者が通知の宛先を設定するよ。知らせることが起きると、サーバーがその宛先に向けて通信を始めるんだ。",
+        "このとき、送り役が使ってよい通信方法や、実際につないでよい場所を絞る共通の決まりが足りなかったよ。",
+        "そのため、外にお知らせを届けるつもりが、内輪で使うサービスにまでつながってしまうおそれがあったんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、共通の送信係が使える通信方法をHTTP（＝ウェブで情報をやりとりする決まりのこと）とHTTPS（＝そのやりとりを途中で読まれないように守る方式のこと）に絞ったよ。次に、つながる直前に、実際の行き先のIPアドレス（＝通信相手の場所を表す番号のこと）を確かめるんだ。プライベートIP（＝内輪の通信に使う住所のこと）への接続は、初めの設定では断るようにしたよ。自分でサービスを運営していて内部との連携が必要な場合には、設定で選べるようにもしたんだ。この決まりが働くのはこの送信係を通るときだから、別の送信係を使うときも同じ確認があるか見ておこうね。",
+      "senior_check_phrase": "どの送信係も、通信方法を絞り、つながる直前に実際の行き先まで確かめているかな？",
+      "glossary": [
+        {
+          "term": "Webhook",
+          "meaning": "何か起きたら、決めておいた相手に自動で知らせてくれる仕組みだよ。"
+        },
+        {
+          "term": "サーバー",
+          "meaning": "利用者に代わって仕事をするコンピューターだよ。今回はお知らせを送る役だね。"
+        },
+        {
+          "term": "HTTP",
+          "meaning": "ウェブで相手に用件を伝えたり、返事を受け取ったりするための決まりだよ。"
+        },
+        {
+          "term": "HTTPS",
+          "meaning": "ウェブで交わす内容を、途中で他の人に読まれにくくする通信方法だよ。行き先を確かめる仕事も別に必要だね。"
+        },
+        {
+          "term": "IPアドレス",
+          "meaning": "通信するときに、どこに届けるかを示す番号だよ。送信係は実際につなぐ相手の番号を確かめるんだ。"
+        },
+        {
+          "term": "プライベートIP",
+          "meaning": "会社や家の中など、限られた範囲で使うための住所だよ。今回は、外へのお知らせが内輪の場所に届くのを防ぎたいんだね。"
+        }
+      ],
+      "diagram_caption": "右の二つの確認を上から順にたどろう。共通の送信係は、通信方法が合っていても、初めの設定では内輪の住所の手前で止まるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>共通の送信係が接続する前の二つの確認</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Noto Sans JP, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"26\" cy=\"24\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 20l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"29\" font-size=\"14\" font-weight=\"700\">修正前　行き先を十分に絞れない</text><rect x=\"24\" y=\"55\" width=\"256\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"76\" font-size=\"14\">利用者が決めた宛先</text><path d=\"M152 90v29m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"24\" y=\"126\" width=\"256\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"147\" font-size=\"14\">サーバーが接続に進む</text><path d=\"M152 162v26m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"198\" width=\"288\" height=\"38\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"222\" font-size=\"14\" font-weight=\"700\">内輪の場所にもつながる恐れ</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"26\" cy=\"24\" r=\"10\" fill=\"#059669\"/><path d=\"M21 24l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"29\" font-size=\"14\" font-weight=\"700\">修正後　通信方法と行き先を確認</text><rect x=\"24\" y=\"55\" width=\"256\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"76\" font-size=\"14\">HTTPとHTTPSに限定</text><path d=\"M152 90v29m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"24\" y=\"126\" width=\"256\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"147\" font-size=\"14\">接続直前に実際の住所を確認</text><path d=\"M152 162v26m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"198\" width=\"288\" height=\"38\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"222\" font-size=\"14\" font-weight=\"700\">初めの設定では内輪の住所を拒否</text></g></g></svg>"
+    }
+  ]
+}
