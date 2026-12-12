@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "batch_id": "A02",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0006",
+      "tldr_one_liner": "同じ通知を二人が送ってしまったり、判定できない一件にみんなが何度もつまずいたりするんだ。",
+      "background_for_beginners": "Healthchecksは、定期的に動く仕事の様子を見守ってくれるよ。たとえば、いつもの時刻に完了の知らせが来なかったら、担当者に教えてほしいよね。ここで「状態を判定する仕事」と「状態の変化を知らせる仕事」を分けて考えよう。裏で仕事を引き受けるワーカー（＝順番に仕事を取り出して進める係のこと）は、何人もいるんだ。",
+      "analogy": "たとえば、職員室で欠席の連絡票を見て、先生が家に電話するとしよう。二人が同じ票を読んでも、電話をかけるのはその票を手に取れた一人でいいよね。別の机では、字が読めない票が一枚あるよ。それを何度も読み直すより、あとで確認する箱に移せば、次の票に進めるね。",
+      "vibe_coder_thought": "「まだ誰も担当していないって読めたから、僕が送っていいよね！」",
+      "crash_story_3steps": [
+        "通知係の二人が、ほぼ同時に同じ一件を見つけたよ。二人とも「まだ担当なし」と読めたんだ。",
+        "読めた人がそのまま送ると、二人とも送っちゃうよね。別の仕事でも、状態の判定に失敗した一件が先頭に残ると、次の係もその一件で止まってしまうよ。",
+        "同じお知らせが二度届くおそれがあるよ。判定のほうでは、ほかの仕事の異常に気づくのが遅れかねないんだ。"
+      ],
+      "fix_in_plain_japanese": "通知係はCAS（＝まだ担当がいないかの確認と、担当ありに書き換える操作を一度に行う方法のこと）を使うよ。書き換えた行が一行なら自分が送り、ゼロ行ならほかの係に任せるんだ。ただし、印を付けた係が送る前に止まると、通知が届かないことはあるよ。別の状態判定のほうでは、失敗した一件だけ次の判定を一時間遅らせるんだ。これでほかの仕事を先に見られるね。",
+      "senior_check_phrase": "通知を送るのは何行書き換えた係で、別の状態判定に失敗した一件はいつ調べ直すかな？",
+      "glossary": [
+        {
+          "term": "ワーカー",
+          "meaning": "仕事を一件ずつ引き受ける係だよ。同時に何人も同じ一覧を見ることがあるんだ。"
+        },
+        {
+          "term": "CAS",
+          "meaning": "今の印が予想どおりのときだけ書き換える仕組みだよ。確認と書き換えの間に、ほかの係は割り込めないんだ。"
+        }
+      ],
+      "diagram_caption": "上段は二人が書き換えた行の数を見よう。下段の一時間は、状態を判定できなかった一件だけの待ち時間だよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>通知を送る係と、状態を判定する係の二つの工夫</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 21l8 8m0 -8l-8 8\" stroke=\"#fff\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"161\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　見た人が送る</text><rect x=\"16\" y=\"52\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"80\" y=\"73\" font-size=\"13\" font-weight=\"500\">係Ａ　担当なし</text><rect x=\"160\" y=\"52\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"224\" y=\"73\" font-size=\"13\" font-weight=\"500\">係Ｂ　担当なし</text><path d=\"M80 87v12m-4 -4l4 4 4 -4\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M224 87v12m-4 -4l4 4 4 -4\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"102\" width=\"128\" height=\"31\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"80\" y=\"122.5\" font-size=\"14\" font-weight=\"700\">送信</text><rect x=\"160\" y=\"102\" width=\"128\" height=\"31\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"224\" y=\"122.5\" font-size=\"14\" font-weight=\"700\">送信</text><path d=\"M16 144H288\" stroke=\"#94a3b8\" stroke-dasharray=\"4 4\"/><text x=\"152\" y=\"166\" font-size=\"13\" font-weight=\"700\">別の仕事で状態の判定に失敗</text><rect x=\"12\" y=\"179\" width=\"126\" height=\"45\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"75\" y=\"206.5\" font-size=\"13\" font-weight=\"500\">すぐ同じ一件へ</text><path d=\"M142 201h16m-4 -4l4 4 -4 4\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"162\" y=\"179\" width=\"130\" height=\"45\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"227\" y=\"206.5\" font-size=\"13\" font-weight=\"700\">また止まる</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M21 25l4 4 6 -8\" stroke=\"#fff\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"161\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　印を付けた人が送る</text><rect x=\"16\" y=\"52\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"80\" y=\"73\" font-size=\"13\" font-weight=\"500\">係Ａ　更新１行</text><rect x=\"160\" y=\"52\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"224\" y=\"73\" font-size=\"13\" font-weight=\"500\">係Ｂ　更新０行</text><path d=\"M80 87v12m-4 -4l4 4 4 -4\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M224 87v12m-4 -4l4 4 4 -4\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"102\" width=\"128\" height=\"31\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"80\" y=\"122.5\" font-size=\"14\" font-weight=\"700\">送信</text><rect x=\"160\" y=\"102\" width=\"128\" height=\"31\" rx=\"7\" fill=\"#e2e8f0\" stroke=\"none\"/><text x=\"224\" y=\"122.5\" font-size=\"14\" font-weight=\"700\">送らない</text><path d=\"M16 144H288\" stroke=\"#94a3b8\" stroke-dasharray=\"4 4\"/><text x=\"152\" y=\"166\" font-size=\"13\" font-weight=\"700\">別の仕事で状態の判定に失敗</text><rect x=\"12\" y=\"179\" width=\"126\" height=\"45\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"75\" y=\"206.5\" font-size=\"13\" font-weight=\"500\">１時間後に判定</text><path d=\"M142 201h16m-4 -4l4 4 -4 4\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"162\" y=\"179\" width=\"130\" height=\"45\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"227\" y=\"206.5\" font-size=\"13\" font-weight=\"700\">ほかを先に判定</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0007",
+      "tldr_one_liner": "お知らせに名前を差し込んだとき、名前の中の改行が、思いがけず別の欄の始まりになってしまうんだ。",
+      "background_for_beginners": "Healthchecksには、見守っている仕事の様子が変わったら、別のサービスに自動で知らせる機能があるよ。これをWebhook（＝何か起きたら決めておいた宛先に知らせる仕組みのこと）と呼ぶんだ。お知らせにはHTTPヘッダ（＝本文に添えて送る情報を項目ごとに書く欄のこと）があるよ。そこに、見守っている仕事の名前を差し込めるんだ。",
+      "analogy": "たとえば、学校の放送で、一行に一組ずつ出場チームの名前を読むとしよう。長いチーム名が途中で次の行に移ると、放送係はそこから別のチームだと思うかもしれないね。読み上げる原稿を作るときに、名前の途中の改行を空白に替えれば、一組の名前として読めるよ。",
+      "vibe_coder_thought": "「名前を入れるだけだし、送り出す係が一行に整えてくれるよね！」",
+      "crash_story_3steps": [
+        "仕事の様子が変わって、Healthchecksが用意しておいたひな形に仕事の名前を入れるよ。ここでは名前の中に改行が残っていたんだ。",
+        "一行に収めたい欄に、その改行まで入ってしまったよ。送り出す係には、そのまま渡されていたんだ。",
+        "受け取る側では、名前の続きが別の項目として読まれるおそれがあったよ。送り主が予定していない情報まで、お知らせに付いてしまうんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、名前を差し込んで欄の中身を最後まで作るよ。そこでCRとLF（＝改行に使われる二種類の文字のこと）を、それぞれ空白に置き換えたんだ。これで名前の途中で欄が分かれるのを防げるね。さらに回帰テスト（＝直した問題が戻っていないか、あとからも確かめる検査のこと）を加えたよ。実際に送る欄を見て、改行が空白に替わったかを確かめるんだ。",
+      "senior_check_phrase": "名前を差し込んだあと、実際に送る欄まで一行に収まっているかな？",
+      "glossary": [
+        {
+          "term": "Webhook",
+          "meaning": "あらかじめ宛先を決めておく自動連絡だよ。受け手は何度も様子を聞きに行かずに済むんだ。"
+        },
+        {
+          "term": "HTTPヘッダ",
+          "meaning": "ウェブでやり取りする本文に添える情報だよ。項目の名前と中身がひと組になるんだ。"
+        },
+        {
+          "term": "CRとLF",
+          "meaning": "文字を書く位置を行の頭に戻す記号と、次の行へ進める記号だよ。どちらも画面では見えにくいんだ。"
+        },
+        {
+          "term": "回帰テスト",
+          "meaning": "一度直した問題のために残しておく確認だよ。別の変更で同じ問題が戻ったときに気づけるんだ。"
+        }
+      ],
+      "diagram_caption": "両方とも、名前を入れるところまでは同じだよ。右は送る直前に空白に替えるから、名前が一行に収まるね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>通知の名前を一つの欄に収めるまで</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 21l8 8m0 -8l-8 8\" stroke=\"#fff\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"161\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　改行が残る</text><rect x=\"23\" y=\"53\" width=\"258\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"152\" y=\"74\" font-size=\"13\" font-weight=\"500\">ひな形に仕事の名前を入れる</text><path d=\"M152 88v12m-4 -4l4 4 4 -4\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"23\" y=\"103\" width=\"258\" height=\"30\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"123\" font-size=\"13\" font-weight=\"500\">そのまま送り出す</text><path d=\"M152 136v12m-4 -4l4 4 4 -4\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"23\" y=\"151\" width=\"258\" height=\"47\" rx=\"7\" fill=\"#fff\" stroke=\"#dc2626\"/><text x=\"152\" y=\"170\" font-size=\"13\" font-weight=\"500\">名前の前半</text><path d=\"M35 175H269\" stroke=\"#dc2626\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"152\" y=\"191\" font-size=\"13\" font-weight=\"500\">名前の後半</text><rect x=\"12\" y=\"205\" width=\"280\" height=\"31\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"225.5\" font-size=\"14\" font-weight=\"700\">別の欄と読まれるおそれ</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M21 25l4 4 6 -8\" stroke=\"#fff\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"161\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　改行を空白に替える</text><rect x=\"23\" y=\"53\" width=\"258\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"152\" y=\"74\" font-size=\"13\" font-weight=\"500\">ひな形に仕事の名前を入れる</text><path d=\"M152 88v12m-4 -4l4 4 4 -4\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"23\" y=\"103\" width=\"258\" height=\"30\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"123\" font-size=\"13\" font-weight=\"500\">改行の文字を一つずつ空白に</text><path d=\"M152 136v12m-4 -4l4 4 4 -4\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"23\" y=\"151\" width=\"258\" height=\"47\" rx=\"7\" fill=\"#fff\" stroke=\"#059669\"/><text x=\"152\" y=\"180\" font-size=\"14\" font-weight=\"500\">名前の前半　名前の後半</text><rect x=\"12\" y=\"205\" width=\"280\" height=\"31\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"225.5\" font-size=\"14\" font-weight=\"700\">送る欄が一行かも検査</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0008",
+      "tldr_one_liner": "預かった資料と管理用の記録が混ざる問題と、送り終えた資料を他人が取り消せる問題があったんだ。",
+      "background_for_beginners": "Zulipで仲間に資料を送る場面を思い浮かべてね。アップロード（＝手元の資料をサービスに送って預けること）の途中には、資料そのものと、どこまで受け取ったかを管理する記録があるよ。この記録をメタデータ（＝資料を扱うために使う、資料についての情報のこと）と呼ぶんだ。もう一つ、途中で送るのをやめる「取り消し」についても見てみよう。",
+      "analogy": "たとえば、図書館の返却口を思い浮かべてね。返ってきた本は返却箱へ、貸し出し台帳は職員の机へ置くよね。台帳を別にしまっても、今度は窓口で「さっきの返却を取り消して」と言われたらどうするかな。手続きを終えたあとでも取り消していいかは、窓口で別に確かめるよね。",
+      "vibe_coder_thought": "「資料をちゃんと預かれたし、途中でやめるボタンも動いたから安心だね！」",
+      "crash_story_3steps": [
+        "一つ目は、Zulipを動かすコンピューターに資料を保存する場合の話だよ。利用者から届く資料と、受付が正しいと信じて読む管理記録を同じ場所に置いていたんだ。",
+        "そのため、届いた資料を管理記録と取り違えるおそれがあったよ。これとは別に、本人を確認できていない人からの取り消しを、送信完了後でも断れない問題もあったんだ。",
+        "一つ目では、ほかの大切なファイルまで読まれたり書き換えられたりする危険があったよ。二つ目では、仲間に渡し終えた資料を第三者に消されるおそれがあったんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、預かった資料と受付だけが使う管理記録は、保存する場所を分けよう。利用者が付けた名前で保存先が決まらないように、受け取る側で保存用の名前を決めるんだ。次に、取り消しの窓口では認可（＝この人がこの資料にこの操作をしてよいか確かめること）を行うよ。送信がもう終わっていたら、途中の取り消しとしては受け付けないようにしよう。本人を確認できないときも、きちんと断れるか確かめてね。",
+      "senior_check_phrase": "預かった資料が管理記録に混ざらず、取り消しの窓口でも人と進み具合を確かめているかな？",
+      "glossary": [
+        {
+          "term": "アップロード",
+          "meaning": "手元にある写真や文書を、相手のコンピューターに送って保存してもらうことだよ。"
+        },
+        {
+          "term": "メタデータ",
+          "meaning": "資料を扱う係が使う記録だよ。たとえば資料をどこまで受け取ったか、といった進み具合を管理するんだ。"
+        },
+        {
+          "term": "認可",
+          "meaning": "今の相手にその操作を許してよいか決めることだよ。資料を見られる人全員が、取り消しもできるとは限らないよね。"
+        }
+      ],
+      "diagram_caption": "上は保存場所の数を、下は送信が終わったあとに取り消しを断れるかを見比べよう。上と下で、それぞれ一つずつ確かめるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>資料の保管と完了後の取り消しを別々に守る</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 21l8 8m0 -8l-8 8\" stroke=\"#fff\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"161\" y=\"30\" font-size=\"14\" font-weight=\"700\">危険　保管と取り消しに穴</text><text x=\"152\" y=\"63\" font-size=\"14\" font-weight=\"700\">同じ保存場所</text><rect x=\"14\" y=\"74\" width=\"276\" height=\"56\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><rect x=\"24\" y=\"86\" width=\"110\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"79\" y=\"107\" font-size=\"13\" font-weight=\"500\">届いた資料</text><rect x=\"170\" y=\"86\" width=\"110\" height=\"32\" rx=\"7\" fill=\"#e2e8f0\" stroke=\"none\"/><text x=\"225\" y=\"107\" font-size=\"13\" font-weight=\"500\">管理記録</text><path d=\"M16 144H288\" stroke=\"#94a3b8\" stroke-dasharray=\"4 4\"/><text x=\"152\" y=\"165\" font-size=\"13\" font-weight=\"700\">別の問題　送信完了後の取り消し</text><rect x=\"12\" y=\"178\" width=\"124\" height=\"45\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"74\" y=\"205.5\" font-size=\"13\" font-weight=\"500\">本人の確認なし</text><path d=\"M140 200h18m-4 -4l4 4 -4 4\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"162\" y=\"178\" width=\"130\" height=\"45\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"227\" y=\"205.5\" font-size=\"14\" font-weight=\"700\">削除のおそれ</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M21 25l4 4 6 -8\" stroke=\"#fff\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"161\" y=\"30\" font-size=\"14\" font-weight=\"700\">安全　保管と取り消しを守る</text><text x=\"152\" y=\"63\" font-size=\"14\" font-weight=\"700\">保存場所を分ける</text><rect x=\"14\" y=\"74\" width=\"130\" height=\"56\" rx=\"7\" fill=\"#fff\" stroke=\"#059669\"/><rect x=\"160\" y=\"74\" width=\"130\" height=\"56\" rx=\"7\" fill=\"#fff\" stroke=\"#059669\"/><rect x=\"24\" y=\"86\" width=\"110\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"79\" y=\"107\" font-size=\"13\" font-weight=\"500\">届いた資料</text><rect x=\"170\" y=\"86\" width=\"110\" height=\"32\" rx=\"7\" fill=\"#e2e8f0\" stroke=\"none\"/><text x=\"225\" y=\"107\" font-size=\"13\" font-weight=\"500\">管理記録</text><path d=\"M16 144H288\" stroke=\"#94a3b8\" stroke-dasharray=\"4 4\"/><text x=\"152\" y=\"165\" font-size=\"13\" font-weight=\"700\">別の問題　送信完了後の取り消し</text><rect x=\"12\" y=\"178\" width=\"124\" height=\"45\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"74\" y=\"205.5\" font-size=\"13\" font-weight=\"500\">本人の確認なし</text><path d=\"M140 200h18m-4 -4l4 4 -4 4\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"162\" y=\"178\" width=\"130\" height=\"45\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"227\" y=\"205.5\" font-size=\"14\" font-weight=\"700\">取り消しを拒否</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0009",
+      "tldr_one_liner": "二人が同じ名前を同時に選ぶと、どちらにも空いて見えて、あとから登録した人には失敗の理由が伝わらなかったんだ。",
+      "background_for_beginners": "Zulipで組織を作るときは、その組織のページを開くための住所を決めるよ。住所の先頭に付く組織ごとの名前が、サブドメイン（＝同じサービスの中で行き先を区別する名前のこと）だよ。二つの組織に同じ住所を渡すと行き先が決まらないよね。そこで、申し込むときにまず空きを調べるんだ。",
+      "analogy": "たとえば、映画館の座席表を二人で別々の画面から見ているとしよう。二人が見た瞬間には、真ん中の席はまだ空いていたよ。先に一人が買えば、次の人が買うときにはもう売り切れだね。そのとき「別の席を選んでください」と言ってもらえたら、すぐに選び直せるよね。",
+      "vibe_coder_thought": "「登録する直前にもう一回空きを見れば、同じ名前にはならないはず！」",
+      "crash_story_3steps": [
+        "二人が別々の組織を作ろうとして、偶然同じ名前を選んだよ。まだ誰も保存していない瞬間に、二人とも空きの確認を済ませたんだ。",
+        "先に一人が登録を終えると、データベース（＝組織の情報をまとめて保存する台帳のこと）は二人目の書き込みを断るよ。ところが、その理由を登録画面に伝えるところでつまずいたんだ。",
+        "二人目には500エラー（＝サービスの中で処理に失敗したという大まかな返事のこと）が返ったよ。これだけでは、名前を変えれば先に進めると気づきにくいよね。"
+      ],
+      "fix_in_plain_japanese": "保存の瞬間は、一意制約（＝同じ名前を二度登録させない台帳の決まりのこと）に任せるよ。組織を書き込む係が失敗の理由を調べて、名前の重複だったときだけ「その名前は使えません」と言い換えるんだ。これなら、画面の係は台帳独自の難しい言葉を読み解かずに済むね。登録画面で別の名前を入れるように案内できるよ。",
+      "senior_check_phrase": "空きの確認から保存までの間に先を越されても、別の名前を選べる画面に戻れるかな？",
+      "glossary": [
+        {
+          "term": "サブドメイン",
+          "meaning": "ウェブの住所の一部だよ。ここでは組織ごとに違う名前を付けて、どの組織のページを開くか区別するんだ。"
+        },
+        {
+          "term": "データベース",
+          "meaning": "情報をしまって、あとから探したり書き換えたりできる電子の台帳だよ。"
+        },
+        {
+          "term": "500エラー",
+          "meaning": "サービス側で何かがうまくいかなかったと伝える返事だよ。この番号だけでは何を直せばいいかわからないんだ。"
+        },
+        {
+          "term": "一意制約",
+          "meaning": "同じ値を二度書き込めないよう、台帳に持たせる決まりだよ。二人が一緒に書こうとしても、一人分だけが残るんだ。"
+        }
+      ],
+      "diagram_caption": "上の二人には同じ空きが見えているよ。台帳が二人目を断ったあと、どの係が理由を言い換えるかに注目してね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>同じ住所を選んだ二人に登録結果をどう伝えるか</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 21l8 8m0 -8l-8 8\" stroke=\"#fff\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"161\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　失敗の理由が不明</text><rect x=\"12\" y=\"53\" width=\"130\" height=\"31\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"77\" y=\"73.5\" font-size=\"13\" font-weight=\"500\">Ａさん　空きあり</text><rect x=\"162\" y=\"53\" width=\"130\" height=\"31\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"227\" y=\"73.5\" font-size=\"13\" font-weight=\"500\">Ｂさん　空きあり</text><path d=\"M77 85v8h150v-8\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 93v10m-4 -4l4 4 4 -4\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"106\" width=\"280\" height=\"32\" rx=\"7\" fill=\"#e2e8f0\" stroke=\"none\"/><text x=\"152\" y=\"127\" font-size=\"13\" font-weight=\"500\">台帳　Ａさんを登録、Ｂさんは重複</text><path d=\"M152 141v11m-4 -4l4 4 4 -4\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"155\" width=\"280\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"176\" font-size=\"13\" font-weight=\"500\">重複の理由が画面に伝わらない</text><path d=\"M152 190v10m-4 -4l4 4 4 -4\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"203\" width=\"280\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">Ｂさんには５００エラー</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M21 25l4 4 6 -8\" stroke=\"#fff\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"161\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　別の名前を案内</text><rect x=\"12\" y=\"53\" width=\"130\" height=\"31\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"77\" y=\"73.5\" font-size=\"13\" font-weight=\"500\">Ａさん　空きあり</text><rect x=\"162\" y=\"53\" width=\"130\" height=\"31\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"227\" y=\"73.5\" font-size=\"13\" font-weight=\"500\">Ｂさん　空きあり</text><path d=\"M77 85v8h150v-8\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 93v10m-4 -4l4 4 4 -4\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"106\" width=\"280\" height=\"32\" rx=\"7\" fill=\"#e2e8f0\" stroke=\"none\"/><text x=\"152\" y=\"127\" font-size=\"13\" font-weight=\"500\">台帳　Ａさんを登録、Ｂさんは重複</text><path d=\"M152 141v11m-4 -4l4 4 4 -4\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"155\" width=\"280\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"176\" font-size=\"13\" font-weight=\"500\">書き込み係が「使用中」と伝える</text><path d=\"M152 190v10m-4 -4l4 4 4 -4\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"203\" width=\"280\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">Ｂさんは別の名前を入力</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0010",
+      "tldr_one_liner": "長い仕事の後ろで既読の印が待たされたり、台帳の作り替え中にみんなの書き込みが止まったりするんだ。",
+      "background_for_beginners": "Zulipでメッセージを読んだら、既読の印はすぐに付いてほしいよね。裏では、こうした仕事がキュー（＝順番を待つ仕事の列のこと）に並ぶよ。もう一つ、開発する人が大きな台帳の作りを変えるときにも、待ち時間が生まれるんだ。こちらは、台帳を作り替えている間もみんなが書き込みを続けられるか、という話だよ。",
+      "analogy": "たとえば、図書館で本を一冊返したいのに、前の人が百冊の寄贈手続きをしていたら、ずいぶん待つよね。寄贈の窓口を分ければ、返却はすぐに済むよ。もう一つ、職員が貸し出し台帳を整理する場面も想像してみてね。一日中台帳を抱え込まず、少しずつ区切って返してくれると、貸し出しも続けられるよね。",
+      "vibe_coder_thought": "「裏で順にやってくれるし、台帳の書き換えも小分けにしたから大丈夫だよね！」",
+      "crash_story_3steps": [
+        "利用者が大量のデータの書き出しを頼んだよ。数分から数時間かかるその仕事の後ろに、すぐ済むはずの既読の処理も並んだんだ。",
+        "同じ列だと、短い仕事も順番が来るまで待つよね。別の場面では、開発者が台帳に索引（＝目当ての記録を早く探すための目次のこと）を作る間、書き込みが止まる心配もあったんだ。",
+        "既読の印がなかなか付かなかったり、台帳に新しい情報を書き込めなかったりするよ。大量の書き換えも、小分けにしたのに最後までまとめて確定すると、長い間ほかの人を待たせかねないんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、書き出しのように長い仕事には専用の列を作って、既読の処理と分けたよ。その列の件数に最近の一件あたりの平均時間を掛けて、片付くまでの見込みが三時間を超えたら警告、六時間を超えたら重大と知らせるんだ。台帳のほうでは、運用先の設定に合わせて索引を安全に作ったり外したりする共通の手順を用意したよ。大量の書き換えは、小分けにした分ごとに確定できるようにするんだ。Semgrep（＝プログラムの書き方を自動で調べる道具のこと）で、共通の手順を飛ばす書き方や、小分けの意味がなくなる書き方を見つけるようにしたよ。",
+      "senior_check_phrase": "長い仕事の列を分けて待ち時間を見張り、台帳の作り替え方も自動で確かめているかな？",
+      "glossary": [
+        {
+          "term": "キュー",
+          "meaning": "取りかかる順番を待っている仕事の列だよ。長い仕事と急ぎの仕事に、それぞれ専用の列を作れるんだ。"
+        },
+        {
+          "term": "索引",
+          "meaning": "本の巻末で言葉からページを探せるように、台帳の中の記録を見つけやすくする目印だよ。"
+        },
+        {
+          "term": "Semgrep",
+          "meaning": "あらかじめ決めた書き方がプログラムにあるかを調べる道具だよ。誰かが注意点をうっかり忘れても、変更を取り込む前に気づけるんだ。"
+        }
+      ],
+      "diagram_caption": "上は既読の仕事の前に何が並ぶかを見てね。下は、台帳を作り替えるときに自動で調べる二つの決まりだよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>仕事の待ち列と台帳の作り替えを別々に改善する</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 21l8 8m0 -8l-8 8\" stroke=\"#fff\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"161\" y=\"30\" font-size=\"14\" font-weight=\"700\">危険　長い仕事で待たせる</text><text x=\"152\" y=\"67\" font-size=\"14\" font-weight=\"700\">一つの列で順番待ち</text><rect x=\"12\" y=\"82\" width=\"156\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"90\" y=\"107.5\" font-size=\"13\" font-weight=\"500\">大量の書き出し</text><path d=\"M172 102h15m-4 -4l4 4 -4 4\" stroke=\"#475569\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"191\" y=\"82\" width=\"101\" height=\"41\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"241.5\" y=\"107.5\" font-size=\"13\" font-weight=\"500\">既読は後回し</text><path d=\"M16 144H288\" stroke=\"#94a3b8\" stroke-dasharray=\"4 4\"/><text x=\"152\" y=\"165\" font-size=\"13\" font-weight=\"700\">台帳の変更で起きる待ち時間</text><rect x=\"12\" y=\"174\" width=\"73\" height=\"27\" rx=\"7\" fill=\"#e2e8f0\" stroke=\"none\"/><text x=\"48.5\" y=\"192.5\" font-size=\"13\" font-weight=\"500\">索引</text><rect x=\"93\" y=\"174\" width=\"199\" height=\"27\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"192.5\" y=\"192.5\" font-size=\"13\" font-weight=\"500\">書き込みが止まるおそれ</text><rect x=\"12\" y=\"208\" width=\"73\" height=\"27\" rx=\"7\" fill=\"#e2e8f0\" stroke=\"none\"/><text x=\"48.5\" y=\"226.5\" font-size=\"13\" font-weight=\"500\">書き換え</text><rect x=\"93\" y=\"208\" width=\"199\" height=\"27\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"192.5\" y=\"226.5\" font-size=\"13\" font-weight=\"500\">最後にまとめて確定</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M21 25l4 4 6 -8\" stroke=\"#fff\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"161\" y=\"30\" font-size=\"14\" font-weight=\"700\">安全　列を分けて自動検査</text><rect x=\"12\" y=\"51\" width=\"280\" height=\"36\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"152\" y=\"74\" font-size=\"13\" font-weight=\"500\">長い仕事の列　大量の書き出し</text><rect x=\"12\" y=\"95\" width=\"280\" height=\"36\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"118\" font-size=\"14\" font-weight=\"700\">急ぐ仕事の列　既読の印</text><path d=\"M16 144H288\" stroke=\"#94a3b8\" stroke-dasharray=\"4 4\"/><text x=\"152\" y=\"165\" font-size=\"13\" font-weight=\"700\">台帳の変更を自動で検査</text><rect x=\"12\" y=\"174\" width=\"73\" height=\"27\" rx=\"7\" fill=\"#e2e8f0\" stroke=\"none\"/><text x=\"48.5\" y=\"192.5\" font-size=\"13\" font-weight=\"500\">索引</text><rect x=\"93\" y=\"174\" width=\"199\" height=\"27\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"192.5\" y=\"192.5\" font-size=\"13\" font-weight=\"500\">共通の手順を使う</text><rect x=\"12\" y=\"208\" width=\"73\" height=\"27\" rx=\"7\" fill=\"#e2e8f0\" stroke=\"none\"/><text x=\"48.5\" y=\"226.5\" font-size=\"13\" font-weight=\"500\">書き換え</text><rect x=\"93\" y=\"208\" width=\"199\" height=\"27\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"192.5\" y=\"226.5\" font-size=\"13\" font-weight=\"500\">小分けにして確定</text></g></g></svg>"
+    }
+  ]
+}
