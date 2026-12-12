@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "batch_id": "B13",
+  "kind": "questions_friendly",
+  "items": [
+    {
+      "id": "Q49",
+      "warm_intro": "写真を途中から送り直したら、最後の「保存できたよ」だけが届かなかったとしよう。この例では、再開時に今の許可を確かめず、返事を失うと保存済みの写真まで消してしまうんだ。送る前と消す前に、何を確かめればいいか一緒に整理しよう。",
+      "hints": [
+        "まず、続きを書き足す行の手前を見よう。どこまで送ったかが分かると、今もそこへ書いていいかまで分かるかな？",
+        "紙に「写真を置く」「保存した写真を台帳に載せる」「返事が届く」と順に書こう。最後の一つだけにバツを付けたら、台帳には何が残っているかな？",
+        "再開のたびに許可と今の容量上限を見直そう。返事がなければ、同じ版（＝同じ名前でも保存した回ごとに区別したもののこと）を台帳で探してみて。「載っている」「載っていないと確認できた」「台帳が読めない」のうち、消せるのはどれかな？"
+      ],
+      "plain_explanation": "まず、再開のたびに入口ごとの決まりに沿って、誰からの依頼か確かめよう。署名（＝発行元が許可した内容を確かめるための電子的な印のこと）を使うなら、用途と期限、利用者と所属先、保存先の箱とその中での名前、上書きの許可を照らし合わせてね。送った分と足す分の合計が今の上限ちょうどなら進めて、超えるなら何も書き足さないよ。返事が来なくても、DB（＝どの版を保存したか記録する台帳のこと）には、もうその版が載っているかもしれないよ。同じ版を読み直して確定済みなら写真を残し、やり直しても完了の記録と通知は各１件にしよう。未確定と確認できた版だけを消し、台帳が読めない間は写真を残して後で調べ直すんだ。",
+      "common_trap": "「台帳を開けなかった」を「台帳に載っていなかった」と受け取りがちだよ。台帳が読めるようになっても、先に写真を消していたら、その写真は開けないよね。",
+      "memory_hook": "続きは今の許可で、削除は同じ版の未確定を確かめてから。",
+      "glossary": [
+        {
+          "term": "署名",
+          "meaning": "許可を出した人が決めた内容が、途中で書き換わっていないかを確かめる印だよ。何に使えるか、いつまで使えるかも見よう。"
+        },
+        {
+          "term": "版",
+          "meaning": "同じ名前で写真を保存し直したときに、新しい写真と前の写真を区別する単位だよ。"
+        },
+        {
+          "term": "DB",
+          "meaning": "記録を保存して、後から探せる仕組みだよ。ここでは写真そのものとは別に、どの版を使っているかを記録するよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"再開時に許可と合計を確認し、返事がなければ台帳で同じ版の扱いを決める\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><rect x=\"16\" y=\"12\" width=\"282\" height=\"54\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"157\" y=\"33.5\" font-weight=\"700\">再開前に確認</text><text x=\"157\" y=\"54.5\">今の許可と追記後の合計</text><path d=\"M306 39h26m-5 -5 5 5-5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"340\" y=\"12\" width=\"284\" height=\"54\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"482\" y=\"33.5\" font-weight=\"700\">書き終えたのに返事がない</text><text x=\"482\" y=\"54.5\">どうする？</text><path d=\"M482 71v6H111v8m-5 -5 5 5 5-5M482 77v8m-5 -5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"94\" width=\"190\" height=\"66\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"111\" y=\"121.5\" font-weight=\"700\">返事がないので</text><text x=\"111\" y=\"142.5\">すぐに消してしまう</text><path d=\"M111 165v12m-5 -5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"184\" width=\"190\" height=\"60\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"111\" y=\"208.5\" font-weight=\"700\">確定済みでも</text><text x=\"111\" y=\"229.5\">写真が消えてしまう</text><rect x=\"226\" y=\"94\" width=\"166\" height=\"42\" rx=\"9\" fill=\"#fff\" stroke=\"#94a3b8\"/><text x=\"309\" y=\"120\" font-weight=\"700\">確定済み</text><path d=\"M399 115h24m-5 -5 5 5-5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"432\" y=\"94\" width=\"192\" height=\"42\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"528\" y=\"120\" font-weight=\"700\">残す・通知は１回</text><rect x=\"226\" y=\"148\" width=\"166\" height=\"42\" rx=\"9\" fill=\"#fff\" stroke=\"#94a3b8\"/><text x=\"309\" y=\"174\" font-weight=\"700\">未確定と確認</text><path d=\"M399 169h24m-5 -5 5 5-5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"432\" y=\"148\" width=\"192\" height=\"42\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"528\" y=\"174\" font-weight=\"700\">この版だけ消す</text><rect x=\"226\" y=\"202\" width=\"166\" height=\"42\" rx=\"9\" fill=\"#fff\" stroke=\"#94a3b8\"/><text x=\"309\" y=\"228\" font-weight=\"700\">台帳が読めない</text><path d=\"M399 223h24m-5 -5 5 5-5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"432\" y=\"202\" width=\"192\" height=\"42\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"528\" y=\"228\" font-weight=\"700\">残して後で再確認</text></g></svg>"
+    },
+    {
+      "id": "Q50",
+      "warm_intro": "たとえば、電話の画面で通話時間の数字が毎秒動いても、相手が話し始めたとは限らないよね。設問では、使用量のお知らせが届くたびに待ち時間が延びて、声が返ってこないんだ。時計を二つ描いて、返事を待つ時間と、送った声の長さを分けてみよう。",
+      "hints": [
+        "次の知らせを待つ行の「２秒」に丸を付けよう。１秒後に使用量が届いて、またこの行に戻ると、あと何秒待つことになるかな？",
+        "０秒で待ち始めたとしよう。１秒でお知らせが届いたら、締め切りは２秒のままがいいかな、それとも３秒に延ばしていいかな？",
+        "最初の文か、別の仕事を頼む指示が来るまでの締め切りを、試すごとに１回だけ決めよう。全体の６秒も忘れずにね。最後は「接続を閉じるのにかかった１秒」に声が含まれるか考えてみよう。"
+      ],
+      "plain_explanation": "毎秒のお知らせで２秒の待ち時間を最初から数え直すと、いつまでたっても予備に交代できないね。単調時計（＝時計合わせで逆戻りしない、経過時間を測る時計のこと）で、試すたびに開始から２秒後を締め切りにしよう。最初の文とツール呼び出し（＝別の機能に仕事を頼む指示のこと）は区別して記録し、どちらかが来たら最初の出力待ちはおしまいだよ。使用量だけなら２秒で予備に切り替え、確定した仕事は繰り返さず、最初から通算６秒で打ち切ろう。声が初めて耳に届いた時刻は別に測ってね。フレーム（＝短く区切った音声のこと）は送れた分だけ足すから、終了を１秒待っても、送った0.5秒だけを数えるよ。",
+      "common_trap": "別の機能に仕事を頼めた時点で、もう声も届いたと思いがちだよ。たとえば、空席を調べ始めた瞬間には、まだ「空いています」とは聞こえないよね。",
+      "memory_hook": "知らせで期限を延ばさず、声の長さは送れた分だけ。",
+      "glossary": [
+        {
+          "term": "単調時計",
+          "meaning": "時刻を合わせ直しても、すでに測った時間が巻き戻らない時計だよ。あと何秒待てるかを調べるのに使うよ。"
+        },
+        {
+          "term": "ツール呼び出し",
+          "meaning": "会話の途中で、空席の検索などを別の機能に頼むことだよ。指示が出ても、まだ声は出ていないことがあるよ。"
+        },
+        {
+          "term": "フレーム",
+          "meaning": "少しずつ声を送るために区切った音のかたまりだよ。一切れごとの音の長さを足せば、送った音声の長さが分かるよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"使用量だけなら開始２秒で予備へ交代。音声の長さには終了待ちを含めない\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><rect x=\"16\" y=\"12\" width=\"172\" height=\"44\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"102\" y=\"39\" font-weight=\"700\">０秒　待ち始める</text><path d=\"M196 34h20m-5 -5 5 5-5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"224\" y=\"12\" width=\"192\" height=\"44\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"320\" y=\"39\" font-weight=\"700\">１秒　使用量だけ</text><path d=\"M424 34h20m-5 -5 5 5-5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"452\" y=\"12\" width=\"172\" height=\"44\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"538\" y=\"39\" font-weight=\"700\">２秒　使用量だけ</text><path d=\"M538 62v8H160v10m-5-5 5 5 5-5M480 70v10m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"88\" width=\"288\" height=\"64\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"160\" y=\"114.5\" font-weight=\"700\">毎秒、残り２秒に戻す</text><text x=\"160\" y=\"135.5\">いつまでも返事を待つ</text><rect x=\"336\" y=\"88\" width=\"288\" height=\"64\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"480\" y=\"114.5\" font-weight=\"700\">開始２秒で予備へ交代</text><text x=\"480\" y=\"135.5\">全体で６秒まで</text><rect x=\"16\" y=\"170\" width=\"176\" height=\"74\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"104\" y=\"201.5\" font-weight=\"700\">音声を送れた</text><text x=\"104\" y=\"222.5\">0.5秒</text><rect x=\"202\" y=\"170\" width=\"240\" height=\"74\" rx=\"9\" fill=\"#fff\" stroke=\"#94a3b8\"/><text x=\"322\" y=\"201.5\" font-weight=\"700\">接続を閉じる待ち時間</text><text x=\"322\" y=\"222.5\">１秒は数えない</text><path d=\"M450 207h20m-5 -5 5 5-5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"478\" y=\"170\" width=\"146\" height=\"74\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"551\" y=\"201.5\" font-weight=\"700\">音声の合計</text><text x=\"551\" y=\"222.5\">0.5秒</text></g></svg>"
+    },
+    {
+      "id": "Q51",
+      "warm_intro": "お店の予約を頼んで、音声案内の途中で「ちょっと待って」と言った場面を想像してね。お店ではもう予約が取れているのに、案内を止めたせいで手元に結果が残らないんだ。同じお願いでもう１席取ってしまうのを、一緒に防ごう。",
+      "hints": [
+        "予約の返事を受け取る行と、結果を書き留める行を指で押さえてみて。その間で処理を抜けたら、手元の記録はどうなるかな？",
+        "お店の予約帳と、こちらの会話のメモを並べてみよう。つなぎ直すと呼び出しの番号が変わるのに、同じお願いだと分かる目印はどこに残せるかな？",
+        "予約を頼む前に、同じお願いにずっと使える番号を控えてお店にも渡そう。返事がなければ、その番号で確認しようね。声を止めたときにも残したい記録は何かな？"
+      ],
+      "plain_explanation": "call_id（＝その１回の呼び出しに付く番号のこと）は、つなぎ直すと同じ予約の話でも変わることがあるよ。そこで、業務操作ID（＝一つの予約依頼に付けて使い続ける番号のこと）を先に台帳へ書き、お店にも渡そう。返事が消えたら元の番号でお店に問い合わせ、結果が分かるまで「取れました」とは読まないでね。声を止めても結果は記録し、つなぎ直したら台帳を見て、予約も最終結果の記録も１件に保とう。割り込みかどうかを確かめる間は最新の言葉を文字で取っておき、聞き違いなら止めた案内を再開できるよ。本当に言い直したなら、前の案内にはもう音を渡さず、前の処理が終わってから最新の言葉と確定した結果で次の返事を１回だけ作ろう。",
+      "common_trap": "会話のメモに結果が１件あれば、お店の予約も１件だと思いがちだよ。同じお願いでつなぎ直した後に、お店の予約帳にも１件だけ載っているか確かめよう。",
+      "memory_hook": "声を止めても結果は残す、同じ予約は同じ番号で確認。",
+      "glossary": [
+        {
+          "term": "call_id",
+          "meaning": "どの呼び出しに対する返事かを結び付ける目印だよ。同じお願いをもう一度伝えると、新しい目印が付くことがあるよ。"
+        },
+        {
+          "term": "業務操作ID",
+          "meaning": "ここでは一つの予約依頼を追いかけるための番号だよ。会話が途切れても同じ番号で先方に結果を聞けるようにするよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"予約の確定と案内の中断を別々に扱い、同じ依頼の番号で結果を確認する\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><rect x=\"16\" y=\"12\" width=\"284\" height=\"48\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"158\" y=\"41\" font-weight=\"700\">お店では予約が確定</text><rect x=\"340\" y=\"12\" width=\"284\" height=\"48\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"482\" y=\"41\" font-weight=\"700\">こちらでは案内が中断</text><path d=\"M158 65v9h324v-9M158 74v9m-5-5 5 5 5-5M482 74v9m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"90\" width=\"284\" height=\"62\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"158\" y=\"115.5\" font-weight=\"700\">案内と一緒に記録も中断</text><text x=\"158\" y=\"136.5\">手元に結果が残らない</text><rect x=\"340\" y=\"90\" width=\"284\" height=\"62\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"482\" y=\"115.5\" font-weight=\"700\">案内が止まっても記録</text><text x=\"482\" y=\"136.5\">不明なら元の番号で確認</text><path d=\"M158 158v18m-5 -5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M482 158v18m-5 -5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"184\" width=\"284\" height=\"62\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"158\" y=\"209.5\" font-weight=\"700\">新しい番号で再び頼む</text><text x=\"158\" y=\"230.5\">二重予約のおそれ</text><rect x=\"340\" y=\"184\" width=\"284\" height=\"62\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"482\" y=\"209.5\" font-weight=\"700\">予約も最終記録も１件</text><text x=\"482\" y=\"230.5\">最新の言葉で返事を作る</text></g></svg>"
+    },
+    {
+      "id": "Q52",
+      "warm_intro": "購読（＝音声や字幕などを続けて受け取る登録のこと）には、配信元と管理側の二つの名簿があると考えてみよう。片方だけに名前が載った瞬間に強制退出が決まり、配信先に名前が残ってしまったんだ。まずは二つの名簿を横に並べてみようか。",
+      "hints": [
+        "配信元に名前を書く行と、管理側に控える行を見てみよう。管理側の名簿だけを見て消したら、どちらに名前が残るかな？",
+        "今の接続を閉じたら、別の受付でも前の入室証が無効になったと分かるかな？途中だった登録が終わるときにも、今の許可を見直せると安心だね。",
+        "退出の記録を保存できない間は、どの受付でも再入室を待ってもらおう。配信直前の確認も忘れずにね。変更のお知らせが待ち列からあふれたら、最新の希望と今の許可を見直そう。"
+      ],
+      "plain_explanation": "管理側にまだ名前がないと、その名簿だけでは配信元の登録を消し損ねるよ。そこで、部屋と参加者ごとに権限世代（＝許可を変更するたびに進める番号のこと）を更新して、古い入室証を無効にしよう。この設問では、無効にした記録を保存できない間は、どの接続先でも再入室や再開を保留するよ。退出時には音声・映像も字幕などのデータも両方の名簿から外し、登録完了時にも今の許可と番号を見直して古い登録を取り消そう。送る直前にも番号を確かめれば、取り消しが決まった後に古い番号へ新たに送る件数をゼロにできるね。キュー（＝変更のお知らせの待ち列のこと）が満杯なら種類ごとに印を付けて、同じ種類の次の１件を終えたら、今も許可がある全員の最新の希望に配信先を合わせ直そう。",
+      "common_trap": "配信を止められたら、ほかの人もちゃんと受け取れていると思いがちだよ。待ち列の定員より１０件多く希望が集まっても、許可が残る人みんなに希望どおり届くかまで見よう。",
+      "memory_hook": "退出は両方の名簿から、再開は今の許可と希望から。",
+      "glossary": [
+        {
+          "term": "購読",
+          "meaning": "誰がどの配信を受け取るかを登録することだよ。声と字幕が別々に登録されることもあるよ。"
+        },
+        {
+          "term": "権限世代",
+          "meaning": "今の許可と古い許可を見分ける番号だよ。退出が決まったら番号を進め、前の番号で届いた登録は取り消すよ。"
+        },
+        {
+          "term": "キュー",
+          "meaning": "仕事を順番に取り出すための待ち列だよ。ここではお知らせが列に入らなくても、受け取りたい人の希望は別に残っているよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"退出時には配信元と管理側の両方から外す。再入室と待ち列の回復にも今の許可を使う\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><rect x=\"16\" y=\"12\" width=\"284\" height=\"42\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"158\" y=\"38\" font-weight=\"700\">退出時の二つの名簿</text><rect x=\"340\" y=\"12\" width=\"284\" height=\"42\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"482\" y=\"38\" font-weight=\"700\">取り消し後の確認</text><path d=\"M158 58v7H82v8m-5 -5 5 5 5-5M158 65h76v8m-5 -5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M482 60v12m-5 -5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"80\" width=\"132\" height=\"66\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"82\" y=\"107.5\" font-weight=\"700\">配信元</text><text x=\"82\" y=\"128.5\">名前あり</text><rect x=\"168\" y=\"80\" width=\"132\" height=\"66\" rx=\"9\" fill=\"#fff\" stroke=\"#94a3b8\"/><text x=\"234\" y=\"107.5\" font-weight=\"700\">管理側</text><text x=\"234\" y=\"128.5\">記入前</text><rect x=\"340\" y=\"80\" width=\"284\" height=\"66\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"482\" y=\"107.5\" font-weight=\"700\">登録完了時と送る直前</text><text x=\"482\" y=\"128.5\">古い許可なら止める</text><path d=\"M82 151v8h152v-8M158 159v9m-5 -5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M482 152v16m-5 -5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"176\" width=\"284\" height=\"70\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"158\" y=\"205.5\" font-weight=\"700\">音声も映像も字幕も</text><text x=\"158\" y=\"226.5\">両方の名簿から外す</text><rect x=\"340\" y=\"176\" width=\"284\" height=\"70\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"482\" y=\"205.5\" font-weight=\"700\">無効化が不明なら入室保留</text><text x=\"482\" y=\"226.5\">列があふれたら全希望を再確認</text></g></svg>"
+    }
+  ]
+}
