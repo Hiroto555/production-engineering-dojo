@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "batch_id": "A04",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0016",
+      "tldr_one_liner": "昔の参加記録を頼りにしたせいで、抜けた部屋の会話や添付ファイルまで書き出してしまったんだ。",
+      "background_for_beginners": "仕事のやり取りに使うZulipには、非公開チャンネル（＝決まった人だけが会話を読める部屋のこと）があるよ。管理者は、利用者の同意を得てエクスポート（＝会話などをまとめて書き出す機能のこと）ができるんだ。ここで見たいのは、同意した人の購読（＝その部屋に参加している状態のこと）が今も続いているかだよ。",
+      "analogy": "たとえば、部活の写真をまとめる係が、掲載に同意した人の名簿を持っているとしよう。去年の部員名簿にその人の名前を見つけたよ。でも、その人が退部した後の合宿写真まで、本人の同意で載せていいとは言えないよね。",
+      "vibe_coder_thought": "「同意もあるし、参加の記録も見つかったから、この部屋も入れていいよね！」",
+      "crash_story_3steps": [
+        "管理者が、同意を得た人の分を書き出したよ。その中に、もう非公開の部屋を抜けた人がいたんだ。",
+        "抜けた後も、参加した記録は残るよ。書き出す部屋を選ぶときに、昔の記録まで「今も参加中」と数えてしまったんだ。",
+        "その結果、会話も添付ファイルも混ざったよ。履歴を共有する部屋では脱退後の投稿まで、履歴を保護する部屋では脱退して読めなくなった昔の投稿まで入ったんだ。"
+      ],
+      "fix_in_plain_japanese": "Zulipは、書き出す部屋を選ぶときに、すでに終わった購読を除いたよ。まず、同意した人が今も参加している部屋に絞ろう。次に、その部屋で過去の会話をどこまで読めるかを確かめるんだ。添付ファイルも、書き出していいと決まった投稿からだけ集めようね。ほかに同意した人がいない部屋なら、抜けた後は本文も添付も出ないか確かめてみよう。",
+      "senior_check_phrase": "同意した人が今も読める範囲に、本文も添付も収まっているかな？",
+      "glossary": [
+        {
+          "term": "非公開チャンネル",
+          "meaning": "参加できる人が限られた会話の部屋だよ。過去の会話をどこまで読めるかも部屋の決まりによるんだ。"
+        },
+        {
+          "term": "エクスポート",
+          "meaning": "アプリの中の情報を、外で使える形にまとめて取り出すことだよ。"
+        },
+        {
+          "term": "購読",
+          "meaning": "ここでは会話の部屋に参加することだよ。抜けても、以前参加していた記録は残るんだ。"
+        }
+      ],
+      "diagram_caption": "この部屋で同意したのは、すでに抜けた一人だけだよ。右は「今」の欄を見て、本文も添付も書き出す対象から外しているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>この部屋で同意したのは、すでに抜けた一人だけだよ。右は「今」の欄を見て、本文も添付も書き出す対象から外しているね。</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"8\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(10 8)\"><rect x=\"1\" y=\"1\" width=\"302\" height=\"242\" rx=\"13\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"12\" y=\"10\" width=\"280\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><path d=\"M28 22l12 12m0 -12L28 34\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"33\" font-weight=\"bold\">修正前　昔の記録も数える</text><text x=\"152\" y=\"70\">同意したのは元の参加者だけ</text><path d=\"M48 95H256m-6 -5l6 5 -6 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"84\" cy=\"95\" r=\"5\" fill=\"#0f766e\"/><rect x=\"26\" y=\"109\" width=\"116\" height=\"42\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"84\" y=\"135\">以前は参加中</text><circle cx=\"220\" cy=\"95\" r=\"5\" fill=\"#0f766e\"/><rect x=\"162\" y=\"109\" width=\"116\" height=\"42\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"220\" y=\"135\">今は脱退済み</text><text x=\"152\" y=\"177\">以前の参加を有効と判断</text><rect x=\"12\" y=\"193\" width=\"280\" height=\"38\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"217\" font-weight=\"bold\">本文も添付も混ざる</text></g><g transform=\"translate(326 8)\"><rect x=\"1\" y=\"1\" width=\"302\" height=\"242\" rx=\"13\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"12\" y=\"10\" width=\"280\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><path d=\"M27 28l5 5 9 -11\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"33\" font-weight=\"bold\">修正後　今の参加を確かめる</text><text x=\"152\" y=\"70\">同意したのは元の参加者だけ</text><path d=\"M48 95H256m-6 -5l6 5 -6 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"84\" cy=\"95\" r=\"5\" fill=\"#0f766e\"/><rect x=\"26\" y=\"109\" width=\"116\" height=\"42\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"84\" y=\"135\">以前は参加中</text><circle cx=\"220\" cy=\"95\" r=\"5\" fill=\"#0f766e\"/><rect x=\"162\" y=\"109\" width=\"116\" height=\"42\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"220\" y=\"135\">今は脱退済み</text><text x=\"152\" y=\"177\">今の参加者に同意者なし</text><rect x=\"12\" y=\"193\" width=\"280\" height=\"38\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"217\" font-weight=\"bold\">本文も添付も対象外</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0017",
+      "tldr_one_liner": "実際に書いた人と差出人を取り違えて、仲間に届いたメッセージが別の人の発言に見えてしまったんだ。",
+      "background_for_beginners": "Zulipで仲間を数人選んで話すのが、グループDM（＝選んだ人たちだけで交わすメッセージのこと）だよ。画面に「花さん」と出たら、花さんが書いたと思うよね。ところが、ほかの仕組みとつなぐときには、代理送信（＝許可を得て、別の人の名義で送る仕組みのこと）が必要な場合もあるんだ。",
+      "analogy": "たとえば、放送委員が校内放送でお便りを読む場面を思い浮かべてね。原稿を持ってきたのは空さんで、差出人の欄には花さんとあるよ。花さんの名前で読んでいいかは、空さんが代理を任されているか確かめてから決めたいよね。",
+      "vibe_coder_thought": "「投稿した人が誰かは確認済みだし、差出人の欄はそのまま使っていいよね！」",
+      "crash_story_3steps": [
+        "特定の設定を使っていた組織で、一般のメンバーが自分も参加するグループDMに投稿したときの話だよ。",
+        "実際に投稿した人と、差出人として表示する人を混同していたんだ。代理を任されていない人の投稿が別の人の名義で保存され、そのまま届いてしまったよ。",
+        "受け取った仲間には、別の人が書いた普通の発言に見えたんだ。本来そのメンバーには許されていない会話の開始や送信ができる場合もあったよ。"
+      ],
+      "fix_in_plain_japanese": "Zulipは、代理の差出人を指定できるのを、はっきり許可された場合に限ったよ。ふだんの投稿なら、本人だと確かめた人をアプリ側で差出人にしよう。代理のときも、実際に送るのは誰かを覚えておこうね。その人や仕組みが、どの組織で誰の名義を使い、どこに送っていいかを確かめるんだ。後からたどれるように、送った人と表示した差出人の両方を記録しておこう。",
+      "senior_check_phrase": "実際に送る人には、その差出人の名前でその相手に送っていいという許可があるかな？",
+      "glossary": [
+        {
+          "term": "グループDM",
+          "meaning": "数人の相手を選んで話す場だよ。発言ごとに誰から届いたかが表示されるよ。"
+        },
+        {
+          "term": "代理送信",
+          "meaning": "別の人に代わって、その人の名前でメッセージを届けることだよ。誰の代わりを務めていいか、許可が要るんだ。"
+        }
+      ],
+      "diagram_caption": "空さんがふだんの投稿をした例だよ。上の「投稿した人」と下の「画面の差出人」を指でたどって、名前がそろうか見てね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>空さんがふだんの投稿をした例だよ。上の「投稿した人」と下の「画面の差出人」を指でたどって、名前がそろうか見てね。</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"8\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(10 8)\"><rect x=\"1\" y=\"1\" width=\"302\" height=\"242\" rx=\"13\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"12\" y=\"10\" width=\"280\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><path d=\"M28 22l12 12m0 -12L28 34\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"33\" font-weight=\"bold\">修正前　差出人を取り違える</text><rect x=\"41\" y=\"59\" width=\"222\" height=\"39\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><path d=\"M58 89q8 -15 16 0\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"66\" cy=\"73\" r=\"5\" fill=\"#0f766e\"/><text x=\"160\" y=\"83\">投稿した人は空さん</text><path d=\"M152 103v15m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"41\" y=\"123\" width=\"222\" height=\"40\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"148\">許可のない別人の名前</text><path d=\"M152 169v15m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"193\" width=\"280\" height=\"38\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"217\" font-weight=\"bold\">画面の差出人は花さん</text></g><g transform=\"translate(326 8)\"><rect x=\"1\" y=\"1\" width=\"302\" height=\"242\" rx=\"13\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"12\" y=\"10\" width=\"280\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><path d=\"M27 28l5 5 9 -11\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"33\" font-weight=\"bold\">修正後　本人の名義で送る</text><rect x=\"41\" y=\"59\" width=\"222\" height=\"39\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><path d=\"M58 89q8 -15 16 0\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"66\" cy=\"73\" r=\"5\" fill=\"#0f766e\"/><text x=\"160\" y=\"83\">投稿した人は空さん</text><path d=\"M152 103v15m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"41\" y=\"123\" width=\"222\" height=\"40\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"148\">通常の投稿は本人の名前</text><path d=\"M152 169v15m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"193\" width=\"280\" height=\"38\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"217\" font-weight=\"bold\">画面の差出人は空さん</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0018",
+      "tldr_one_liner": "支払いを担当していない人にもカード変更の手続きを用意したため、会社がいつも使う支払方法が変わるおそれがあったんだ。",
+      "background_for_beginners": "Zulip Cloudで会社の支払いに使うカードを変える場面を考えよう。ここで必要なのが請求権限（＝その会社の支払いを管理していいという許可のこと）だよ。アプリはStripe（＝支払いの手続きを引き受ける仕組みのこと）に、決済セッション（＝ここではカードを変更するための一回分の手続きのこと）を用意してもらうんだ。",
+      "analogy": "たとえば、会社で銀行に出す引き落とし口座の変更届を考えてね。銀行から本物の受領印がついた控えが戻ってきたよ。その印で、銀行が受け取ったことはわかるね。でも、届けを出した社員に会社が口座変更を任せたかどうかは、社内で確かめる必要があるよね。",
+      "vibe_coder_thought": "「支払い先から本物の通知が来たんだから、会社も変更を認めているはずだよね！」",
+      "crash_story_3steps": [
+        "会社の支払いを任されていない一般メンバーから、カード変更の申し込みがあった場合を見てみよう。",
+        "アプリは、その会社の請求権限を確かめずに、変更用の決済セッションを用意してしまったんだ。",
+        "その手続きが進むと、会社がふだんの支払いに使う方法が変わるおそれがあったよ。後から届く通知だけでは、最初に申し込んだ人の許可まではわからないんだ。"
+      ],
+      "fix_in_plain_japanese": "Zulip Cloudでは、カード変更の手続きを用意する前に、申し込んだ人の請求権限を確かめるようにしたよ。別の会社で担当者をしていても、今回の会社で許可があるかを見るんだ。さらに、誰が何を申し込み、どの顧客番号に対する変更だったかをアプリ側に控えておこう。通知が来たら、署名（＝送り元が本物か確かめるための印のこと）と、この控えの両方を確かめようね。同じ通知がもう一度届いても、変更は一度だけにしよう。",
+      "senior_check_phrase": "カード変更の手続きを作る前に、この会社の支払いを任された人か確かめたかな？",
+      "glossary": [
+        {
+          "term": "請求権限",
+          "meaning": "会社の支払いに関する操作を任されていることだよ。社員全員が持っているとは限らないんだ。"
+        },
+        {
+          "term": "Stripe",
+          "meaning": "アプリに代わって、カードの登録など支払いに関する手続きを引き受けるサービスだよ。"
+        },
+        {
+          "term": "決済セッション",
+          "meaning": "支払いに関する一回分の手続きをまとめたものだよ。ここでの目的は会社のカードを変更することだね。"
+        },
+        {
+          "term": "署名",
+          "meaning": "届いた通知が本当に送り元から来たかを確かめる印だよ。会社が誰に変更を任せたかは別に調べようね。"
+        }
+      ],
+      "diagram_caption": "支払いを任されていない人の申し込みだよ。右は変更の手続きを作る前に、会社の担当者かどうかを確認しているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>支払いを任されていない人の申し込みだよ。右は変更の手続きを作る前に、会社の担当者かどうかを確認しているね。</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"8\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(10 8)\"><rect x=\"1\" y=\"1\" width=\"302\" height=\"242\" rx=\"13\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"12\" y=\"10\" width=\"280\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><path d=\"M28 22l12 12m0 -12L28 34\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"33\" font-weight=\"bold\">修正前　担当の確認が抜ける</text><rect x=\"23\" y=\"59\" width=\"258\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><rect x=\"36\" y=\"69\" width=\"30\" height=\"18\" rx=\"3\" fill=\"#ffffff\" stroke=\"#0f766e\"/><path d=\"M37 75H65m-25 7h7\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"169\" y=\"83\">担当外の人の申し込み</text><path d=\"M152 101v15m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"23\" y=\"121\" width=\"258\" height=\"40\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"146\">カード変更の手続きを用意</text><path d=\"M152 168v15m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"193\" width=\"280\" height=\"38\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"217\" font-weight=\"bold\">会社の支払方法が変わり得る</text></g><g transform=\"translate(326 8)\"><rect x=\"1\" y=\"1\" width=\"302\" height=\"242\" rx=\"13\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"12\" y=\"10\" width=\"280\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><path d=\"M27 28l5 5 9 -11\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"33\" font-weight=\"bold\">修正後　手続きの前に確認</text><rect x=\"23\" y=\"59\" width=\"258\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><rect x=\"36\" y=\"69\" width=\"30\" height=\"18\" rx=\"3\" fill=\"#ffffff\" stroke=\"#0f766e\"/><path d=\"M37 75H65m-25 7h7\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"169\" y=\"83\">担当外の人の申し込み</text><path d=\"M152 101v15m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"23\" y=\"121\" width=\"258\" height=\"40\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"146\">この会社の担当？　いいえ</text><path d=\"M152 168v15m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"193\" width=\"280\" height=\"38\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"217\" font-weight=\"bold\">変更の手続きは作らない</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0019",
+      "tldr_one_liner": "話題の名前を画面の作り方を指示する文として扱い、読む人の画面で意図しない処理が動くおそれがあったんだ。",
+      "background_for_beginners": "Zulipでは、会話にトピック名（＝何の話かがわかる見出しのこと）を付けられるよ。その名前は、ツールチップ（＝画面に小さく浮かぶ説明の吹き出しのこと）にも出てくるんだ。一覧と吹き出しに同じ文字が出ていても、それぞれの場所で画面を作る仕組みは違うことがあるよ。",
+      "analogy": "たとえば、文化祭で看板を作る係になったとしよう。「店の名前」と「文字を赤くする」といった作業指示が同じ紙に並ぶと、どこまでが店名か迷うよね。看板の形や色は係が決めて、店名の欄は受け取った文字をそのまま写せばいいんだ。",
+      "vibe_coder_thought": "「一覧でちゃんと名前が読めたし、小さな吹き出しもきっと大丈夫だよね！」",
+      "crash_story_3steps": [
+        "当時の開発中の版と、試用版の7.0-beta1、7.0-beta2で、会話を読む人の画面に話題の吹き出しが出たよ。",
+        "投稿者が付けた名前を、吹き出しの中ではHTML（＝画面の部品や並べ方を書き表す言葉のこと）として扱ってしまったんだ。",
+        "そのため、読む人の画面で意図しない処理が動くおそれがあったよ。こうした問題をXSS（＝他の人が入力した内容が、見る人の画面で命令として動いてしまう問題のこと）と呼ぶんだ。"
+      ],
+      "fix_in_plain_japanese": "Zulipは、開発中の版と7.0-beta3で、名前を吹き出しに渡すところを直したよ。吹き出しの形や飾りは、アプリが決めたひな形で作ろう。名前を入れる欄には、投稿者が書いたものを文字としてだけ置くんだ。たとえば、かぎ括弧や引用符を含む見出しも、吹き出しで元どおりに読めるか見てみよう。見出しの文字から余計な画面の部品ができていないかも確かめようね。",
+      "senior_check_phrase": "一覧でも小さな吹き出しでも、名前は文字としてだけ表示されるかな？",
+      "glossary": [
+        {
+          "term": "トピック名",
+          "meaning": "会話を話題ごとに分けるための見出しだよ。「遠足の持ち物」みたいに投稿者が付けるんだ。"
+        },
+        {
+          "term": "ツールチップ",
+          "meaning": "画面の一部に小さく現れる説明の吹き出しだよ。ここには話題の名前が入るよ。"
+        },
+        {
+          "term": "HTML",
+          "meaning": "見出しや段落など、画面にどんな部品を置くかを書き表す言葉だよ。"
+        },
+        {
+          "term": "XSS",
+          "meaning": "本来は表示するだけの言葉が、読む人の画面で命令として動いてしまう問題だよ。"
+        }
+      ],
+      "diagram_caption": "吹き出しの枠と、その中の名前に注目してね。右はアプリが枠を作り、名前は文字としてそこに収めているよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>吹き出しの枠と、その中の名前に注目してね。右はアプリが枠を作り、名前は文字としてそこに収めているよ。</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"8\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(10 8)\"><rect x=\"1\" y=\"1\" width=\"302\" height=\"242\" rx=\"13\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"12\" y=\"10\" width=\"280\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><path d=\"M28 22l12 12m0 -12L28 34\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"33\" font-weight=\"bold\">修正前　名前と飾りが混ざる</text><rect x=\"71\" y=\"57\" width=\"162\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"78\">投稿者が付けた名前</text><path d=\"M152 92v15m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M37 112h230q8 0 8 8v35q0 8 -8 8H109l-19 14v-14H37q-8 0 -8 -8v-35q0 -8 8 -8Z\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"133\">飾りと名前を一緒に</text><text x=\"152\" y=\"153\">画面を作る指示として読む</text><rect x=\"12\" y=\"193\" width=\"280\" height=\"38\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"217\" font-weight=\"bold\">意図しない処理が動き得る</text></g><g transform=\"translate(326 8)\"><rect x=\"1\" y=\"1\" width=\"302\" height=\"242\" rx=\"13\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"12\" y=\"10\" width=\"280\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><path d=\"M27 28l5 5 9 -11\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"33\" font-weight=\"bold\">修正後　名前は文字だけ</text><rect x=\"71\" y=\"57\" width=\"162\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"78\">投稿者が付けた名前</text><path d=\"M152 92v15m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M37 112h230q8 0 8 8v35q0 8 -8 8H109l-19 14v-14H37q-8 0 -8 -8v-35q0 -8 8 -8Z\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"133\">アプリが決めた枠</text><text x=\"152\" y=\"153\">中身は名前の文字だけ</text><rect x=\"12\" y=\"193\" width=\"280\" height=\"38\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"217\" font-weight=\"bold\">名前がそのまま読める</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0020",
+      "tldr_one_liner": "投稿や編集にはあった長さの決まりが下見のときに抜けていて、ほかの人まで待たせるおそれがあったんだ。",
+      "background_for_beginners": "Zulipでは、Markdown（＝記号を使って太字や箇条書きなどを表す書き方のこと）が使えるよ。記号を読み取って、太字などを画面に出す準備をするのが描画（＝ここでは書いた文を表示用の形に整える作業のこと）だよ。プレビュー（＝投稿前に仕上がりを確かめる機能のこと）だけでも、この作業がいるんだ。",
+      "analogy": "たとえば、学校の印刷室で「原稿は一人十枚まで」と決めたとしよう。清書も直しも枚数を確かめるのに、試し刷りだけ数え忘れたらどうなるかな。試し刷りにも同じ印刷機を使うから、次の人が長く待つかもしれないよね。",
+      "vibe_coder_thought": "「下見なら投稿は残らないし、文章の長さまで調べなくていいよね！」",
+      "crash_story_3steps": [
+        "Zulipで本人確認を済ませた人が、文章の仕上がりを確かめる場面だよ。",
+        "投稿や編集では、本文の長さに上限があったんだ。ところが、描画だけを頼むときにはこの確認が抜けていて、上限を超える文まで読み取っていたよ。",
+        "長い文を読み解く仕事で、CPU（＝コンピューターの中で計算を受け持つ部分のこと）が忙しくなるんだ。その分、ほかの人への返事まで遅くなるおそれがあったよ。"
+      ],
+      "fix_in_plain_japanese": "Zulipは、描画だけを頼まれたときにも、投稿や編集と同じ本文の長さの上限を設けたよ。長さを確かめるのは、記号を読み解き始める前だよ。三つの入り口で、上限ぴったりの文なら先へ進めるか確かめよう。上限を一文字でも超えたら、長すぎると伝えて、読み解く作業は一度も始めないのが大事なんだ。",
+      "senior_check_phrase": "投稿も編集も下見も、文章を読み解く前に同じ長さの決まりを確かめているかな？",
+      "glossary": [
+        {
+          "term": "Markdown",
+          "meaning": "文章に記号を添えて、太字や箇条書きなどの見た目を指定する書き方だよ。"
+        },
+        {
+          "term": "描画",
+          "meaning": "ここでは、文章と記号を読み取って、画面に出せる形に組み立てる作業だよ。"
+        },
+        {
+          "term": "プレビュー",
+          "meaning": "仕上がりを先に見ることだよ。投稿を残さなくても見た目を作る仕事は必要なんだ。"
+        },
+        {
+          "term": "CPU",
+          "meaning": "コンピューターの中で計算をする部分だよ。一つの仕事に時間を取られると、ほかの仕事が待たされることがあるんだ。"
+        }
+      ],
+      "diagram_caption": "三つの入り口のうち、いちばん下の「下見」を左右で見比べよう。右では下見でも読み始める前に長さを確かめているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>三つの入り口のうち、いちばん下の「下見」を左右で見比べよう。右では下見でも読み始める前に長さを確かめているね。</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"8\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(10 8)\"><rect x=\"1\" y=\"1\" width=\"302\" height=\"242\" rx=\"13\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"12\" y=\"10\" width=\"280\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"none\"/><path d=\"M28 22l12 12m0 -12L28 34\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"33\" font-weight=\"bold\">修正前　下見の確認が抜ける</text><text x=\"152\" y=\"68\">本文を読み解く前の確認</text><rect x=\"26\" y=\"77\" width=\"72\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"62\" y=\"97\">投稿</text><path d=\"M105 92h23m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"136\" y=\"77\" width=\"142\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"207\" y=\"97\">長さを確認</text><rect x=\"26\" y=\"114\" width=\"72\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"62\" y=\"134\">編集</text><path d=\"M105 129h23m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"136\" y=\"114\" width=\"142\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"207\" y=\"134\">長さを確認</text><rect x=\"26\" y=\"151\" width=\"72\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"62\" y=\"171\">下見</text><path d=\"M105 166h23m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"136\" y=\"151\" width=\"142\" height=\"30\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"207\" y=\"171\">確認なし</text><rect x=\"12\" y=\"193\" width=\"280\" height=\"38\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"217\" font-weight=\"bold\">長い文の処理で他の人も待つ恐れ</text></g><g transform=\"translate(326 8)\"><rect x=\"1\" y=\"1\" width=\"302\" height=\"242\" rx=\"13\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"12\" y=\"10\" width=\"280\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"none\"/><path d=\"M27 28l5 5 9 -11\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"33\" font-weight=\"bold\">修正後　三つとも先に確認</text><text x=\"152\" y=\"68\">本文を読み解く前の確認</text><rect x=\"26\" y=\"77\" width=\"72\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"62\" y=\"97\">投稿</text><path d=\"M105 92h23m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"136\" y=\"77\" width=\"142\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"207\" y=\"97\">長さを確認</text><rect x=\"26\" y=\"114\" width=\"72\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"62\" y=\"134\">編集</text><path d=\"M105 129h23m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"136\" y=\"114\" width=\"142\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"207\" y=\"134\">長さを確認</text><rect x=\"26\" y=\"151\" width=\"72\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"62\" y=\"171\">下見</text><path d=\"M105 166h23m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"136\" y=\"151\" width=\"142\" height=\"30\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"207\" y=\"171\">長さを確認</text><rect x=\"12\" y=\"193\" width=\"280\" height=\"38\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"217\" font-weight=\"bold\">上限を超えたら読み始めない</text></g></g></svg>"
+    }
+  ]
+}
