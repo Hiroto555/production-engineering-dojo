@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "batch_id": "B07",
+  "kind": "questions_friendly",
+  "items": [
+    {
+      "id": "Q25",
+      "warm_intro": "返事が少しずつ届くストリーム（＝ひと続きの情報を小分けに受け取る仕組みのこと）を想像してね。今回は、最初と最後に届く使用量のメモを一緒に読もう。最後のメモだけで計算すると、最初にかかったお金が消えちゃうんだ。",
+      "hints": [
+        "まず、last_event（＝最後に届いたお知らせのこと）に丸をつけよう。そこに書いてある数字だけで、最初の入力10を思い出せるかな？",
+        "入力、キャッシュ（＝もう一度使えるように取っておいた内容のこと）の読み取り、出力の順に、最初と最後の数字を縦に並べてみて。最後の二つの0は、どちらも「使わなかった」という意味かな？",
+        "この設問では入力の0は仮の印で、読み取りは空欄だよ。そこは前の数字を残して、出力だけを確定した0に直そう。それぞれに単価の3、1、7を掛けたらいくらかな？"
+      ],
+      "plain_explanation": "図の入力の列を上からたどると、仮の0が来ても10が残るね。読み取りも20を残し、出力は仮の2を確定した0に置き換えるよ。費用はマイクロドル（＝1ドルの100万分の1のこと）で数えるから、10×3＋20×1＋0×7＝50マイクロドルだね。もし出力が5で確定したら、50に5×7を足して85だよ。どちらも、同じ合計がもう一度届いても足し直さないでね。最後のメモが届く前に通信が切れたら、明細には分かっている入力分の50と、まだ決まっていない出力分を分けて書こう。",
+      "common_trap": "「じゃあ、0は全部読み飛ばそう」と思うよね。それだと出力の仮の2が残り、余分に14マイクロドルまで数えちゃうよ。",
+      "memory_hook": "同じゼロでも、欄ごとに「仮かな、確定かな？」",
+      "glossary": [
+        {
+          "term": "ストリーム",
+          "meaning": "返事の完成を待たずに、できたところから順に受け取る仕組みだよ。"
+        },
+        {
+          "term": "last_event",
+          "meaning": "一連のお知らせの最後の一つだよ。前に届いた内容が全部載るとは限らないんだ。"
+        },
+        {
+          "term": "キャッシュ",
+          "meaning": "前に処理した内容を取っておいたものだよ。今回はそこから読んだ分に別の値段がつくよ。"
+        },
+        {
+          "term": "マイクロドル",
+          "meaning": "100万マイクロドルで1ドルだよ。ごく小さな費用も数えやすくなるね。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>使用量を欄ごとに読み、入力10、読み取り20、出力0を採用する</title><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g fill=\"#0f172a\" font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\"><g font-weight=\"700\"><rect x=\"14\" y=\"12\" width=\"147\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"87.5\" y=\"36\">届いた順</text></g><g font-weight=\"700\"><rect x=\"169\" y=\"12\" width=\"147\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"242.5\" y=\"36\">通常入力</text></g><g font-weight=\"700\"><rect x=\"324\" y=\"12\" width=\"147\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"397.5\" y=\"36\">キャッシュ読取</text></g><g font-weight=\"700\"><rect x=\"479\" y=\"12\" width=\"147\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"552.5\" y=\"36\">出力</text></g><g><rect x=\"14\" y=\"58\" width=\"147\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"87.5\" y=\"82\">最初</text></g><g><rect x=\"169\" y=\"58\" width=\"147\" height=\"38\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"242.5\" y=\"82\">10</text></g><g><rect x=\"324\" y=\"58\" width=\"147\" height=\"38\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"397.5\" y=\"82\">20</text></g><g><rect x=\"479\" y=\"58\" width=\"147\" height=\"38\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"552.5\" y=\"82\">2（仮）</text></g><g><rect x=\"14\" y=\"104\" width=\"147\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"87.5\" y=\"128\">最後</text></g><g><rect x=\"169\" y=\"104\" width=\"147\" height=\"38\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"242.5\" y=\"128\">0（仮の印）</text></g><g><rect x=\"324\" y=\"104\" width=\"147\" height=\"38\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"397.5\" y=\"128\">空欄</text></g><g><rect x=\"479\" y=\"104\" width=\"147\" height=\"38\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"552.5\" y=\"128\">0（確定）</text></g><g font-weight=\"700\"><rect x=\"14\" y=\"150\" width=\"147\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"87.5\" y=\"174\">計算に使う数</text></g><g font-weight=\"700\"><rect x=\"169\" y=\"150\" width=\"147\" height=\"38\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"242.5\" y=\"174\">10を残す</text></g><g font-weight=\"700\"><rect x=\"324\" y=\"150\" width=\"147\" height=\"38\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"397.5\" y=\"174\">20を残す</text></g><g font-weight=\"700\"><rect x=\"479\" y=\"150\" width=\"147\" height=\"38\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"552.5\" y=\"174\">0に直す</text></g><g><rect x=\"14\" y=\"198\" width=\"244\" height=\"50\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"136\" y=\"217.5\">最後のメモだけだと</text><text x=\"136\" y=\"238.5\">入力分の50が消える</text></g><path d=\"M266 223L289 223M284 219l5 4 -5 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g font-weight=\"700\"><rect x=\"298\" y=\"198\" width=\"328\" height=\"50\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"462\" y=\"217.5\">10×3 ＋ 20×1 ＋ 0×7</text><text x=\"462\" y=\"238.5\">合計 50マイクロドル</text></g></g></svg>"
+    },
+    {
+      "id": "Q26",
+      "warm_intro": "モデル（＝質問を受けて答えを作る仕組みのこと）Aが、途中まで働いてから止まったよ。保存済みのBへのフォールバック（＝失敗したときに代わりの相手に切り替えること）で、この人がBを使えるかの確認が抜けているんだ。しかもBの仕事にAの値段をつけているから、順番に直していこう。",
+      "hints": [
+        "まず、最初の行で利用を許した相手に丸をつけよう。次の行で選び直したBにも、その丸をつけていいのかな？",
+        "たとえば、会社が契約した会議室でも、使える部署が部屋ごとに違うことがあるよね。Bに送る直前に、元の利用者と所属チームのどんな情報が要るかな？",
+        "Bを使えると確認できたときだけ送ろう。次は明細にAとBの行を作ってみて。途中まで進んだAにも費用がかかったら、それぞれどちらの契約単価を使うかな？"
+      ],
+      "plain_explanation": "Bを選んだら、元のキー（＝呼び出し元を見分けるための鍵のこと）とチームの両方で、Bを使ってよいか確かめよう。Aだけが許可されているときも、許可を調べられないときも、Bへの送信は0件だよ。Bも使える場合は、依頼の番号を一つ書き、その下にAとBを試したときの番号を一つずつ書こう。各回の原価（＝その処理でこちらが負担した費用のこと）は、実際に処理した先の契約単価で計算するよ。たとえばAの失敗分が0.02ドル、Bの成功分が0.12ドルなら、依頼1件で計0.14ドルだね。同じ明細をキー別とチーム別に集計して、どちらも0.14ドルになるか確かめよう。",
+      "common_trap": "「返事は一つだから、成功したBの分だけ数えればいい」と思いやすいよね。失敗したAでも、止まるまでの仕事にかかった費用は明細に残そう。",
+      "memory_hook": "行き先ごとに許可を取り、試した先ごとに値段をつける。",
+      "glossary": [
+        {
+          "term": "モデル",
+          "meaning": "ここでは質問を処理する相手だよ。AとBで利用条件や値段が違うんだ。"
+        },
+        {
+          "term": "キー",
+          "meaning": "どの利用者や仕組みから来た依頼かを見分けるために使う鍵だよ。"
+        },
+        {
+          "term": "原価",
+          "meaning": "依頼を処理するためにサービスの運営側が負担する金額だよ。"
+        },
+        {
+          "term": "フォールバック",
+          "meaning": "最初の相手が応えられなかったときに、代わりの相手に切り替えることだよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>Aが途中で止まったらBの許可を確認し、使った分を一つの依頼にまとめる</title><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g fill=\"#0f172a\" font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\"><g><rect x=\"16\" y=\"12\" width=\"232\" height=\"46\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"132\" y=\"29.5\">Aが途中で停止</text><text x=\"132\" y=\"50.5\">代わりのBを選ぶ</text></g><path d=\"M256 35L282 35M277 31l5 4 -5 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g font-weight=\"700\"><rect x=\"290\" y=\"12\" width=\"334\" height=\"46\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"457\" y=\"29.5\">元のキーとチームで</text><text x=\"457\" y=\"50.5\">Bを使えると確認できた？</text></g><path d=\"M457 62L457 85M453 80l4 5 4 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M457 71H132V85m-4 -5 4 5 4 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-linejoin=\"round\" stroke-width=\"2\"/><g font-weight=\"700\"><rect x=\"16\" y=\"92\" width=\"232\" height=\"64\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"132\" y=\"118.5\">許可なし・確認できない</text><text x=\"132\" y=\"139.5\">Bへの送信は0件</text></g><g font-weight=\"700\"><rect x=\"290\" y=\"92\" width=\"334\" height=\"64\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"457\" y=\"118.5\">許可あり</text><text x=\"457\" y=\"139.5\">Bへ送って成功した例</text></g><path d=\"M457 161L457 178M453 173l4 5 4 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g><rect x=\"16\" y=\"185\" width=\"232\" height=\"61\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"132\" y=\"210\">このときはBを使わず</text><text x=\"132\" y=\"231\">Aでかかった分を記録</text></g><g font-weight=\"700\"><rect x=\"290\" y=\"185\" width=\"334\" height=\"61\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"457\" y=\"210\">A 0.02ドル ＋ B 0.12ドル</text><text x=\"457\" y=\"231\">依頼1件の原価 0.14ドル</text></g></g></svg>"
+    },
+    {
+      "id": "Q27",
+      "warm_intro": "DB（＝取引などを整理して保存する場所のこと）を新しい版に替える途中で、作業が止まったよ。今回はリンク方式（＝新旧の版が同じ保存ファイルを使う方法のこと）なんだ。新版を一度でも起動したかどうかで、戻り方が変わるよ。",
+      "hints": [
+        "まずは「準備ができた」という印を見てみよう。この印だけで、元の版に戻ったことや、昨日の注文を読めることまで分かるかな？",
+        "たとえば新旧の係が同じ帳簿を使っているとしよう。新しい係が書き込んだあと、古い係を呼び戻すだけで帳簿の中身も元に戻るかな？",
+        "起動前なら更新Job（＝版を切り替える作業を自動で進める係のこと）が残っていないか見よう。起動後なら別の場所でPITR（＝指定した時刻の状態に戻すこと）を試そう。戻したい時刻Tのすぐ前とすぐ後に確定した取引を一つずつ探してみて。"
+      ],
+      "plain_explanation": "①の起動前なら、古いデータで再起動できると確かめてから、更新作業を終了させて状態の記録も旧版に戻そう。旧版が動き、更新の係が残っておらず、更新前の注文が読めたら合格だよ。②は新版の起動で元のファイルも変わり得るから、外への通知や決済を止めた別のDBを用意しよう。T以前に取った独立した控えに、WAL（＝変更を順番に書き残した記録のこと）を途切れずにTまで反映するよ。DBの時計でTを挟んで確定した二つの注文を番号で探し、直前の注文は1件、直後の注文は0件なら狙いどおりだね。T以後にお客さんに成功を伝えた取引は別に控えて、もう一度反映してよいか一件ずつ判断しよう。",
+      "common_trap": "RPO（＝失ってもよいデータの時間幅の目標のこと）と比べるときは、わざと選んだTに惑わされず、障害直前に復元可能だった最新の取引の確定時刻から障害までを測ろう。RTO（＝業務再開までの時間の目標のこと）と比べるのは、復旧を始めてから業務用の窓口で注文を読めるようになるまでの時間だよ。",
+      "memory_hook": "新版を起動したかで道を分け、戻した時刻の両側を読む。",
+      "glossary": [
+        {
+          "term": "DB",
+          "meaning": "注文番号や金額などをしまい、あとから探して読めるようにする場所だよ。"
+        },
+        {
+          "term": "リンク方式",
+          "meaning": "古い版と新しい版が同じファイルを使うよ。片方が書き込むと、もう片方から見える中身も変わるんだ。"
+        },
+        {
+          "term": "更新Job",
+          "meaning": "版を切り替えるための自動作業だよ。途中で止まったまま残っていると、旧版での再開を邪魔することがあるよ。"
+        },
+        {
+          "term": "WAL",
+          "meaning": "保存する内容をどう変えたか、順番に残した記録だよ。控えを取ったあとに起きた変更も順にたどれるんだ。"
+        },
+        {
+          "term": "PITR",
+          "meaning": "控えと変更の記録を使い、指定した時刻の状態に戻すことだよ。"
+        },
+        {
+          "term": "RPO",
+          "meaning": "障害が起きたとき、どれだけ新しい記録まで取り戻せればよいかを時間で決めた目標だよ。"
+        },
+        {
+          "term": "RTO",
+          "meaning": "業務を再開するまでに使える時間の目標だよ。今回は復旧作業を始めたところで時計を動かそう。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>新版の起動前は旧版と注文を確認し、起動後は別のDBに時刻Tまで復元する</title><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g fill=\"#0f172a\" font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\"><g font-weight=\"700\"><rect x=\"14\" y=\"12\" width=\"262\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"145\" y=\"36\">① 新版を起動する前</text></g><g font-weight=\"700\"><rect x=\"290\" y=\"12\" width=\"336\" height=\"38\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"458\" y=\"36\">② 新版を起動して書き込み済み</text></g><path d=\"M145 55L145 68M141 63l4 5 4 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M458 55L458 68M454 63l4 5 4 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g><rect x=\"14\" y=\"74\" width=\"262\" height=\"54\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"145\" y=\"95.5\">旧データで起動できる？</text><text x=\"145\" y=\"116.5\">更新を終え、記録も旧版へ</text></g><g><rect x=\"290\" y=\"74\" width=\"336\" height=\"54\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"458\" y=\"95.5\">元のファイルも変わり得る</text><text x=\"458\" y=\"116.5\">旧版に替えるだけでは危険</text></g><path d=\"M145 134L145 149M141 144l4 5 4 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M458 134L458 149M454 144l4 5 4 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g font-weight=\"700\"><rect x=\"14\" y=\"156\" width=\"262\" height=\"90\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"145\" y=\"185\">旧版で起動</text><text x=\"145\" y=\"206\">更新作業は残っていない</text><text x=\"145\" y=\"227\">更新前の注文を読める</text></g><g><rect x=\"290\" y=\"156\" width=\"336\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"458\" y=\"179\">別のDBで控えとWALから復元</text></g><g font-weight=\"700\"><rect x=\"290\" y=\"206\" width=\"129\" height=\"40\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"354.5\" y=\"231\">直前の注文 1件</text></g><path d=\"M458 198v13m0 27v12\" stroke=\"#0f766e\" stroke-width=\"2\"/><text x=\"458\" y=\"231\">時刻T</text><g font-weight=\"700\"><rect x=\"497\" y=\"206\" width=\"129\" height=\"40\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"561.5\" y=\"231\">直後の注文 0件</text></g></g></svg>"
+    },
+    {
+      "id": "Q28",
+      "warm_intro": "本番で使うのは、arm64（＝計算を担う部品の型の一つのこと）向けの配布物だよ。別の版にも、同じ名前のSBOM（＝配布物に何が入っているかをまとめた部品表のこと）があるんだ。今の判定だと取り違えてしまうから、実物と部品表を線で結んでみよう。",
+      "hints": [
+        "まず、作るときに使う材料の欄を見よう。stable（＝指す中身が入れ替わることのある名前のこと）と書いてあるね。明日も同じ材料を選ぶには何を控えておくといいかな？",
+        "配布物の索引（＝機械の型ごとに使うものを示す目次のこと）を開こう。署名（＝誰がどの中身にお墨付きを与えたか確かめられる印のこと）が目次にあれば、直接使うarm64版にも個別の印があると言えるかな？",
+        "ダイジェスト（＝中身から計算した指紋のような値のこと）に注目しよう。目次から選んだarm64版の指紋と、部品表のsubject（＝どの配布物についての表かを示す欄のこと）を比べたら、表そのものの出どころもたどってみて。"
+      ],
+      "plain_explanation": "まず、作るときと動かすときの土台は、実際に上書きして使う材料も含めて、承認した指紋で固定しよう。索引の署名を調べて、署名した人や仕組みの身元を保証したのは誰か、どの公開手順でどの版を出したかを予定と照らし合わせよう。索引からarm64用の子マニフェスト（＝型ごとの配布物の明細のこと）を選んで、直接使うこの子の署名も同じように確かめよう。部品表の対象の指紋は、その子の指紋と一致するかな？署名済みの索引からその表をたどるか、署名済みの来歴（＝誰が何を使って何を作ったかの記録のこと）で表の出どころも確かめよう。全部そろったら、確認した子の指紋をそのまま指定して本番に出せるよ。",
+      "common_trap": "「同じ名前の表があるから大丈夫」と思うと、別の版や別の型の表でも通してしまうよ。署名者が示す版、部品表の対象の型、使った材料のどれか一つでも違うときや、表がないときは本番に出すのを止めよう。",
+      "memory_hook": "目次から子へ、子から部品表へ、指紋と出どころをたどろう。",
+      "glossary": [
+        {
+          "term": "arm64",
+          "meaning": "計算を担当する部品の型の一つだよ。今回はこの型向けに作ったものを使うよ。"
+        },
+        {
+          "term": "SBOM",
+          "meaning": "配布物に入っている部品の名前や版を並べた表だよ。"
+        },
+        {
+          "term": "stable",
+          "meaning": "安定した版を指すためにつける名前だよ。新しい版に同じ名前がつくこともあるよ。"
+        },
+        {
+          "term": "索引",
+          "meaning": "機械の型ごとに、どの明細を見ればいいか教えてくれる目次だよ。"
+        },
+        {
+          "term": "署名",
+          "meaning": "誰がどの内容を認めたか、あとから確かめられる電子的な印だよ。"
+        },
+        {
+          "term": "ダイジェスト",
+          "meaning": "中身から計算する値だよ。名前が同じでも、中身が変わると値が変わるんだ。"
+        },
+        {
+          "term": "subject",
+          "meaning": "この表がどれについて書かれたかを示す欄だよ。対象の中身から計算した値が載っているよ。"
+        },
+        {
+          "term": "子マニフェスト",
+          "meaning": "目次からたどれる、機械の型ごとの明細だよ。今回はarm64用の明細を使うんだ。"
+        },
+        {
+          "term": "来歴",
+          "meaning": "作った人や仕組みと、使った材料、できあがったものを結ぶ記録だよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>材料を固定し、署名済みの索引とarm64版の子、部品表の対象と出どころを照合する</title><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g fill=\"#0f172a\" font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\"><g><rect x=\"12\" y=\"12\" width=\"181\" height=\"56\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"102.5\" y=\"34.5\">作る土台・動かす土台</text><text x=\"102.5\" y=\"55.5\">上書き分も指紋で固定</text></g><path d=\"M199 40L222 40M217 36l5 4 -5 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g><rect x=\"229\" y=\"12\" width=\"182\" height=\"56\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"320\" y=\"34.5\">索引の署名を確認</text><text x=\"320\" y=\"55.5\">発行元・公開手順・版</text></g><path d=\"M417 40L440 40M435 36l5 4 -5 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g><rect x=\"447\" y=\"12\" width=\"181\" height=\"56\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"537.5\" y=\"34.5\">arm64用の子を選ぶ</text><text x=\"537.5\" y=\"55.5\">子の署名も確認</text></g><path d=\"M537 74L537 94M533 89l4 5 4 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g font-weight=\"700\"><rect x=\"447\" y=\"100\" width=\"181\" height=\"55\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"537.5\" y=\"122\">配備する子の指紋</text><text x=\"537.5\" y=\"143\">arm64用</text></g><g font-weight=\"700\"><rect x=\"12\" y=\"100\" width=\"181\" height=\"55\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"102.5\" y=\"122\">部品表のsubject</text><text x=\"102.5\" y=\"143\">対象の指紋</text></g><path d=\"M320 73V88H102V94m-4 -5 4 5 4 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M199 128L222 128M217 124l5 4 -5 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M441 128H418m5 -4 -5 4 5 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/><g font-weight=\"700\"><rect x=\"229\" y=\"100\" width=\"182\" height=\"55\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"320\" y=\"122\">指紋は一致する？</text><text x=\"320\" y=\"143\">表の出どころも確認</text></g><g font-weight=\"700\"><rect x=\"12\" y=\"179\" width=\"300\" height=\"68\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"162\" y=\"207.5\">表がない・別の型の表</text><text x=\"162\" y=\"228.5\">名前が同じでも配備は0回</text></g><g font-weight=\"700\"><rect x=\"328\" y=\"179\" width=\"300\" height=\"68\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"478\" y=\"207.5\">すべて一致</text><text x=\"478\" y=\"228.5\">確認した子の指紋で配備</text></g><path d=\"M320 160V167H162V173m-4 -5 4 5 4 -5M320 167H478V173m-4 -5 4 5 4 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/></g></svg>"
+    }
+  ]
+}
