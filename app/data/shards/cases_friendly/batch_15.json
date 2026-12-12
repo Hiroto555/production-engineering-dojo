@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "batch_id": "A15",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0071",
+      "tldr_one_liner": "予約投稿と反響の集計が同時に接続を更新すると、一方が成功したのに投稿先を切断扱いにしてしまうことがあるよ。",
+      "background_for_beginners": "Postizで、明日の投稿を予約したり、昨日の投稿が何回見られたか調べたりする場面を考えよう。どちらも同じチャンネル（＝Postizにつないだ投稿先のこと）を使うよ。SNS（＝みんなが投稿を見たり共有したりするサービスのこと）からは、投稿などに使うアクセストークン（＝期限つきの鍵のこと）をもらうんだ。鍵の期限が近づいたら、リフレッシュトークン（＝新しい鍵に交換するための引換券のこと）の出番だよ。",
+      "analogy": "たとえば、お店の合鍵を兄と妹が同時に交換しに行ったとしよう。兄が先に新しい鍵と次回の引換券を受け取ったら、妹が持っている古い引換券はもう使えないよね。妹が「お店を開けられない！」と貼り紙をする前に、兄が鍵を置きに戻っていないか、鍵箱をのぞいてみよう。",
+      "vibe_coder_thought": "「鍵の交換を断られたら、すぐに利用者に接続し直してもらえばいいよね！」",
+      "crash_story_3steps": [
+        "予約投稿の係と、投稿の反響を調べる係が、同じチャンネルの鍵をほぼ同時に交換しようとするよ。",
+        "先に予約投稿の係が交換に成功したとしよう。もう一方の係が古い引換券を出すと、SNSに交換を断られてしまうんだ。",
+        "断られた係がすぐに「つなぎ直しが必要」と記録すると、新しい鍵がもうあるのに、そのチャンネルを使えなくしてしまうよ。"
+      ],
+      "fix_in_plain_japanese": "交換を断られたら、SNSに再び頼まずに、同じ組織の同じ接続についてDB（＝みんなで使う記録の保管場所のこと）を読み直すよ。調べるのは直後、約1秒後、約3秒後の最大3回で、先に成功した係が書き込むのを少し待つんだ。削除済み、つなぎ直し待ち、接続途中の記録は除いて、同じSNSの同じ利用者かも確かめるよ。鍵と引換券が両方とも新しく、まだ期限内なら、その組を使うんだ。時間内に見つからなければつなぎ直しが必要と記録し、その状態に変わったときだけ知らせるよ。",
+      "senior_check_phrase": "交換を断られたとき、同じ投稿先の新しい鍵と引換券がもう届いていないか確かめたかな？",
+      "glossary": [
+        {
+          "term": "チャンネル",
+          "meaning": "Postizから投稿できるようにつないだ、一つの投稿先だよ。"
+        },
+        {
+          "term": "SNS",
+          "meaning": "文章や動画を投稿して、ほかの人と共有できるサービスだよ。"
+        },
+        {
+          "term": "アクセストークン",
+          "meaning": "利用者が許可した範囲で、Postizがその人に代わって投稿などをするときに使う鍵だよ。"
+        },
+        {
+          "term": "リフレッシュトークン",
+          "meaning": "新しい鍵を受け取るための引換券だよ。鍵を交換すると、引換券も新しくなることがあるんだ。"
+        },
+        {
+          "term": "DB",
+          "meaning": "別々に動く係が、最新の鍵や期限などを書いたり読んだりできる場所だよ。"
+        }
+      ],
+      "diagram_caption": "左右とも、予約投稿の係は交換に成功しているよ。もう一方の係が断られたあと、右では保存先に新しい組が届いたかを確かめているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 0)\"><rect x=\"0\" y=\"6\" width=\"304\" height=\"248\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"12\" width=\"288\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><path d=\"M21 22l12 12m0 -12l-12 12\" stroke=\"#dc2626\" stroke-width=\"3\" fill=\"none\"/><text x=\"158\" y=\"33\" font-weight=\"700\">修正前　すぐに切断扱い</text><rect x=\"8\" y=\"56\" width=\"288\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"79\">予約投稿の係が鍵の交換に成功</text><path d=\"M152 96v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"112\" width=\"130\" height=\"42\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"73\" y=\"138\" font-weight=\"700\">分析の係は失敗</text><path d=\"M142 133h20m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"166\" y=\"112\" width=\"130\" height=\"42\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"231\" y=\"138\" font-weight=\"700\">切断扱い</text><path d=\"M152 159v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"176\" width=\"288\" height=\"68\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"204\" font-weight=\"700\">新しい鍵があるのに停止</text><text x=\"152\" y=\"228\">利用者につなぎ直しを求める</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"6\" width=\"304\" height=\"248\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"12\" width=\"288\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><path d=\"M20 28l5 5 10 -11\" stroke=\"#059669\" stroke-width=\"3\" fill=\"none\"/><text x=\"158\" y=\"33\" font-weight=\"700\">修正後　保存先を再確認</text><rect x=\"8\" y=\"56\" width=\"288\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"79\">予約投稿の係が鍵の交換に成功</text><path d=\"M152 96v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"112\" width=\"130\" height=\"42\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"73\" y=\"138\">分析の係は失敗</text><path d=\"M142 133h20m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"166\" y=\"112\" width=\"130\" height=\"42\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"231\" y=\"138\" font-weight=\"700\">最大３回確認</text><path d=\"M152 159v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"176\" width=\"288\" height=\"68\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"204\" font-weight=\"700\">有効な新しい組が見つかる</text><text x=\"152\" y=\"228\">その鍵と引換券で接続を保つ</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0072",
+      "tldr_one_liner": "動画を小分けにして送っている途中で、一切れだけ受け取りを断られると、動画まるごと送信失敗になっていたんだ。",
+      "background_for_beginners": "PostizからTikTokへ長い動画を送るところを想像してね。動画を小分けにして順に送るとき、一切れをチャンク（＝動画のどこからどこまでかを決めて切り出した部分のこと）と呼ぶよ。一切れを送るたびに、TikTokから受け取り結果を表す番号が返ってくるんだ。",
+      "analogy": "たとえば、分厚い楽譜を何回かに分けてファクスで送るとしよう。真ん中の束だけ相手が話し中だったら、どうするかな？紙はもう読み取り口を通り抜けているよ。送り直す束だけをもう一度セットするといいよね。",
+      "vibe_coder_thought": "「もう何回か送れば届くでしょ、さっきの読み取り口をそのまま使おう！」",
+      "crash_story_3steps": [
+        "動画の途中で、TikTokから429（＝短い間に送る回数が多すぎるという返事のこと）や5xx（＝相手側で処理に失敗したことを表す500番台の返事のこと）が返るよ。",
+        "その一切れで送信が止まるんだ。しかも使ったストリーム（＝動画の中身を先頭から順に読み出す通り道のこと）は読み終えていて、そのままでは同じ部分を送り直せないよ。",
+        "前の部分は無事に届いていても、動画全体の送信が失敗扱いになってしまうんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、送信が失敗したら使った読み取り口を閉じるよ。429か500以上の番号が返ったときだけ、5秒待ってから、失敗した一切れと同じ範囲を開き直して同じ送り先に送るんだ。送り直すのは最大3回で、最初の1回を入れても合計4回までだよ。200、201、206のどれかが返ったら、その一切れは送れたと判断するよ。通信が途切れて返事を受け取れなかったときも読み取り口を閉じて、ここでの再送はせず、送信を頼んだ側に失敗を伝えるんだ。",
+      "senior_check_phrase": "どんな返事なら、どの一切れを開き直して、あと何回まで送っていいのかな？",
+      "glossary": [
+        {
+          "term": "チャンク",
+          "meaning": "大きな動画を送るために分けた一切れだよ。元の動画の中の位置が分かるので、同じ部分だけを取り出せるんだ。"
+        },
+        {
+          "term": "429",
+          "meaning": "相手から「送る回数が多いので、少し待ってね」と伝える番号だよ。"
+        },
+        {
+          "term": "5xx",
+          "meaning": "500から599までの番号のまとめ方だよ。受け取る側でうまく処理できなかったときに返ってくるんだ。"
+        },
+        {
+          "term": "ストリーム",
+          "meaning": "中身を順に少しずつ読み出す仕組みだよ。ここでは一度読み終えたら、同じ部分を読むために開き直すよ。"
+        }
+      ],
+      "diagram_caption": "動画を例として３つに分けたよ。右では、届いた先頭をそのままにして、真ん中だけを開き直すところを見てね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 0)\"><rect x=\"0\" y=\"6\" width=\"304\" height=\"248\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"12\" width=\"288\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><path d=\"M21 22l12 12m0 -12l-12 12\" stroke=\"#dc2626\" stroke-width=\"3\" fill=\"none\"/><text x=\"158\" y=\"33\" font-weight=\"700\">修正前　一切れで中断</text><rect x=\"8\" y=\"56\" width=\"288\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"79\">真ん中の一切れに４２９の返事</text><path d=\"M152 96v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"112\" width=\"80\" height=\"42\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"48\" y=\"138\">届いた</text><path d=\"M92 133h16m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"112\" y=\"112\" width=\"80\" height=\"42\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"138\" font-weight=\"700\">失敗</text><path d=\"M196 133h16m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"216\" y=\"112\" width=\"80\" height=\"42\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"256\" y=\"138\">未送信</text><path d=\"M152 159v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"176\" width=\"288\" height=\"68\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"204\" font-weight=\"700\">動画全体が送信失敗</text><text x=\"152\" y=\"228\">使った読み取り口は空っぽ</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"6\" width=\"304\" height=\"248\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"12\" width=\"288\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><path d=\"M20 28l5 5 10 -11\" stroke=\"#059669\" stroke-width=\"3\" fill=\"none\"/><text x=\"158\" y=\"33\" font-weight=\"700\">修正後　一切れを再送</text><rect x=\"8\" y=\"56\" width=\"288\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"79\">真ん中の一切れに４２９の返事</text><path d=\"M152 96v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"112\" width=\"80\" height=\"42\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"48\" y=\"138\">届いた</text><path d=\"M92 133h16m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"112\" y=\"112\" width=\"80\" height=\"42\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"138\" font-weight=\"700\">再送</text><path d=\"M196 133h16m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"216\" y=\"112\" width=\"80\" height=\"42\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"256\" y=\"138\">順番待ち</text><path d=\"M152 159v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"176\" width=\"288\" height=\"68\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"204\" font-weight=\"700\">５秒待ち、同じ部分を開き直す</text><text x=\"152\" y=\"228\">再送は最大３回まで</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0073",
+      "tldr_one_liner": "投稿先を追加し始めたときに空きがあっても、許可の画面から戻る間に別の人が最後の一枠を使うことがあるよ。",
+      "background_for_beginners": "Postizでは、チームの契約でつなげるチャンネル（＝登録できる投稿先のこと）の数が決まっているよ。追加するときはSNS（＝文章や動画を投稿して共有するサービスのこと）の画面に移って、Postizに投稿などを任せていいか答えるんだ。このやり取りにはOAuth（＝本人が認めた範囲で別のサービスに作業を任せる仕組みのこと）を使うよ。許可を終えてPostizに戻ったところで、投稿先を保存するんだ。",
+      "analogy": "たとえば、最後の一席が空いている教室で、見学の子が入会用紙を書き始めたとしよう。書いている間に別の子の入会が決まったら、受付で用紙を受け取るときにはもう満席だよね。一方で、すでに通っている子が会員証を作り直すだけなら、新しい席はいらないよ。",
+      "vibe_coder_thought": "「追加ボタンを押したときに空きを確認したから、戻ったらそのまま保存していいよね！」",
+      "crash_story_3steps": [
+        "チームにあと一枠あるときに、ある人が投稿先を追加し始め、許可の画面を開くよ。",
+        "その人が画面を読んでいる間に、別の投稿先の登録が完了するんだ。最初に確認した空きは、ここで埋まったね。",
+        "最初の確認だけで新しい投稿先を保存すると、契約の上限を超えてしまうおそれがあるよ。"
+      ],
+      "fix_in_plain_japanese": "まず、許可の画面から戻ったら、どのチームの手続きかを確かめ、確認に必要な情報が欠けていたら保存を止めるよ。次に、SNSから返った投稿先がそのチームに登録済みかを調べるんだ。登録済みなら、枠がいっぱいでもつなぎ直せるよ。新しい投稿先だけ、保存の直前に今の契約で追加できるかを調べ直し、許可が出たときだけ保存するんだ。ただし、確認してから保存するまでにもう一人が進む余地は残るから、最後の一枠を厳密に守るには、枠を先に確保するなどの工夫もいるよ。",
+      "senior_check_phrase": "戻ってきた人が席を増やすのか、今ある席に戻るのかを見て、必要なときに空きを調べ直しているかな？",
+      "glossary": [
+        {
+          "term": "チャンネル",
+          "meaning": "チームがPostizから投稿できるように登録した投稿先だよ。今ある投稿先をつなぎ直すときは数が増えないよ。"
+        },
+        {
+          "term": "SNS",
+          "meaning": "文章や動画をほかの人と共有できるサービスだよ。投稿を任せる許可は、このサービスの画面で出すよ。"
+        },
+        {
+          "term": "OAuth",
+          "meaning": "本人が「この作業を任せていいよ」と許可する仕組みだよ。許可の手続きをしている間にも、チームの空き枠は変わるんだ。"
+        }
+      ],
+      "diagram_caption": "真ん中の２つの箱で、許可を待つ間に残り一枠が埋まるよ。右端の下の２行で、新規とつなぎ直しの扱いを見比べてね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 0)\"><rect x=\"0\" y=\"6\" width=\"304\" height=\"248\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"12\" width=\"288\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><path d=\"M21 22l12 12m0 -12l-12 12\" stroke=\"#dc2626\" stroke-width=\"3\" fill=\"none\"/><text x=\"158\" y=\"33\" font-weight=\"700\">修正前　開始時だけ確認</text><rect x=\"8\" y=\"56\" width=\"288\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"79\">新しい投稿先の追加を開始</text><path d=\"M152 96v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"112\" width=\"130\" height=\"42\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"73\" y=\"138\">空き１枠</text><path d=\"M142 133h20m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"166\" y=\"112\" width=\"130\" height=\"42\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"231\" y=\"138\" font-weight=\"700\">戻ると満杯</text><path d=\"M152 159v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"176\" width=\"288\" height=\"68\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"204\" font-weight=\"700\">開始時の空きを信じて保存</text><text x=\"152\" y=\"228\">契約の上限を超えるおそれ</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"6\" width=\"304\" height=\"248\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"12\" width=\"288\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><path d=\"M20 28l5 5 10 -11\" stroke=\"#059669\" stroke-width=\"3\" fill=\"none\"/><text x=\"158\" y=\"33\" font-weight=\"700\">修正後　保存前に再確認</text><rect x=\"8\" y=\"56\" width=\"288\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"79\">投稿先の接続を開始</text><path d=\"M152 96v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"112\" width=\"130\" height=\"42\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"73\" y=\"138\">空き１枠</text><path d=\"M142 133h20m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"166\" y=\"112\" width=\"130\" height=\"42\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"231\" y=\"138\" font-weight=\"700\">戻ると満杯</text><path d=\"M152 159v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"176\" width=\"288\" height=\"68\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"204\" font-weight=\"700\">新規の追加はここで止める</text><text x=\"152\" y=\"228\">登録済みならつなぎ直せる</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0074",
+      "tldr_one_liner": "動画の公開を受け付けてもらえたのに、完了の返事が遅くてもう一度公開を頼み、同じ動画が二度投稿されたんだ。",
+      "background_for_beginners": "PostizでYouTubeへの投稿を予約してみよう。時刻が来たら「この動画を公開してね」と頼み、そのあとで「もう公開できたかな」と確かめるよ。頼みを受け付けた時点と、作業が終わる時点には間があるんだ。この段取りを管理するのがTemporal（＝どの作業が済んで次に何をするかを覚えて進める仕組みのこと）だよ。",
+      "analogy": "たとえば、ピザ屋さんに電話して、注文を受け付けてもらったところで電話が切れたとしよう。焼き上がる時間を聞きたくて、もう一度「ピザを一枚ください」と伝えたら二枚届くかもしれないね。「さっきの一枚、もう焼けましたか？」と聞けば、注文は増えないよ。",
+      "vibe_coder_thought": "「返事が来なければ、公開を頼むところから全部やり直せばいいよね！」",
+      "crash_story_3steps": [
+        "YouTubeが動画の公開を受け付けた直後、完了を待っているところでタイムアウト（＝返事を待てる時間が尽きること）が起きたよ。",
+        "公開を頼むところと完了を待つところを、一つのActivity（＝Temporalがひとまとめにして実行する作業のこと）に入れていたんだ。やり直すと、公開のお願いまで繰り返してしまうよ。",
+        "実際にYouTubeで同じ投稿が二つできてしまったんだ。予約を一つ入れた利用者はびっくりするよね。"
+      ],
+      "fix_in_plain_japanese": "まず、公開を頼む作業、結果を確定する作業、状況を読む作業を分けたよ。Temporalが一つの作業を試す回数は、公開と確定はそれぞれ１回まで、状況を読む作業は１回の問い合わせにつき最大３回にしたんだ。「処理中」と返ってきたら、ふだんは20秒ずつ待って状況を聞き直し、この繰り返しは90回までにするよ。最初の公開依頼で待ち時間が切れたら、失敗の記録と「結果は未確認」というお知らせを残し、自動での再投稿を止めて人が確かめられるようにするんだ。ただし、別の種類の失敗では外側の手順からやり直すこともあるから、公開が必ず１回で済むとは言い切れないよ。",
+      "senior_check_phrase": "もう一度やろうとしているのは、注文を増やす操作かな、それとも注文の様子を聞くだけかな？",
+      "glossary": [
+        {
+          "term": "Temporal",
+          "meaning": "作業の順番を覚えて、待ったり、決められた回数までやり直したりしてくれる仕組みだよ。"
+        },
+        {
+          "term": "タイムアウト",
+          "meaning": "返事を待つ側の制限時間が来たことだよ。相手がすでに頼みを受け付けていることもあるよ。"
+        },
+        {
+          "term": "Activity",
+          "meaning": "まとめて一度に頼む作業の単位だよ。やり直すときもこのひとまとまりで動くから、どこで区切るかが大切なんだ。"
+        }
+      ],
+      "diagram_caption": "左は、完了を待つ時間が切れたあと、公開のお願いまで繰り返した例だよ。右は、最初の公開依頼で時間が切れて結果が分からないときの判断を追ってね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 0)\"><rect x=\"0\" y=\"6\" width=\"304\" height=\"248\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"12\" width=\"288\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><path d=\"M21 22l12 12m0 -12l-12 12\" stroke=\"#dc2626\" stroke-width=\"3\" fill=\"none\"/><text x=\"158\" y=\"33\" font-weight=\"700\">修正前　まとめてやり直す</text><rect x=\"8\" y=\"56\" width=\"288\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"79\">公開と完了待ちをひとまとめ</text><path d=\"M152 96v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"112\" width=\"130\" height=\"42\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"73\" y=\"138\">受付後に時間切れ</text><path d=\"M142 133h20m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"166\" y=\"112\" width=\"130\" height=\"42\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"231\" y=\"138\" font-weight=\"700\">再び公開を依頼</text><path d=\"M152 159v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"176\" width=\"288\" height=\"68\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"204\" font-weight=\"700\">同じ動画が二重に投稿された</text><text x=\"152\" y=\"228\">一つの予約から二つの投稿</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"6\" width=\"304\" height=\"248\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"12\" width=\"288\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><path d=\"M20 28l5 5 10 -11\" stroke=\"#059669\" stroke-width=\"3\" fill=\"none\"/><text x=\"158\" y=\"33\" font-weight=\"700\">修正後　公開と確認を分ける</text><rect x=\"8\" y=\"56\" width=\"288\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"79\">最初の公開依頼で時間切れ</text><path d=\"M152 96v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"112\" width=\"130\" height=\"42\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"73\" y=\"138\">結果は未確認</text><path d=\"M142 133h20m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"166\" y=\"112\" width=\"130\" height=\"42\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"231\" y=\"138\" font-weight=\"700\">自動再投稿を停止</text><path d=\"M152 159v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"176\" width=\"288\" height=\"68\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"204\" font-weight=\"700\">記録とお知らせを残す</text><text x=\"152\" y=\"228\">人が公開結果を確かめる</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0075",
+      "tldr_one_liner": "予約の一覧を作ったあとに公開が済んでも、古い一覧を頼りにもう一度動かすと、成功した投稿が失敗に見えてしまうよ。",
+      "background_for_beginners": "Postizのカレンダーでは、予約した投稿がどうなったかを見られるよ。予約のまま止まっていそうな投稿があれば、一覧に集めて、順番に作業を進めるよう声をかけるんだ。声を受け取るのはTemporal（＝投稿の作業がどこまで進んだかを覚えて管理する仕組みのこと）だよ。ここで、一覧の最後に並んでいる投稿を見てみよう。",
+      "analogy": "たとえば、先生が宿題をまだ出していない子の名前を紙に控えたとしよう。名前を順に呼ぶ間に、最後の子が宿題を出すこともあるよね。古い紙だけを見てもう一度提出させ、「二度出したから失敗」と記録されたら、ちゃんと提出した子は困ってしまうよ。",
+      "vibe_coder_thought": "「さっき予約中のものだけ集めたから、上から全部順に声をかけていいよね！」",
+      "crash_story_3steps": [
+        "公開が遅れていそうな投稿の一覧を作った時点では、最後の一件もまだ予約中だよ。",
+        "順番が来る前に、もともと動いていた作業が公開を終えるんだ。終わったあとで声をかけると、Temporalは同じ投稿の作業を新しく始めてしまうよ。",
+        "新しい作業が「すでに投稿済み」という理由で、成功の記録を失敗に書き換えてしまうんだ。実際には公開できているのに、カレンダーには失敗と出ていたよ。"
+      ],
+      "fix_in_plain_japanese": "一覧は「様子を見に行く候補」と考えよう。一件ずつ声をかける直前に、DB（＝投稿の最新の記録をしまっておく場所のこと）から、削除されていない投稿の状態だけを読み直すよ。QUEUE（＝まだ投稿の順番を待っている状態のこと）のときだけ声をかけて、公開済みや削除済みのものは飛ばすんだ。その投稿を見分ける番号を使い、同じ作業がすでに動いていたら、そこに合流するよ。読み直してから声をかけるまでの短い間にも公開は終わり得るから、行き違いの余地は少し残るよ。",
+      "senior_check_phrase": "声をかける直前に、その投稿が削除されずにまだ予約中か、もう一度確かめたかな？",
+      "glossary": [
+        {
+          "term": "Temporal",
+          "meaning": "作業の進み具合を管理する仕組みだよ。ここで使った呼びかけ方だと、作業が終わっていれば新しい作業が始まるんだ。"
+        },
+        {
+          "term": "DB",
+          "meaning": "投稿ごとに、予約中か、もう公開したかなどを書き留めておく場所だよ。"
+        },
+        {
+          "term": "QUEUE",
+          "meaning": "予約した投稿がまだ順番待ちだと分かる目印だよ。声をかける直前にこの目印をもう一度探すよ。"
+        }
+      ],
+      "diagram_caption": "どちらも順番を待つ間に公開が済んだ例だよ。右では直前に読み直したおかげで、カレンダーの成功の記録を守れたね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 0)\"><rect x=\"0\" y=\"6\" width=\"304\" height=\"248\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"12\" width=\"288\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><path d=\"M21 22l12 12m0 -12l-12 12\" stroke=\"#dc2626\" stroke-width=\"3\" fill=\"none\"/><text x=\"158\" y=\"33\" font-weight=\"700\">修正前　古い一覧で再開</text><rect x=\"8\" y=\"56\" width=\"288\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"79\">一覧では予約中、その後に公開済み</text><path d=\"M152 96v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"112\" width=\"130\" height=\"42\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"73\" y=\"138\">一覧を信じる</text><path d=\"M142 133h20m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"166\" y=\"112\" width=\"130\" height=\"42\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"231\" y=\"138\" font-weight=\"700\">再び作業を開始</text><path d=\"M152 159v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"176\" width=\"288\" height=\"68\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"204\" font-weight=\"700\">「投稿済み」で失敗に書き換え</text><text x=\"152\" y=\"228\">カレンダーは失敗表示</text></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"6\" width=\"304\" height=\"248\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"12\" width=\"288\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><path d=\"M20 28l5 5 10 -11\" stroke=\"#059669\" stroke-width=\"3\" fill=\"none\"/><text x=\"158\" y=\"33\" font-weight=\"700\">修正後　直前に読み直す</text><rect x=\"8\" y=\"56\" width=\"288\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"79\">一覧では予約中、その後に公開済み</text><path d=\"M152 96v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"112\" width=\"130\" height=\"42\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"73\" y=\"138\">今は公開済み</text><path d=\"M142 133h20m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"166\" y=\"112\" width=\"130\" height=\"42\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"231\" y=\"138\" font-weight=\"700\">呼びかけを省く</text><path d=\"M152 159v11m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"8\" y=\"176\" width=\"288\" height=\"68\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"204\" font-weight=\"700\">終わった作業を起こさずに済む</text><text x=\"152\" y=\"228\">カレンダーは成功のまま</text></g></g></svg>"
+    }
+  ]
+}
