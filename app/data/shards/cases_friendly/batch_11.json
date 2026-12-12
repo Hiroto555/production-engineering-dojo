@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "batch_id": "A11",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0051",
+      "tldr_one_liner": "一度しか質問していないのに、返事に添えた金額と利用明細と予算から引く額がずれてしまうんだ。",
+      "background_for_beginners": "まず、質問を一つ送ってみよう。LiteLLM（＝質問を受け取り、答えを作るサービスに取り次ぐ仕組みのこと）は、原価（＝その質問に答えるためにかかった費用のこと）も計算するよ。検索を使ったら、みんなで分け合う無料分を引いて考えるんだ。たとえば、検索が３回で無料分が２回なら、お金がかかる検索は１回だね。",
+      "analogy": "たとえば、家族で使える割引券を持ってパンを買ったとしよう。レジで券を使ったあと、家計簿をつける人が残りの券を見て値段を計算し直したらどうかな？もう使った券は見えないから、高く書いてしまうよね。レシートにある金額をそのまま写せば安心だよ。",
+      "vibe_coder_thought": "「同じ計算式を書いたし、返事と明細で別々に計算しても同じ額になるよね！」",
+      "crash_story_3steps": [
+        "質問への答えができたよ。返事に金額を添える係と、支出を書き残す係が、それぞれ費用を計算しようとするんだ。",
+        "片方が先に検索の無料分を使うと、もう片方が見る残りの回数は変わるよ。答えの内容を点検する費用も、計算の時点によってはまだ入っていないんだ。",
+        "同じ質問なのに、返事で知らせた金額と、明細や予算に反映した金額が合わなくなるよ。利用者はあといくら使えるのか迷うよね。"
+      ],
+      "fix_in_plain_japanese": "そこで、質問１件ごとにロック（＝一度に一人だけが作業できるようにする鍵のこと）をかけたよ。最初の係が無料分を割り当て、使った量と追加の費用から金額を一度だけ決めるんだ。ほかの係もその額を使うから、返事と明細と予算に同じ額を渡せるよ。試験の例では、質問を読むのに0.10ドル、答えを書くのに0.10ドル、有料の検索１回に0.01ドルで、計0.21ドルだよ。利用キー（＝どの利用口から届いた質問かを見分ける印のこと）別、利用者別、チーム別の集計に同じ額を載せても、全体で数える明細は１件だよ。",
+      "senior_check_phrase": "返事も明細も予算も、この１件で一度だけ決めた金額を使っているかな？",
+      "glossary": [
+        {
+          "term": "LiteLLM",
+          "meaning": "質問を取り次ぎ、どのくらい使っていくらかかったかも記録する仕組みだよ。"
+        },
+        {
+          "term": "原価",
+          "meaning": "サービスを提供する側が負担する費用だよ。答えを作り終えたあとに返事を渡す作業で失敗しても、すでにかかった費用は残るんだ。"
+        },
+        {
+          "term": "ロック",
+          "meaning": "一人が金額を決めている間、同じ質問を扱うほかの係に待ってもらう仕組みだよ。"
+        },
+        {
+          "term": "利用キー",
+          "meaning": "質問に付いてくる利用口ごとの印だよ。一人が複数の印を使い分けることもあるよ。"
+        }
+      ],
+      "diagram_caption": "真ん中から伸びる３本の線を指でたどってみてね。右は、試験の例で決めた１件分の金額を３か所に写しているよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>質問１件の費用を返事・明細・予算に渡す</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g fill=\"#0f172a\" text-anchor=\"middle\" font-family=\"Noto Sans JP, sans-serif\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　それぞれで再計算</text><rect x=\"16\" y=\"53\" width=\"272\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"152\" y=\"75\" font-size=\"14\" font-weight=\"700\">例　検索３回のうち２回無料</text><path d=\"M152 89v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"37\" y=\"104\" width=\"230\" height=\"30\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"124\" font-size=\"14\" font-weight=\"700\">計算の時点がばらばら</text><path d=\"M152 135v9M56 144h192\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 144v9m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M152 144v9m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M248 144v9m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"12\" y=\"156\" width=\"88\" height=\"40\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"56\" y=\"171\" font-size=\"13\" font-weight=\"700\">返事</text><text x=\"56\" y=\"191\" font-size=\"13\">再計算</text><rect x=\"108\" y=\"156\" width=\"88\" height=\"40\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"152\" y=\"171\" font-size=\"13\" font-weight=\"700\">明細</text><text x=\"152\" y=\"191\" font-size=\"13\">再計算</text><rect x=\"204\" y=\"156\" width=\"88\" height=\"40\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"248\" y=\"171\" font-size=\"13\" font-weight=\"700\">予算</text><text x=\"248\" y=\"191\" font-size=\"13\">再計算</text><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">無料分の残りが変わり、額がずれる</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M21 25l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　１件の額を一度決定</text><rect x=\"16\" y=\"53\" width=\"272\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"152\" y=\"75\" font-size=\"14\" font-weight=\"700\">例　検索３回のうち２回無料</text><path d=\"M152 89v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"37\" y=\"104\" width=\"230\" height=\"30\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"124\" font-size=\"14\" font-weight=\"700\">合計 0.21ドルで確定</text><path d=\"M152 135v9M56 144h192\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M56 144v9m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M152 144v9m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M248 144v9m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"12\" y=\"156\" width=\"88\" height=\"40\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"56\" y=\"171\" font-size=\"13\" font-weight=\"700\">返事</text><text x=\"56\" y=\"191\" font-size=\"13\">0.21ドル</text><rect x=\"108\" y=\"156\" width=\"88\" height=\"40\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"152\" y=\"171\" font-size=\"13\" font-weight=\"700\">明細</text><text x=\"152\" y=\"191\" font-size=\"13\">0.21ドル</text><rect x=\"204\" y=\"156\" width=\"88\" height=\"40\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"248\" y=\"171\" font-size=\"13\" font-weight=\"700\">予算</text><text x=\"248\" y=\"191\" font-size=\"13\">0.21ドル</text><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">３か所とも同じ１件分</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0052",
+      "tldr_one_liner": "同時に届いた質問がみんな同じ残り予算を当てにすると、合わせて予算を超えてしまうんだ。",
+      "background_for_beginners": "チームで１ドルまで使えるとしよう。質問を送ってから答えができるまで、ぴったりいくらかかるかは分からないよね。そこで、予算の予約（＝かかりそうな金額を先に取り分けておくこと）が役に立つよ。答えがまだ届いていない質問の分も、次の人が使える額から引いておけるんだ。",
+      "analogy": "たとえば、残り１席の映画館で、二つの窓口が同時に「空いてますよ」と答えたら困るよね。先に受け付けた窓口が共通の座席表に印をつけよう。もう一つの窓口にも、その席はもう選べないと分かるよ。",
+      "vibe_coder_thought": "「送る直前に毎回残高を見てるから、同時に来ても大丈夫だよね！」",
+      "crash_story_3steps": [
+        "同じ予算を使う質問が一度に届いたよ。まだどの答えも完成していないので、使い終えた分だけを見ると、どの質問にも同じ残高が見えるんだ。",
+        "どれも予算に収まると判断して、まとめて送ってしまうよ。予約を入れても、送り先が採用しない小さな出力上限（＝答えをどこまで長くできるかの決まりのこと）で見積もると、取り分ける額が少なすぎるんだ。",
+        "答えがそろって費用を足したときには、チームで決めた限度を超えているおそれがあるよ。もう答えを作る費用はかかっているんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、送り先が実際に使う出力上限と料金を確かめて、必要な額を見積もるよ。送る前にみんなの利用額に予約分を加え、加えたあとの額を予算の上限と比べるんだ。厳しく守る設定では、通常の見積もりが残りを超えるときや予約を書けないときは送らず、断った分の予約は取り消しを試みるよ。答えが届いたら精算（＝先に取った額を実際の費用に合わせること）をして、すでに調整した分を除いた差だけを動かすんだ。料金が分からず見積もれない場合や、予約できなくても通す設定では、同じように上限を守れるとは限らないよ。",
+      "senior_check_phrase": "今作っている答えの分も、送り先の本当の上限で見積もって先に取り分けてあるかな？",
+      "glossary": [
+        {
+          "term": "予算の予約",
+          "meaning": "結果を待つ間に使う予定のお金を押さえておくことだよ。ほかの人からも取り分け済みだと分かるようにするんだ。"
+        },
+        {
+          "term": "出力上限",
+          "meaning": "一つの答えに使える文章の量の上限だよ。送り先によって、どの指定が有効かが違うんだ。"
+        },
+        {
+          "term": "精算",
+          "meaning": "予約と実際の費用の差を埋める作業だよ。たとえば５円押さえて３円で済んだら、２円だけ戻すんだ。"
+        }
+      ],
+      "diagram_caption": "左は同じ残高を２件が同時に見る様子だよ。右の丸は、予算１ドルで実際に使う出力上限を１０００にした試験の１０件で、上の５件が通り、下の５件が止まったよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>同じ残高を読む場合と送信前に予算を押さえる場合</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g fill=\"#0f172a\" text-anchor=\"middle\" font-family=\"Noto Sans JP, sans-serif\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　残高だけを見る</text><rect x=\"44\" y=\"55\" width=\"216\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"152\" y=\"77\" font-size=\"14\" font-weight=\"700\">残り１ドル</text><path d=\"M152 90v10M80 100h144\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 100v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M224 100v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"14\" y=\"116\" width=\"132\" height=\"32\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"80\" y=\"137\" font-size=\"14\">質問Ａ</text><path d=\"M80 150v9m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"14\" y=\"162\" width=\"132\" height=\"30\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"80\" y=\"182\" font-size=\"14\" font-weight=\"700\">１ドル使える</text><rect x=\"158\" y=\"116\" width=\"132\" height=\"32\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"224\" y=\"137\" font-size=\"14\">質問Ｂ</text><path d=\"M224 150v9m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"158\" y=\"162\" width=\"132\" height=\"30\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"224\" y=\"182\" font-size=\"14\" font-weight=\"700\">１ドル使える</text><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">合計すると予算を超えるかも</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M21 25l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　送る前に予約する</text><rect x=\"14\" y=\"54\" width=\"276\" height=\"34\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"152\" y=\"76\" font-size=\"14\" font-weight=\"700\">試験例　予算１ドルに１０件</text><path d=\"M152 90v10m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"152\" y=\"118\" font-size=\"14\">予約後の額で１件ずつ判定</text><rect x=\"16\" y=\"128\" width=\"106\" height=\"30\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"69\" y=\"148\" font-size=\"14\" font-weight=\"700\">５件通す</text><circle cx=\"147\" cy=\"143\" r=\"10\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M142 143l4 4 6 -8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"179\" cy=\"143\" r=\"10\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M174 143l4 4 6 -8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"211\" cy=\"143\" r=\"10\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M206 143l4 4 6 -8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"243\" cy=\"143\" r=\"10\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M238 143l4 4 6 -8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"275\" cy=\"143\" r=\"10\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M270 143l4 4 6 -8\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"16\" y=\"164\" width=\"106\" height=\"30\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"69\" y=\"184\" font-size=\"14\" font-weight=\"700\">５件止める</text><circle cx=\"147\" cy=\"179\" r=\"10\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M143 179h8\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"179\" cy=\"179\" r=\"10\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M175 179h8\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"211\" cy=\"179\" r=\"10\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M207 179h8\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"243\" cy=\"179\" r=\"10\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M239 179h8\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"275\" cy=\"179\" r=\"10\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M271 179h8\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">この試験では予約の合計が１ドル</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0053",
+      "tldr_one_liner": "答えの最後に届いた仮のゼロで最初の記録を消すと、質問を読むのにかかった費用が抜け落ちるんだ。",
+      "background_for_beginners": "答えが少しずつ画面に出てくるのを見たことはあるかな？この届け方をストリーム（＝できたところから順に小分けで送ること）と呼ぶよ。今回の仕組みでは、質問を読んだ量が最初に届き、答えを書いた量が最後に確定するんだ。量はトークン（＝文章を細かく区切って数える単位のこと）で表すよ。",
+      "analogy": "たとえば、遠足の朝に先生が参加者を３０人と書いたとしよう。帰りの用紙には、参加者の欄に印刷済みの「０」、忘れ物の欄に先生が確認して書いた「０」があるよ。参加者は朝の３０人を残して、忘れ物は０個と書きたいよね。",
+      "vibe_coder_thought": "「最後に来た使用量がいちばん新しいから、全部そのまま上書きしよう！」",
+      "crash_story_3steps": [
+        "質問を送ると、最初に入力（＝質問などを読み込んだ量のこと）が届くよ。キャッシュ（＝一度読んだ内容をあとで使えるように取っておく仕組みのこと）に保存した量や、そこから読んだ量も届くことがあるんだ。",
+        "最後に出力（＝答えを書いた量のこと）が届くとき、入力などの欄は空っぽだったり、仮の０だったりするよ。最後の紙を丸ごと写すと、最初に分かっていた数が消えてしまうんだ。",
+        "すると、質問を読んだ分などが費用から抜けて、答えを書いた分しか記録に残らないことがあるよ。使える量の制限にも、少なすぎる数が伝わってしまうね。"
+      ],
+      "fix_in_plain_japanese": "まず、入力、キャッシュに保存した量、そこから読んだ量の３欄を一つずつ見よう。あとから届いた数が０より大きければ入れ替え、空欄や仮の０なら先に届いた０より大きい数を残すよ。一方、出力は最後に０と明記されたら、最初の仮の２を０に直すんだ。費用を計算する係も、使える量を管理する係も、この読み分けをするようにしたよ。利用者に見せる金額には出力分だけが残る場合もあるから、保存した費用と表示額はそれぞれ確かめようね。",
+      "senior_check_phrase": "この欄の０は、まだ数字を入れていない印かな、それとも本当に０で確定したのかな？",
+      "glossary": [
+        {
+          "term": "ストリーム",
+          "meaning": "答えの完成を待たずに、少しずつ受け取る方法だよ。使った量のお知らせも途中で分かれて届くことがあるよ。"
+        },
+        {
+          "term": "トークン",
+          "meaning": "文章の小さなひとかたまりだよ。１文字が必ず一つに数えられるとは限らないんだ。"
+        },
+        {
+          "term": "入力",
+          "meaning": "質問など、答えを作るために読み込んだ分だよ。答えが空でも読む作業は済んでいることがあるよ。"
+        },
+        {
+          "term": "キャッシュ",
+          "meaning": "次に同じ内容を使いやすいように取っておく場所だよ。保存した分と読み出した分は別々に数えるよ。"
+        },
+        {
+          "term": "出力",
+          "meaning": "作った答えの分だよ。最後のお知らせで０と決まることもあるんだ。"
+        }
+      ],
+      "diagram_caption": "上段と下段は別々の試験例だよ。右端の「記録」を見て、上段の入力１０００は残り、下段の出力は０になるのを追ってね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>２つの試験例で入力の仮の０と出力の確定した０を比較</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g fill=\"#0f172a\" text-anchor=\"middle\" font-family=\"Noto Sans JP, sans-serif\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　最後の値を丸写し</text><text x=\"48\" y=\"69\" font-size=\"13\" font-weight=\"700\">試験例</text><text x=\"120\" y=\"69\" font-size=\"13\" font-weight=\"700\">最初</text><text x=\"190\" y=\"69\" font-size=\"13\" font-weight=\"700\">最後</text><text x=\"262\" y=\"69\" font-size=\"13\" font-weight=\"700\">記録</text><rect x=\"10\" y=\"80\" width=\"76\" height=\"50\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"48\" y=\"110\" font-size=\"14\" font-weight=\"700\">入力</text><rect x=\"91\" y=\"80\" width=\"58\" height=\"50\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"120\" y=\"110\" font-size=\"14\">1000</text><rect x=\"154\" y=\"80\" width=\"72\" height=\"50\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"190\" y=\"110\" font-size=\"14\">仮の０</text><rect x=\"231\" y=\"80\" width=\"62\" height=\"50\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"262\" y=\"110\" font-size=\"14\" font-weight=\"700\">０</text><rect x=\"10\" y=\"141\" width=\"76\" height=\"50\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"48\" y=\"171\" font-size=\"14\" font-weight=\"700\">出力</text><rect x=\"91\" y=\"141\" width=\"58\" height=\"50\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"120\" y=\"171\" font-size=\"14\">仮の２</text><rect x=\"154\" y=\"141\" width=\"72\" height=\"50\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"190\" y=\"171\" font-size=\"14\">確定０</text><rect x=\"231\" y=\"141\" width=\"62\" height=\"50\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"262\" y=\"171\" font-size=\"14\" font-weight=\"700\">０</text><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">入力分の費用が抜ける</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M21 25l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　欄ごとに読み分ける</text><text x=\"48\" y=\"69\" font-size=\"13\" font-weight=\"700\">試験例</text><text x=\"120\" y=\"69\" font-size=\"13\" font-weight=\"700\">最初</text><text x=\"190\" y=\"69\" font-size=\"13\" font-weight=\"700\">最後</text><text x=\"262\" y=\"69\" font-size=\"13\" font-weight=\"700\">記録</text><rect x=\"10\" y=\"80\" width=\"76\" height=\"50\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"48\" y=\"110\" font-size=\"14\" font-weight=\"700\">入力</text><rect x=\"91\" y=\"80\" width=\"58\" height=\"50\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"120\" y=\"110\" font-size=\"14\">1000</text><rect x=\"154\" y=\"80\" width=\"72\" height=\"50\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"190\" y=\"110\" font-size=\"14\">仮の０</text><rect x=\"231\" y=\"80\" width=\"62\" height=\"50\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"262\" y=\"110\" font-size=\"14\" font-weight=\"700\">1000</text><rect x=\"10\" y=\"141\" width=\"76\" height=\"50\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"48\" y=\"171\" font-size=\"14\" font-weight=\"700\">出力</text><rect x=\"91\" y=\"141\" width=\"58\" height=\"50\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"120\" y=\"171\" font-size=\"14\">仮の２</text><rect x=\"154\" y=\"141\" width=\"72\" height=\"50\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"190\" y=\"171\" font-size=\"14\">確定０</text><rect x=\"231\" y=\"141\" width=\"62\" height=\"50\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"262\" y=\"171\" font-size=\"14\" font-weight=\"700\">０</text><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">入力を残し、出力の０は採用</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0054",
+      "tldr_one_liner": "まだ期間の途中で支出がゼロに戻る問題と、あるチームの記帳待ちで別のチームまで待たされる問題があったよ。",
+      "background_for_beginners": "今度は、チームの家計簿を２か所見てみよう。一つ目は期間予算（＝決めた日数などの間に使えるお金の枠のこと）で、いつから新しく数え直すかが大切だよ。二つ目は利用明細（＝一つひとつの支出を書き留めた記録のこと）だね。明細を受け取ったあと、少し遅れてチームの合計に足す仕組みなんだ。",
+      "analogy": "たとえば、部費を３０日ごとに締める学校で、最初の締め日を忘れて翌日にもう支出をゼロにしたら困るよね。別の場面も考えてみよう。先生が野球部の帳面を使っている間、机にある美術部の帳面には先に書けそうだよね。",
+      "vibe_coder_thought": "「３０日って書いたし、明細も全部まとめて受け取ったから、合計はいつ見ても合ってるよね！」",
+      "crash_story_3steps": [
+        "まず、支出に目印を付けて、たとえば３０日分の予算を作るよ。ところが、最初にいつ支出をゼロに戻すかが空欄のままだったんだ。",
+        "定期的に見回る係が、最初の期間の途中でもう支出をゼロにしてしまったよ。これでは実際よりたくさん予算が残って見えるよね。",
+        "別の問題もあったよ。Ａ組の合計欄にロック（＝ほかの係が書き終えるまで書き込めないようにする鍵のこと）がかかると、まとめて処理していたＢ組の支出まで合計に入るのが遅れたんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、扱える期間が指定されたら、最初の締め日時を計算して、新しい予算と一緒に保存するようにしたよ。期限が来たら支出をゼロに戻し、次の締め日時も書き込むんだ。次は、受け取った明細を各チームの合計に足す場面を見てみよう。まとめて足す途中で書き込みがぶつかったら、いったんその回の変更を取り消して、どのチームを更新するかで明細を分けてやり直すよ。こうすれば、Ａ組の分はあとに回して、書けるＢ組の分を先に足せるんだ。",
+      "senior_check_phrase": "最初の締め日時は入っていて、ほかの組が記帳中でも自分の組の集計は進められるかな？",
+      "glossary": [
+        {
+          "term": "期間予算",
+          "meaning": "たとえば３０日間で使える額を決める仕組みだよ。何日分かと、最初の締めがいつかを対にしておくんだ。"
+        },
+        {
+          "term": "利用明細",
+          "meaning": "何にいくら使ったかを１件ずつ書いたものだよ。明細が届いていても、合計にまだ入っていないことがあるよ。"
+        },
+        {
+          "term": "ロック",
+          "meaning": "同じ欄を同時に書き換えないようにする仕組みだよ。別の組の欄が空いていれば、そちらの作業を進められるよね。"
+        }
+      ],
+      "diagram_caption": "上は最初の締め日、下は２組の記帳を扱う別々の話だよ。下の右側では、Ａ組の２件を待つ間にＢ組の２件を先に足せるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>期間予算の初回期限とチームごとの支出集計</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g fill=\"#0f172a\" text-anchor=\"middle\" font-family=\"Noto Sans JP, sans-serif\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　締め日と記帳の困り事</text><rect x=\"12\" y=\"53\" width=\"280\" height=\"64\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><rect x=\"21\" y=\"65\" width=\"54\" height=\"42\" rx=\"5\" fill=\"#fff\" stroke=\"#0f766e\"/><rect x=\"21\" y=\"65\" width=\"54\" height=\"9\" rx=\"3\" fill=\"#0f766e\" stroke=\"none\"/><text x=\"48\" y=\"96\" font-size=\"14\" font-weight=\"700\">30日</text><text x=\"182\" y=\"79\" font-size=\"14\" font-weight=\"700\">最初の締め日時が空欄</text><text x=\"182\" y=\"101\" font-size=\"14\">期間の途中でゼロへ</text><path d=\"M16 126H288\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"12\" y=\"135\" width=\"126\" height=\"28\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"75\" y=\"154\" font-size=\"13\">Ａ組　記帳中</text><path d=\"M144 149h16m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"166\" y=\"135\" width=\"126\" height=\"28\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"229\" y=\"154\" font-size=\"13\" font-weight=\"700\">２件とも待つ</text><rect x=\"12\" y=\"169\" width=\"126\" height=\"28\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"75\" y=\"188\" font-size=\"13\">Ｂ組　記帳できる</text><path d=\"M144 183h16m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"166\" y=\"169\" width=\"126\" height=\"28\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"229\" y=\"188\" font-size=\"13\" font-weight=\"700\">２件とも待つ</text><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">途中でゼロ・Ｂ組も待つ</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M21 25l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　期限を保存・組別に再開</text><rect x=\"12\" y=\"53\" width=\"280\" height=\"64\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><rect x=\"21\" y=\"65\" width=\"54\" height=\"42\" rx=\"5\" fill=\"#fff\" stroke=\"#0f766e\"/><rect x=\"21\" y=\"65\" width=\"54\" height=\"9\" rx=\"3\" fill=\"#0f766e\" stroke=\"none\"/><text x=\"48\" y=\"96\" font-size=\"14\" font-weight=\"700\">30日</text><text x=\"182\" y=\"79\" font-size=\"14\" font-weight=\"700\">最初の締め日時を保存</text><text x=\"182\" y=\"101\" font-size=\"14\">期限が来たらゼロへ</text><path d=\"M16 126H288\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"12\" y=\"135\" width=\"126\" height=\"28\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"75\" y=\"154\" font-size=\"13\">Ａ組　記帳中</text><path d=\"M144 149h16m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"166\" y=\"135\" width=\"126\" height=\"28\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"229\" y=\"154\" font-size=\"13\" font-weight=\"700\">２件とも待つ</text><rect x=\"12\" y=\"169\" width=\"126\" height=\"28\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"75\" y=\"188\" font-size=\"13\">Ｂ組　記帳できる</text><path d=\"M144 183h16m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"166\" y=\"169\" width=\"126\" height=\"28\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"229\" y=\"188\" font-size=\"13\" font-weight=\"700\">２件を先に反映</text><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">期限でゼロ・Ｂ組は先に進む</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0055",
+      "tldr_one_liner": "最初の送り先が失敗して別の送り先が答えたのに、最初の料金表を見て費用を計算してしまったんだ。",
+      "background_for_beginners": "質問を一つ送っても、裏では送り先が変わることがあるよ。最初のＡが答えられないときに、代わりのＢに頼むのがフォールバック（＝別の送り先に切り替えること）だよ。画面に出る名前が同じでも、契約や地域によって単価（＝同じ量を使ったときにかかる値段のこと）が違うんだ。",
+      "analogy": "たとえば、写真の印刷をＡ店に頼んだけれど、機械の都合でＢ店に頼み直したとしよう。Ｂ店で受け取った写真の代金を、机に残ったＡ店の料金表で計算したら、枚数が合っていても金額はずれるよね。Ａ店ですでに作業代がかかっていたら、その分の伝票も取っておこう。",
+      "vibe_coder_thought": "「送り先が変わっても、画面の名前は同じだし、さっきの料金表でいいよね！」",
+      "crash_story_3steps": [
+        "利用者が質問を送ると、最初の送り先Ａでは失敗したよ。そこで、別の送り先Ｂに頼み直して、今度は答えを受け取れたんだ。",
+        "ところが、ロガー（＝処理の経過を書き残す係のこと）が覚えていたのは、さっき失敗したＡだったよ。料金を調べる係はそこを見て、Ｂが答えた分にＡの単価を当ててしまったんだ。",
+        "Ａのほうが安ければ、実際より少なく記録してしまうよ。逆にＡのほうが高ければ、使った以上の費用が明細に載りかねないね。"
+      ],
+      "fix_in_plain_japanese": "そこで、料金を調べるときは、今回の送り先が決まったあとの質問に付いている情報を見るようにしたよ。Ｂを見分ける番号、答えを作る仕組みの種類、地域などを取り出して、料金を計算する係に渡すんだ。特別な単価や料金の参照先が指定されていたら、その指定を扱える係に任せるよ。Ａでも費用が発生していたら、その分とＢの分を合わせて記録する場合もあるよ。試験で確認したのは料金を調べる係に渡す情報までだから、明細の合計が実際の請求と合うかも別に確かめようね。",
+      "senior_check_phrase": "答えを受け取ったら、そのときの送り先と契約に合う料金表を選んでいるかな？",
+      "glossary": [
+        {
+          "term": "フォールバック",
+          "meaning": "最初に頼んだ先でうまくいかなかったとき、ほかの候補に仕事を引き継いでもらうことだよ。"
+        },
+        {
+          "term": "単価",
+          "meaning": "たとえば、同じ長さの答えを作るのにいくらかかるかを比べるための値段だよ。送り先との契約で違うことがあるよ。"
+        },
+        {
+          "term": "ロガー",
+          "meaning": "どこに頼んでどうなったかを記録する係だよ。前の送り先が記録に残っていることがあるんだ。"
+        }
+      ],
+      "diagram_caption": "左右とも、答えたのはＢだよ。下向きの矢印がＡとＢのどちらから料金表につながっているかを見てね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>Ａが失敗しＢが応答したときの料金表の選び方</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"none\"/><g fill=\"#0f172a\" text-anchor=\"middle\" font-family=\"Noto Sans JP, sans-serif\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　前の送り先を参照</text><rect x=\"14\" y=\"57\" width=\"128\" height=\"38\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"78\" y=\"81\" font-size=\"14\" font-weight=\"700\">Ａ　失敗</text><path d=\"M145 76h14m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"162\" y=\"57\" width=\"128\" height=\"38\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"226\" y=\"81\" font-size=\"14\" font-weight=\"700\">Ｂ　回答</text><path d=\"M78 97v23m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"14\" y=\"124\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"78\" y=\"145\" font-size=\"14\" font-weight=\"700\">Ａの料金表</text><rect x=\"162\" y=\"124\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"226\" y=\"145\" font-size=\"14\">Ｂの料金表</text><text x=\"152\" y=\"184\" font-size=\"14\">記録に残ったＡを使う</text><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">Ｂにかかった費用とずれる</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M21 25l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"162\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　今回の送り先を参照</text><rect x=\"14\" y=\"57\" width=\"128\" height=\"38\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"78\" y=\"81\" font-size=\"14\" font-weight=\"700\">Ａ　失敗</text><path d=\"M145 76h14m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"162\" y=\"57\" width=\"128\" height=\"38\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"226\" y=\"81\" font-size=\"14\" font-weight=\"700\">Ｂ　回答</text><path d=\"M226 97v23m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"14\" y=\"124\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"none\"/><text x=\"78\" y=\"145\" font-size=\"14\">Ａの料金表</text><rect x=\"162\" y=\"124\" width=\"128\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"226\" y=\"145\" font-size=\"14\" font-weight=\"700\">Ｂの料金表</text><text x=\"152\" y=\"184\" font-size=\"14\">Ｂの番号・種類・地域を渡す</text><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">Ｂの分はＢの条件で計算</text></g></g></svg>"
+    }
+  ]
+}
