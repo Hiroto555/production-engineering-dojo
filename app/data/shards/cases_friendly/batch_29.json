@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "batch_id": "A29",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0141",
+      "tldr_one_liner": "通信先が見つからないと、手元に商品一覧の控えがあるのに、比べたいプランが画面から消えてしまうんだ。",
+      "background_for_beginners": "月額と年額、どっちにしようかなって、スマホで見比べることがあるよね。RevenueCatでは、その人にどの商品を並べて見せるかをまとめた設定をOffering（＝売り場の品ぞろえを決める情報のこと）と呼ぶよ。新しい情報が取れないときのために、端末にはキャッシュ（＝あとでもう一度使えるように保存しておいた控えのこと）があるんだ。",
+      "analogy": "たとえば、食堂で今日の献立を本部に電話で聞く係になったとしよう。「本部が故障中」と返事が来たら、手元の献立表を出せる決まりだよ。ところが、電話がつながらず返事すら来ないと、献立表を出せないんだ。これじゃ、お客さんはどんな料理があるのか見比べられないよね。",
+      "vibe_coder_thought": "「向こうから故障のお知らせが来たら、前の一覧を出すようにしたから安心だね！」",
+      "crash_story_3steps": [
+        "商品を見ようとしたとき、DNS（＝通信先の名前から行き先を調べる仕組みのこと）に不具合が起きたとしよう。",
+        "行き先がわからないから、相手から失敗の番号も届かないよ。以前は主に、相手側の故障を示す500番台の返事が来たときに、端末の控えを使っていたんだ。",
+        "すると、控えから作り直せるはずの一覧まで出せないことがあるよ。せっかく選びに来た人が、プランの違いを見られずに困っちゃうね。"
+      ],
+      "fix_in_plain_japanese": "修正後は、通信の失敗を示す番号があれば、500番台のときだけ本人の控えを試すよ。行き先が見つからないときや返事を読み解けないときなど、番号を取り出せない場合も控えを試すんだ。たとえば、本人確認を断られたという401の返事なら、控えには切り替えないんだ。一覧を作り直せたらすぐに「古い」と印を付け、作り直せなければ元の失敗を扱うよ。古い価格や特典が残り得るから、一覧が見えただけで購入を許可していいとは決められないんだ。",
+      "senior_check_phrase": "返事がないときと断られたときで控えの扱いを分けて、買っていいかは別に確かめたかな？",
+      "glossary": [
+        {
+          "term": "Offering",
+          "meaning": "どの購入プランをひとまとめにして見せるかを決める情報だよ。"
+        },
+        {
+          "term": "キャッシュ",
+          "meaning": "前に取得した情報の控えだよ。保存したあとに内容が変わっているかもしれないね。"
+        },
+        {
+          "term": "DNS",
+          "meaning": "通信したい相手の名前を頼りに、届け先の住所を調べる案内係だよ。"
+        }
+      ],
+      "diagram_caption": "左右とも、行き先がわからず返事がない場面だよ。右では、本人の控えから一覧を作り直せたときだけ、古いと印を付けて見せるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"通信先が見つからない場合に本人の控えから商品一覧を復元する流れ\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"9\" fill=\"#f8fafc\" stroke=\"none\"/><g fill=\"#0f172a\" font-family=\"Noto Sans JP, Hiragino Sans, Meiryo, sans-serif\" text-anchor=\"middle\" font-size=\"14\"><rect x=\"13\" y=\"8\" width=\"300\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"23\" y=\"16\" width=\"280\" height=\"30\" rx=\"9\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"163\" y=\"36\" font-weight=\"bold\">ダメ｜番号がないと困る</text><rect x=\"31\" y=\"54\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"163\" y=\"72\" font-weight=\"bold\">商品一覧を取りに行く</text><text x=\"163\" y=\"94\">通信先が見つからない</text><path d=\"M163 106v12m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"31\" y=\"122\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"163\" y=\"140\" font-weight=\"bold\">失敗の番号が届かない</text><text x=\"163\" y=\"162\">500番台だけを目印にすると</text><path d=\"M163 174v12m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"31\" y=\"190\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"163\" y=\"208\" font-weight=\"bold\">控えを試せない</text><text x=\"163\" y=\"230\">プランを見比べられない</text><rect x=\"327\" y=\"8\" width=\"300\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"337\" y=\"16\" width=\"280\" height=\"30\" rx=\"9\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"477\" y=\"36\" font-weight=\"bold\">安全｜番号がなくても確認</text><rect x=\"345\" y=\"54\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"477\" y=\"72\" font-weight=\"bold\">商品一覧を取りに行く</text><text x=\"477\" y=\"94\">通信先が見つからない</text><path d=\"M477 106v12m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"345\" y=\"122\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"477\" y=\"140\" font-weight=\"bold\">番号なしなら控えを試す</text><text x=\"477\" y=\"162\">本人の一覧を作り直せたら</text><path d=\"M477 174v12m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"345\" y=\"190\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"477\" y=\"208\" font-weight=\"bold\">古いと印を付けて表示</text><text x=\"477\" y=\"230\">購入の可否は別に確認</text></g></svg>"
+    },
+    {
+      "id": "PE-0142",
+      "tldr_one_liner": "月額を選んで年額の案内を閉じただけなのに、画面が前の状態を頼りに別のプランを選びかねないんだ。",
+      "background_for_beginners": "まず、月額のプランを自分で選んだところを想像してね。RevenueCatの購入画面では、シート（＝元の画面に重ねて開く小さな画面のこと）で年額の案内も見られるよ。元の画面にはタブ（＝表示する内容を切り替える見出しのこと）ごとに、最初に選んでおくプランがあるんだ。手で選んだ月額が今も表示できるなら、案内を閉じてもその選択を大事にしたいよね。",
+      "analogy": "たとえば、お弁当屋さんで自分で選んだのは鮭弁当だよ。そのあと日替わり弁当の写真を見て、メニューを閉じたとしよう。店員さんが古い品切れ表を見て、まだ鮭があるのに、おすすめ弁当に注文の印を移したらびっくりするよね。",
+      "vibe_coder_thought": "「月額を表示できるかはさっき調べたし、その答えで選び直せばいいよね！」",
+      "crash_story_3steps": [
+        "iOS 16（＝当時のiPhoneの基本ソフトの版のこと）で、元の画面で月額を選び、年額の案内を開いて閉じるよ。",
+        "画面の変化に合わせて選び直す処理が、ひとつ前に画面を描いたときの答えを持っていたんだ。これだと、今も月額を表示できるかを取り違えかねないよ。",
+        "自分で選んだ月額が、タブで最初に選ばれる別のプランに変わるおそれがあるんだ。ここで確認されたのは画面の選択の問題で、実際に間違った請求があったかはわかっていないよ。"
+      ],
+      "fix_in_plain_japanese": "「表示できる」という前回の答えの代わりに、「今、表示できる？」と調べる手順を渡すようにしたよ。案内を開いている間は、裏のタブが勝手に選び直すのを抑えるんだ。閉じたときや特典を受けられるかの読み込み状況が変わったときに、改めて調べるよ。元の画面で本人が選んで、今も表示できるなどの条件がそろえば、タブはその選択を上書きせずに戻るんだ。",
+      "senior_check_phrase": "案内を閉じた今も、元の画面で自分で選んだプランを表示できるか調べ直したかな？",
+      "glossary": [
+        {
+          "term": "シート",
+          "meaning": "元の画面を残したまま、上に重ねて見せる画面だよ。閉じると元の画面に戻れるんだ。"
+        },
+        {
+          "term": "タブ",
+          "meaning": "同じ画面の中で、見る内容を切り替えるための見出しだよ。"
+        },
+        {
+          "term": "iOS 16",
+          "meaning": "iPhoneで画面を出したり、操作を受け取ったりする土台のソフトだよ。16はその版を表す番号だね。"
+        }
+      ],
+      "diagram_caption": "月額を今も表示できる場合を追ってみよう。真ん中の段で、いつ調べた答えを使っているかに注目してね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"年額案内を閉じるときに月額の表示可否を調べ直し、手動選択を守る\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"9\" fill=\"#f8fafc\" stroke=\"none\"/><g fill=\"#0f172a\" font-family=\"Noto Sans JP, Hiragino Sans, Meiryo, sans-serif\" text-anchor=\"middle\" font-size=\"14\"><rect x=\"13\" y=\"8\" width=\"300\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"23\" y=\"16\" width=\"280\" height=\"30\" rx=\"9\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"163\" y=\"36\" font-weight=\"bold\">ダメ｜前の答えで選び直す</text><rect x=\"31\" y=\"54\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"163\" y=\"72\" font-weight=\"bold\">自分で月額を選ぶ</text><text x=\"163\" y=\"94\">年額の案内を開いて閉じる</text><path d=\"M163 106v12m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"31\" y=\"122\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"163\" y=\"140\" font-weight=\"bold\">前の画面の答えを使う</text><text x=\"163\" y=\"162\">月額は出せないと誤解</text><path d=\"M163 174v12m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"31\" y=\"190\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"163\" y=\"208\" font-weight=\"bold\">タブの初期選択が優先されると</text><text x=\"163\" y=\"230\">別のプランに変わり得る</text><rect x=\"327\" y=\"8\" width=\"300\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"337\" y=\"16\" width=\"280\" height=\"30\" rx=\"9\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"477\" y=\"36\" font-weight=\"bold\">安全｜閉じた今の状態を見る</text><rect x=\"345\" y=\"54\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"477\" y=\"72\" font-weight=\"bold\">自分で月額を選ぶ</text><text x=\"477\" y=\"94\">年額の案内を開いて閉じる</text><path d=\"M477 106v12m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"345\" y=\"122\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"477\" y=\"140\" font-weight=\"bold\">元の画面の選択を確認</text><text x=\"477\" y=\"162\">今も月額を表示できる</text><path d=\"M477 174v12m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"345\" y=\"190\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"477\" y=\"208\" font-weight=\"bold\">タブは上書きしない</text><text x=\"477\" y=\"230\">自分で選んだ月額のまま</text></g></svg>"
+    },
+    {
+      "id": "PE-0143",
+      "tldr_one_liner": "外の資料を取りに行く機能では、誰が頼んだかと、どこへ取りに行ってよいかの両方を確かめよう。",
+      "background_for_beginners": "Difyには、外に置いてある資料を代わりに取り込む機能があるよ。実際に取りに行くのはサーバー（＝みんなの依頼を受けて作業するコンピューターのこと）なんだ。ほかにも、道具の使い方を読み込むときや、HTTPノード（＝一連の作業の中で、ほかのサービスと情報をやりとりする係のこと）が動くときにも通信するよ。",
+      "analogy": "たとえば、学校の受付で先生に資料の発送を頼む場面だよ。生徒手帳を見れば、頼んだのがうちの生徒だとわかるね。でも、その子が書いた届け先に学校の資料を送っていいかは、届け先の一覧と照らし合わせないとわからないよね。",
+      "vibe_coder_thought": "「頼んだ人がうちの利用者だとわかれば、届け先も大丈夫だよね！」",
+      "crash_story_3steps": [
+        "報告された問題は、外のファイルの情報を調べたり取り込んだりする入口で、ログイン（＝登録した本人だと確かめてもらって利用を始めること）が必須になっていなかったことだよ。",
+        "これでは、誰からの依頼かを確認しないまま、サーバーが自分に許された範囲で通信を始められてしまうんだ。",
+        "さらに、頼んだ人がわかっても、通信先の確認が足りないと、予定していない相手に情報が届くおそれがあるよ。道具の使い方を読み込むときにも気をつけたいね。"
+      ],
+      "fix_in_plain_japanese": "Difyは外のファイルの情報を調べる入口と、取り込む入口の両方でログインを必須にしたよ。取得側には以前からプロキシ（＝通信を取り次いで行き先の決まりを守らせる係のこと）がいたんだ。別の修正で、道具の使い方を読み込む通信も共通の取り次ぎ役を通すようにしたよ。HTTPノードにも取り次ぎ役を渡しているけれど、実際の設置先で、途中で変わった行き先まで毎回止められるかは未確認だよ。自分たちの製品では、行き先が変わるたびに調べ直し、許可を確かめられないときは送らないようにしよう。",
+      "senior_check_phrase": "誰の依頼かを入口で確かめ、行き先が変わるたびにそこへ送っていいかも確認しているかな？",
+      "glossary": [
+        {
+          "term": "サーバー",
+          "meaning": "利用者からお願いを受けて、資料を取りに行くなどの仕事をするコンピューターだよ。"
+        },
+        {
+          "term": "HTTPノード",
+          "meaning": "作業を順に並べた中で、ほかのサービスに頼み事を送って返事を受け取る部分だよ。"
+        },
+        {
+          "term": "ログイン",
+          "meaning": "登録した本人かを確かめてもらい、自分の名前で使い始めることだよ。"
+        },
+        {
+          "term": "プロキシ",
+          "meaning": "通信をいったん引き受けて相手に届ける仲介役だよ。ここでは届けてよい相手かを調べるよ。"
+        }
+      ],
+      "diagram_caption": "入口の「誰から？」と出口の「どこへ？」を指で追ってみてね。下段は自分たちの製品でも確かめたい、途中で行き先が変わる場面だよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"外部ファイルの取り込みで依頼者と宛先を確認し、転送先も再確認する設計例\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"9\" fill=\"#f8fafc\" stroke=\"none\"/><g fill=\"#0f172a\" font-family=\"Noto Sans JP, Hiragino Sans, Meiryo, sans-serif\" text-anchor=\"middle\" font-size=\"14\"><rect x=\"13\" y=\"8\" width=\"300\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"23\" y=\"16\" width=\"280\" height=\"30\" rx=\"9\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"163\" y=\"36\" font-weight=\"bold\">ダメ｜確認が足りない例</text><rect x=\"31\" y=\"54\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"163\" y=\"72\" font-weight=\"bold\">入口での取り込み依頼</text><text x=\"163\" y=\"94\">誰からの依頼かが不明</text><path d=\"M163 106v12m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"31\" y=\"122\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"163\" y=\"140\" font-weight=\"bold\">出口での通信</text><text x=\"163\" y=\"162\">依頼者と宛先の確認を混同</text><path d=\"M163 174v12m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"31\" y=\"190\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"163\" y=\"208\" font-weight=\"bold\">途中で行き先が変わると…</text><text x=\"163\" y=\"230\">意図しない相手に届くおそれ</text><rect x=\"327\" y=\"8\" width=\"300\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"337\" y=\"16\" width=\"280\" height=\"30\" rx=\"9\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"477\" y=\"36\" font-weight=\"bold\">安全｜自分たちの対策例</text><rect x=\"345\" y=\"54\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"477\" y=\"72\" font-weight=\"bold\">入口での取り込み依頼</text><text x=\"477\" y=\"94\">ログインした人だけ受け付ける</text><path d=\"M477 106v12m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"345\" y=\"122\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"477\" y=\"140\" font-weight=\"bold\">出口での通信</text><text x=\"477\" y=\"162\">許可された宛先か調べる</text><path d=\"M477 174v12m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"345\" y=\"190\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"477\" y=\"208\" font-weight=\"bold\">行き先が変われば再確認</text><text x=\"477\" y=\"230\">許可が不明なら送らない</text></g></svg>"
+    },
+    {
+      "id": "PE-0144",
+      "tldr_one_liner": "道具を使う人の名前がみんな同じだったり、渡す一覧がひと続きの文字になったりすると、誰のどんなお願いかがずれるよ。",
+      "background_for_beginners": "Difyで、別の道具に仕事を頼む場面を考えよう。MCP（＝アプリと道具の間でお願いや答えをやりとりするための約束のこと）を使うと、Difyは頼まれる側にも頼む側にもなるよ。受け取る側では「誰のお願い？」が大事だね。送る側では引数（＝道具に渡す、作業に必要な情報のこと）をどんな形で渡すかも大事なんだ。",
+      "analogy": "たとえば、図書室に「理科」と「算数」の本を一冊ずつ頼むとしよう。申込者がみんな「図書係」だと、誰の分かわからないよね。しかも二冊分の欄を一つにつなげたら、「理科算数」という一冊の本を探し始めるかもしれないよ。",
+      "vibe_coder_thought": "「同じ道具を呼ぶんだし、名前は共通で、渡すものは全部文字にすれば楽だよね！」",
+      "crash_story_3steps": [
+        "まず受け取る側を見よう。何人かが道具に作業を頼んでも、みんな共通の名前で実行すると、誰の操作か見分けにくいよ。",
+        "今度は別の、外へ頼む側の話だよ。型（＝一つの文章なのか、項目が並ぶ一覧なのか、といった情報の形のこと）が複数選べる欄で、一覧が一つの文字のかたまりに変わることがあったんだ。",
+        "すると、お願いした人を区別できなかったり、送った内容を相手が別の意味に取ったりするおそれがあるね。実際に許されていない操作が起きたかは確認されていないよ。"
+      ],
+      "fix_in_plain_japanese": "企業向けの本人情報を渡す機能を使い、道具を使う依頼と一緒に本人の証明が届いた場合を見よう。受け取る側は、その証明がこのアプリ向けかも含めて確かめ、失敗したら実行を止めるよ。確認できたら組織やアプリを絞って本人を探すけれど、証明が届かない場合などには共通の名前で動く道も残っているんだ。送る側の別の修正では、複数の型を受け付ける引数を元の形のまま写し、一覧は一覧として渡すようにしたよ。自分たちの製品では、その人がその対象にその作業をしていいかも別に調べようね。",
+      "senior_check_phrase": "誰の依頼で、何に何をしてよくて、送る直前も引数の形と中身は許可したとおりかな？",
+      "glossary": [
+        {
+          "term": "MCP",
+          "meaning": "アプリが別の道具に仕事を頼んで、結果を受け取るときの共通の約束だよ。"
+        },
+        {
+          "term": "引数",
+          "meaning": "道具に仕事を頼むときに添える情報だよ。本を探す道具なら、探したい本の題名がこれに当たるね。"
+        },
+        {
+          "term": "型",
+          "meaning": "情報をどんな形で扱うかの区別だよ。一つの題名と、いくつもの題名が入る一覧は違う形だね。"
+        }
+      ],
+      "diagram_caption": "上段は本人の証明が届いて機能が有効な場合、中段は別の道具に一覧を送る場合だよ。下段は自分たちの製品で加えたい確認だね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"MCPでの本人確認と一覧の型を保つ修正、実行許可の確認例\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"9\" fill=\"#f8fafc\" stroke=\"none\"/><g fill=\"#0f172a\" font-family=\"Noto Sans JP, Hiragino Sans, Meiryo, sans-serif\" text-anchor=\"middle\" font-size=\"14\"><rect x=\"13\" y=\"8\" width=\"300\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"23\" y=\"16\" width=\"280\" height=\"30\" rx=\"9\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"163\" y=\"36\" font-weight=\"bold\">ダメ｜誰の何の依頼か曖昧</text><rect x=\"31\" y=\"54\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"163\" y=\"72\" font-weight=\"bold\">受け取る側｜共通の名前</text><text x=\"163\" y=\"94\">誰の操作か見分けにくい</text><rect x=\"31\" y=\"122\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"163\" y=\"140\" font-weight=\"bold\">送る側｜一覧を文字に変換</text><text x=\"163\" y=\"162\">本の例なら題名がひと続きに</text><rect x=\"31\" y=\"190\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"163\" y=\"208\" font-weight=\"bold\">見落としやすい点</text><text x=\"163\" y=\"230\">道具の名前だけで許可</text><rect x=\"327\" y=\"8\" width=\"300\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"337\" y=\"16\" width=\"280\" height=\"30\" rx=\"9\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"477\" y=\"36\" font-weight=\"bold\">安全｜本人と形を確かめる</text><rect x=\"345\" y=\"54\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"477\" y=\"72\" font-weight=\"bold\">受け取る側｜本人の証明を確認</text><text x=\"477\" y=\"94\">確認に失敗したら実行しない</text><rect x=\"345\" y=\"122\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"477\" y=\"140\" font-weight=\"bold\">送る側｜一覧の形を保つ</text><text x=\"477\" y=\"162\">本の例なら一冊ずつ別の項目に</text><rect x=\"345\" y=\"190\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"477\" y=\"208\" font-weight=\"bold\">自分たちの確認例</text><text x=\"477\" y=\"230\">本人・対象・作業内容で判断</text></g></svg>"
+    },
+    {
+      "id": "PE-0145",
+      "tldr_one_liner": "作業に使えるファイルを絞っても、返事を待つのをやめたあとに、頼んだ作業が動き続けることはあるんだ。",
+      "background_for_beginners": "Difyで作業を代行するエージェント（＝頼まれた仕事を進めるプログラムのこと）には、触っていいファイルの範囲を決めたいよね。そこで使うのが、Linux（＝コンピューターを動かす土台のソフトのこと）にあるLandlock（＝ファイルを読んだり書いたりできる範囲を絞る仕組みのこと）だよ。もう一つ、コードノード（＝作業の途中で、書いておいたプログラムを動かす部分のこと）は別の場所に実行を頼むんだ。こちらでは、どれだけ長く動いていいかも考えてみよう。",
+      "analogy": "たとえば、工作室で班ごとに使える材料棚を決めたとしよう。自分の班の棚しか開かなくても、工作機械を何時間使えるかは決まらないよね。先生が返事を待つのをやめても、工作室の機械は回り続けるかもしれないんだ。",
+      "vibe_coder_thought": "「ファイルを分けたし、返事を待つ時間も決めたから、作業も時間どおり止まるよね！」",
+      "crash_story_3steps": [
+        "まず、古いLinuxでエージェントが仕事を始める場面だよ。以前は一律に第2版のやり方でファイルの制限をかけようとしていたんだ。",
+        "第1版にしか対応していないと、指定できない操作があって、制限をかけられないおそれがあるよ。もし失敗を無視して仕事を続けたら、別の仕事の資料まで読める危険があるね。",
+        "一方、別の仕組みで動くコードノードでは、頼んだ側が返事を待つのをやめても、実行先の作業が残り得るよ。そうなると、次の人が使う分まで機械を占領しかねないんだ。"
+      ],
+      "fix_in_plain_japanese": "Difyは、Landlockが第1版だとわかったときだけ、第1版の決まりを使い、別のフォルダーへ名前を変えて移すときなどに使う許可を外したよ。それ以外は第2版のやり方を使い、制限をかけるのに失敗したら呼び出した側にその失敗を伝えるよ。一方、コードノードには通信の待ち時間が設定されているけれど、実際の実行先でどれだけ計算に使えるかは未確認だよ。自分たちの製品では、制限をかけられたときだけ仕事を始めよう。実行先でも時間や使える計算量に上限を設け、超えたらそこから始めた仕事も一緒に止めて片付けようね。",
+      "senior_check_phrase": "触れるファイルを絞れたかと、時間を使い切った仕事を実行先で止めて片付けられるかを両方確かめたかな？",
+      "glossary": [
+        {
+          "term": "エージェント",
+          "meaning": "人から頼まれたことを進めるために、道具を使って作業するプログラムだよ。"
+        },
+        {
+          "term": "Linux",
+          "meaning": "コンピューターの土台になるソフトだよ。ファイルを開くときの決まりも管理しているんだ。"
+        },
+        {
+          "term": "Landlock",
+          "meaning": "プログラムがファイルに対してできることを絞る仕組みだよ。使える決まりは版によって違うよ。"
+        },
+        {
+          "term": "コードノード",
+          "meaning": "いくつもある作業の一つとして、書いたプログラムを動かして結果をもらう部分だよ。"
+        }
+      ],
+      "diagram_caption": "上段はファイルを守るための修正だよ。中段と下段は別の場所で動く作業について、自分たちで決めたい止め方と後片付けを比べてね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"ファイル制限の版を選ぶ修正と、別の実行先で時間を制限し後片付けする対策例\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"9\" fill=\"#f8fafc\" stroke=\"none\"/><g fill=\"#0f172a\" font-family=\"Noto Sans JP, Hiragino Sans, Meiryo, sans-serif\" text-anchor=\"middle\" font-size=\"14\"><rect x=\"13\" y=\"8\" width=\"300\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"23\" y=\"16\" width=\"280\" height=\"30\" rx=\"9\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"163\" y=\"36\" font-weight=\"bold\">ダメ｜一律の設定と思い込み</text><rect x=\"31\" y=\"54\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"163\" y=\"72\" font-weight=\"bold\">ファイル｜いつも第2版</text><text x=\"163\" y=\"94\">第1版だけの環境で困る</text><rect x=\"31\" y=\"122\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"163\" y=\"140\" font-weight=\"bold\">時間｜返事を待つのを終了</text><text x=\"163\" y=\"162\">頼んだ仕事が残り得る</text><rect x=\"31\" y=\"190\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"163\" y=\"208\" font-weight=\"bold\">片付け｜動いたまま放置</text><text x=\"163\" y=\"230\">次の人の分まで使うおそれ</text><rect x=\"327\" y=\"8\" width=\"300\" height=\"244\" rx=\"9\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"337\" y=\"16\" width=\"280\" height=\"30\" rx=\"9\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"477\" y=\"36\" font-weight=\"bold\">安全｜修正と自分たちの対策例</text><rect x=\"345\" y=\"54\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"477\" y=\"72\" font-weight=\"bold\">ファイル｜第1版と判明</text><text x=\"477\" y=\"94\">第1版で制限し失敗も伝える</text><rect x=\"345\" y=\"122\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"477\" y=\"140\" font-weight=\"bold\">時間の対策例｜実行先で制限</text><text x=\"477\" y=\"162\">追加で始めた仕事も一緒に停止</text><rect x=\"345\" y=\"190\" width=\"264\" height=\"50\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"477\" y=\"208\" font-weight=\"bold\">片付けの例｜作業場所を回収</text><text x=\"477\" y=\"230\">次の人が使えるようにする</text></g></svg>"
+    }
+  ]
+}
