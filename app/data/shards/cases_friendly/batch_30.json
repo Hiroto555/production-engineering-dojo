@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "batch_id": "A30",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0146",
+      "tldr_one_liner": "本文を隠しても、つながっている資料集の数に他社の分が混ざると、その会社の利用状況が伝わってしまうよ。",
+      "background_for_beginners": "Difyで、社外に置いた資料集をいくつつないでいるか、画面で確かめるところから見てみよう。つなぎ先には外部API（＝別のサービスと情報をやり取りする窓口のこと）があるよ。テナント（＝会社ごとに分けた作業場所のこと）が違えば、数える範囲も変わるんだ。プレビュー（＝文書の中身をちらっと見る機能のこと）でも、どの会社の文書かが大事だよ。",
+      "analogy": "たとえば、貸し倉庫の受付で「うちの会社が借りている箱は何個？」と聞いたとするね。自分の会社は箱を増やしていないのに、お隣が借りるたびに答えが増えたらどうかな。箱を開けなくても、お隣の荷物が増えたとわかっちゃうね。",
+      "vibe_coder_thought": "「画面に出すのは数字だけだし、本文は見えないから大丈夫だよね！」",
+      "crash_story_3steps": [
+        "A社の担当者が、ある窓口につないでいる資料集の数を確かめるよ。",
+        "窓口の番号だけで数えると、集計の範囲から他社の分を外せないんだ。",
+        "A社の人が数字から他社の利用状況を推測できてしまうよ。別の事例では、設定を結び付けるときに接続先の情報が、下見のときに文書の本文が見えてしまったんだ。"
+      ],
+      "fix_in_plain_japanese": "件数の問題に対応したとみられる変更では、まず利用者が今いる会社の作業場所を確認するよ。そこに属していて、窓口の番号も合うものだけを数えるんだ。文書の下見には別の処理があって、作業場所とファイルの番号を一緒に確かめてから本文を取り出すよ。自分たちで作るなら、設定を結び付けるときにも両方を扱う許可があるかを確かめよう。同じ会社の中にも、共有していない文書があるからね。",
+      "senior_check_phrase": "B社だけが資料集を増やしたとき、A社の件数はそのままかな？",
+      "glossary": [
+        {
+          "term": "外部API",
+          "meaning": "別のサービスにお願いを送り、返事をもらうための窓口だよ。"
+        },
+        {
+          "term": "テナント",
+          "meaning": "同じサービスを使う会社どうしで、資料や設定が混ざらないように分けた場所だよ。"
+        },
+        {
+          "term": "プレビュー",
+          "meaning": "文書を開く前に中身を確かめられる表示だよ。少し見せるだけでも読む許可がいるね。"
+        }
+      ],
+      "diagram_caption": "B社だけが資料集を一つ増やす例だよ。右でA社の数字が動かないのは、数える前に会社を確かめたからだね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(10 10)\"><rect x=\"1\" y=\"1\" width=\"298\" height=\"238\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"11\" y=\"10\" width=\"278\" height=\"32\" rx=\"8\" fill=\"#fee2e2\"/><path d=\"M23 21l10 10m0-10L23 31\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"160\" y=\"31\" font-weight=\"700\">危険　窓口だけで数える例</text><rect x=\"17\" y=\"54\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"80\" y=\"77\">A社　1件</text><rect x=\"157\" y=\"54\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"220\" y=\"77\">B社　2件→3件</text><path d=\"M80 91V103.5H150V116\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M145 114h10l-5 8z\" fill=\"#475569\"/><path d=\"M220 91V103.5H150V116\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M145 114h10l-5 8z\" fill=\"#475569\"/><rect x=\"16\" y=\"123\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"150\" y=\"146\">同じ窓口の分を全部足す</text><path d=\"M150 159V171.5H150V184\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M145 182h10l-5 8z\" fill=\"#dc2626\"/><rect x=\"16\" y=\"191\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"214\" font-weight=\"700\">A社の表示も変わる　3件→4件</text></g><g transform=\"translate(330 10)\"><rect x=\"1\" y=\"1\" width=\"298\" height=\"238\" rx=\"14\" fill=\"#fff\" stroke=\"#059669\" stroke-width=\"2\"/><rect x=\"11\" y=\"10\" width=\"278\" height=\"32\" rx=\"8\" fill=\"#d1fae5\"/><path d=\"M22 26l5 5 9-11\" stroke=\"#059669\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"160\" y=\"31\" font-weight=\"700\">安全　会社も確かめる例</text><rect x=\"17\" y=\"54\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"80\" y=\"77\">A社　1件</text><rect x=\"157\" y=\"54\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"220\" y=\"77\">B社　2件→3件</text><path d=\"M80 91V103.5H80V116\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M75 114h10l-5 8z\" fill=\"#475569\"/><path d=\"M220 91V103.5H220V116\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M215 114h10l-5 8z\" fill=\"#475569\"/><rect x=\"17\" y=\"123\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"80\" y=\"146\">A社分を集計</text><rect x=\"157\" y=\"123\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"220\" y=\"146\">集計の外</text><path d=\"M80 160V172H150V184\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M145 182h10l-5 8z\" fill=\"#059669\"/><rect x=\"16\" y=\"191\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"214\" font-weight=\"700\">A社の表示はずっと1件</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0147",
+      "tldr_one_liner": "同じ会社の資料集でも、使ってよい一覧と照らし合わせずに探すと、別の部署の文書が答えに混ざりかねないよ。",
+      "background_for_beginners": "営業の人がDifyに質問したとしよう。RAG（＝先に資料を探して、その内容を手がかりに答えを作る仕組みのこと）では、まず探す場所を決めるよ。ルーター（＝質問に合いそうな資料集を選ぶ案内役のこと）が一つ選んだら、次は「この人がこのアプリで使える資料集かな？」と確かめる番だね。",
+      "analogy": "たとえば、学校の図書室で「その話なら職員用の資料棚に載ってるよ」と教えてもらったとするね。その棚は確かに校内にあるよね。でも本を渡す係は、生徒に貸してよい棚の一覧を見てから取りに行くよ。",
+      "vibe_coder_thought": "「ちゃんと社内にある資料集を案内してくれたし、そのまま探していいよね！」",
+      "crash_story_3steps": [
+        "営業担当者が使える一覧には営業の資料集だけが載っているとしよう。",
+        "案内役が同じ会社の人事の資料集を選んだよ。会社が合うかだけを見ていると、一覧から外れていることに気づけないね。",
+        "もしそのまま探しに行けば、営業担当者には見せられない人事の文書が回答の材料になりかねないんだ。"
+      ],
+      "fix_in_plain_japanese": "まずDifyでは、同じ会社でも一覧にない資料集なら結果が空になるかを確かめる試験を強化したよ。その後の実装では、案内役が一つ選ぶと、会社を指定してその資料集をもう一度確かめるんだ。見つからないときも、使える一覧にないときも、結果を空にして返すよ。資料集の確認で問い合わせがあっても、許可のない文書を探しに行かず、答えにも使わないことを確かめようね。",
+      "senior_check_phrase": "案内役が選んだ資料集は、今この人とアプリの両方に許された一覧に入っているかな？",
+      "glossary": [
+        {
+          "term": "RAG",
+          "meaning": "質問に関係のある資料を探し、そこに書かれたことを使って答えを作る仕組みだよ。"
+        },
+        {
+          "term": "ルーター",
+          "meaning": "ここでは、どの資料集を探すとよさそうか提案する係だよ。読む許可は別の係が確かめるよ。"
+        }
+      ],
+      "diagram_caption": "左右とも、案内役の提案は人事の資料集だよ。右では営業の人が使える一覧と見比べて、文書を探す前に止まるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(10 10)\"><rect x=\"1\" y=\"1\" width=\"298\" height=\"238\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"11\" y=\"10\" width=\"278\" height=\"32\" rx=\"8\" fill=\"#fee2e2\"/><path d=\"M23 21l10 10m0-10L23 31\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"160\" y=\"31\" font-weight=\"700\">危険　会社だけで判断する例</text><rect x=\"16\" y=\"54\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"77\">案内役の提案　人事の資料集</text><path d=\"M150 91V103.5H150V116\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M145 114h10l-5 8z\" fill=\"#475569\"/><rect x=\"16\" y=\"123\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"150\" y=\"146\">営業も人事も同じ会社</text><path d=\"M150 159V171.5H150V184\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M145 182h10l-5 8z\" fill=\"#dc2626\"/><rect x=\"16\" y=\"191\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"214\" font-weight=\"700\">人事の文書が回答に混ざり得る</text></g><g transform=\"translate(330 10)\"><rect x=\"1\" y=\"1\" width=\"298\" height=\"238\" rx=\"14\" fill=\"#fff\" stroke=\"#059669\" stroke-width=\"2\"/><rect x=\"11\" y=\"10\" width=\"278\" height=\"32\" rx=\"8\" fill=\"#d1fae5\"/><path d=\"M22 26l5 5 9-11\" stroke=\"#059669\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"160\" y=\"31\" font-weight=\"700\">安全　使える一覧で確認</text><rect x=\"16\" y=\"54\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"77\">案内役の提案　人事の資料集</text><path d=\"M150 91V103.5H150V116\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M145 114h10l-5 8z\" fill=\"#475569\"/><rect x=\"16\" y=\"123\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"146\">営業だけの一覧に人事はない</text><path d=\"M150 159V171.5H150V184\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M145 182h10l-5 8z\" fill=\"#059669\"/><rect x=\"16\" y=\"191\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"214\" font-weight=\"700\">文書を探さず、結果は空</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0148",
+      "tldr_one_liner": "検査できなかった文書まで合格扱いで読み込むと、確かめていない中身が何度も回答に使われかねないよ。",
+      "background_for_beginners": "Difyに文書をまとめて渡すと、その中身をあとで何度も回答に使えるよ。その準備が解析（＝文書を読み解いて本文などを取り出す作業のこと）だよ。手元から送ったファイルには、その前にスキャン（＝有害なものが入っていないか調べる検査のこと）をする仕組みがあるんだ。ここで「検査できなかった」という返事の扱いを一緒に考えよう。",
+      "analogy": "たとえば、給食室に届いた牛乳を箱ごとに検品しているとしよう。途中で温度計が壊れたら、まだ測っていない箱に合格の印は押せないよね。その箱はよけておけば、検品を済ませた隣の箱は使えるね。",
+      "vibe_coder_thought": "「検査の結果に『検出』って出ていないから、全部読み込んでいいよね！」",
+      "crash_story_3steps": [
+        "担当者が何通かの文書をまとめて送ったところで、検査のサービスが使えなくなったとするね。",
+        "検査できなくても先に進める設定だと、未検査という印が付いたまま本文を取り出す作業に進めるんだ。",
+        "その文書が検索できるようになると、検査を終えていない中身がいくつもの回答に混ざるおそれがあるよ。"
+      ],
+      "fix_in_plain_japanese": "Difyでは検査を有効にすると、読み取りを始める前に進めてよいかを決めるよ。有害なものを検出したら、元のファイルを消せなくても読み取りは断り、削除の失敗を記録するんだ。検査用の登録情報に誤りがあるときや利用枠を使い切ったときも断るけれど、検査側で文書を読み解けないときやサービス停止時の扱いは設定で変わるよ。通常の取り込みで文書ごとの番号があれば、断った文書だけを失敗にできるんだ。自分たちの運用で合格を必須にするなら、未検査の文書は取り分けて、本文の取り出しも検索への登録も待たせようね。",
+      "senior_check_phrase": "合格を待つ文書を取り分けて、隣の合格済みの文書だけ先に進められるかな？",
+      "glossary": [
+        {
+          "term": "解析",
+          "meaning": "文書のどこに何が書いてあるかを読み解き、使いたい部分を取り出す作業だよ。"
+        },
+        {
+          "term": "スキャン",
+          "meaning": "ファイルに有害なものがないか調べる作業だよ。検査が終わったかどうかも結果と一緒に見ようね。"
+        }
+      ],
+      "diagram_caption": "検査が途中で止まったときの運用例だよ。右のように合格を必須にすると、一緒に届いた二つの文書でも行き先が分かれるね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(10 10)\"><rect x=\"1\" y=\"1\" width=\"298\" height=\"238\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"11\" y=\"10\" width=\"278\" height=\"32\" rx=\"8\" fill=\"#fee2e2\"/><path d=\"M23 21l10 10m0-10L23 31\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"160\" y=\"31\" font-weight=\"700\">危険　未検査でも進める設定</text><rect x=\"17\" y=\"54\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"80\" y=\"77\">文書１　合格</text><rect x=\"157\" y=\"54\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"220\" y=\"77\">文書２　未検査</text><path d=\"M80 91V103.5H80V116\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M75 114h10l-5 8z\" fill=\"#475569\"/><path d=\"M220 91V103.5H220V116\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M215 114h10l-5 8z\" fill=\"#475569\"/><rect x=\"17\" y=\"123\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"80\" y=\"146\">読み取りへ</text><rect x=\"157\" y=\"123\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"220\" y=\"146\">読み取りへ</text><path d=\"M220 160V172H150V184\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M145 182h10l-5 8z\" fill=\"#dc2626\"/><rect x=\"16\" y=\"191\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"214\" font-weight=\"700\">未検査の文書も回答の材料に</text></g><g transform=\"translate(330 10)\"><rect x=\"1\" y=\"1\" width=\"298\" height=\"238\" rx=\"14\" fill=\"#fff\" stroke=\"#059669\" stroke-width=\"2\"/><rect x=\"11\" y=\"10\" width=\"278\" height=\"32\" rx=\"8\" fill=\"#d1fae5\"/><path d=\"M22 26l5 5 9-11\" stroke=\"#059669\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"160\" y=\"31\" font-weight=\"700\">安全　合格を待つ運用例</text><rect x=\"17\" y=\"54\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"80\" y=\"77\">文書１　合格</text><rect x=\"157\" y=\"54\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"220\" y=\"77\">文書２　未検査</text><path d=\"M80 91V103.5H80V116\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M75 114h10l-5 8z\" fill=\"#475569\"/><path d=\"M220 91V103.5H220V116\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M215 114h10l-5 8z\" fill=\"#475569\"/><rect x=\"17\" y=\"123\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"80\" y=\"146\">読み取りへ</text><rect x=\"157\" y=\"123\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"220\" y=\"146\">保留する</text><path d=\"M220 160V172H150V184\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M145 182h10l-5 8z\" fill=\"#059669\"/><rect x=\"16\" y=\"191\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"214\" font-weight=\"700\">未検査の間は検索にも出さない</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0149",
+      "tldr_one_liner": "文章に差し込むはずの言葉までひな形の一部として読み直すと、ただの文字が作業の指示に変わるおそれがあるよ。",
+      "background_for_beginners": "たとえば「〇〇さん、こんにちは」の空欄に名前を入れる場面を考えよう。この空欄付きのひな形がテンプレート（＝一部を入れ替えて使う文章の型のこと）だよ。DifyではJinja2（＝ひな形の決められた場所に値を入れて文章を作る道具のこと）を使うよ。型を決める人と、空欄に入る文を書く人は別々かもしれないね。",
+      "analogy": "たとえば、花屋さんで花束に添えるカードを頼んだとしよう。お客さんの伝言は、カードの枠の中にそのまま書いてほしいよね。伝言まで店員さん用の作業手順に書き写したら、どこまでがお店の決まりかわからなくなるね。",
+      "vibe_coder_thought": "「ひな形もお客さんの文も文字だし、最初にくっつけてから読めば楽だよね！」",
+      "crash_story_3steps": [
+        "利用者が書いた文や、検索で見つけた文書の一部を、ひな形の空欄に入れる場面だよ。",
+        "もしその文を型に混ぜてから型全体を読み直すと、文字の一部が計算などの指示として意味を持つことがあるんだ。",
+        "表示するだけのつもりだった言葉で、ひな形を扱う道具が予定外の処理をしてしまうおそれがあるよ。"
+      ],
+      "fix_in_plain_japanese": "Difyの変更では、ひな形を先に読み込むときも、実際に文章を作るときも、サンドボックス（＝使える操作を制限した作業場所のこと）を使うようにしたよ。ここで型を読み、空欄に入れる値は別に渡すんだ。いつもの差し込みは通り、許されていない操作を含む型は断ることを試験でも確かめているよ。自分たちでも、差し込んだ文が一度だけ文字として入るかを確かめよう。完成した文を読むAI（＝ここでは文章をもとに答えや次の操作を考える仕組みのこと）に何をさせてよいかは、もう一度別に確かめてね。",
+      "senior_check_phrase": "空欄に入れた言葉を、もう一度ひな形として読んでいないかな？",
+      "glossary": [
+        {
+          "term": "テンプレート",
+          "meaning": "名前や本文など、毎回変わるところを空けておいた文章の型だよ。"
+        },
+        {
+          "term": "Jinja2",
+          "meaning": "型に書かれた決まりに沿って、渡された名前や本文を空欄に入れる道具だよ。"
+        },
+        {
+          "term": "サンドボックス",
+          "meaning": "型が使える操作に制限をかける仕組みだよ。たとえば、見てよい情報の範囲を狭められるよ。"
+        },
+        {
+          "term": "AI",
+          "meaning": "ここでは、受け取った文章を読んで回答を作ったり、次に行う作業を選んだりする仕組みだよ。"
+        }
+      ],
+      "diagram_caption": "名前を入れる例で、型を読む順番を追ってみよう。右では型を読むところまで、名前の紙を別にしておくよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(10 10)\"><rect x=\"1\" y=\"1\" width=\"298\" height=\"238\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"11\" y=\"10\" width=\"278\" height=\"32\" rx=\"8\" fill=\"#fee2e2\"/><path d=\"M23 21l10 10m0-10L23 31\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"160\" y=\"31\" font-weight=\"700\">危険　混ぜてから型を読む例</text><rect x=\"17\" y=\"54\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"80\" y=\"77\">型　〇〇さん</text><rect x=\"157\" y=\"54\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"220\" y=\"77\">名前　はな</text><path d=\"M80 91V103.5H150V116\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M145 114h10l-5 8z\" fill=\"#475569\"/><path d=\"M220 91V103.5H150V116\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M145 114h10l-5 8z\" fill=\"#475569\"/><rect x=\"16\" y=\"123\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"150\" y=\"146\">名前を含む全体を型として読む</text><path d=\"M150 159V171.5H150V184\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M145 182h10l-5 8z\" fill=\"#dc2626\"/><rect x=\"16\" y=\"191\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"214\" font-weight=\"700\">文字が指示になるおそれ</text></g><g transform=\"translate(330 10)\"><rect x=\"1\" y=\"1\" width=\"298\" height=\"238\" rx=\"14\" fill=\"#fff\" stroke=\"#059669\" stroke-width=\"2\"/><rect x=\"11\" y=\"10\" width=\"278\" height=\"32\" rx=\"8\" fill=\"#d1fae5\"/><path d=\"M22 26l5 5 9-11\" stroke=\"#059669\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"160\" y=\"31\" font-weight=\"700\">安全　型と名前を分ける</text><rect x=\"17\" y=\"54\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"80\" y=\"77\">型　〇〇さん</text><rect x=\"157\" y=\"54\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"220\" y=\"77\">名前　はな</text><path d=\"M80 91V103.5H80V116\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M75 114h10l-5 8z\" fill=\"#475569\"/><path d=\"M220 91V103.5H220V116\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M215 114h10l-5 8z\" fill=\"#475569\"/><rect x=\"17\" y=\"123\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"80\" y=\"146\">制限して型を読む</text><rect x=\"157\" y=\"123\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"220\" y=\"146\">文字のまま待つ</text><path d=\"M80 160V172H150V184\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M145 182h10l-5 8z\" fill=\"#475569\"/><path d=\"M220 160V172H150V184\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M145 182h10l-5 8z\" fill=\"#475569\"/><rect x=\"16\" y=\"191\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"214\" font-weight=\"700\">一度だけ入れる　はなさん</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0150",
+      "tldr_one_liner": "チャットの図表の設定が読めないときに、書いてあることを命令として動かすと、見る人の画面で思わぬ処理が走るよ。",
+      "background_for_beginners": "Difyのチャットで、回答の中にグラフが出てくるところを想像してね。文章にはMarkdown（＝記号を使って文章の見せ方を指定する書き方のこと）が使えるよ。図表の部分はJSON（＝項目の名前と値などを決まった形で書くための形式のこと）として読み取るんだ。返事が少しずつ届くときは、まだ続きがあるかもしれないね。",
+      "analogy": "たとえば、ケーキ屋さんに注文票が半分だけ届いたら、まず残りを待つよね。全部届いても個数の欄が読めなければ、そこで注文を止めるよ。読めない欄を店員さんへの作業指示だと思って動いたら困るよね。",
+      "vibe_coder_thought": "「設定として読めなくても、別の読み方で何とかグラフを出してあげたいな！」",
+      "crash_story_3steps": [
+        "チャットに図表の設定が届くよ。利用者が書くことも、自動で作った回答に入っていることもあるんだ。",
+        "問題になったのは、設定として読めないときに、その内容を命令として動かそうとしていたところだよ。",
+        "グラフを見たかっただけの人の画面で、意図していない処理が動くおそれがあるんだ。"
+      ],
+      "fix_in_plain_japanese": "この問題への対応とみられる変更では、読み取りに失敗する二つの箇所から、内容を命令として動かす処理を外したよ。どちらもエラー（＝うまく読み取れなかったと知らせる状態のこと）で止めるんだ。別に確認された実装では、まず届きかけかを見てから、そろった設定を決まった形式で読むよ。自分たちの画面でも、途中なら待ち、全部届いても読めなければ決まったお知らせを出そう。読めた設定も許した項目だけを使うようにして、保存した回答を開き直すときや、別の人と共有するときにも確かめてね。",
+      "senior_check_phrase": "まだ途中なら待って、届き終えても読めなければ、命令として動かさずに止まれるかな？",
+      "glossary": [
+        {
+          "term": "Markdown",
+          "meaning": "見出しや図表にしたい部分を記号で区切って書く方法だよ。"
+        },
+        {
+          "term": "JSON",
+          "meaning": "たとえば「色」という項目に「青」という値を持たせるように、情報を決まった形で書き表す方法だよ。"
+        },
+        {
+          "term": "エラー",
+          "meaning": "ここでは、設定の読み取りに失敗して図表を描けないと知らせる状態だよ。"
+        }
+      ],
+      "diagram_caption": "右は届き方に合わせた表示の例だよ。届きかけなら待つ、そろっても読めなければ止める、と分けて見てね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(10 10)\"><rect x=\"1\" y=\"1\" width=\"298\" height=\"238\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"11\" y=\"10\" width=\"278\" height=\"32\" rx=\"8\" fill=\"#fee2e2\"/><path d=\"M23 21l10 10m0-10L23 31\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"160\" y=\"31\" font-weight=\"700\">危険　読めない設定を動かす</text><rect x=\"16\" y=\"54\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"77\">届いた図表の設定が読めない</text><path d=\"M150 91V103.5H150V116\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M145 114h10l-5 8z\" fill=\"#475569\"/><rect x=\"16\" y=\"123\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"150\" y=\"146\">命令として動かそうとする</text><path d=\"M150 159V171.5H150V184\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M145 182h10l-5 8z\" fill=\"#dc2626\"/><rect x=\"16\" y=\"191\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"214\" font-weight=\"700\">見る人の画面で思わぬ処理</text></g><g transform=\"translate(330 10)\"><rect x=\"1\" y=\"1\" width=\"298\" height=\"238\" rx=\"14\" fill=\"#fff\" stroke=\"#059669\" stroke-width=\"2\"/><rect x=\"11\" y=\"10\" width=\"278\" height=\"32\" rx=\"8\" fill=\"#d1fae5\"/><path d=\"M22 26l5 5 9-11\" stroke=\"#059669\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"160\" y=\"31\" font-weight=\"700\">安全　届き方で分ける例</text><rect x=\"17\" y=\"54\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"80\" y=\"77\">まだ途中</text><rect x=\"157\" y=\"54\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"220\" y=\"77\">完了・形式不正</text><path d=\"M80 91V103.5H80V116\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M75 114h10l-5 8z\" fill=\"#475569\"/><path d=\"M220 91V103.5H220V116\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M215 114h10l-5 8z\" fill=\"#475569\"/><rect x=\"17\" y=\"123\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"80\" y=\"146\">続きを待つ</text><rect x=\"157\" y=\"123\" width=\"126\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"220\" y=\"146\">エラーで止める</text><path d=\"M80 160V172H150V184\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M145 182h10l-5 8z\" fill=\"#475569\"/><path d=\"M220 160V172H150V184\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M145 182h10l-5 8z\" fill=\"#475569\"/><rect x=\"16\" y=\"191\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"214\" font-weight=\"700\">どちらも命令として動かさない</text></g></g></svg>"
+    }
+  ]
+}
