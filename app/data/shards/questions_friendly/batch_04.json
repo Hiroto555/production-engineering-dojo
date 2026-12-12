@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "batch_id": "B04",
+  "kind": "questions_friendly",
+  "items": [
+    {
+      "id": "Q13",
+      "warm_intro": "まず、昔の「成功」の記録をふたつ並べてみよう。片方は空文字（＝文字数がゼロの文字データのこと）、もう片方はNULL（＝値が入っていないこと）だよ。画面では同じ成功でも、しまい方が二通りあったんだ。",
+      "hints": [
+        "「Success」と表示するすぐ上を見てね。None（＝ここでは保存したNULLを読み出したときの値のこと）を確かめているよ。",
+        "昔の空文字はその確認で止まるね。じゃあ、今ある空文字を全部直した直後に、古い版がまた空文字を書いたらどうなるかな？",
+        "両方を読めるようにして、新しく書く成功はNULLにそろえよう。昔の空文字も直したら、もともとのNULLや失敗の記録は変わらず、同じ作業を繰り返しても変更は０件になるかな？"
+      ],
+      "plain_explanation": "表示の確認を先に厳しくすると、昔の成功を開いた人が空文字のところでつまずくよ。まず古い版も含め、どこで空文字を書いているか一緒に洗い出そう。必要なら両方を読める版を先に配り、空文字を書く版が残っていないことを確かめようね。次は移行（＝古い記録を新しい決まりに合わせる作業のこと）だね。履歴モデル（＝その時点の記録の見取り図のこと）を使って空文字だけをNULLに直してから、表示の確認を厳しくしよう。ひとつにまとめると元がどちらか分からなくなるから、戻す予定の版でもNULLを成功と読めるか確かめておこうね。",
+      "common_trap": "「逆移行（＝記録の変更を巻き戻す作業のこと）をすれば空文字に戻る」と思いやすいよ。今回の逆移行は何も書き換えないので、成功はNULLのままなんだ。",
+      "memory_hook": "両方読んで、書き方をそろえ、昔の分を直してから厳しく。",
+      "glossary": [
+        {
+          "term": "空文字",
+          "meaning": "文字数がゼロでも、文字として保存した値だよ。空白を一つ入れると長さは１になるよ。"
+        },
+        {
+          "term": "NULL",
+          "meaning": "値が入っていないという印だよ。この設問では、成功の記録にこの印を使うよ。"
+        },
+        {
+          "term": "None",
+          "meaning": "プログラムで値がないことを表すよ。ここでは、保存先のNULLを読むとこれになるんだ。"
+        },
+        {
+          "term": "移行",
+          "meaning": "新しい決まりに合わせて、すでにある記録を整えることだよ。今回は成功の書き方を一つにそろえるよ。"
+        },
+        {
+          "term": "履歴モデル",
+          "meaning": "その時点の記録にどんな欄があったかを示す見取り図だよ。あとで欄の形が変わっても昔の形で扱えるよ。"
+        },
+        {
+          "term": "逆移行",
+          "meaning": "いったん進めた記録の変更を、前の段階へ戻す作業だよ。消えた情報まで取り戻せるとは限らないんだ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"空文字を書く版がなくなってから、昔の空文字だけをNULLに直し、最後に表示の条件を厳しくする\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><rect x=\"16\" y=\"12\" width=\"280\" height=\"40\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"156\" y=\"37\" font-weight=\"700\">先に表示を厳しくする</text><path d=\"M304 32h32m-6 -5 6 5-6 5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"344\" y=\"12\" width=\"280\" height=\"40\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"484\" y=\"37\" font-weight=\"700\">古い成功が空文字で止まる</text><rect x=\"16\" y=\"68\" width=\"178\" height=\"44\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"105\" y=\"95\" font-weight=\"700\">両方を読めるように</text><path d=\"M202 90h24m-6 -5 6 5-6 5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"234\" y=\"68\" width=\"172\" height=\"44\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"320\" y=\"95\" font-weight=\"700\">成功はNULLで書く</text><path d=\"M414 90h24m-6 -5 6 5-6 5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"446\" y=\"68\" width=\"178\" height=\"44\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"535\" y=\"95\" font-weight=\"700\">昔の行を直す</text><rect x=\"16\" y=\"128\" width=\"178\" height=\"62\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"105\" y=\"153\" font-weight=\"700\">成功の空文字</text><text x=\"105\" y=\"175\">NULLに直す</text><rect x=\"234\" y=\"128\" width=\"172\" height=\"62\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"320\" y=\"153\" font-weight=\"700\">成功のNULL</text><text x=\"320\" y=\"175\">そのまま</text><rect x=\"446\" y=\"128\" width=\"178\" height=\"62\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"535\" y=\"153\" font-weight=\"700\">失敗の記録</text><text x=\"535\" y=\"175\">そのまま</text><path d=\"M156 194v14m-5 -5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"212\" width=\"280\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"156\" y=\"235\" font-weight=\"700\">最後に表示の確認を厳しく</text><rect x=\"344\" y=\"212\" width=\"280\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"484\" y=\"235\" font-weight=\"700\">逆移行でも元の区別は戻らない</text></g></svg>"
+    },
+    {
+      "id": "Q14",
+      "warm_intro": "「通知を試す」を押して、画面の前で返事を待っているところを想像してね。Webhook（＝何か起きたら別のサービスに自動で知らせる仕組みのこと）を試した人が、相手の返事が遅くて失敗の表示を見たんだ。実は通知はもう届いていたんだよ。",
+      "hints": [
+        "まず、30秒と書いてある行を指で押さえよう。その行を囲んでいる繰り返しは、全部で何回かな？",
+        "紙に30秒の箱を三つ描いてみて。裏でいつもの通知を送るときと、画面の前で人が待っているときで、同じ数の箱が必要かな？",
+        "手動のお試しは１回にしよう。いつもの通知では、少し待てば直りそうな失敗と、同じ内容で送り直しても直らない失敗に分けて考えてね。"
+      ],
+      "plain_explanation": "タイムアウト（＝返事を待つのを打ち切る目安のこと）を１回30秒にすると、遅い返事も待てるよ。ただ、３回とも30秒待つと通信だけで約90秒、その間は送り係が次の仕事に移れないんだ。そこで通常の通知は一時的な失敗だけ、最初を含めて最大３回にしよう。手動のお試しと、送り直しても直らない失敗は、どちらも１回でおしまいだよ。返事だけが届かないこともあるから、再送には同じ送信ID（＝一つの通知を見分ける印のこと）を付けて、受け手と「同じ印なら一度だけ処理する」と決めておこう。練習用の受け手で、毎回の秒数の設定と送った回数を確かめて、配送全体にかかった時間も別に測ろうね。",
+      "common_trap": "「３回まで」と聞くと、最初の１回に加えて３回やり直せると数えがちだよ。最初の１回も箱を一つ使うから、やり直せるのはあと２回だね。",
+      "memory_hook": "手動は一度、いつもの通知も初回込みで三度まで。",
+      "glossary": [
+        {
+          "term": "Webhook",
+          "meaning": "ある出来事をきっかけに、あらかじめ決めた送り先へ自動でお知らせを送る仕組みだよ。"
+        },
+        {
+          "term": "タイムアウト",
+          "meaning": "返事を待つのをやめる目安だよ。時間が来ても相手の仕事が終わったかは分からないんだ。"
+        },
+        {
+          "term": "送信ID",
+          "meaning": "同じお知らせの送り直しか、新しいお知らせかを受け手が見分けるための印だよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"手動は１回だけ。通常の一時的な失敗は初回を含め最大３回で、１回30秒なら通信の待ちは約90秒が目安\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><rect x=\"16\" y=\"12\" width=\"272\" height=\"38\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"36\" font-weight=\"700\">手動でも３回待つと…</text><path d=\"M296 31h34m-6 -5 6 5-6 5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"338\" y=\"12\" width=\"286\" height=\"38\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"481\" y=\"36\" font-weight=\"700\">画面の前で約90秒も待つ例</text><rect x=\"16\" y=\"64\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"106\" y=\"92\" font-weight=\"700\">手動のお試し</text><rect x=\"214\" y=\"64\" width=\"110\" height=\"46\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"269\" y=\"92\" font-weight=\"700\">初回 30秒</text><rect x=\"342\" y=\"64\" width=\"282\" height=\"46\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"483\" y=\"92\" font-weight=\"700\">ここで終了</text><rect x=\"16\" y=\"122\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"106\" y=\"150\" font-weight=\"700\">通常・一時的な失敗</text><rect x=\"214\" y=\"122\" width=\"110\" height=\"46\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"269\" y=\"150\" font-weight=\"700\">初回 30秒</text><path d=\"M332 145h24m-6 -5 6 5-6 5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"364\" y=\"122\" width=\"110\" height=\"46\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"419\" y=\"150\" font-weight=\"700\">２回目 30秒</text><path d=\"M482 145h24m-6 -5 6 5-6 5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"514\" y=\"122\" width=\"110\" height=\"46\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"569\" y=\"150\" font-weight=\"700\">３回目 30秒</text><rect x=\"16\" y=\"180\" width=\"180\" height=\"46\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"106\" y=\"208\" font-weight=\"700\">直らない失敗</text><rect x=\"214\" y=\"180\" width=\"110\" height=\"46\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"269\" y=\"208\" font-weight=\"700\">初回のみ</text><rect x=\"342\" y=\"180\" width=\"282\" height=\"46\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"483\" y=\"208\" font-weight=\"700\">失敗が分かった時点で終了</text><text x=\"320\" y=\"249\">30秒は１回の待ち時間の目安</text></g></svg>"
+    },
+    {
+      "id": "Q15",
+      "warm_intro": "たとえば、二人の係が同じ窓口にお知らせを届けるとしよう。窓口が「今は合わせて６通まで」と言ったとき、それぞれに６枚ずつ引換券を渡すとどうなるかな？",
+      "hints": [
+        "まず、送る直前に残り枠を調べる行を見よう。キー（＝どの枠を使うか選ぶための目印のこと）には何が入っているかな？",
+        "チェックID（＝見守っている項目ごとに付く番号のこと）で分けると、項目ＡとＢは別々の券を持つよ。受け取る窓口はいくつだったっけ？",
+        "相手がひとまとめに数える宛先ごとに、みんなで同じ券を使おう。請求に使うなら、残り１枚を二人が同時に取ろうとしたときも考えてね。"
+      ],
+      "plain_explanation": "項目ごとに６枚ずつ配ると、同じ宛先にＡとＢから合わせて12通も続けて送れてしまうよ。この事例では、通知先のURL（＝通信先の住所のこと）とトピック（＝その住所でお知らせを受け取る部屋の名前のこと）の組を目印にするんだ。送り係みんなで、宛先ごとに一つのトークンバケット（＝使った券が時間とともに補充される箱のこと）を使うよ。この箱には最大６枚入って、空から60秒で満タンになるんだ。空なら送る処理が０回、別の宛先には送れて、元の宛先も券が戻れば送れるところまで確かめようね。ただ、この仕組みは同時に使った分を数え落とすことがあるから、そのまま請求の上限には使えないよ。",
+      "common_trap": "「残り１枚」と読めても、別の係が同じ１枚を見ているかもしれないよ。お金に関わるなら、残りを確かめて１枚減らすまでをひと続きにして、最後の１枚を取れるのは一人だけにしよう。",
+      "memory_hook": "券は宛先ごとに一組、最後の一枚は一人だけに。",
+      "glossary": [
+        {
+          "term": "キー",
+          "meaning": "どの残り枠を使うかを決める目印だよ。同じ目印なら同じ残り枚数を見るよ。"
+        },
+        {
+          "term": "チェックID",
+          "meaning": "何を見守るかを区別する番号だよ。別の番号でも、知らせる相手が同じことがあるよ。"
+        },
+        {
+          "term": "URL",
+          "meaning": "通信する相手の場所を指す住所だよ。ここでは通知を受け付ける場所を表すよ。"
+        },
+        {
+          "term": "トピック",
+          "meaning": "お知らせを届ける部屋の名前だよ。同じ住所にいくつかの部屋を作れるんだ。"
+        },
+        {
+          "term": "トークンバケット",
+          "meaning": "１通送るたびに券を１枚使い、時間がたつと少しずつ券が戻る箱だよ。満タンになるとそれ以上は増えないよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"項目ごとに６枠ずつだと同じ宛先に12通が集中する。宛先ごとに６枠を共有し、使った枠は時間とともに戻る\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><rect x=\"16\" y=\"12\" width=\"294\" height=\"38\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"163\" y=\"36\" font-weight=\"700\">項目ごとに券を配った例</text><rect x=\"330\" y=\"12\" width=\"294\" height=\"38\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"477\" y=\"36\" font-weight=\"700\">宛先ごとに券を共有</text><rect x=\"16\" y=\"66\" width=\"136\" height=\"40\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"84\" y=\"91\" font-weight=\"700\">項目Ａ</text><rect x=\"174\" y=\"66\" width=\"136\" height=\"40\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"242\" y=\"91\" font-weight=\"700\">項目Ｂ</text><rect x=\"330\" y=\"66\" width=\"136\" height=\"40\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"398\" y=\"91\" font-weight=\"700\">項目Ａ</text><rect x=\"488\" y=\"66\" width=\"136\" height=\"40\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"556\" y=\"91\" font-weight=\"700\">項目Ｂ</text><path d=\"M84 110v14m-5 -5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M242 110v14m-5 -5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M398 110v14m-5 -5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M556 110v14m-5 -5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"128\" width=\"136\" height=\"44\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"84\" y=\"155\" font-weight=\"700\">Ａ用に６枚</text><rect x=\"174\" y=\"128\" width=\"136\" height=\"44\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"242\" y=\"155\" font-weight=\"700\">Ｂ用に６枚</text><rect x=\"330\" y=\"128\" width=\"294\" height=\"44\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"477\" y=\"155\" font-weight=\"700\">同じ宛先の６枚を一緒に使う</text><path d=\"M84 176v14m-5 -5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M242 176v14m-5 -5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M477 176v14m-5 -5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"194\" width=\"294\" height=\"54\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"163\" y=\"215\" font-weight=\"700\">同じ窓口へ一度に12通</text><text x=\"163\" y=\"237\">６通ずつが重なってしまう</text><rect x=\"330\" y=\"194\" width=\"294\" height=\"54\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"477\" y=\"215\" font-weight=\"700\">券が空なら送信は０回</text><text x=\"477\" y=\"237\">空から60秒で６枚に戻る</text></g></svg>"
+    },
+    {
+      "id": "Q16",
+      "warm_intro": "外から文書を取り込む係になったつもりで、一緒に順番を追おう。今回は、URL（＝文書を取りに行く先の住所のこと）の書き方と、保存できたかだけを確かめているよ。その場所に取りに行っていいか、届いた物をしまっていいかの確認が抜けているんだ。",
+      "hints": [
+        "紙に「取りに行く前」と「しまう前」の二つの欄を作ろう。設問のうち、文書を取り寄せる行と保存する行はそれぞれどこかな？",
+        "住所の書き方が正しくても、利用を認めた保管場所かどうかは別に確かめよう。途中で別の住所へ案内されたら、どの欄に戻ればいいかな？",
+        "最初も移動先も、許可を確かめた相手にだけつなごう。しまう前の欄には、実際に届いた物の種類と大きさを書き込んでみてね。"
+      ],
+      "plain_explanation": "まず住所の書き方を確かめて、信頼している保管場所のうち使ってよい範囲に文書があるかを見よう。次に、相手が接続を許された先かを確かめて、確認したその相手にだけつなぐよ。転送（＝別の住所へ案内されること）を認めるなら、移るたびに同じ確認をしようね。Papermarkは、Content-Type（＝届いた物の種類を知らせる札のこと）がないときや、HTML（＝ウェブページを書くための形式のこと）が返ったときに、保存の手前で止めるようにしたよ。設問ではさらに、届いた中身が認めた文書の形式で、大きさも上限以内のときだけ保存しよう。通信相手を練習用の代役に置き換えて、禁止した先への接続は０回、種類が不明な物やHTML、大きすぎる物の保存は０件と確かめようね。",
+      "common_trap": "「保存できた」と聞くと、欲しかった文書が入った気がするよね。たとえば案内ページも保存自体はできるから、しまう直前に中身を見るんだよ。",
+      "memory_hook": "つなぐ前に行き先を、しまう前に種類と大きさを。",
+      "glossary": [
+        {
+          "term": "URL",
+          "meaning": "取りに行く場所を示す住所だよ。正しい書き方でも、そこへ行ってよいかは別に確かめるよ。"
+        },
+        {
+          "term": "転送",
+          "meaning": "最初の相手から、別の場所へ取りに行くように案内されることだよ。"
+        },
+        {
+          "term": "Content-Type",
+          "meaning": "送り手が中身の種類を伝えるために付ける札だよ。実際の中身も確かめよう。"
+        },
+        {
+          "term": "HTML",
+          "meaning": "見出しや段落などを使ってウェブページを作るための書き方だよ。ここでは文書として保存しないよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"住所の形式だけでは判断できない。接続前は保管場所と実際の行き先、保存前は届いた種類と大きさを確かめる\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><rect x=\"16\" y=\"12\" width=\"264\" height=\"42\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"148\" y=\"38\" font-weight=\"700\">住所の書き方だけを確認</text><path d=\"M288 33h34m-6 -5 6 5-6 5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"330\" y=\"12\" width=\"294\" height=\"42\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"477\" y=\"38\" font-weight=\"700\">行き先も中身も未確認</text><rect x=\"16\" y=\"72\" width=\"184\" height=\"72\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"108\" y=\"102\" font-weight=\"700\">つなぐ前</text><text x=\"108\" y=\"124\">転送先でも毎回</text><path d=\"M208 108h24m-6 -5 6 5-6 5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"240\" y=\"72\" width=\"190\" height=\"72\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"335\" y=\"102\" font-weight=\"700\">許可した保管場所？</text><text x=\"335\" y=\"124\">実際の相手も許可済み？</text><path d=\"M438 108h24m-6 -5 6 5-6 5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"470\" y=\"72\" width=\"154\" height=\"72\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"547\" y=\"102\" font-weight=\"700\">通った相手だけ</text><text x=\"547\" y=\"124\">接続する</text><rect x=\"16\" y=\"164\" width=\"184\" height=\"78\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"108\" y=\"197\" font-weight=\"700\">しまう前</text><text x=\"108\" y=\"219\">届いた物を確認</text><path d=\"M208 203h24m-6 -5 6 5-6 5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"240\" y=\"164\" width=\"190\" height=\"78\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"335\" y=\"186\" font-weight=\"700\">種類の札はある？</text><text x=\"335\" y=\"208\">中身も文書？</text><text x=\"335\" y=\"230\">大きさは上限以内？</text><path d=\"M438 203h24m-6 -5 6 5-6 5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"470\" y=\"164\" width=\"154\" height=\"78\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"547\" y=\"197\" font-weight=\"700\">全部通った文書だけ</text><text x=\"547\" y=\"219\">保存する</text></g></svg>"
+    }
+  ]
+}
