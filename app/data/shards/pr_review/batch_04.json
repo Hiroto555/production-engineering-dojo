@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "batch_id": "C04",
+  "kind": "pr_review",
+  "items": [
+    {
+      "id": "PRR-16",
+      "title": "買ったのは10回分。お知らせが2回来たら？",
+      "difficulty": "初級",
+      "domain": "モバイルIAP",
+      "source_pe": "PE-0131",
+      "language": "py",
+      "context": "IAP（＝スマホのアプリ内で商品を買う仕組みのこと）で、同じ取引の完了をお願いした記録が複数残り、回数を1回と決めたテストが不安定になったんだ。ここでは解析10回分のお知らせが再び届いても、余分に渡さないためのテストを考えよう。台帳（＝何を何回渡したかを残す帳面のこと）への加算回数と、使える残り回数を確かめる2行をクリックして、両方を見る理由を4つから選んでね。",
+      "filename": "purchases/test_credits.py",
+      "lines": [
+        { "no": 1, "text": "def test_redelivery_after_restart(store, app, ledger):" },
+        { "no": 2, "text": "    before = ledger.balance()" },
+        { "no": 3, "text": "    order = store.purchase(\"analysis_10\")" },
+        { "no": 4, "text": "    app.receive(order)" },
+        { "no": 5, "text": "    app.restart()" },
+        { "no": 6, "text": "    app.receive(order)" },
+        { "no": 7, "text": "    app.wait_until_idle()" },
+        { "no": 8, "text": "    assert ledger.credit_count(order.id) == 1" },
+        { "no": 9, "text": "    assert ledger.balance() == before + 10" },
+        { "no": 10, "text": "    assert store.pending_count() == 0" }
+      ],
+      "bug_lines": [8, 9],
+      "choices": [
+        { "id": "a", "label": "同じ商品をもう一度買うと、合計20回分になると分かるから" },
+        { "id": "b", "label": "お店に完了をお願いした回数が、ちょうど1回だと分かるから" },
+        { "id": "c", "label": "この取引で加算した回数と、実際に増えた量の両方が分かるから" },
+        { "id": "d", "label": "アプリを開き直したあと、お店に未処理の注文が残っていないと分かるから" }
+      ],
+      "correct_choice": "c",
+      "explanation": "たとえば、回数券を買ったときのお知らせが2通届いても、注文番号が同じなら注文は1件だよね。まず3行目から、同じ注文を表す order を指で追ってみよう。アプリを開き直したあとも、6行目で同じ注文を受け取っているね。8行目の assert（＝予想と違ったらテストを失敗にする合図のこと）で、この注文の加算が1回かを確かめるよ。1回の加算でも量を間違えることがあるから、9行目で買う前よりちょうど10回分増えたかも見るんだ。10行目で分かるのは、お店側に処理待ちが残っているかどうかだよ。",
+      "fixed_snippet": "    assert ledger.credit_count(order.id) == 1\n    assert ledger.balance() == before + 10",
+      "glossary": [
+        { "term": "IAP", "meaning": "アプリの中で、追加の利用回数などを購入できる仕組みだよ。" },
+        { "term": "台帳", "meaning": "注文番号ごとに、いつ何をどれだけ渡したかを後から確かめられる記録だよ。" },
+        { "term": "assert", "meaning": "右に書いた条件を確かめる合図だよ。ここでは、加算が2回なら8行目で気づけるね。" }
+      ]
+    },
+    {
+      "id": "PRR-17",
+      "title": "AIに頼んだ二つの項目、送るときも二つかな？",
+      "difficulty": "中級",
+      "domain": "AIアプリの安全性（AISVS）",
+      "source_pe": "PE-0144",
+      "language": "py",
+      "context": "AISVS（＝AIを使うアプリの安全を確かめるための基準のこと）に沿って、AIが外部の道具に渡す引数（＝作業を頼むときに渡す材料のこと）を見てみよう。配列（＝いくつかの値を順番に入れておく入れ物のこと）が送信前にひと続きの文字に変わり、頼んだ内容の意味が変わりかねない事例だよ。テスト用の受け取り役に届いた材料について、配列のままか、承認された中身と同じかを確かめる2行をクリックして、その理由を4つから選んでね。",
+      "filename": "tools/test_arguments.py",
+      "lines": [
+        { "no": 1, "text": "def test_export_columns(tool, recorder):" },
+        { "no": 2, "text": "    approved = [\"date\", \"amount\"]" },
+        { "no": 3, "text": "    arguments = {\"columns\": approved.copy()}" },
+        { "no": 4, "text": "    tool.prepare(\"export\", arguments)" },
+        { "no": 5, "text": "    tool.send_to(recorder)" },
+        { "no": 6, "text": "    assert len(recorder.calls) == 1" },
+        { "no": 7, "text": "    call = recorder.calls[0]" },
+        { "no": 8, "text": "    assert call.name == \"export\"" },
+        { "no": 9, "text": "    columns = call.arguments[\"columns\"]" },
+        { "no": 10, "text": "    assert isinstance(columns, list)" },
+        { "no": 11, "text": "    assert columns == approved" }
+      ],
+      "bug_lines": [10, 11],
+      "choices": [
+        { "id": "a", "label": "項目を一つずつ取り出せて、名前も順番も承認どおりだと分かるから" },
+        { "id": "b", "label": "送信先の道具の名前と、そこに届いた依頼の件数が分かるから" },
+        { "id": "c", "label": "依頼した人に、その資料を書き出す許可があると分かるから" },
+        { "id": "d", "label": "書き出した資料の中に、選んだ項目の値がすべてそろったと分かるから" }
+      ],
+      "correct_choice": "a",
+      "explanation": "たとえば、「日付」と「金額」を別々の付箋に書いて並べてみよう。これを一枚の紙にまとめて書くと、受け取る道具は一つの長い項目名だと読むかもしれないね。3行目では控えを残し、5行目でテスト用の受け取り役に届けるよ。10行目の isinstance（＝値が指定した種類かを調べる仕組みのこと）で、届いたものがリスト（＝この例で配列を表す入れ物のこと）かを見るんだ。空っぽのリストでもここは通るので、11行目で控えと一つずつ順番どおりに比べるよ。誰に書き出しを許すかは、別に確かめようね。",
+      "fixed_snippet": "    columns = call.arguments[\"columns\"]\n    assert isinstance(columns, list)\n    assert columns == approved",
+      "glossary": [
+        { "term": "AISVS", "meaning": "AIを使うアプリで、どこをどう確かめるかをまとめた安全のチェック項目だよ。" },
+        { "term": "引数", "meaning": "道具に渡す注文の中身だよ。ここでは書き出してほしい項目の名前が入っているよ。" },
+        { "term": "配列", "meaning": "いくつもの値を、順番を保って一つずつ取り出せるように並べたものだよ。" },
+        { "term": "リスト", "meaning": "この例では角かっこで囲んだ入れ物だよ。日付と金額を別々に取り出せるね。" },
+        { "term": "isinstance", "meaning": "かっこの中の最初の値が、次に書いた種類に当てはまるか確かめるよ。" }
+      ]
+    },
+    {
+      "id": "PRR-18",
+      "title": "外部の資料を使っているのは、自分の会社で何件？",
+      "difficulty": "初級",
+      "domain": "AIアプリの安全性（AISVS）",
+      "source_pe": "PE-0146",
+      "language": "py",
+      "context": "AIが使う外部の資料とのつながりを数えるときに、他社の利用分まで混ざる問題があったんだ。AISVS（＝AIを使うアプリの安全を確かめるための基準のこと）に沿って、テナント（＝同じサービスの中で会社ごとに分けた場所のこと）ごとの集計を見よう。修正例で、数える対象を今の会社に絞り込む条件の1行をクリックして、理由を4つから選んでね。",
+      "filename": "knowledge/usage.py",
+      "lines": [
+        { "no": 1, "text": "def count_connections(account, api_id, database):" },
+        { "no": 2, "text": "    tenant_id = account.current_tenant_id" },
+        { "no": 3, "text": "    if tenant_id is None:" },
+        { "no": 4, "text": "        raise PermissionError" },
+        { "no": 5, "text": "    require_usage_access(account, tenant_id, api_id)" },
+        { "no": 6, "text": "    bindings = database.query(KnowledgeBinding)" },
+        { "no": 7, "text": "    matches = bindings.filter(" },
+        { "no": 8, "text": "        KnowledgeBinding.api_id == api_id," },
+        { "no": 9, "text": "        KnowledgeBinding.tenant_id == tenant_id," },
+        { "no": 10, "text": "    )" },
+        { "no": 11, "text": "    return matches.count()" }
+      ],
+      "bug_lines": [9],
+      "choices": [
+        { "id": "a", "label": "同じ会社の中で、重複して登録した資料を1件にまとめられるから" },
+        { "id": "b", "label": "利用者が会社の集計を閲覧できる役割かを、この条件で判定できるから" },
+        { "id": "c", "label": "外部の資料ごとに、本文を読んでよい人だけを選べるから" },
+        { "id": "d", "label": "どの会社の分を数えるかを利用者の所属先から決め、集計の前に対象を絞れるから" }
+      ],
+      "correct_choice": "d",
+      "explanation": "たとえば、ホワイトボードに「会社」「接続先」の2列を書いてみよう。青社と緑社が同じ接続先を使うと、8行目で接続先を選んでも両方の行が残るね。合計だけでも、青社の人が自社の件数を知っていれば、ほかの会社の利用に気づけてしまうよ。そこで2行目で今選んでいる会社の番号を取り出すんだ。9行目でその番号と一致する行だけに絞ってから、11行目で数えるよ。5行目で集計を見る許可を確認したあとも、どの行を足すかはこうして指定するんだね。",
+      "fixed_snippet": "    matches = bindings.filter(\n        KnowledgeBinding.api_id == api_id,\n        KnowledgeBinding.tenant_id == tenant_id,\n    )\n    return matches.count()",
+      "glossary": [
+        { "term": "AISVS", "meaning": "AIを使うアプリで、情報を見せてよい範囲などを確かめる基準だよ。" },
+        { "term": "テナント", "meaning": "会社ごとの専用スペースだよ。同じ接続先を使っていても、利用件数は会社ごとに分けようね。" },
+        { "term": "api_id", "meaning": "どの外部の窓口につながっているかを表す番号だよ。" },
+        { "term": "tenant_id", "meaning": "どの会社の場所かを見分ける番号だよ。ここでは利用者が今使っている会社の番号と比べるよ。" }
+      ]
+    },
+    {
+      "id": "PRR-19",
+      "title": "「明日」に続いて「明日の午後」。どちらで返事を作る？",
+      "difficulty": "中級",
+      "domain": "リアルタイム音声",
+      "source_pe": "PE-0167",
+      "language": "py",
+      "context": "音声案内の一時停止中に文字起こし（＝声を聞き取って書いた文のこと）が届き、割り込み（＝人が話し始めて案内を途中で切り上げること）が確定しても返事の準備が遅れたんだ。修正例では、前の発話が終わったら、取り置いた候補で返事の準備を始めてよいか確かめ直すよ。古い候補なら新しい候補を消さずに引き返す条件の1行をクリックして、その理由を4つから選んでね。",
+      "filename": "voice/reply.py",
+      "lines": [
+        { "no": 1, "text": "def retry_after_speech(self, speech, candidate):" },
+        { "no": 2, "text": "    if self.pending is not candidate:" },
+        { "no": 3, "text": "        return" },
+        { "no": 4, "text": "    self.pending = None" },
+        { "no": 5, "text": "    if not speech.interrupted or not speech.all_tasks_done():" },
+        { "no": 6, "text": "        return" },
+        { "no": 7, "text": "    if self.transcript != candidate.text:" },
+        { "no": 8, "text": "        return" },
+        { "no": 9, "text": "    if self.can_reuse_reply(candidate):" },
+        { "no": 10, "text": "        return" },
+        { "no": 11, "text": "    candidate.context.run(self.prepare_reply, candidate)" }
+      ],
+      "bug_lines": [2],
+      "choices": [
+        { "id": "a", "label": "一時停止した原因が、本当に利用者の割り込みだったと確かめるため" },
+        { "id": "b", "label": "古い候補に完了の知らせが遅れて届いても、今取り置いている候補を残すため" },
+        { "id": "c", "label": "前の発話に関わる作業が全部終わり、会話の記録がそろったと確かめるため" },
+        { "id": "d", "label": "すでに作った返事を、もう一度使えるか確かめるため" }
+      ],
+      "correct_choice": "b",
+      "explanation": "たとえば、取り置き用の枠に「明日」の付箋を貼り、あとから「明日の午後」に貼り替えたとしよう。ここで「明日」のほうに、前の発話が終わったという知らせが来たらどうしようか。2行目の is not（＝二つが別物かを確かめる書き方のこと）で、今の枠にある付箋と見比べるよ。別の付箋なら3行目で戻るので、4行目で「明日の午後」を消さずに済むね。最新の候補なら、5行目で実際に割り込みが起きて前の作業も済んだかを確かめるよ。こうすれば前の会話の記録がそろったところで、返事の準備を始めてよいか判断できるんだ。",
+      "fixed_snippet": "    if self.pending is not candidate:\n        return\n    self.pending = None",
+      "glossary": [
+        { "term": "文字起こし", "meaning": "話した声を文字にして残したものだよ。続きを聞くと、さっきの文に言葉が増えることもあるよ。" },
+        { "term": "割り込み", "meaning": "案内が話している途中で人が話し始め、案内を切り上げて人の話を聞くことだよ。" },
+        { "term": "is not", "meaning": "二つのものが別物か調べる書き方だよ。同じ言葉を書いた付箋でも、別々の紙なら区別できるよ。" },
+        { "term": "pending", "meaning": "今取り置いている候補を入れる場所だよ。空にするときは、どの候補が入っているか先に確かめよう。" }
+      ]
+    },
+    {
+      "id": "PRR-20",
+      "title": "日付をまたいで次のページへ。訪問は何回？",
+      "difficulty": "中級",
+      "domain": "プライバシー・訪問集計",
+      "source_pe": "PE-0121",
+      "language": "py",
+      "context": "ソルト（＝訪問者の目印を作るときに使う、毎日取り替える材料のこと）が替わった途端、続けて見た2ページが別々の訪問に分かれ、訪問者の目印もずれた事例だよ。このテストでは、同じ人が同じサイトで、日付をまたいで2分間隔でページを開くよ。保存した2件の訪問番号と訪問者の目印がそれぞれ一致するかを確かめる2行をクリックして、理由を4つから選んでね。",
+      "filename": "analytics/test_daily_rotation.py",
+      "lines": [
+        { "no": 1, "text": "def test_visit_over_midnight(clock, site, visitor, salts):" },
+        { "no": 2, "text": "    clock.set(\"2026-04-01 23:59:00\")" },
+        { "no": 3, "text": "    site.view(visitor, \"/start\")" },
+        { "no": 4, "text": "    clock.advance(minutes=1)" },
+        { "no": 5, "text": "    salts.rotate()" },
+        { "no": 6, "text": "    clock.advance(minutes=1)" },
+        { "no": 7, "text": "    site.view(visitor, \"/next\")" },
+        { "no": 8, "text": "    events = site.saved_views()" },
+        { "no": 9, "text": "    assert len(events) == 2" },
+        { "no": 10, "text": "    first, second = events" },
+        { "no": 11, "text": "    assert first.session_id == second.session_id" },
+        { "no": 12, "text": "    assert first.user_id == second.user_id" }
+      ],
+      "bug_lines": [11, 12],
+      "choices": [
+        { "id": "a", "label": "日付が変わった瞬間に、前日の材料がすべて消えたか確認できるから" },
+        { "id": "b", "label": "2ページ目を見る前に、毎日使う材料が一度だけ替わったと確認できるから" },
+        { "id": "c", "label": "続きの訪問を二つに分けたり、同じ訪問者を二人と数えたりするずれに気づけるから" },
+        { "id": "d", "label": "最後に見てから31分たったら、新しい訪問として数えると確認できるから" }
+      ],
+      "correct_choice": "c",
+      "explanation": "まず、紙に23時59分と翌日の0時1分を書いて、真ん中に日付の境目を引いてみよう。線をまたいでも、ページをめくる間に過ぎたのはたった2分だね。そこで、今の目印で続きの訪問が見つからなければ、ひとつ前の材料で作った目印でも探すんだ。続きだと分かったら、その訪問の番号と訪問者の目印を両方とも次の閲覧記録に写すよ。11行目ではセッション（＝ひと続きの訪問のこと）が分かれていないかを確かめるね。12行目で訪問者の目印も比べるから、訪問は1回なのに人数が2人になる数え間違いにも気づけるよ。",
+      "fixed_snippet": "    first, second = events\n    assert first.session_id == second.session_id\n    assert first.user_id == second.user_id",
+      "glossary": [
+        { "term": "ソルト", "meaning": "ここでは訪問者の目印を毎日変えるために使う材料だよ。同じ人に長く同じ印を付け続けずに済むんだ。" },
+        { "term": "セッション", "meaning": "続けて開いたページをひとまとめにした訪問のことだよ。ここでは session_id がその番号だよ。" },
+        { "term": "user_id", "meaning": "この例で訪問者を数えるときに使う目印だよ。目印が二つに分かれると、人数が多く見えてしまうね。" }
+      ]
+    }
+  ]
+}
