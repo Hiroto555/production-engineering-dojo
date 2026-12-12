@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "batch_id": "A19",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0091",
+      "tldr_one_liner": "案内欄を非公開にしても、訪問者に渡す古い写しに見出しやリンクが最長30分残ったんだ。",
+      "background_for_beginners": "掲示板のDiscourseを開くと、画面の脇にほかのページへの案内が並ぶよ。これがサイドバー（＝よく使う行き先をまとめた欄のこと）で、見出しの下にリンク（＝押すと目的のページに移れる案内のこと）があるんだ。会員として入っていない人向けには、案内を含むサイト情報をキャッシュ（＝次の人にもすぐ渡せるように取っておく写しのこと）にしているよ。",
+      "analogy": "たとえば、学校の見学会で、受付に案内図のコピーを積んでおくとしよう。見学できる部屋が一つ減って、先生が原本からその部屋を消したよ。受付にも「今の束はもう配らないでね」と伝えないと、次の人には古い案内図が渡るよね。",
+      "vibe_coder_thought": "「保存したあとの設定で、公開中の欄だけ更新を知らせればいいよね！」",
+      "crash_story_3steps": [
+        "管理者が、みんなに見せていた案内欄を非公開に変えたよ。訪問者向けの写しには、さっきまでの案内が載っているね。",
+        "変更後だけを見ると、その欄はもう非公開だよね。そこで「みんなの案内には関係ない」と判断すると、写しを作り直す合図が出ないんだ。",
+        "その結果、訪問者に渡す情報に、古い見出しやリンクが最長30分残ったよ。公開中の欄を削除したときや、Community欄のリンクを初期状態に戻したときも同じだったんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、書き換える直前に「今は公開中かな」と覚えておくよ。変更の前後どちらかで公開中なら、世代（＝写しの新しさを見分ける番号のこと）を進めるんだ。削除やリンクを初期状態に戻すときにも番号を進めるから、次に読みに来た人には番号の古い写しを使わずに済むよ。もう一つ、別の検索機能では、同じ検索でも人によって見せてよい私信の一部が違うんだ。そこで、見られる範囲ごとに結果の保存先を分けたよ。",
+      "senior_check_phrase": "公開をやめた直後に古い写しを配らず、見える範囲が違う人の写しも使わずに済むかな？",
+      "glossary": [
+        {
+          "term": "サイドバー",
+          "meaning": "画面の端にある案内欄だよ。見出しの下に、移動先へのリンクが並ぶんだ。"
+        },
+        {
+          "term": "リンク",
+          "meaning": "押すと別のページなどに移れる文字やボタンだよ。案内図でいえば行き先を示す矢印だね。"
+        },
+        {
+          "term": "キャッシュ",
+          "meaning": "前に作った答えをすぐ使えるように取っておいたものだよ。元の情報が変わったら、いつ使うのをやめるかも決めておこう。"
+        },
+        {
+          "term": "世代",
+          "meaning": "写しにつける版の番号だよ。今の番号と違えば、古い案内だとわかるね。"
+        }
+      ],
+      "diagram_caption": "上の「公開」から「非公開」への変化は左右で同じだよ。右は変更前も見たおかげで、古い写しを使うのをやめられるね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>案内欄を非公開にした直後に配る写し</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Meiryo, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"152\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　変更後だけを見る</text><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M24 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"54\" width=\"116\" height=\"32\" rx=\"8\" fill=\"#f1f5f9\"/><text x=\"74\" y=\"75\" font-size=\"13\" font-weight=\"500\">変更前　公開</text><path d=\"M138 70h28m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"172\" y=\"54\" width=\"116\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"230\" y=\"75\" font-size=\"13\" font-weight=\"500\">変更後　非公開</text><path d=\"M230 91v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"110\" width=\"272\" height=\"32\" rx=\"8\" fill=\"#f1f5f9\"/><text x=\"152\" y=\"131\" font-size=\"14\" font-weight=\"500\">今は非公開だから通知を省く</text><path d=\"M152 145v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"160\" width=\"272\" height=\"30\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"152\" y=\"180\" font-size=\"14\" font-weight=\"500\">写しの番号はそのまま</text><path d=\"M152 193v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"208\" width=\"288\" height=\"28\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"152\" y=\"227\" font-size=\"14\" font-weight=\"700\">古い案内が最長30分残る</text></g><g transform=\"translate(328 8)\"><rect width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"152\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　変更前も覚える</text><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M23 25l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"54\" width=\"116\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"74\" y=\"75\" font-size=\"13\" font-weight=\"500\">変更前　公開</text><path d=\"M138 70h28m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"172\" y=\"54\" width=\"116\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"230\" y=\"75\" font-size=\"13\" font-weight=\"500\">変更後　非公開</text><path d=\"M74 89v8h156v-8M152 97v9m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"110\" width=\"272\" height=\"32\" rx=\"8\" fill=\"#f1f5f9\"/><text x=\"152\" y=\"131\" font-size=\"14\" font-weight=\"500\">さっきまで公開していたね</text><path d=\"M152 145v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"160\" width=\"272\" height=\"30\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"152\" y=\"180\" font-size=\"14\" font-weight=\"500\">写しの番号を進める</text><path d=\"M152 193v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"208\" width=\"288\" height=\"28\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"152\" y=\"227\" font-size=\"14\" font-weight=\"700\">古い案内を除いて渡す</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0092",
+      "tldr_one_liner": "コメントの準備ができても古い待ち画面が残り、みんなが一斉に確かめると問い合わせも集中するよ。",
+      "background_for_beginners": "記事の下に、Discourseのコメント欄が出てくる場面を想像してみよう。これを埋め込み（＝別の場所にある内容を今のページの中に表示すること）と呼ぶよ。記事を取り込んでいる間は、まず待ち画面を見せるんだ。準備ができたか何度も聞きに行く仕組みが、ポーリング（＝間を空けて様子を確かめに行くこと）だよ。",
+      "analogy": "たとえば、パン屋さんに焼き上がりを聞いたら、少し前の「まだです」と書いた札を見せられたとしよう。もう焼けていても、札が古いと気づけないね。かといって、行列のみんなが同じ合図で何度も「焼けた？」と聞いたら、店員さんも大忙しだよね。",
+      "vibe_coder_thought": "「待つのが長いなら、全員もっと短い間隔で画面を読み直せばいいよね！」",
+      "crash_story_3steps": [
+        "同じ記事に大勢の読者がやってきたよ。準備中の画面は、みんな決まって30秒ごとに読み直す仕組みだったんだ。",
+        "会員として入っていない人向けには、待ち画面も完成後のコメントも、同じように1分間使い回していたよ。30秒後に読み直しても、前の待ち画面がまだ使われることがあるんだ。",
+        "取り込みが済んでも、読者は待たされてしまうね。全員の間隔を一律に短くすると、今度は同じ瞬間に問い合わせが重なりやすくなるよ。"
+      ],
+      "fix_in_plain_japanese": "待ち画面は使い回す前に確かめ直すようにして、コメント本文とは別に「もう見られる？」とだけ聞けるようにしたよ。その答えを使い回せる期間は2秒で、準備中のときも、その人に見せられないときも、話題を示す番号は返さないんだ。次に聞くまでの時間は、ゼロから上限までの間で毎回くじ引きするよ。上限は1.5秒から始めて、3秒、6秒、最後は10秒まで広げるんだ。これで、同じ記事を同時に開いた人たちも、次に聞く時刻がばらけやすくなるよ。",
+      "senior_check_phrase": "返事を使い回せる時間と、みんなが次に聞くまでの時間を分けて考えたかな？",
+      "glossary": [
+        {
+          "term": "埋め込み",
+          "meaning": "たとえば記事を読みながら、その下で別の掲示板のコメントも読めるようにすることだよ。"
+        },
+        {
+          "term": "ポーリング",
+          "meaning": "一度聞いてまだ準備中なら、少し待ってまた聞く方法だよ。待ち方を変えると、みんなが聞く時刻も変わるね。"
+        }
+      ],
+      "diagram_caption": "横に時間が進んで、丸は読者が次に確かめる時刻の例だよ。左は縦にそろって、右は人ごとにずれているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>同時に記事を開いた三人が次に確かめる時刻の例</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Meiryo, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"152\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　全員が30秒ごと</text><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M24 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"52\" width=\"272\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"152\" y=\"72\" font-size=\"13\" font-weight=\"500\">待ち画面ごと読み直す</text><text x=\"44\" y=\"106\" font-size=\"13\" font-weight=\"500\">一人目</text><path d=\"M82 101h194m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"236\" cy=\"101\" r=\"6\" fill=\"#dc2626\"/><text x=\"44\" y=\"132\" font-size=\"13\" font-weight=\"500\">二人目</text><path d=\"M82 127h194m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"236\" cy=\"127\" r=\"6\" fill=\"#dc2626\"/><text x=\"44\" y=\"158\" font-size=\"13\" font-weight=\"500\">三人目</text><path d=\"M82 153h194m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"236\" cy=\"153\" r=\"6\" fill=\"#dc2626\"/><text x=\"152\" y=\"184\" font-size=\"13\" font-weight=\"500\">聞く時刻が重なる例</text><rect x=\"8\" y=\"200\" width=\"288\" height=\"36\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">待ち画面も1分間共有</text></g><g transform=\"translate(328 8)\"><rect width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"152\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　待つ長さをくじ引き</text><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M23 25l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"52\" width=\"272\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"152\" y=\"72\" font-size=\"13\" font-weight=\"500\">本文と分けて準備状況を聞く</text><text x=\"44\" y=\"106\" font-size=\"13\" font-weight=\"500\">一人目</text><path d=\"M82 101h194m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"120\" cy=\"101\" r=\"6\" fill=\"#059669\"/><text x=\"44\" y=\"132\" font-size=\"13\" font-weight=\"500\">二人目</text><path d=\"M82 127h194m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"223\" cy=\"127\" r=\"6\" fill=\"#059669\"/><text x=\"44\" y=\"158\" font-size=\"13\" font-weight=\"500\">三人目</text><path d=\"M82 153h194m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"165\" cy=\"153\" r=\"6\" fill=\"#059669\"/><text x=\"152\" y=\"184\" font-size=\"13\" font-weight=\"500\">聞く時刻がばらける例</text><rect x=\"8\" y=\"200\" width=\"288\" height=\"36\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">準備状況の答えは2秒だけ共有</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0093",
+      "tldr_one_liner": "本人と別のメールアドレスを結ぶ手がかりを先に消すと、招待状などに昔の情報が残ってしまうよ。",
+      "background_for_beginners": "Discourseで、誰の記録かわからないように名前などを置き換えるのが匿名化（＝記録から本人をたどりにくくすること）だよ。一人の人が、掲示板に登録したメールと、外部認証（＝別のサービスで本人だと確かめてもらうこと）で使うメールを持っていることがあるんだ。昔の招待状や係の人の作業記録にも、その人の情報があるかもしれないね。",
+      "analogy": "たとえば、図書館で、旧姓と今の姓で届いた予約票を片づけるとしよう。二つの姓が載った利用者カードを先に捨てたら、旧姓の予約票を見つけにくいよね。先に両方の姓を控えておけば、係の人の作業日誌でも、どの欄にその名前があるか探せるよ。",
+      "vibe_coder_thought": "「今の名前と登録メールを変えたし、昔の記録もこれで片づいたよね！」",
+      "crash_story_3steps": [
+        "外部のサービスでは別のメールを使っていた人について、掲示板の担当者が匿名化を始めるよ。",
+        "登録メールだけを手がかりにすると、外部のメール宛ての招待や受信メールを見落とすんだ。本人との結びつきを消したあとでは、どの宛先を探せばいいかもわかりにくいよ。",
+        "招待などに別のメールが残ったよ。さらに、今回の作業で元の名前を記録しない設定でも、過去の作業記録には元の名前が残っていたんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、本人との結びつきを消す前に、登録分と外部認証分のメールを集め、重複をまとめたよ。元の名前と一緒に後で作業する係に渡して、対象の招待やメールの記録を消し、削除済みの投稿も含めて元のメール本文を空にするんだ。詳しい記録を残さない設定なら、その人に関する過去の作業記録も、四つの欄を一つずつ調べるよ。元の名前が入った欄は値を丸ごと置き換え、関係ない欄や空の欄はそのままにするんだ。別の処理である退会時の削除では、再登録を防ぐ指定があると、その目的で外部認証分も含むメールアドレスを残すよ。",
+      "senior_check_phrase": "手がかりを消す前に別の宛先も集めて、過去の記録は関係する欄だけを選べているかな？",
+      "glossary": [
+        {
+          "term": "匿名化",
+          "meaning": "名前やメールなど、その人だとわかる情報を消したり置き換えたりすることだよ。昔の記録も確認しよう。"
+        },
+        {
+          "term": "外部認証",
+          "meaning": "別のサービスに本人確認を任せる仕組みだよ。そちらに届けてあるメールが掲示板の登録先と違うこともあるんだ。"
+        }
+      ],
+      "diagram_caption": "上の二つの宛先から線をたどろう。下の四つの枠は作業記録の例で、右では元の名前が入っていた欄だけが変わるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>匿名化の前に集める宛先と、過去の作業記録の照合例</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Meiryo, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"152\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　登録分だけを探す</text><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M24 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"54\" width=\"128\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"80\" y=\"74\" font-size=\"13\" font-weight=\"500\">登録メール</text><rect x=\"160\" y=\"54\" width=\"128\" height=\"30\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"224\" y=\"74\" font-size=\"13\" font-weight=\"500\">外部のメール</text><path d=\"M80 90v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"108\" width=\"272\" height=\"30\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"152\" y=\"128\" font-size=\"14\" font-weight=\"700\">外部宛ての招待が残る</text><text x=\"152\" y=\"162\" font-size=\"13\" font-weight=\"500\">詳細を残さない設定での履歴例</text><rect x=\"12\" y=\"173\" width=\"67\" height=\"28\" rx=\"8\" fill=\"#f1f5f9\"/><text x=\"45.5\" y=\"192\" font-size=\"13\" font-weight=\"500\">確認済み</text><rect x=\"83\" y=\"173\" width=\"67\" height=\"28\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"116.5\" y=\"192\" font-size=\"13\" font-weight=\"500\">元の名前</text><rect x=\"154\" y=\"173\" width=\"67\" height=\"28\" rx=\"8\" fill=\"#f1f5f9\"/><text x=\"187.5\" y=\"192\" font-size=\"13\" font-weight=\"500\">空欄</text><rect x=\"225\" y=\"173\" width=\"67\" height=\"28\" rx=\"8\" fill=\"#f1f5f9\"/><text x=\"258.5\" y=\"192\" font-size=\"13\" font-weight=\"500\">対応済み</text><text x=\"152\" y=\"225\" font-size=\"14\" font-weight=\"700\">昔の記録に名前が残る</text></g><g transform=\"translate(328 8)\"><rect width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"152\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　両方を先に集める</text><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M23 25l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"54\" width=\"128\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"80\" y=\"74\" font-size=\"13\" font-weight=\"500\">登録メール</text><rect x=\"160\" y=\"54\" width=\"128\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"224\" y=\"74\" font-size=\"13\" font-weight=\"500\">外部のメール</text><path d=\"M80 87v8h144v-8M152 95v10m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"108\" width=\"272\" height=\"30\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"152\" y=\"128\" font-size=\"14\" font-weight=\"700\">両方の宛先で招待を整理</text><text x=\"152\" y=\"162\" font-size=\"13\" font-weight=\"500\">詳細を残さない設定での履歴例</text><rect x=\"12\" y=\"173\" width=\"67\" height=\"28\" rx=\"8\" fill=\"#f1f5f9\"/><text x=\"45.5\" y=\"192\" font-size=\"13\" font-weight=\"500\">確認済み</text><rect x=\"83\" y=\"173\" width=\"67\" height=\"28\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"116.5\" y=\"192\" font-size=\"13\" font-weight=\"500\">置換済み</text><rect x=\"154\" y=\"173\" width=\"67\" height=\"28\" rx=\"8\" fill=\"#f1f5f9\"/><text x=\"187.5\" y=\"192\" font-size=\"13\" font-weight=\"500\">空欄</text><rect x=\"225\" y=\"173\" width=\"67\" height=\"28\" rx=\"8\" fill=\"#f1f5f9\"/><text x=\"258.5\" y=\"192\" font-size=\"13\" font-weight=\"500\">対応済み</text><text x=\"152\" y=\"225\" font-size=\"14\" font-weight=\"700\">名前があった欄だけ置換</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0094",
+      "tldr_one_liner": "資料作りを頼めた人でも、順番を待つ間に担当を外れたら、作り始める前に止めたいよね。",
+      "background_for_beginners": "Discourseでは、表の内容をCSV（＝項目をコンマで区切って並べたファイルのこと）に書き出せるよ。お願いを受け付けたら、裏で順番にファイルを作るんだ。ここで時計を二つ描いてみよう。頼んだ時刻と、実際に作り始める時刻には、少し間があるよね。",
+      "analogy": "たとえば、部長だけが頼める部員名簿の印刷を、朝のうちに申し込んだとしよう。お昼に部長が交代して、印刷の順番が来たのは夕方だったよ。朝の申込書に丸がついていても、印刷係は今の部長を確かめてから紙に出したいよね。",
+      "vibe_coder_thought": "「申し込みのときに管理者だと確かめたし、あとは順番に書き出すだけだね！」",
+      "crash_story_3steps": [
+        "管理者が、自分の役割なら出してよい資料を申し込むよ。まだ順番待ちで、ファイルはできていないんだ。",
+        "待つ間にその人が管理者を外れたとしよう。受付時の許可だけを頼りにすると、今の権限（＝その人に許された操作の範囲のこと）を確かめずに書き出してしまうよ。",
+        "今は扱えない情報まで、別のファイルにまとまって残りかねないんだ。元の資料を見られる人を変えても、作った写しの片づけは別に必要だよ。"
+      ],
+      "fix_in_plain_japanese": "書き出しの順番が来たら、申し込んだ人の情報をもう一度読み込むよ。今の役割で、その種類の資料を、指定された条件で出していいか確かめるんだ。許可が出たときだけ、作成の記録を残してからファイルを作るよ。できたものは毎日の片づけで、作ってから2日を超えた分が回収の対象になるんだ。実際に保存先から消える時刻は別に確かめようね。",
+      "senior_check_phrase": "今この人にこの資料を出していいか作る直前に確かめて、作った写しの回収まで考えたかな？",
+      "glossary": [
+        {
+          "term": "CSV",
+          "meaning": "表の一行を「品名,個数」のように書き出す形式だよ。表の中身を別の場所に持ち出せるんだ。"
+        },
+        {
+          "term": "権限",
+          "meaning": "その人に許されている操作の範囲だよ。役割が変わると、昨日は出せた資料を今日は出せないこともあるね。"
+        }
+      ],
+      "diagram_caption": "どちらも受付のあとで管理者が交代するよ。右はファイルを作る直前に、もう一度その人の役割を見ているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>管理者を外れた人の書き出し依頼をいつ止めるか</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Meiryo, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"152\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　受付の許可を使う</text><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M24 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"52\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"58\" y=\"73\" font-size=\"13\" font-weight=\"500\">受付</text><rect x=\"106\" y=\"52\" width=\"182\" height=\"32\" rx=\"8\" fill=\"#f1f5f9\"/><text x=\"197\" y=\"73\" font-size=\"13\" font-weight=\"500\">管理者として依頼</text><path d=\"M197 87v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"102\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"58\" y=\"123\" font-size=\"13\" font-weight=\"500\">順番待ち</text><rect x=\"106\" y=\"102\" width=\"182\" height=\"32\" rx=\"8\" fill=\"#f1f5f9\"/><text x=\"197\" y=\"123\" font-size=\"13\" font-weight=\"500\">管理者を外れる</text><path d=\"M197 137v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"152\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"58\" y=\"173\" font-size=\"13\" font-weight=\"500\">作成直前</text><rect x=\"106\" y=\"152\" width=\"182\" height=\"32\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"197\" y=\"173\" font-size=\"13\" font-weight=\"700\">受付の許可で進む</text><path d=\"M197 187v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">資料ができてしまうおそれ</text></g><g transform=\"translate(328 8)\"><rect width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"152\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　作る直前に再確認</text><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M23 25l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"52\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"58\" y=\"73\" font-size=\"13\" font-weight=\"500\">受付</text><rect x=\"106\" y=\"52\" width=\"182\" height=\"32\" rx=\"8\" fill=\"#f1f5f9\"/><text x=\"197\" y=\"73\" font-size=\"13\" font-weight=\"500\">管理者として依頼</text><path d=\"M197 87v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"102\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"58\" y=\"123\" font-size=\"13\" font-weight=\"500\">順番待ち</text><rect x=\"106\" y=\"102\" width=\"182\" height=\"32\" rx=\"8\" fill=\"#f1f5f9\"/><text x=\"197\" y=\"123\" font-size=\"13\" font-weight=\"500\">管理者を外れる</text><path d=\"M197 137v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"152\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"58\" y=\"173\" font-size=\"13\" font-weight=\"500\">作成直前</text><rect x=\"106\" y=\"152\" width=\"182\" height=\"32\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"197\" y=\"173\" font-size=\"13\" font-weight=\"700\">今の役割では許可なし</text><path d=\"M197 187v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"202\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"152\" y=\"224\" font-size=\"14\" font-weight=\"700\">作成の記録も資料も作らない</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0095",
+      "tldr_one_liner": "設定画面では連絡先が選べていても、送る係が番号を読めず、お知らせの宛先からその組が抜けたんだ。",
+      "background_for_beginners": "Discourseには、自動で送る私信（＝宛先に入った人たちだけに向けたメッセージのこと）に、連絡先のグループを加える仕組みがあるよ。グループには、名前とID（＝どのグループかを見分ける番号のこと）があるんだ。画面で選んだグループを送る係も見つけられるように、どちらの書き方が届くか考えてみよう。",
+      "analogy": "たとえば、校内の配達先一覧に「図書室」と「203」が並んでいて、どちらも同じ部屋を指すとしよう。部屋の名前しか知らない配達係に「203」と書いた封筒が来たら、どこへ届けるか迷うよね。封筒を番号で書く前に、配達係みんなに名前と番号の両方が載った一覧を渡しておきたいね。",
+      "vibe_coder_thought": "「設定画面でちゃんと選べているし、保存した名前を一気に番号に変えても平気だよね！」",
+      "crash_story_3steps": [
+        "管理者が連絡先のグループを選んだよ。同じ設定でも、使った管理画面によって名前が入ることも、IDが入ることもあったんだ。",
+        "古い送信処理は、届いた値をいつも名前として探したよ。番号が入ると、その番号のグループを見つけられなかったんだ。",
+        "画面には選んだグループが見えていても、自動で送る私信の宛先からは抜けてしまったよ。古い送信処理が動くうちに名前をまとめて番号に変えると、同じ行き違いが広がりかねないね。"
+      ],
+      "fix_in_plain_japanese": "まず、設定を読む係と私信を送る係が、名前でもIDでも探せるようにしたよ。空なら探さず、数字だけならID、それ以外なら大文字と小文字を区別せずに名前で探すんだ。保存するときは見つかったグループのIDにそろえるよ。以前の設定はあとから名前が一致した分だけ変換し、すでにあるIDや見つからない名前はそのままにしたんだ。自分の現場でも、最初にIDを書き込む前に、動いている版も万一戻す版も両方の書き方を読めるか確かめようね。",
+      "senior_check_phrase": "最初の一件を番号で保存する前に、今動いている版も戻し先の版も宛先を見つけられるかな？",
+      "glossary": [
+        {
+          "term": "私信",
+          "meaning": "ここでは、宛先に入った人やグループに送るお知らせだよ。宛先から抜けたグループには届かないね。"
+        },
+        {
+          "term": "ID",
+          "meaning": "同じグループだと見分けるための番号だよ。名前が変わっても番号を手がかりに探せるんだ。"
+        }
+      ],
+      "diagram_caption": "左右それぞれの「IDが入った例」から下へ指でたどってみよう。右では番号で探して宛先に加えられるね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>連絡先の名前とIDを受け取った送信処理の違い</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Meiryo, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"152\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　名前だけで探す</text><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M24 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"55\" width=\"130\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"81\" y=\"76\" font-size=\"13\" font-weight=\"500\">名前が入った例</text><rect x=\"158\" y=\"55\" width=\"130\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"223\" y=\"76\" font-size=\"13\" font-weight=\"500\">IDが入った例</text><path d=\"M81 90v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M223 90v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"106\" width=\"130\" height=\"32\" rx=\"8\" fill=\"#f1f5f9\"/><text x=\"81\" y=\"127\" font-size=\"13\" font-weight=\"500\">名前で探す</text><rect x=\"158\" y=\"106\" width=\"130\" height=\"32\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"223\" y=\"127\" font-size=\"13\" font-weight=\"700\">名前で探す</text><path d=\"M81 141v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M223 141v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"157\" width=\"130\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"81\" y=\"177\" font-size=\"13\" font-weight=\"500\">宛先に入る</text><rect x=\"158\" y=\"157\" width=\"130\" height=\"30\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"223\" y=\"177\" font-size=\"13\" font-weight=\"700\">宛先から抜ける</text><rect x=\"8\" y=\"201\" width=\"288\" height=\"35\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"152\" y=\"223.5\" font-size=\"14\" font-weight=\"700\">先に番号に変えると困るね</text></g><g transform=\"translate(328 8)\"><rect width=\"304\" height=\"244\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"152\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　書き方で探し分ける</text><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M23 25l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"55\" width=\"130\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"81\" y=\"76\" font-size=\"13\" font-weight=\"500\">名前が入った例</text><rect x=\"158\" y=\"55\" width=\"130\" height=\"32\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"223\" y=\"76\" font-size=\"13\" font-weight=\"500\">IDが入った例</text><path d=\"M81 90v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M223 90v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"106\" width=\"130\" height=\"32\" rx=\"8\" fill=\"#f1f5f9\"/><text x=\"81\" y=\"127\" font-size=\"13\" font-weight=\"500\">名前で探す</text><rect x=\"158\" y=\"106\" width=\"130\" height=\"32\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"223\" y=\"127\" font-size=\"13\" font-weight=\"700\">番号で探す</text><path d=\"M81 141v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M223 141v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"157\" width=\"130\" height=\"30\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"81\" y=\"177\" font-size=\"13\" font-weight=\"500\">宛先に入る</text><rect x=\"158\" y=\"157\" width=\"130\" height=\"30\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"223\" y=\"177\" font-size=\"13\" font-weight=\"700\">宛先に入る</text><rect x=\"8\" y=\"201\" width=\"288\" height=\"35\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"152\" y=\"223.5\" font-size=\"14\" font-weight=\"700\">両方読めるようにしてから変換</text></g></g></svg>"
+    }
+  ]
+}
