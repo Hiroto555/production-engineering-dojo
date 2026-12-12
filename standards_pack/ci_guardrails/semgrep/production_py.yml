@@ -1,0 +1,14 @@
+rules:
+  - id: project-reader-required-py
+    languages: [python]
+    severity: ERROR
+    message: "プロジェクトを一括取得する前に、組織と閲覧者を渡す visible_projects を使いましょう。"
+    pattern: Project.objects.all()
+
+  - id: concurrent-index-operation
+    languages: [python]
+    severity: ERROR
+    message: "PostgreSQL の大きな表では、更新を長く待たせないように AddIndexConcurrently / RemoveIndexConcurrently と atomic = False を検討しましょう。"
+    pattern-either:
+      - pattern: migrations.AddIndex(...)
+      - pattern: migrations.RemoveIndex(...)

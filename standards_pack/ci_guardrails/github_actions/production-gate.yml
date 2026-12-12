@@ -1,0 +1,136 @@
+name: Production checks
+
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+env:
+  PACK: standards_pack/ci_guardrails
+
+jobs:
+  semgrep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: 規則の見本と src の両方を検査
+        env:
+          # semgrep/semgrep:1.189.0
+          IMAGE: semgrep/semgrep@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40
+        run: |
+          set -eu
+          run_semgrep() {
+            docker run --rm --network none -v "$PWD:/src:ro" "$IMAGE" semgrep "$@"
+          }
+          for file in production_py.yml production_py.py production_ts.yml production_ts.ts; do
+            test -s "$PACK/semgrep/$file"
+          done
+          run_semgrep --test "$PACK/semgrep"
+          run_semgrep scan --strict --metrics=off --disable-version-check \
+            --config "$PACK/semgrep" --json src > "$RUNNER_TEMP/scan.json"
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          report = json.loads((Path(os.environ["RUNNER_TEMP"]) / "scan.json").read_text())
+          tracked = subprocess.check_output(["git", "ls-files", "-z", "src/"], text=True)
+          expected = {p for p in tracked.split("\0") if p.endswith((".py", ".ts", ".tsx", ".mts", ".cts"))}
+          scanned = set(report["paths"]["scanned"])
+          print("検査済み", sorted(scanned))
+          for item in report["results"]:
+              print(item["path"], item["start"]["line"], item["check_id"], item["extra"]["message"])
+          if report["errors"] or report["results"]:
+              raise SystemExit(f'解析エラー {report["errors"]}, 違反 {len(report["results"])} 件')
+          if not expected or expected - scanned:
+              raise SystemExit(f"対象 {len(expected)} 件, 検査漏れ {sorted(expected - scanned)}")
+          PY
+
+  ts-strict:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22.24.0"
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - name: 型設定と検査対象の照合
+        run: |
+          set -euo pipefail
+          ./node_modules/.bin/tsc --showConfig -p tsconfig.json > "$RUNNER_TEMP/config.json"
+          ./node_modules/.bin/tsc --noEmit --noCheck false --listFiles -p tsconfig.json | tee "$RUNNER_TEMP/files.txt"
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          tmp = Path(os.environ["RUNNER_TEMP"])
+          options = json.loads((tmp / "config.json").read_text())["compilerOptions"]
+          print(options)
+          required = ("strict", "noImplicitAny", "noImplicitThis", "strictNullChecks",
+                      "strictFunctionTypes", "strictBindCallApply", "strictPropertyInitialization",
+                      "strictBuiltinIteratorReturn", "alwaysStrict", "useUnknownInCatchVariables")
+          for key in required:
+              if options.get(key) is not True:
+                  raise SystemExit(f"tsconfig の {key} を true にしましょう")
+          tracked = subprocess.check_output(["git", "ls-files", "-z", "src/"], text=True)
+          expected = {Path(p).resolve() for p in tracked.split("\0") if p.endswith((".ts", ".tsx", ".mts", ".cts"))}
+          checked = {Path(p).resolve() for p in (tmp / "files.txt").read_text().splitlines()}
+          if not expected or expected - checked:
+              raise SystemExit(f"TS 対象 {len(expected)} 件, 検査漏れ {sorted(expected - checked)}")
+          PY
+      - name: Promise の扱いを型情報で検査
+        run: |
+          ./node_modules/.bin/eslint --config "$PACK/eslint/eslint.production.config.mjs" \
+            --no-ignore --max-warnings=0 'src/**/*.{ts,tsx,mts,cts}'
+
+  rls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      postgres:
+        # postgres:16-bookworm。ホストにポートを公開しない使い捨ての試験用 DB。
+        image: postgres@sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: A 社・B 社・未ログインの読み書きを照合
+        run: |
+          test -s "$PACK/postgres/rls_test_template.sql"
+          docker exec -i "${{ job.services.postgres.id }}" psql -U postgres -X -v ON_ERROR_STOP=1 \
+            < "$PACK/postgres/rls_test_template.sql"
+
+  production-gate:
+    if: ${{ always() }}
+    needs: [semgrep, ts-strict, rls]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: 今回の必須ジョブがすべて成功した場合だけ合格
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+
+          results = json.loads(os.environ["RESULTS"])
+          print(os.environ["GITHUB_SHA"], os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"])
+          for job, info in results.items():
+              print(job, info["result"])
+          required = {"semgrep", "ts-strict", "rls"}
+          if required - results.keys() or any(info["result"] != "success" for info in results.values()):
+              raise SystemExit("失敗・取消・未実行のジョブを確認してください")
+          PY
