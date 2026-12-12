@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "batch_id": "A18",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0086",
+      "tldr_one_liner": "寄付の手続きが終わっただけで記録すると、未入金の分まで数えたり、同じ寄付を二度数えたりするよ。",
+      "background_for_beginners": "読者がGhostで寄付を申し込むところを思い浮かべてね。Stripe（＝支払いを受け付けて結果を知らせてくれるサービスのこと）から、「手続きが終わったよ」と連絡が来るよ。支払い方法によっては、お金が入るのはそのあとなんだ。同じお知らせがもう一度届くこともあるよ。",
+      "analogy": "たとえば、文化祭の寄付を振り込みで集めるとしよう。「振り込みを申し込みました」という連絡だけで集計すると、まだ届いていないお金も入っちゃうね。通帳に入金が載ったら、受付番号を見て一度だけ台帳に書こう。同じ金額でも、別の受付番号なら別の寄付だよ。",
+      "vibe_coder_thought": "「手続き完了のお知らせが来るたびに、寄付を一件ずつ足せばいいよね！」",
+      "crash_story_3steps": [
+        "読者が手続きを終えると、まだ入金を待っている段階でも完了のお知らせが届くよ。",
+        "以前のGhostはここで寄付を記録し、スタッフにメールを送っていたんだ。あとから届く入金成功のお知らせは扱っていなかったよ。",
+        "これだと、入金前にスタッフへ寄付があったと伝わるよね。同じ完了のお知らせが再び届くと、記録もメールも増えてしまったんだ。"
+      ],
+      "fix_in_plain_japanese": "手続き完了と、あとから届く入金成功のどちらでも、まず「入金済みか」を見るようにしたよ。入金済みなら、セッションID（＝一回の支払い手続きを見分ける番号のこと）で記録済みかを調べるんだ。同時に二つ届いて両方が「まだない」と判断しても、一意制約（＝同じ番号を二度保存させない決まりのこと）が効くよ。この番号の重複だけを処理済みとして、ほかの失敗はきちんと知らせるんだ。保存後にメールが送れなかったら失敗を記録するけど、再送の保証はないから、届いたかは別に確かめようね。",
+      "senior_check_phrase": "入金を確かめたうえで、同じ手続きの知らせが同時に届いても寄付は一件に収まるかな？",
+      "glossary": [
+        {
+          "term": "Stripe",
+          "meaning": "寄付を受けるサイトに、支払いの進み具合を知らせてくれるよ。"
+        },
+        {
+          "term": "セッションID",
+          "meaning": "一回の手続きにつく目印だよ。その手続きについてのお知らせが何通あっても、同じ目印を使えるんだ。"
+        },
+        {
+          "term": "一意制約",
+          "meaning": "保存先で同じ値の重複を防ぐ決まりだよ。ここで比べるのは手続きの番号だよ。"
+        }
+      ],
+      "diagram_caption": "「手続き完了」の時点で何件と数えたかを左右で見てね。右は入金を待ち、同じ番号のお知らせを何度受けても一件だよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>寄付を数えるタイミングと同じ知らせが届いたときの違い</title><rect width=\"640\" height=\"260\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(10 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\"/><rect x=\"8\" y=\"7\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><path d=\"M21 19l8 8m0 -8 -8 8\" stroke=\"#dc2626\" fill=\"none\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"155\" y=\"28\" font-weight=\"bold\">手続き完了で数える</text><rect x=\"16\" y=\"50\" width=\"268\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"72\">手続き完了・まだ未入金</text><path d=\"M150 87v15m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"107\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"130\">寄付を一件記録してメール</text><text x=\"150\" y=\"165\">同じ完了の知らせが再び届く</text><path d=\"M150 170v11m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"186\" width=\"268\" height=\"42\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"212\">記録もメールも二件に</text></g><g transform=\"translate(330 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#fff\" stroke=\"#059669\"/><rect x=\"8\" y=\"7\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><path d=\"M20 23l4 4 7 -8\" stroke=\"#059669\" fill=\"none\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"155\" y=\"28\" font-weight=\"bold\">入金と手続き番号を見る</text><rect x=\"16\" y=\"50\" width=\"268\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"72\">手続き完了・未入金なら待つ</text><path d=\"M150 87v16m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"107\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"130\">入金済み・手続き番号を確認</text><text x=\"150\" y=\"165\">同じ番号の知らせが重なっても</text><path d=\"M150 170v11m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"186\" width=\"268\" height=\"42\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"212\">寄付の記録は一件</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0087",
+      "tldr_one_liner": "会員が見つからないたびに請求の知らせを送り直してもらうと、待っても解決しない分まで何度も届くよ。",
+      "background_for_beginners": "Ghostで有料の購読を申し込んだとしよう。Stripe（＝支払いを扱うサービスのこと）から、Webhook（＝出来事を別のアプリへ自動で知らせる仕組みのこと）で連絡が届くよ。会員を作るための連絡より、初回の請求の知らせが先に着くこともあるんだ。だから、今は会員が見つからなくても、少しあとなら見つかるかもしれないね。",
+      "analogy": "たとえば、習い事の月謝の入金票と生徒名簿を見比べているとするね。新入生の名前がなければ、入会届が隣の机で処理中かもしれないよ。先月も通っていた生徒なら、同じ入金票を何度届けてもらっても、名簿から抜けた理由はわからないよね。",
+      "vibe_coder_thought": "「どっちも会員がいないんだから、全部もう一度送ってもらおう！」",
+      "crash_story_3steps": [
+        "自分のサイトで扱う商品の請求が届いたよ。ところが、その支払いに対応する会員が見つからないんだ。",
+        "以前は、こういう受け付けられない理由がわかっている場合も、処理の失敗として返していたよ。するとStripeから同じ知らせがまた届くんだ。",
+        "会員の登録待ちなら、次は間に合うかもしれないね。でも契約の更新で会員との結び付きが欠けたままだと、何度受け取っても入金を記録できないよ。"
+      ],
+      "fix_in_plain_japanese": "会員が見つからないときは、請求の理由を見よう。初回など更新以外なら、404（＝ここでは会員が見つからず、再送を求める返事のこと）を返すよ。Ghostでは契約の更新なら待っても解決しないと考えて、200（＝ここでは受け取りを知らせ、再送を求めない返事のこと）を返すんだ。どちらも入金は記録できていないから、断った理由と再送が必要かどうかを残すよ。あとで確認するときは、返事の番号と、入金を記録できた件数を分けて見ようね。",
+      "senior_check_phrase": "今度届くまでに何が変わりそうか、受け取っても記録できなかった分はどこで追えるか、説明できるかな？",
+      "glossary": [
+        {
+          "term": "200",
+          "meaning": "知らせを受け取ったと伝える番号だよ。入金を記録できたかは別に調べよう。"
+        },
+        {
+          "term": "404",
+          "meaning": "目当てのものが見つからないと伝える番号だよ。ここではあとで同じ知らせを送ってもらうよ。"
+        },
+        {
+          "term": "Stripe",
+          "meaning": "支払いを扱い、請求などの知らせを届けてくれるサービスだよ。"
+        },
+        {
+          "term": "Webhook",
+          "meaning": "出来事があると、相手のアプリに直接連絡する仕組みだよ。出来事が起きた順に届くとは限らないんだ。"
+        }
+      ],
+      "diagram_caption": "右の二つの返事を見比べてね。更新で200を返したときも、会員が見つからず入金は記録できていないよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>会員が見つからない請求を初回と更新で分ける</title><rect width=\"640\" height=\"260\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(10 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\"/><rect x=\"8\" y=\"7\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><path d=\"M21 19l8 8m0 -8 -8 8\" stroke=\"#dc2626\" fill=\"none\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"155\" y=\"28\" font-weight=\"bold\">どちらにも再送を頼む</text><rect x=\"16\" y=\"51\" width=\"268\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"71.5\">自サイトの請求で会員が見つからない</text><path d=\"M150 82v9M80 91h140\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M80 91v10m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M220 91v10m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"15\" y=\"106\" width=\"130\" height=\"54\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"80\" y=\"128\" font-weight=\"bold\">初回など</text><text x=\"80\" y=\"148\">再送を頼む</text><rect x=\"155\" y=\"106\" width=\"130\" height=\"54\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"220\" y=\"128\" font-weight=\"bold\">契約の更新</text><text x=\"220\" y=\"148\">こちらも再送</text><path d=\"M150 166v11m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"182\" width=\"268\" height=\"46\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"200\" font-weight=\"bold\">更新分も繰り返し届く</text><text x=\"150\" y=\"220\">同じ理由でまた拒否</text></g><g transform=\"translate(330 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#fff\" stroke=\"#059669\"/><rect x=\"8\" y=\"7\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><path d=\"M20 23l4 4 7 -8\" stroke=\"#059669\" fill=\"none\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"155\" y=\"28\" font-weight=\"bold\">請求の理由で分ける</text><rect x=\"16\" y=\"51\" width=\"268\" height=\"31\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"71.5\">自サイトの請求で会員が見つからない</text><path d=\"M150 82v9M80 91h140\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M80 91v10m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M220 91v10m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"15\" y=\"106\" width=\"130\" height=\"54\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"80\" y=\"128\" font-weight=\"bold\">初回など</text><text x=\"80\" y=\"148\">404・再送を頼む</text><rect x=\"155\" y=\"106\" width=\"130\" height=\"54\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"220\" y=\"128\" font-weight=\"bold\">契約の更新</text><text x=\"220\" y=\"148\">200・再送は不要</text><path d=\"M150 166v11m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"182\" width=\"268\" height=\"46\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"200\" font-weight=\"bold\">どちらもまだ未反映</text><text x=\"150\" y=\"220\">理由と再送の要否を残す</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0088",
+      "tldr_one_liner": "会員一覧の見方を新しい表に移したあと、古い保存欄へ全部戻そうとすると、容量が足りないことがあるよ。",
+      "background_for_beginners": "Ghostで会員の一覧を開いて、よく使う絞り込み方を取っておきたいとするね。これが保存ビュー（＝名前を付けて何度も呼び出せる一覧の見方のこと）だよ。以前は投稿用と会員用を一つの設定欄に、JSON（＝項目の名前と中身などを文字でまとめる書き方のこと）で保存していたんだ。会員用を専用の表に移したあと、古い版へ戻す場面を考えよう。",
+      "analogy": "たとえば、文房具とカードが入った筆箱から、カードを専用のケースへ移したとしよう。ケースに新しいカードを足していくと、最初は入った筆箱にも全部は戻せなくなるよね。筆箱に残っている文房具も含めて、ふたが閉まるか考えてみよう。",
+      "vibe_coder_thought": "「もともと一緒に入っていたんだから、全部まとめ直せば元に戻せるよね！」",
+      "crash_story_3steps": [
+        "運用担当の人がロールバック（＝変更を取り消して前の版に戻すこと）をするよ。新しい表の会員分を、古い設定に残っている投稿分などと合わせるんだ。",
+        "古い欄に入るのは65,535バイトまでだよ。バイト（＝データの大きさを数える単位のこと）で測るから、日本語の一文字が一つ分とは限らないんだ。",
+        "合わせた結果がたとえば65,536バイトなら、一つ分だけでも入りきらないね。ここで新しい表の中身まで消したら、戻せなかった会員分を失うおそれがあるよ。"
+      ],
+      "fix_in_plain_japanese": "Ghostでは、会員用の保存ビューを専用の表に移すとき、一つずつ新しい番号と元の並び順を付けたよ。戻すときは変更の履歴を古い書き方に直し、古い設定が読めるか、合わせたJSONが上限内かを確かめるんだ。読めないときや上限を超えるときは、保存も削除もせずに止まるよ。収まれば古い欄に保存してから新しい表の中身を消すけど、新しい番号や細かな変更履歴までは残せないんだ。保存結果を読み直す確認はこの修正に含まれないから、自分のアプリでは消す前に古い版で読み直して、項目や順番を照らし合わせようね。",
+      "senior_check_phrase": "古い欄に残っていた分も合わせて、全部が収まり、古い版で読めるところまで確かめたかな？",
+      "glossary": [
+        {
+          "term": "保存ビュー",
+          "meaning": "よく使う一覧の見方に名前を付けて取っておけるよ。次から同じ絞り込みをやり直さずに済むんだ。"
+        },
+        {
+          "term": "JSON",
+          "meaning": "複数の項目や並びを、決まった記号を使ってひとまとまりの文字で表す方法だよ。"
+        },
+        {
+          "term": "ロールバック",
+          "meaning": "新しくしたものを前の状態に戻す作業だよ。古い版がデータを読める形に戻すことも含むよ。"
+        },
+        {
+          "term": "バイト",
+          "meaning": "保存に必要な場所の大きさを表す単位だよ。同じ文字数でも、使う文字によって必要な場所は変わるんだ。"
+        }
+      ],
+      "diagram_caption": "左右の棒の赤い端は、合計が上限を一バイト超えた例だよ。はみ出した分を大きく描いたから、右で何を消さずに済んだか見てみよう。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>古い設定の容量を超えた場合に会員分を残す</title><rect width=\"640\" height=\"260\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(10 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\"/><rect x=\"8\" y=\"7\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><path d=\"M21 19l8 8m0 -8 -8 8\" stroke=\"#dc2626\" fill=\"none\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"155\" y=\"28\" font-weight=\"bold\">全部を戻せると思い込む</text><rect x=\"12\" y=\"50\" width=\"120\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"72\" y=\"72\">残った設定</text><text x=\"150\" y=\"72\" font-weight=\"bold\">＋</text><rect x=\"168\" y=\"50\" width=\"120\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"228\" y=\"72\">会員分</text><text x=\"150\" y=\"108\">旧設定の上限は65,535バイト</text><rect x=\"30\" y=\"121\" width=\"224\" height=\"16\" rx=\"3\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><rect x=\"254\" y=\"121\" width=\"16\" height=\"16\" rx=\"2\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><path d=\"M254 115v28\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"150\" y=\"162\">例　合計65,536バイト</text><path d=\"M150 167v11m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"183\" width=\"268\" height=\"46\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"201\" font-weight=\"bold\">このまま戻そうとすると</text><text x=\"150\" y=\"221\">全部は入りきらない</text></g><g transform=\"translate(330 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#fff\" stroke=\"#059669\"/><rect x=\"8\" y=\"7\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><path d=\"M20 23l4 4 7 -8\" stroke=\"#059669\" fill=\"none\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"155\" y=\"28\" font-weight=\"bold\">戻す前に合計を測る</text><rect x=\"12\" y=\"50\" width=\"120\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"72\" y=\"72\">残った設定</text><text x=\"150\" y=\"72\" font-weight=\"bold\">＋</text><rect x=\"168\" y=\"50\" width=\"120\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"228\" y=\"72\">会員分</text><text x=\"150\" y=\"108\">旧設定の上限は65,535バイト</text><rect x=\"30\" y=\"121\" width=\"224\" height=\"16\" rx=\"3\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><rect x=\"254\" y=\"121\" width=\"16\" height=\"16\" rx=\"2\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><path d=\"M254 115v28\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"150\" y=\"162\">例　合計65,536バイト</text><path d=\"M150 167v11m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"183\" width=\"268\" height=\"46\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"201\" font-weight=\"bold\">上限を超えたら中止</text><text x=\"150\" y=\"221\">新しい表に会員分を残す</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0089",
+      "tldr_one_liner": "契約一覧を作った人の許可で読む仕組みだと、引っ越し先にその人の登録がないだけで一覧が開けなくなるよ。",
+      "background_for_beginners": "Ghostが会員の購読契約を調べるところを見てみよう。MySQL（＝データを表に整理して保存する仕組みのこと）には、ビュー（＝元の表から必要な情報を取り出して見せる仮の表のこと）があるよ。契約を調べるためのこの表を開くとき、誰の権限（＝どの情報を読んでよいかという許可のこと）を使うと思う？",
+      "analogy": "たとえば、図書室で本の一覧を頼むたびに、一覧の作り方を決めた先生の貸出証を使う決まりだとするね。別の学校へ本も一覧の作り方も移したけど、その先生は新しい学校に登録されていないよ。今ここで一覧を頼む人の貸出証を使うなら、その人が必要な本を借りられるかを確かめよう。",
+      "vibe_coder_thought": "「表も一覧の作り方も戻せたし、いつものアプリから読めるよね！」",
+      "crash_story_3steps": [
+        "運用担当の人が、保存しておいたデータを別の場所に復元したよ。引っ越し先では、アプリが別のアカウント（＝誰として使うかを示す登録のこと）を使うんだ。",
+        "契約のビューはDEFINER（＝ビューを作った人の許可で元の表を読む方式のこと）を使っていたんだ。ところが復元先には作った人のアカウントがないから、契約を読めないよ。",
+        "すると、購読の支払いに関する知らせが届いても、契約を調べるところで処理が止まってしまうんだ。"
+      ],
+      "fix_in_plain_japanese": "GhostはMySQLでビューを作るときに、INVOKER（＝今そのビューを呼び出す人の許可で元の表を読む方式のこと）を選ぶようにしたよ。すでに置いてある契約のビューも、先に消す手順を挟まず、同じ名前で置き換えるんだ。これで、以前に作った人が復元先にいるかどうかに頼らずに済むよ。今度はアプリ用のアカウントに、元の表を読む許可が必要だね。復元先でそのアカウントを使って、契約が読めるか確かめよう。",
+      "senior_check_phrase": "新しく作ったときも復元したときも、普段アプリが使う権限で契約を読めるかな？",
+      "glossary": [
+        {
+          "term": "MySQL",
+          "meaning": "たくさんの情報を表に分けて保存し、必要なときに取り出せる仕組みだよ。"
+        },
+        {
+          "term": "ビュー",
+          "meaning": "元の表をどう読んで見せるかを決めておくと、ひとつの表のように扱えるんだ。"
+        },
+        {
+          "term": "権限",
+          "meaning": "どの人にどの操作を許すかという決まりだよ。ここでは元の表を読んでよいかが大切だね。"
+        },
+        {
+          "term": "アカウント",
+          "meaning": "誰が使うかを区別するための登録だよ。人だけでなく、アプリのためにも用意できるよ。"
+        },
+        {
+          "term": "DEFINER",
+          "meaning": "一覧を作った人にどの情報を読む許可があるかで決まる方式だよ。"
+        },
+        {
+          "term": "INVOKER",
+          "meaning": "一覧を呼び出した人にどの情報を読む許可があるかで決まる方式だよ。"
+        }
+      ],
+      "diagram_caption": "上の青緑の箱は左右とも同じアプリだよ。真ん中で、誰に読む許可があるかを調べる相手が変わったね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>復元した契約一覧を開くときに誰の許可を使うか</title><rect width=\"640\" height=\"260\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(10 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\"/><rect x=\"8\" y=\"7\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><path d=\"M21 19l8 8m0 -8 -8 8\" stroke=\"#dc2626\" fill=\"none\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"155\" y=\"28\" font-weight=\"bold\">作った人の許可で読む</text><rect x=\"26\" y=\"50\" width=\"248\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"72\">復元先のアプリ</text><path d=\"M150 88v16m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"26\" y=\"108\" width=\"248\" height=\"54\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"130\" font-weight=\"bold\">一覧を作った人</text><text x=\"150\" y=\"150\">復元先に登録がない</text><path d=\"M150 166v16m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"26\" y=\"188\" width=\"248\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"211\">契約を読めずに止まる</text></g><g transform=\"translate(330 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#fff\" stroke=\"#059669\"/><rect x=\"8\" y=\"7\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><path d=\"M20 23l4 4 7 -8\" stroke=\"#059669\" fill=\"none\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"155\" y=\"28\" font-weight=\"bold\">呼び出した人の許可で読む</text><rect x=\"26\" y=\"50\" width=\"248\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"72\">復元先のアプリ</text><path d=\"M150 88v16m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"26\" y=\"108\" width=\"248\" height=\"54\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"130\" font-weight=\"bold\">アプリ用のアカウント</text><text x=\"150\" y=\"150\">元の表を読む許可がある</text><path d=\"M150 166v16m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"26\" y=\"188\" width=\"248\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"211\">契約を読める</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0090",
+      "tldr_one_liner": "パスワードを決め直すときに利用の許可まで戻すと、管理者が止めたスタッフも再び仕事の画面を使えてしまうよ。",
+      "background_for_beginners": "Ghostで記事を扱うスタッフが、パスワードを忘れたとしよう。再設定（＝忘れたパスワードを新しく決め直す手続きのこと）ができると助かるよね。ここで「本人だとわかった」と「今もスタッフとして働いていい」を、ホワイトボードの別々の欄に書いてみよう。この二つは誰が決めるのかな？",
+      "analogy": "たとえば、社員証をなくして、受付で本人だと確認できたとしよう。一方で、責任者がその人の入館を止めていたらどうかな。社員証を作り直す係が、入館の停止まで取り消してしまうと、責任者の判断が効かなくなるね。",
+      "vibe_coder_thought": "「本人のパスワードを直せたら、そのまま利用できる状態に戻してあげよう！」",
+      "crash_story_3steps": [
+        "管理者があるスタッフの利用を停止していたよ。この停止は、管理者が決めた利用上の制限なんだ。",
+        "以前のGhostには、本人向けのパスワード再設定に伴って、その停止まで解除してしまう問題があったよ。",
+        "管理者が復帰を認めていないのに、スタッフがまた利用できる状態に戻ってしまったんだ。どこまで操作できるかは、もともと任されていた役割によって変わるよ。"
+      ],
+      "fix_in_plain_japanese": "Ghostの修正版は6.62.0だよ。まず、inactive（＝管理者が利用を止めた状態のこと）と、locked（＝パスワードの再設定で回復できる一時的な制限のこと）を区別するんだ。再設定の案内を出すとき、管理者が止めていたら発行を断るよ。案内を使うときにも、ほかの変更が割り込まないように本人の記録を読み直し、停止中ならパスワードも利用状態も変えずに止めるんだ。更新したら、それ以前に意図せず復帰したスタッフがいないか、その人が何をしたかも点検しようね。",
+      "senior_check_phrase": "案内を出すときも使う直前も、管理者が決めた停止が今も続いているか確かめているかな？",
+      "glossary": [
+        {
+          "term": "再設定",
+          "meaning": "忘れたパスワードの代わりを決める手続きだよ。利用を認めるかどうかは別に判断するよ。"
+        },
+        {
+          "term": "inactive",
+          "meaning": "管理者の判断で利用を止めている状態だよ。本人だと確認できても停止は続くよ。"
+        },
+        {
+          "term": "locked",
+          "meaning": "一時的に利用を制限している状態だよ。Ghostではパスワードを決め直して回復できるよ。"
+        }
+      ],
+      "diagram_caption": "右の二つの確認に注目してね。案内を出してから管理者が利用を止めた場合も、二回目で今の状態を確認できるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>パスワードの再設定と管理者による停止を別々に扱う</title><rect width=\"640\" height=\"260\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(10 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\"/><rect x=\"8\" y=\"7\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><path d=\"M21 19l8 8m0 -8 -8 8\" stroke=\"#dc2626\" fill=\"none\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"155\" y=\"28\" font-weight=\"bold\">本人確認と復帰をひとまとめ</text><rect x=\"18\" y=\"50\" width=\"264\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"73\">管理者が利用を停止</text><path d=\"M150 89v16m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"18\" y=\"110\" width=\"264\" height=\"50\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"130\" font-weight=\"bold\">パスワードの再設定</text><text x=\"150\" y=\"150\">利用状態まで変更</text><path d=\"M150 164v16m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"18\" y=\"186\" width=\"264\" height=\"40\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"211\">意図しない復帰</text></g><g transform=\"translate(330 10)\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"240\" rx=\"12\" fill=\"#fff\" stroke=\"#059669\"/><rect x=\"8\" y=\"7\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><path d=\"M20 23l4 4 7 -8\" stroke=\"#059669\" fill=\"none\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"155\" y=\"28\" font-weight=\"bold\">二回とも今の状態を確認</text><rect x=\"15\" y=\"50\" width=\"270\" height=\"42\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"66\" font-weight=\"bold\">案内を出すとき</text><text x=\"150\" y=\"86\">停止中なら発行しない</text><text x=\"150\" y=\"112\">発行できた場合も</text><rect x=\"15\" y=\"122\" width=\"270\" height=\"42\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"138\" font-weight=\"bold\">案内を使うとき</text><text x=\"150\" y=\"158\">最新の状態を読み直す</text><path d=\"M150 167v13m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"15\" y=\"185\" width=\"270\" height=\"44\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"202\" font-weight=\"bold\">停止中なら変更を断る</text><text x=\"150\" y=\"222\">パスワードも停止もそのまま</text></g></g></svg>"
+    }
+  ]
+}
