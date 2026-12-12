@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "batch_id": "B06",
+  "kind": "questions_friendly",
+  "items": [
+    {
+      "id": "Q21",
+      "warm_intro": "たとえば食堂で、注文票に受付の印を押したところで、厨房への電話が切れたとしよう。お客さんがもう一度来たら、料理はちゃんと出てくるかな？ この問題では、厨房にあたるのが前払いの料金を付ける係だよ。",
+      "hints": [
+        "まず「利用を記録する」と「料金の係に仕事を渡す」の間に、鉛筆で縦線を引こう。電話が切れたのはここだよ。",
+        "送り直したとき、一意制約（＝同じ組み合わせの記録を二つ作らせない決まりのこと）が働くよ。新しく記録できたときだけ進めるのは、どの行かな？",
+        "受付の印の横に「まだ渡していない」と書いて残したらどうかな？ 料金の係にも、同じ組織・契約・取引番号の三つを見てもらおう。"
+      ],
+      "plain_explanation": "最初の受付は残るけど、キュー（＝あとでやる仕事を順番に置く場所のこと）に仕事が届かなかったんだ。送り直しても受付済みで先に進めず、前払いの料金は一度も付かないよ。Lagoでは、仕事を渡すときにエラーが出たら、今回追加した記録だけを消して送り直せるようにしたよ。ここからは、消す前に処理ごと止まる場合にも備えてみよう。受付と送る予定を必ずセットで保存し、再開したら未完了の予定から届けるんだ。「受け取ったよ」の返事だけが消えても、送る側と料金の係の両方で組織・契約・取引番号を照らし合わせれば、料金は一回分で済むよ。",
+      "common_trap": "「受付済み」と返ってくると、料金まで付いた気がするよね。別の契約でも取引番号は同じことがあるから、番号だけでまとめると片方の料金が抜けるよ。",
+      "memory_hook": "受付と送る予定は一緒に書く。何度届いても料金は一回分！",
+      "glossary": [
+        {
+          "term": "一意制約",
+          "meaning": "同じ組織と契約で、同じ取引番号の受付を一つに絞る決まりだよ。"
+        },
+        {
+          "term": "キュー",
+          "meaning": "仕事を頼む人と引き受ける人の間にある、順番待ちの箱だよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"料金の係へ渡す前に止まっても、送る予定があれば再開できる\"><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><rect x=\"18\" y=\"14\" width=\"292\" height=\"38\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"164\" y=\"38\" font-weight=\"700\">修正前　受付だけを保存</text><path d=\"M164 57v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"33\" y=\"74\" width=\"262\" height=\"36\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"164\" y=\"97\" font-weight=\"700\">料金の係に渡す直前に停止</text><path d=\"M164 115v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"33\" y=\"132\" width=\"262\" height=\"56\" rx=\"7\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><text x=\"164\" y=\"154\" font-weight=\"700\">送り直しても受付済み</text><text x=\"164\" y=\"176\">料金の係に仕事が届かない</text><path d=\"M164 193v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"18\" y=\"210\" width=\"292\" height=\"36\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"164\" y=\"233\" font-weight=\"700\">受付１件・料金０回分</text><rect x=\"330\" y=\"14\" width=\"292\" height=\"38\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"476\" y=\"38\" font-weight=\"700\">対策案　送る予定も一緒に保存</text><path d=\"M476 57v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"345\" y=\"74\" width=\"262\" height=\"36\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"476\" y=\"97\" font-weight=\"700\">料金の係に渡す直前に停止</text><path d=\"M476 115v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"345\" y=\"132\" width=\"262\" height=\"56\" rx=\"7\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><text x=\"476\" y=\"154\" font-weight=\"700\">残っていた予定から再開</text><text x=\"476\" y=\"176\">同じ取引か料金の係も確認</text><path d=\"M476 193v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"330\" y=\"210\" width=\"292\" height=\"36\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"476\" y=\"233\" font-weight=\"700\">受付１件・料金１回分・残り０件</text></g></svg>"
+    },
+    {
+      "id": "Q22",
+      "warm_intro": "ノートに「3月末までに10単位」と書いて、その下に4月の5単位を足そう。ここへ3月分の利用のお知らせがもう一通届くよ。二通りのお話を、別々のページで考えてみようか。",
+      "hints": [
+        "まず、足すものを選ぶ行を見てね。見ているのは「使った日」と「届いた日」のどっちかな？",
+        "①の10単位には、もうノートに丸が付いているよ。②の7単位が届くのは今回が初めてだね。どちらも封筒の到着日は4月だよ。",
+        "3月末の合計を作ったとき、どの利用まで数えたかを記録と照らそう。①と②でそれぞれ、10＋5にあといくつ足すかな？"
+      ],
+      "plain_explanation": "届いた日だけで足すと、①の再送（＝同じ内容をもう一度送ること）まで数えて、10＋5＋10で25単位になっちゃうね。だから受け取った記録を開いて、組織・契約・利用の種類・取引番号・使った時刻を照らし合わせよう。前回の合計を作った時点で、その利用をもう数えていたかが分かるよ。①は数えた分だから10＋5で15単位、②は初めて届いた分だから10＋5＋7で22単位だね。送り直したときに量や料金の対象になる条件が変わる場合は、その料金の記録を最初から数え直そう。前の合計に足した答えと比べて、違ったら数え直した方を使おうね。",
+      "common_trap": "「じゃあ3月分は全部外そう」と思うよね。それだと②で初めて届いた7単位まで消えて、15単位のままになっちゃうよ。",
+      "memory_hook": "届いた月で決めず、前の合計に入っていたかを確かめよう！",
+      "glossary": [
+        {
+          "term": "再送",
+          "meaning": "一度送ったお知らせを送り直すことだよ。封筒が二通でも、使ったのは一回かもしれないね。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"3月末の10単位と4月の5単位を出発点に、二つの場合を別々に計算する\"><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><rect x=\"14\" y=\"12\" width=\"612\" height=\"38\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"320\" y=\"36\" font-weight=\"700\">共通の出発点　３月末１０＋４月５</text><text x=\"107\" y=\"80\" font-weight=\"700\">４月に届いた３月分</text><text x=\"313\" y=\"80\" font-weight=\"700\">月だけで決めると</text><text x=\"526\" y=\"80\" font-weight=\"700\">前回の記録を確認</text><rect x=\"14\" y=\"94\" width=\"186\" height=\"68\" rx=\"7\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><text x=\"107\" y=\"122\" font-weight=\"700\">① 同じ１０単位</text><text x=\"107\" y=\"144\">もう数えたよ</text><rect x=\"212\" y=\"94\" width=\"202\" height=\"68\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"313\" y=\"122\" font-weight=\"700\">全部足すと二重</text><text x=\"313\" y=\"144\">１０＋５＋１０＝２５</text><rect x=\"426\" y=\"94\" width=\"200\" height=\"68\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"526\" y=\"122\" font-weight=\"700\">今回は足さない</text><text x=\"526\" y=\"144\">１０＋５＝１５単位</text><rect x=\"14\" y=\"175\" width=\"186\" height=\"68\" rx=\"7\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><text x=\"107\" y=\"203\" font-weight=\"700\">② 新しい７単位</text><text x=\"107\" y=\"225\">初めて届いたよ</text><rect x=\"212\" y=\"175\" width=\"202\" height=\"68\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"313\" y=\"203\" font-weight=\"700\">全部外すと不足</text><text x=\"313\" y=\"225\">１０＋５＝１５</text><rect x=\"426\" y=\"175\" width=\"200\" height=\"68\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"526\" y=\"203\" font-weight=\"700\">７を一度だけ足す</text><text x=\"526\" y=\"225\">１０＋５＋７＝２２単位</text></g></svg>"
+    },
+    {
+      "id": "Q23",
+      "warm_intro": "クレジット（＝請求した金額の一部や全部を取り消すための記録のこと）を、今回は二回に分けて作るよ。元の請求書には本体200セント、税6セントと書いてあるね。紙を縦に折って、左に本体、右に税を書いてみよう。",
+      "hints": [
+        "まず、税を計算する行に注目しよう。今の税率（＝本体の金額に対して税がかかる割合のこと）を見ているね。元の請求書に書いてある税はどこで読んでいるかな？",
+        "丸め（＝小数の端を整理して、ここでは1セント単位にすること）を毎回やり直すと、小さな差が積み重なるよ。初回の52セントのうち、右の欄に書くのは2セントだね。",
+        "左の欄からは52−2を、右の欄からは2を引こう。最後に二回分を足して、税だけでも、全体でも、元の請求書にぴったり合うかな？"
+      ],
+      "plain_explanation": "請求全体で丸めた税を、少しずつ取り消すたびに計算し直すと、合計がずれることがあるよ。だから税を納める地域ごと、請求書の品目ごとに、元の税からすでに取り消した税を引こうね。今回は本体が200−50で150セント、税が6−2で4セント残るよ。最終回は合わせて154セント、初回と足すと206セントで、税も合計6セント、残りはゼロだね。元の請求書のどの行を取り消したか、税はいくらか、合計はいくらかをひとまとめに保存しよう。同時に申請が来ても一件ずつ残りを確かめて処理し、同じ指示がまた来たら前の結果を返そうね。",
+      "common_trap": "52セントと見ると、そのまま本体の200セントから引きたくなるよね。52の中に税が2セント入っているから、本体から引くのは50セントだよ。",
+      "memory_hook": "本体と税を分けて引こう。最後は両方とも元の額にぴったり！",
+      "glossary": [
+        {
+          "term": "クレジット",
+          "meaning": "請求からいくら取り消したかを残す記録だよ。ここでは税も含めた金額を書くよ。"
+        },
+        {
+          "term": "税率",
+          "meaning": "本体の金額に対して、どれだけ税をかけるかを表す割合だよ。"
+        },
+        {
+          "term": "丸め",
+          "meaning": "細かすぎる数字を、支払いに使える単位にそろえることだよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"税を毎回計算し直すとずれることがある。元の記録から初回分を引くと最終回は154セント\"><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><rect x=\"14\" y=\"14\" width=\"274\" height=\"40\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"151\" y=\"39\" font-weight=\"700\">毎回、今の税率で計算</text><rect x=\"300\" y=\"14\" width=\"326\" height=\"40\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"463\" y=\"39\" font-weight=\"700\">元の記録から引く（セント）</text><rect x=\"28\" y=\"75\" width=\"246\" height=\"42\" rx=\"7\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><text x=\"151\" y=\"101\" font-weight=\"700\">初回の税を丸める</text><path d=\"M151 123v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"28\" y=\"141\" width=\"246\" height=\"42\" rx=\"7\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><text x=\"151\" y=\"167\" font-weight=\"700\">最終回の税も丸める</text><rect x=\"14\" y=\"205\" width=\"274\" height=\"40\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"151\" y=\"230\" font-weight=\"700\">合計が６とずれることも</text><rect x=\"300\" y=\"65\" width=\"326\" height=\"128\" rx=\"7\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><text x=\"434\" y=\"88\" font-weight=\"700\">本体</text><text x=\"508\" y=\"88\" font-weight=\"700\">税</text><text x=\"579\" y=\"88\" font-weight=\"700\">合計</text><text x=\"349\" y=\"117\">元の額</text><text x=\"434\" y=\"117\">２００</text><text x=\"508\" y=\"117\">６</text><text x=\"579\" y=\"117\">２０６</text><text x=\"349\" y=\"145\">引く分</text><text x=\"434\" y=\"145\">５０</text><text x=\"508\" y=\"145\">２</text><text x=\"579\" y=\"145\">５２</text><text x=\"349\" y=\"182\" font-weight=\"700\">最終回</text><text x=\"434\" y=\"182\" font-weight=\"700\">１５０</text><text x=\"508\" y=\"182\" font-weight=\"700\">４</text><text x=\"579\" y=\"182\" font-weight=\"700\">１５４</text><path d=\"M312 155H614\" stroke=\"#0f766e\"/><rect x=\"300\" y=\"205\" width=\"326\" height=\"40\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"463\" y=\"230\" font-weight=\"700\">税は２＋４＝６、残額は０</text></g></svg>"
+    },
+    {
+      "id": "Q24",
+      "warm_intro": "たとえば、二つの窓口で一つのお財布を使うとしよう。ここでいうプロキシ（＝依頼を受けて次の相手に取り次ぐ窓口のこと）は2台で、今期のチーム予算は合わせて1ドルだよ。10件が一斉に来て、受付中はまだ一件も終わらないんだ。",
+      "hints": [
+        "まず、送っていいか決める行を指で追おう。支払いが決まった分だけを見ていたら、今まさに作業中の分は見えるかな？",
+        "一つ目の窓口が1件送った直後、もう一つの窓口にも残り1ドルと見えたら困るね。終わるまで、最大いくら取り置けばいいかな？",
+        "予約（＝ほかの依頼が使わないようにお金を取り置くこと）をしてみよう。二つの窓口で同じ1ドルを使い、送る前に0.20ドルずつ予約すると、何件目でちょうど使い切るかな？"
+      ],
+      "plain_explanation": "確定した支出だけを見ると、10件とも残り1ドルに見えて、最大2ドルかかってしまうよ。実際に返せる回答の長さの上限と料金表から、今回は1件最大0.20ドルと見積もるんだ。利用キー（＝どの利用枠を使うかを示す印のこと）・チーム・期間ごとの予算を2台で共有しよう。送る前に残りの確認と予約をひと続きで行い、必要な枠がそろわなければ、取れた分を戻して送信を止めようね。今回は5件で1ドルを予約し、その5件だけを送り、あとの5件は断るんだ。各0.12ドルで精算（＝予約を実際の額に合わせること）すると、支出は0.60ドル、予約はゼロ、残りは0.40ドルだね。",
+      "common_trap": "完了の知らせが二度届いても、同じ依頼の精算は一度だけだよ。取り消しのときも、送り先がすでに引き受けて費用がかかっていないかを確かめてから、戻す額を決めようね。",
+      "memory_hook": "二つの窓口で一つの財布。送る前に取り置き、終わったら一度だけ精算！",
+      "glossary": [
+        {
+          "term": "プロキシ",
+          "meaning": "頼む人と実際に作業する人の間で、依頼を取り次ぐ窓口だよ。"
+        },
+        {
+          "term": "予約",
+          "meaning": "終わるまでにかかりそうな最大の金額を、ほかの依頼が使えないように取り置くことだよ。"
+        },
+        {
+          "term": "利用キー",
+          "meaning": "どの利用枠に費用を数えるかを見分けるための印だよ。"
+        },
+        {
+          "term": "精算",
+          "meaning": "取り置いた金額を実際にかかった金額に合わせ、余りを使えるように戻すことだよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"予算1ドルで10件を受け付けるとき、送る前に各0.20ドルを予約すると5件まで送れる\"><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><rect x=\"18\" y=\"14\" width=\"292\" height=\"40\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"164\" y=\"39\" font-weight=\"700\">確定した支出だけを見る</text><text x=\"164\" y=\"83\">１０件とも残り１ドルに見える</text><rect x=\"40\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><rect x=\"65\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><rect x=\"90\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><rect x=\"115\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><rect x=\"140\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><rect x=\"165\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><rect x=\"190\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><rect x=\"215\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><rect x=\"240\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><rect x=\"265\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"164\" y=\"154\" font-weight=\"700\">１０件とも送ってしまう</text><path d=\"M164 165v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"18\" y=\"186\" width=\"292\" height=\"60\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"164\" y=\"210\" font-weight=\"700\">最大で０.２０ドル × １０件</text><text x=\"164\" y=\"232\">合計２ドルで予算を超える</text><rect x=\"330\" y=\"14\" width=\"292\" height=\"40\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"476\" y=\"39\" font-weight=\"700\">送る前に２台で予約を共有</text><text x=\"476\" y=\"83\">１件ごとに０.２０ドル確保</text><rect x=\"352\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#d1fae5\" stroke=\"#059669\"/><rect x=\"377\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#d1fae5\" stroke=\"#059669\"/><rect x=\"402\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#d1fae5\" stroke=\"#059669\"/><rect x=\"427\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#d1fae5\" stroke=\"#059669\"/><rect x=\"452\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#d1fae5\" stroke=\"#059669\"/><rect x=\"477\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"502\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"527\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"552\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"577\" y=\"102\" width=\"22\" height=\"26\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><text x=\"476\" y=\"154\" font-weight=\"700\">５件を送り、白の５件は断る</text><path d=\"M476 165v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"330\" y=\"186\" width=\"292\" height=\"60\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"476\" y=\"210\" font-weight=\"700\">予約は合計１ドル</text><text x=\"476\" y=\"232\">各０.１２ドルなら残り０.４０ドル</text></g></svg>"
+    }
+  ]
+}
