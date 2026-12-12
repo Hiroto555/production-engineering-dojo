@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "batch_id": "A32",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0156",
+      "tldr_one_liner": "外のサービスから届いた失敗の返事まで本人の情報として読むと、別々の人に同じ番号を付けてしまうよ。",
+      "background_for_beginners": "「Appleで続ける」というボタンを見たことがあるかな？ こうしたログインでは、Supabase Auth（＝アプリの本人確認を引き受ける仕組みのこと）が外のサービスから情報を受け取るよ。たとえば、IDトークン（＝発行元と宛先のアプリ、本人の番号が書かれた電子の証明書のこと）を使う方法があるんだ。証明書を出したところを発行者（＝本人だと太鼓判を押した相手のこと）と呼ぶよ。",
+      "analogy": "たとえば、二つの学校が合同で開く運動会を想像しよう。どちらの学校にも出席番号７番の子がいるよね。結果を記録するときは、学校名と番号を一緒に見るよ。学校から「照会できません」と返ってきたら、番号を書く手も止めようね。",
+      "vibe_coder_thought": "「返事が読めたし、そこから取り出した番号で本人がわかるよね！」",
+      "crash_story_3steps": [
+        "２人がそれぞれ外のサービスを使ってログインしようとしたと考えてみよう。どちらの問い合わせにも、失敗を知らせる返事が届いたよ。",
+        "2022年の問題では、その返事からも利用者の番号を作ってしまったよ。別々の人に、同じ誤った番号が付いてしまったんだ。",
+        "入り口で人を取り違えると、その先で「本人の資料だけを見せよう」と番号を確かめても、別の人の資料を選びかねないよ。"
+      ],
+      "fix_in_plain_japanese": "まず、返事に付くHTTPステータス（＝通信の結果を表す３桁の番号のこと）を見るようにしたよ。200から299までの成功の返事だけ、本文を読みに進めるんだ。別の年に直したのは、証明書を誰から受け取っていいかだよ。発行者を指定できる仕組みでは、あらかじめ許可した相手に絞ったんだ。AppleやAzureでも証明書の発行元を調べ、別に指定された発行者があれば両者を照らし合わせるよ。宛先も許可したアプリか確かめるんだ。すでに登録した人を探すときは、外のサービス名とそこでの本人の番号を組にして見るよ。",
+      "senior_check_phrase": "返事は成功かな、証明書は信頼する相手がうちのアプリ宛てに出したもので、誰のものかまでわかるかな？",
+      "glossary": [
+        {
+          "term": "Supabase Auth",
+          "meaning": "アプリで利用者の登録やログインを受け持つよ。外のサービスに本人確認を頼むこともできるんだ。"
+        },
+        {
+          "term": "IDトークン",
+          "meaning": "外のサービスが本人を確認した結果を伝える証明書だよ。発行元や宛先も書いてあるよ。"
+        },
+        {
+          "term": "発行者",
+          "meaning": "証明書を出した相手だよ。アプリが前もって信頼すると決めた相手かを確かめよう。"
+        },
+        {
+          "term": "HTTPステータス",
+          "meaning": "問い合わせの結果を伝える番号だよ。ここでは先頭が２のときだけ成功として扱うよ。"
+        }
+      ],
+      "diagram_caption": "上の欄は問い合わせの返事、真ん中は証明書の見方だよ。いちばん下の青緑の欄で、本人を探す手掛かりが二つそろうところを見てね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>外のサービスの返事と証明書を確かめる</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Meiryo, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 8)\"><rect width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"8\" width=\"286\" height=\"35\" rx=\"8\" fill=\"#fee2e2\"/><circle cx=\"29\" cy=\"25.5\" r=\"11\" fill=\"#dc2626\"/><path d=\"M24 21l9 9m0-9-9 9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g font-weight=\"700\"><text x=\"165\" y=\"31\" font-size=\"14\">危険　番号をすぐに信じる</text></g><g transform=\"translate(12 51)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M2 3h20v14H11l-5 4v-4H2z M7 8h10 M7 12h7\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">返事</text><text x=\"187\" y=\"25\" font-size=\"13\">失敗の本文も読む</text></g><g transform=\"translate(12 100)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M4 18h16v-4l-6-2 1-6a3 3 0 0 0-6 0l1 6-6 2z M5 21h14\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">証明書</text><text x=\"187\" y=\"25\" font-size=\"13\">発行元や宛先が不明</text></g><g transform=\"translate(12 149)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21a8 7 0 0 1 16 0z\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">本人</text><text x=\"187\" y=\"25\" font-size=\"13\">番号だけで探す</text></g><rect x=\"9\" y=\"199\" width=\"286\" height=\"36\" rx=\"8\" fill=\"#fee2e2\"/><g font-weight=\"700\"><text x=\"152\" y=\"222\" font-size=\"14\">別の人と取り違えるおそれ</text></g></g><g transform=\"translate(328 8)\"><rect width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#059669\"/><rect x=\"9\" y=\"8\" width=\"286\" height=\"35\" rx=\"8\" fill=\"#d1fae5\"/><circle cx=\"29\" cy=\"25.5\" r=\"11\" fill=\"#059669\"/><path d=\"M23 26l4 4 8-9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g font-weight=\"700\"><text x=\"165\" y=\"31\" font-size=\"14\">安全　受け取る条件を確認</text></g><g transform=\"translate(12 51)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M2 3h20v14H11l-5 4v-4H2z M7 8h10 M7 12h7\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">返事</text><text x=\"187\" y=\"25\" font-size=\"13\">成功のときだけ読む</text></g><g transform=\"translate(12 100)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M4 18h16v-4l-6-2 1-6a3 3 0 0 0-6 0l1 6-6 2z M5 21h14\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">証明書</text><text x=\"187\" y=\"25\" font-size=\"13\">発行元と宛先を照合</text></g><g transform=\"translate(12 149)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21a8 7 0 0 1 16 0z\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">本人</text><text x=\"187\" y=\"25\" font-size=\"13\">サービス名と番号で探す</text></g><rect x=\"9\" y=\"199\" width=\"286\" height=\"36\" rx=\"8\" fill=\"#d1fae5\"/><g font-weight=\"700\"><text x=\"152\" y=\"222\" font-size=\"14\">確かめた組で本人を探せる</text></g></g></g></svg>"
+    },
+    {
+      "id": "PE-0157",
+      "tldr_one_liner": "外で本人を確認して戻るとき、受付番号の期限だけを見ていると、すでに使った受付票まで通しかねないよ。",
+      "background_for_beginners": "外のサービスに移動して、本人確認を済ませたら元のアプリに戻る場面を思い浮かべてね。ここではOAuth（＝別のサービスに許可をもらってアプリと連携する仕組みのこと）を使うよ。行きと帰りを結ぶのがstate（＝どの申し込みの続きかを示す受付番号のこと）だよ。その後、アプリは認可コード（＝ログインを仕上げるときに使う、期限の短い引換券のこと）を引き換えるんだ。",
+      "analogy": "たとえば、写真館で写真を受け取るとしよう。案内するのはどの店舗かな？ その注文はもう受付を済ませたかな？ 写真を渡すときには、注文した人が持っている控えも確かめたいよね。",
+      "vibe_coder_thought": "「戻ってきた受付番号が記録にあるし、そのまま続けていいよね！」",
+      "crash_story_3steps": [
+        "本人確認が終わってアプリに知らせが届くと、受付番号で申し込みを探して、どの利用者のものかを書き込むよ。",
+        "ここで困ったのは、すでに利用者が決まった申し込みにも、同じ番号の知らせがもう一度届く場合だよ。期限が残っていても、受付は一度済んでいるんだ。",
+        "使用済みの印を見落とすと、一度終わった受付をまた進めかねないよ。どの人の申し込みとして受け付けたかを一度で確定したいよね。"
+      ],
+      "fix_in_plain_japanese": "まず、戻り先が同じサイトかを調べるときは、通信の方式、サイト名、接続口の番号を比べるよ。設定で許した戻り先も確認するんだ。次に、PKCE（＝引換券を使うときに、申し込みを始めたアプリの手元にある控えも確かめる仕組みのこと）を使う受付を見よう。戻ってきたら期限と使用済みの印を確認し、記録を書き換える間はほかの処理が同時に書き込めないようにするよ。そこで利用者がもう記入済みなら止めるんだ。最後の引き換えでは、期限や利用者に加えて控えを照合し、ログインに必要なものを渡してから申し込みの記録を消すよ。自分たちのアプリでは、受付の知らせが重なる場合と引き換えが重なる場合を別々に試して、一度しか発行されないか確かめようね。",
+      "senior_check_phrase": "戻る場所、受付が未使用かどうか、引き換えに必要な控えの三つを、それぞれ確かめたかな？",
+      "glossary": [
+        {
+          "term": "OAuth",
+          "meaning": "利用者が別のサービスで許可した範囲で、アプリがそのサービスと連携するための取り決めだよ。"
+        },
+        {
+          "term": "state",
+          "meaning": "出発するときの申し込みと戻ってきた知らせを結ぶ目印だよ。ここでは番号から受付の記録を探すよ。"
+        },
+        {
+          "term": "認可コード",
+          "meaning": "あとで引き換えるために受け取る券だよ。使える時間には限りがあるんだ。"
+        },
+        {
+          "term": "PKCE",
+          "meaning": "開始時に控えから作った目印を預けておくよ。引き換えのときに出した控えと合うかを見るんだ。"
+        }
+      ],
+      "diagram_caption": "写真館の店舗、注文票、控えを上から順に指で追おう。真ん中の受付と最後の引き換えで、確かめるものが変わるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>戻る場所、受付の使用状況、引き換えの控え</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Meiryo, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 8)\"><rect width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"8\" width=\"286\" height=\"35\" rx=\"8\" fill=\"#fee2e2\"/><circle cx=\"29\" cy=\"25.5\" r=\"11\" fill=\"#dc2626\"/><path d=\"M24 21l9 9m0-9-9 9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g font-weight=\"700\"><text x=\"165\" y=\"31\" font-size=\"14\">危険　受付番号だけで安心</text></g><g transform=\"translate(12 51)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M2 11l10-9 10 9 M5 9v12h14V9 M10 21v-7h4v7\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">戻り先</text><text x=\"187\" y=\"25\" font-size=\"13\">行き先を確かめない</text></g><g transform=\"translate(12 100)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6z M15 7v2m0 2v2m0 2v2\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">受付</text><text x=\"187\" y=\"25\" font-size=\"13\">記録があれば進める</text></g><g transform=\"translate(12 149)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M13 9a5.5 5.5 0 1 1-11 0 5.5 5.5 0 1 1 11 0 M12 12l9 9m-3-3 3-3m-6 0 2-2\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">引換時</text><text x=\"187\" y=\"25\" font-size=\"13\">引換券だけを見る</text></g><rect x=\"9\" y=\"199\" width=\"286\" height=\"36\" rx=\"8\" fill=\"#fee2e2\"/><g font-weight=\"700\"><text x=\"152\" y=\"222\" font-size=\"14\">済んだ受付もまた進みかねない</text></g></g><g transform=\"translate(328 8)\"><rect width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#059669\"/><rect x=\"9\" y=\"8\" width=\"286\" height=\"35\" rx=\"8\" fill=\"#d1fae5\"/><circle cx=\"29\" cy=\"25.5\" r=\"11\" fill=\"#059669\"/><path d=\"M23 26l4 4 8-9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g font-weight=\"700\"><text x=\"165\" y=\"31\" font-size=\"14\">安全　三つの場面で確認</text></g><g transform=\"translate(12 51)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M2 11l10-9 10 9 M5 9v12h14V9 M10 21v-7h4v7\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">戻り先</text><text x=\"187\" y=\"25\" font-size=\"13\">許可した行き先へ戻す</text></g><g transform=\"translate(12 100)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6z M15 7v2m0 2v2m0 2v2\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">受付</text><text x=\"187\" y=\"25\" font-size=\"13\">記入済みなら止める</text></g><g transform=\"translate(12 149)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M13 9a5.5 5.5 0 1 1-11 0 5.5 5.5 0 1 1 11 0 M12 12l9 9m-3-3 3-3m-6 0 2-2\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">引換時</text><text x=\"187\" y=\"25\" font-size=\"13\">手元の控えも照合する</text></g><rect x=\"9\" y=\"199\" width=\"286\" height=\"36\" rx=\"8\" fill=\"#d1fae5\"/><g font-weight=\"700\"><text x=\"152\" y=\"222\" font-size=\"14\">済んだ受付は繰り返さない</text></g></g></g></svg>"
+    },
+    {
+      "id": "PE-0158",
+      "tldr_one_liner": "パスワードを忘れた人へのメールに、予定と違うサイトへ案内するリンクが入ることがあったんだ。",
+      "background_for_beginners": "パスワードを忘れたとき、メールを開いてやり直せると助かるよね。メールに載せるリンクには、最初にどのサイトを開くかを決めるホスト名（＝インターネット上で行き先を見分ける名前のこと）が入るよ。数字を入力する方法では、OTP（＝一度だけ使う確認用の合言葉のこと）を使うんだ。どちらも、誰の何の手続きを進めるのかが大事だよ。",
+      "analogy": "たとえば、図書館から貸出カードの再発行のお知らせが届いたとしよう。封筒が自宅に届いても、中の案内に書かれた窓口が違うと迷ってしまうよね。窓口でも、引換券が自分宛てで、再発行用で、期限内かを見てもらおう。",
+      "vibe_coder_thought": "「メールが本人に届けば、中のリンクもちゃんと正しい窓口に着くよね！」",
+      "crash_story_3steps": [
+        "利用者がパスワードの再設定を申し込むと、アプリは確認のために開いてほしいページの住所を組み立てるよ。",
+        "2024年に報告された問題では、途中で申し込みを取り次いだときに伝わる情報で、リンクのホスト名が変わってしまうことがあったんだ。",
+        "そのままメールが届くと、本人が案内どおりに開いても、予定と違うサイトへ進んでしまうおそれがあったよ。"
+      ],
+      "fix_in_plain_japanese": "そこで、メールのリンクには、あらかじめ許可したホスト名だけを採用するようにしたよ。一致しなければ、設定にある既定の住所を使うんだ。確認が済んでから画面を戻す場所は、別に確かめようね。ここからは別の取り違えを防ぐ工夫だよ。数字の確認に一回用の記録を使う設定では、期限と用途を調べ、メール変更なら新旧の宛先も照らし合わせるよ。外のサービスから届いた未確認のメールアドレスが、登録済みのものと重なる場合もあるよね。重複を拒む設定などの条件がそろえば、余分な利用者を作りかけても取り消すようにしたんだ。",
+      "senior_check_phrase": "案内するサイトは許可済みで、確認した宛先と手続きの目的もその人のものに合っているかな？",
+      "glossary": [
+        {
+          "term": "ホスト名",
+          "meaning": "リンクを開いたときに最初に訪れる先の名前だよ。メールを受け取る人の宛名とは役割が違うよ。"
+        },
+        {
+          "term": "OTP",
+          "meaning": "その手続きで一度だけ使える合言葉だよ。数字が合っていても、使える期限や目的が決まっているよ。"
+        }
+      ],
+      "diagram_caption": "最初の行が、メールに書く行き先を直したところだよ。下の二行は、確認の数字や利用者の登録で取り違えを防ぐ別の工夫だよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>メールで案内する先と確認する相手</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Meiryo, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 8)\"><rect width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"8\" width=\"286\" height=\"35\" rx=\"8\" fill=\"#fee2e2\"/><circle cx=\"29\" cy=\"25.5\" r=\"11\" fill=\"#dc2626\"/><path d=\"M24 21l9 9m0-9-9 9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g font-weight=\"700\"><text x=\"165\" y=\"31\" font-size=\"14\">危険　届けば安心と思う</text></g><g transform=\"translate(12 51)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M2 5h20v14H2z M2 5l10 8 10-8\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">リンク</text><text x=\"187\" y=\"25\" font-size=\"13\">予定外のサイトへ案内</text></g><g transform=\"translate(12 100)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 6v6l4 2\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">合言葉</text><text x=\"187\" y=\"25\" font-size=\"13\">数字だけを照合</text></g><g transform=\"translate(12 149)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M2 3h16v14H2z M7 21h15V8 M5 8h6 M5 12h10\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">登録</text><text x=\"187\" y=\"25\" font-size=\"13\">未確認の重複が残る</text></g><rect x=\"9\" y=\"199\" width=\"286\" height=\"36\" rx=\"8\" fill=\"#fee2e2\"/><g font-weight=\"700\"><text x=\"152\" y=\"222\" font-size=\"14\">本人が開いても違う場所へ</text></g></g><g transform=\"translate(328 8)\"><rect width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#059669\"/><rect x=\"9\" y=\"8\" width=\"286\" height=\"35\" rx=\"8\" fill=\"#d1fae5\"/><circle cx=\"29\" cy=\"25.5\" r=\"11\" fill=\"#059669\"/><path d=\"M23 26l4 4 8-9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g font-weight=\"700\"><text x=\"165\" y=\"31\" font-size=\"14\">安全　行き先と本人を確認</text></g><g transform=\"translate(12 51)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M2 5h20v14H2z M2 5l10 8 10-8\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">リンク</text><text x=\"187\" y=\"25\" font-size=\"13\">許可先か既定の住所へ</text></g><g transform=\"translate(12 100)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 6v6l4 2\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">合言葉</text><text x=\"187\" y=\"25\" font-size=\"13\">期限・用途・宛先を確認</text></g><g transform=\"translate(12 149)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M2 3h16v14H2z M7 21h15V8 M5 8h6 M5 12h10\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">登録</text><text x=\"187\" y=\"25\" font-size=\"13\">条件を満たせば取り消す</text></g><rect x=\"9\" y=\"199\" width=\"286\" height=\"36\" rx=\"8\" fill=\"#d1fae5\"/><g font-weight=\"700\"><text x=\"152\" y=\"222\" font-size=\"14\">案内先を決めて本人を照合</text></g></g></g></svg>"
+    },
+    {
+      "id": "PE-0159",
+      "tldr_one_liner": "本人確認に使う電話を解除しても、その電話を使って確認したという記録が残ることがあったんだ。",
+      "background_for_beginners": "パスワードの後に、もう一つ本人確認をすることがあるよね。これがMFA（＝違う種類の手掛かりを組み合わせて本人を確かめる仕組みのこと）だよ。セッション（＝今回のログインが続いている間の記録のこと）には、AAL（＝今回はどこまで本人確認が済んだかを表す段階のこと）とAMR（＝実際に使った確認方法の履歴のこと）があるよ。電話を登録してあっても、今日その電話で確認を済ませたかは別だよね。",
+      "analogy": "たとえば、スポーツジムの受付で「登録した持ち物」と「今日見せたもの」を別の紙に書くとしよう。登録の紙には「学生証」、今日の紙には「学校の身分証」と書いてあるよ。学生証を登録から外すとき、今日の紙で「学生証」という文字だけを探したら、消したい行を見落とすよね。",
+      "vibe_coder_thought": "「登録した名前で履歴も消せば、どの確認方法でも片付くよね！」",
+      "crash_story_3steps": [
+        "利用者が追加の本人確認に使っていた電話を登録から外したよ。そこで、その電話に関係するログイン記録も整理するんだ。",
+        "ところが、登録した方法の名前をそのまま使って、履歴から同じ名前を探していたよ。電話やWebAuthn（＝端末などで本人確認をして、その結果をサイトに伝える仕組みのこと）では、登録と履歴で名前が違ったんだ。",
+        "だから解除の処理を終えても、外した方法が履歴に残ることがあったよ。あとで履歴を読む人には、どの確認方法が今も有効なのか、まぎらわしいよね。"
+      ],
+      "fix_in_plain_japanese": "まず、追加確認に成功したら、今回のログインの確認段階を２に上げるよ。確認済みの方法が登録されている人がパスワードを変えるときなどは、今の段階が２かを調べるんだ。解除のときは、関係するログインの段階を１に戻すよ。ここで、登録の名前を履歴に書かれる名前に読み替えてから、その方法の記録を消すように直したんだ。自分たちのアプリでも、解除前に渡したログインの証明書と、更新してから渡す証明書の両方を見よう。大切な操作では、今もその組織の一員で、追加確認まで済んでいるかを確かめようね。",
+      "senior_check_phrase": "解除したら、今の確認段階も使った方法の履歴も、その後の更新まで含めて確かめたかな？",
+      "glossary": [
+        {
+          "term": "MFA",
+          "meaning": "たとえば、覚えているパスワードと手元の電話を組み合わせて本人を確認することだよ。"
+        },
+        {
+          "term": "セッション",
+          "meaning": "ログインごとに作られる記録だよ。同じ人でも、どのログインで追加確認を済ませたかを分けて扱えるんだ。"
+        },
+        {
+          "term": "AAL",
+          "meaning": "本人確認がどこまで済んだかを示すよ。ここでは１が最初の段階で、２が追加の確認まで済んだ段階だよ。"
+        },
+        {
+          "term": "AMR",
+          "meaning": "今回の本人確認に使った方法を書いておく欄だよ。電話などを外すときには対応する記録を消すよ。"
+        },
+        {
+          "term": "WebAuthn",
+          "meaning": "端末などを使って本人だと確かめた結果を、サイトに伝えるための取り決めだよ。"
+        }
+      ],
+      "diagram_caption": "電話を外した後の二枚の紙を見てみよう。右では履歴の呼び名に読み替えたから、消したい行が見つかるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>電話を解除したときの確認段階と履歴</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Meiryo, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 8)\"><rect width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"8\" width=\"286\" height=\"35\" rx=\"8\" fill=\"#fee2e2\"/><circle cx=\"29\" cy=\"25.5\" r=\"11\" fill=\"#dc2626\"/><path d=\"M24 21l9 9m0-9-9 9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g font-weight=\"700\"><text x=\"165\" y=\"31\" font-size=\"14\">危険　登録名のまま探す</text></g><g transform=\"translate(12 51)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M6 2h12v20H6z M10 5h4 M11 19h2\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">登録</text><text x=\"187\" y=\"25\" font-size=\"13\">電話を解除する</text></g><g transform=\"translate(12 100)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M3 20h4v-5H3z M10 20h4V9h-4z M17 20h4V3h-4z\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">段階</text><text x=\"187\" y=\"25\" font-size=\"13\">段階を１に戻す</text></g><g transform=\"translate(12 149)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M3 11a9 9 0 1 1 2 7 M2 6l1 6 5-2 M12 7v5l4 3\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">履歴</text><text x=\"187\" y=\"25\" font-size=\"13\">呼び名が違って残る</text></g><rect x=\"9\" y=\"199\" width=\"286\" height=\"36\" rx=\"8\" fill=\"#fee2e2\"/><g font-weight=\"700\"><text x=\"152\" y=\"222\" font-size=\"14\">段階と履歴がちぐはぐ</text></g></g><g transform=\"translate(328 8)\"><rect width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#059669\"/><rect x=\"9\" y=\"8\" width=\"286\" height=\"35\" rx=\"8\" fill=\"#d1fae5\"/><circle cx=\"29\" cy=\"25.5\" r=\"11\" fill=\"#059669\"/><path d=\"M23 26l4 4 8-9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g font-weight=\"700\"><text x=\"165\" y=\"31\" font-size=\"14\">安全　履歴の名前に直す</text></g><g transform=\"translate(12 51)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M6 2h12v20H6z M10 5h4 M11 19h2\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">登録</text><text x=\"187\" y=\"25\" font-size=\"13\">電話を解除する</text></g><g transform=\"translate(12 100)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M3 20h4v-5H3z M10 20h4V9h-4z M17 20h4V3h-4z\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">段階</text><text x=\"187\" y=\"25\" font-size=\"13\">段階を１に戻す</text></g><g transform=\"translate(12 149)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M3 11a9 9 0 1 1 2 7 M2 6l1 6 5-2 M12 7v5l4 3\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">履歴</text><text x=\"187\" y=\"25\" font-size=\"13\">読み替えてから消す</text></g><rect x=\"9\" y=\"199\" width=\"286\" height=\"36\" rx=\"8\" fill=\"#d1fae5\"/><g font-weight=\"700\"><text x=\"152\" y=\"222\" font-size=\"14\">外した電話の記録も消える</text></g></g></g></svg>"
+    },
+    {
+      "id": "PE-0160",
+      "tldr_one_liner": "名前を明かさずに入った人もログイン済みだから、それだけで組織の資料を開けると会員以外にも見えてしまうよ。",
+      "background_for_beginners": "お試しで下書きを作ってから、あとでメールを登録できると便利だよね。Supabaseの匿名サインイン（＝メールなどを登録する前から自分用の利用場所を持てる仕組みのこと）でも、ちゃんと利用者の番号が付くよ。この人もログイン済みなんだ。さて、自分の下書きと、ある会社の共有資料では、開く前に何を確かめたいかな？",
+      "analogy": "たとえば、公民館でお試しの入館証をもらったとしよう。入館証があれば、自分の荷物を預けた棚は使えるよね。でも、合唱団の楽譜棚を開けるなら、団員名簿に載っているかも見てほしいよね。入館証に「団員」と印刷する係も、名簿を見てから書こうね。",
+      "vibe_coder_thought": "「ログイン済みって書いてあるし、うちの会員用の資料を見せてもいいよね！」",
+      "crash_story_3steps": [
+        "お試しの人がログインしたよ。アプリが受け取る証明書には、ログイン済みという印も、匿名かどうかを示す欄もあるんだ。",
+        "組織の資料を開く条件を「ログイン済み」だけにすると、匿名の人も条件を満たすよ。メールを確認して匿名を卒業した人でも、その組織に入ったかどうかはまだわからないよね。",
+        "この条件で資料を渡したら、組織に入っていない人にも会員用の資料が見えてしまうよ。自分の下書きを開けることとは分けて考えよう。"
+      ],
+      "fix_in_plain_japanese": "通常のメール確認では、確認が終わると利用者の番号を保ったまま匿名の印を外すよ。次に見るのがAuth Hook（＝ログインの証明書に載せる内容を発行直前に調整できる仕組みのこと）だよ。これを使うと、返ってきた内容を調べてから署名（＝発行元がその内容を認めたと確かめられる電子の印のこと）を付けるんだ。Supabaseでは、どのログインかを示す番号と、匿名かどうかの欄を必須にしたよ。欄がそろっていても、そこに書く役割が正しいかは別に確かめようね。自分たちのアプリでは、本人が自由に書ける自己紹介から役割を決めずに、組織が管理する名簿から許した項目だけを書き足そう。退会をすぐ反映したい操作では、その場で最新の名簿も見ようね。",
+      "senior_check_phrase": "証明書に役割を書くときと組織の資料を渡すとき、それぞれ何を根拠に会員だと確かめているかな？",
+      "glossary": [
+        {
+          "term": "匿名サインイン",
+          "meaning": "名前やメールをまだ登録していない人にも利用者の番号を用意するよ。ログインする前の人とは区別できるんだ。"
+        },
+        {
+          "term": "Auth Hook",
+          "meaning": "証明書に載せる内容をアプリ側で調整できるよ。ここで返した情報をもとに、資料を見せるかどうかが決まることもあるよ。"
+        },
+        {
+          "term": "署名",
+          "meaning": "誰がどんな内容で証明書を出したか確かめるための印だよ。印を付ける前に、書いてある役割が正しいかも調べようね。"
+        }
+      ],
+      "diagram_caption": "お試しの入館証を持つ人を、左右で同じように追ってね。右は入館証に役割を書くときも、楽譜棚を開けるときも、団員名簿を頼りにしているよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>お試しの入館証と合唱団の楽譜棚</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Meiryo, sans-serif\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 8)\"><rect width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\"/><rect x=\"9\" y=\"8\" width=\"286\" height=\"35\" rx=\"8\" fill=\"#fee2e2\"/><circle cx=\"29\" cy=\"25.5\" r=\"11\" fill=\"#dc2626\"/><path d=\"M24 21l9 9m0-9-9 9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g font-weight=\"700\"><text x=\"165\" y=\"31\" font-size=\"14\">危険　入館すれば団員扱い</text></g><g transform=\"translate(12 51)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M4 5h16v17H4z M10 2h4v6h-4z M8 13h8 M8 17h5\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">入館証</text><text x=\"187\" y=\"25\" font-size=\"13\">お試しの人にも発行</text></g><g transform=\"translate(12 100)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M3 21l1-6L17 2l5 5L9 20z M14 5l5 5 M4 15l5 5\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">役割</text><text x=\"187\" y=\"25\" font-size=\"13\">自己紹介から書き写す</text></g><g transform=\"translate(12 149)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M11 8a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M2 20a6 6 0 0 1 12 0z M15 5a3 3 0 0 1 0 6 M16 14q6 0 6 6h-5\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">楽譜棚</text><text x=\"187\" y=\"25\" font-size=\"13\">入館証だけで開ける</text></g><rect x=\"9\" y=\"199\" width=\"286\" height=\"36\" rx=\"8\" fill=\"#fee2e2\"/><g font-weight=\"700\"><text x=\"152\" y=\"222\" font-size=\"14\">団員以外にも楽譜が見える</text></g></g><g transform=\"translate(328 8)\"><rect width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#059669\"/><rect x=\"9\" y=\"8\" width=\"286\" height=\"35\" rx=\"8\" fill=\"#d1fae5\"/><circle cx=\"29\" cy=\"25.5\" r=\"11\" fill=\"#059669\"/><path d=\"M23 26l4 4 8-9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g font-weight=\"700\"><text x=\"165\" y=\"31\" font-size=\"14\">安全　団員名簿も見る</text></g><g transform=\"translate(12 51)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M4 5h16v17H4z M10 2h4v6h-4z M8 13h8 M8 17h5\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">入館証</text><text x=\"187\" y=\"25\" font-size=\"13\">お試しの人にも発行</text></g><g transform=\"translate(12 100)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M3 21l1-6L17 2l5 5L9 20z M14 5l5 5 M4 15l5 5\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">役割</text><text x=\"187\" y=\"25\" font-size=\"13\">団員名簿から記入</text></g><g transform=\"translate(12 149)\"><rect width=\"280\" height=\"41\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect width=\"95\" height=\"41\" rx=\"7\" fill=\"#ccfbf1\"/><path transform=\"translate(7 8)\" d=\"M11 8a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M2 20a6 6 0 0 1 12 0z M15 5a3 3 0 0 1 0 6 M16 14q6 0 6 6h-5\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><text x=\"62\" y=\"25\" font-size=\"13\">楽譜棚</text><text x=\"187\" y=\"25\" font-size=\"13\">今の団員かを確認</text></g><rect x=\"9\" y=\"199\" width=\"286\" height=\"36\" rx=\"8\" fill=\"#d1fae5\"/><g font-weight=\"700\"><text x=\"152\" y=\"222\" font-size=\"14\">楽譜を渡すのは団員だけ</text></g></g></g></svg>"
+    }
+  ]
+}
