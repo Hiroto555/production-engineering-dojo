@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "batch_id": "B05",
+  "kind": "questions_friendly",
+  "items": [
+    {
+      "id": "Q17",
+      "warm_intro": "Slackとの連携に使うOAuth（＝別のサービスに、決めた範囲の操作を許す仕組みのこと）を見てみよう。設問では、一度の申し込みに完了のお知らせが二つ届くと、両方とも先へ進めてしまうんだ。途中で申し込んだ人がチームを離れる場合も、一緒に考えようね。",
+      "hints": [
+        "まず、state（＝申し込みと戻ってきたお知らせを結ぶ受付票のこと）に注目しよう。受付票を読む行と、消す行に一本ずつ線を引いてみて。",
+        "二人の係が同じ受付票を見ているとしよう。片方が消す前に、もう片方も「まだ使える」と読んでいたら、あとで消すだけで二人目は止まるかな？",
+        "完了時に開始者とチームが合っているか、今も連携を許されているか、期限内かを確かめよう。「未使用なら使用済みにする」を一度の操作にしたら、どちらの係だけが先へ進めるかな？"
+      ],
+      "plain_explanation": "Papermarkでは完了時にもチームへの所属を確かめ、期限付きの受付票を消していたよ。ただ、読む作業と消す作業が別々だから、二人とも同じ票を読めるんだ。そこで、完了時に開始者とチームを照合し、今の所属と許可、票の期限を確かめて、一つでも条件が合わなければ止めよう。「未使用なら使用済みにする」を一度の操作で行い、成功した一人だけがトークン（＝連携先で許された操作に使う秘密の鍵のこと）を受け取って保存するよ。受け取れなかったら、使った票を戻さずに、新しく許可をもらうところからやり直そう。秘密の鍵は暗号化（＝専用の鍵がないと読めない形に変えること）して保存し、作業記録にも画面への返事にも載せないでね。",
+      "common_trap": "「一行ずつ順番に待っているから大丈夫」と思いやすいよね。その順番が守られるのは、一人の係の作業の中だけなんだ。",
+      "memory_hook": "戻ったら今の所属と許可を確認、受付票は一度きり。",
+      "glossary": [
+        {
+          "term": "OAuth",
+          "meaning": "パスワードを相手に渡さず、どの操作を任せるか決められる仕組みだよ。"
+        },
+        {
+          "term": "state",
+          "meaning": "許可をもらいに行く前と、戻ってきたときの手続きを結び付ける目印だよ。"
+        },
+        {
+          "term": "トークン",
+          "meaning": "連携先に見せると、許可された範囲で操作できる大切な鍵だよ。"
+        },
+        {
+          "term": "暗号化",
+          "meaning": "秘密の情報を、正しい鍵を持つ人だけが元の形に戻せるようにすることだよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"二つの完了通知が同じ受付票を読む場合と、使用済みにできた一件だけが進む場合の違い\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><rect x=\"16\" y=\"12\" width=\"296\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"164\" y=\"35\" font-weight=\"700\">読む・消すが別々だと…</text><rect x=\"328\" y=\"12\" width=\"296\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"476\" y=\"35\" font-weight=\"700\">本人・チーム・許可・期限を確認</text><rect x=\"16\" y=\"64\" width=\"140\" height=\"54\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"86\" y=\"85\" font-weight=\"700\">係Ａ</text><text x=\"86\" y=\"107\">未使用と読む</text><rect x=\"172\" y=\"64\" width=\"140\" height=\"54\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"242\" y=\"85\" font-weight=\"700\">係Ｂ</text><text x=\"242\" y=\"107\">未使用と読む</text><rect x=\"328\" y=\"64\" width=\"140\" height=\"54\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"398\" y=\"85\" font-weight=\"700\">係Ａ</text><text x=\"398\" y=\"107\">手続きに戻る</text><rect x=\"484\" y=\"64\" width=\"140\" height=\"54\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"554\" y=\"85\" font-weight=\"700\">係Ｂ</text><text x=\"554\" y=\"107\">手続きに戻る</text><path d=\"M86 120V137m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M242 120V137m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M398 120V128H554V120\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M476 128V137m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"142\" width=\"296\" height=\"40\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"164\" y=\"167\" font-weight=\"700\">あとから受付票を消す</text><rect x=\"328\" y=\"142\" width=\"296\" height=\"40\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"476\" y=\"167\" font-weight=\"700\">未使用ならその場で使用済みに</text><path d=\"M164 185V200m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M476 185V200m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"205\" width=\"296\" height=\"42\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"164\" y=\"231\" font-weight=\"700\">２件とも先へ進むおそれ</text><rect x=\"328\" y=\"205\" width=\"296\" height=\"42\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"476\" y=\"231\" font-weight=\"700\">票を変更できた１件だけが進む</text></g></svg>"
+    },
+    {
+      "id": "Q18",
+      "warm_intro": "たとえば卒業アルバムを印刷するときは、原稿をいったん締め切るよね。資料をまとめて保管する前に、データルーム（＝みんなで資料を共有する場所のこと）を凍結（＝編集を一時的に止めること）するのも同じだよ。今回は作業を受け付けたあとで、進み具合を見るための券だけが発行できなかったんだ。",
+      "hints": [
+        "図の上段を左からたどろう。ジョブ（＝裏で進めてもらうひとまとまりの仕事のこと）を頼む行と、進み具合を見る券をもらう行はどこかな？",
+        "印刷所から「進み具合をお知らせできません」と言われたら、印刷機も止まったと言えるかな？　この時点で原稿を直せるようにすると、どの版が印刷されるか心配だよね。",
+        "凍結世代（＝何回目の凍結かを表す番号のこと）と操作ID（＝どの依頼かを見分ける印のこと）を控えよう。未受付だと確認できたら、依頼をやり直すか、凍結と共有先の設定を元に戻せるね。受付済みならどうかな？"
+      ],
+      "plain_explanation": "券が出なかっただけで凍結を解くと、編集と取りまとめが重なって、凍結した資料と完成品が食い違うかもしれないよ。そこで、凍結世代と操作IDを使って、受付記録と保存先の両方を確かめよう。受付済みで作業中なら、凍結を保って進み具合の確認だけを再開するよ。次は、S3（＝ファイルの保管場所のこと）への保存が済み、DB（＝保存先などを書き留める台帳のこと）への記入だけが失敗した場合だね。保存したファイルを使って記入をやり直し、その回の完成品を一つだけ台帳からたどれるようにしよう。ハッシュ（＝中身から計算する指紋のような値のこと）が台帳と合うか確かめたら、作業用の一時ファイルも片付けようね。",
+      "common_trap": "「失敗したら元に戻そう」と考えるのは自然だよ。だけど、台帳の記録を戻しても、別の場所で引き受けた仕事までは取り消せないんだ。",
+      "memory_hook": "進み具合が見えなくても、凍結を解く前に受付と保存を確認。",
+      "glossary": [
+        {
+          "term": "データルーム",
+          "meaning": "関係者に資料をまとめて見せるための共有スペースだよ。"
+        },
+        {
+          "term": "凍結",
+          "meaning": "その時点の内容を保てるよう、編集を止めておくことだよ。"
+        },
+        {
+          "term": "ジョブ",
+          "meaning": "依頼した人が画面で待っていなくても、裏で進む作業だよ。"
+        },
+        {
+          "term": "凍結世代",
+          "meaning": "同じ部屋を何度か締め切ったときに、どの回の資料かを見分ける番号だよ。"
+        },
+        {
+          "term": "操作ID",
+          "meaning": "依頼と、その後の受付記録や完成品を結び付ける受付番号だよ。"
+        },
+        {
+          "term": "S3",
+          "meaning": "できあがったファイルを名前を付けてしまっておける保管サービスだよ。"
+        },
+        {
+          "term": "DB",
+          "meaning": "できあがったファイルに名前を付けて保存できるサービスだよ。"
+        },
+        {
+          "term": "ハッシュ",
+          "meaning": "ファイルの中身が変わっていないかを比べるために使う値だよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"進み具合の確認だけが失敗したとき、凍結を解くと編集と作成が重なる。受付と保存の記録で再開場所を決める\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><rect x=\"16\" y=\"12\" width=\"156\" height=\"54\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"94\" y=\"33\" font-weight=\"700\">資料を凍結</text><text x=\"94\" y=\"55\">編集を止める</text><path d=\"M176 39H198m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"204\" y=\"12\" width=\"172\" height=\"54\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"290\" y=\"33\" font-weight=\"700\">ジョブ受付済み</text><text x=\"290\" y=\"55\">裏で作業が進むかも</text><path d=\"M380 39H402m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"408\" y=\"12\" width=\"216\" height=\"54\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"516\" y=\"33\" font-weight=\"700\">進み具合を見る券</text><text x=\"516\" y=\"55\">発行に失敗</text><path d=\"M516 68V80H129\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M129 80V93m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M445 80V93m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"98\" width=\"226\" height=\"40\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"129\" y=\"123\" font-weight=\"700\">すぐに凍結を解くと…</text><path d=\"M129 141V157m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"162\" width=\"226\" height=\"84\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"129\" y=\"187\" font-weight=\"700\">編集中に取りまとめ</text><text x=\"129\" y=\"209\">凍結時の資料と完成品が</text><text x=\"129\" y=\"231\">食い違うおそれ</text><rect x=\"266\" y=\"98\" width=\"358\" height=\"40\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"445\" y=\"123\" font-weight=\"700\">凍結を保ち、同じ回の記録を確認</text><rect x=\"266\" y=\"154\" width=\"166\" height=\"42\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"349\" y=\"180\" font-weight=\"700\">受付済み・作業中</text><path d=\"M437 175H453m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"458\" y=\"154\" width=\"166\" height=\"42\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"541\" y=\"180\" font-weight=\"700\">進み具合を再確認</text><rect x=\"266\" y=\"204\" width=\"166\" height=\"42\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"349\" y=\"230\" font-weight=\"700\">保存済み・未記入</text><path d=\"M437 225H453m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"458\" y=\"204\" width=\"166\" height=\"42\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"541\" y=\"230\" font-weight=\"700\">台帳への記入を再開</text></g></svg>"
+    },
+    {
+      "id": "Q19",
+      "warm_intro": "お客さんが「今日から部屋をいくつでも作れるプランに変えたのに、まだ作れないよ」と困っているとしよう。画面で選んだ契約が、API（＝アプリから部屋作りなどを頼む窓口のこと）にどう伝わるか、一緒に追いかけてみよう。",
+      "hints": [
+        "まずは利用枠を書き込む行に注目しよう。最初に買った日と、あとでプランを変えた日、どちらの知らせでこの行を通るかな？",
+        "紙に「０室」「３室」「無制限」「昔の契約で欄がない」と書いてみよう。今の部屋数と数字を比べるだけで、四つとも判断できるかな？",
+        "買ったときも更新したときも、最新の契約から同じ決め方で枠を出そう。無制限と明記した欄と、欄そのものがない場合をどう読み分ける？"
+      ],
+      "plain_explanation": "購入時にしか枠を書かないと、プランを変えた人には前の上限が残るよ。Papermarkでは購入と更新の両方で枠を決め、上限に null（＝ここでは「無制限」を表す特別な値のこと）と書いてあれば、件数で止めないようにしたんだ。０室なら最初の１室も作れず、上限３室なら今２室のときはあと１室、今３室ならもう作れないね。古い契約に枠の欄がなければ、元の契約で使えた機能を確かめて補おう。画面でも、APIでも、裏で動く作業でも、この同じ決め方を使おうね。さらに同じ知らせが二度届いたり、古い知らせがあとから届いたりしても、最新の契約と照らし合わせて今の枠を保てるか確認しよう。",
+      "common_trap": "「欄がないなら、とりあえず使えないことにしよう」と思いがちだよ。そうすると、昔から使えていた会話機能まで消えてしまうことがあるんだ。",
+      "memory_hook": "購入も更新も今の契約へ、ゼロ・上限あり・無制限・欄なしを分けよう。",
+      "glossary": [
+        {
+          "term": "API",
+          "meaning": "部屋を作ってほしい、といったお願いを受け取り、結果を返す窓口だよ。"
+        },
+        {
+          "term": "null",
+          "meaning": "ここでは無制限の印として書き込む値だよ。欄ごと抜けている場合とは区別しようね。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"購入と更新で同じ契約を確認し、０室、３室、無制限、欄なしの四通りを区別する\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><rect x=\"16\" y=\"12\" width=\"176\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"104\" y=\"35\" font-weight=\"700\">購入のお知らせ</text><rect x=\"16\" y=\"60\" width=\"176\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"104\" y=\"83\" font-weight=\"700\">更新のお知らせ</text><path d=\"M196 30H218V78H196\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M218 54H240m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"246\" y=\"12\" width=\"378\" height=\"84\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"435\" y=\"37\" font-weight=\"700\">最新の契約から利用枠を決める</text><text x=\"435\" y=\"59\">同じ知らせや古い知らせが</text><text x=\"435\" y=\"81\">あとから届いても照らし合わせる</text><path d=\"M435 98V113M87 113H552\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M87 113V128m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M242 113V128m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M397 113V128m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M552 113V128m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"134\" width=\"142\" height=\"74\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"87\" y=\"154\" font-weight=\"700\">０室</text><text x=\"87\" y=\"176\">１室目から</text><text x=\"87\" y=\"198\">作れない</text><rect x=\"171\" y=\"134\" width=\"142\" height=\"74\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"242\" y=\"154\" font-weight=\"700\">上限３室</text><text x=\"242\" y=\"176\">今２室なら可</text><text x=\"242\" y=\"198\">今３室なら不可</text><rect x=\"326\" y=\"134\" width=\"142\" height=\"74\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"397\" y=\"154\" font-weight=\"700\">無制限（null）</text><text x=\"397\" y=\"176\">部屋の数では</text><text x=\"397\" y=\"198\">止めない</text><rect x=\"481\" y=\"134\" width=\"142\" height=\"74\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"552\" y=\"154\" font-weight=\"700\">欄がない</text><text x=\"552\" y=\"176\">元の契約を</text><text x=\"552\" y=\"198\">確認しよう</text><text x=\"320\" y=\"239\" font-weight=\"700\">画面・API・裏の作業で同じ判定</text></g></svg>"
+    },
+    {
+      "id": "Q20",
+      "warm_intro": "AIチャット（＝質問すると、資料をもとに返事を作ってくれる会話機能のこと）で、どの資料を使うか選べる場面だよ。設問では、資料を選ぶと「この人が読めるものだけ」という条件が抜けてしまうんだ。会話を開く許可と、一枚ずつの資料を読む許可を、紙の上で分けてみよう。",
+      "hints": [
+        "まず紙に「今読める資料」と「選んだ資料」の二行を書こう。設問の一行目で用意しているのはどっちの一覧かな？",
+        "紙にＡ、Ｂ、Ｃの三列を作って、読める行はＡとＢ、選んだ行はＢとＣに丸を付けてみよう。丸が縦に二つ並ぶのはどれかな？",
+        "選んだときは両方に丸のある資料だけ、選ばなかったときは読める資料だけを使おう。そもそも読める資料が一枚もないとき、検索する枚数はいくつかな？"
+      ],
+      "plain_explanation": "会話を開けても、そこで話題に出た資料を全部読んでいいとは限らないよね。まず本人を確かめ、その人が今もこのチームのその会話を使えるか、保存してある記録と照らし合わせよう。会話の許可が切れていたら、そこで止めて、返事を作る処理は一度も呼ばないよ。次に、同じチームの中で、その人が今ふつうに開ける資料を並べよう。選択があれば積集合（＝二つの一覧の両方にあるもののこと）だけを検索するから、図の例で返事を作るために使えるのはＢだけだね。選択がなければ読める一覧をそのまま使い、どちらの場合も候補が空なら、検索をせずに０件で終えよう。",
+      "common_trap": "「何も選んでいない」と「読めるものがない」は、どちらも紙の上では空欄だよね。後者で「絞り込みなし」と扱うと、見せてはいけない資料まで返事に混ざるおそれがあるよ。",
+      "memory_hook": "会話の許可を先に確認、選んだ資料は読める範囲と重ねよう。",
+      "glossary": [
+        {
+          "term": "AIチャット",
+          "meaning": "人が入力した質問に合わせ、コンピューターが文章で答えてくれる仕組みだよ。"
+        },
+        {
+          "term": "積集合",
+          "meaning": "二つの名簿を重ねたとき、両方に名前が載っているものだけを集めた一覧だよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"会話の許可を確認してから、読めるＡ・Ｂと選んだＢ・Ｃを重ねる。両方に丸があるＢだけが検索対象\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" font-size=\"14\" fill=\"#0f172a\" text-anchor=\"middle\"><rect x=\"16\" y=\"12\" width=\"290\" height=\"40\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"161\" y=\"37\" font-weight=\"700\">本人と会話の関係を確認</text><path d=\"M310 32H330m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"336\" y=\"12\" width=\"288\" height=\"40\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"480\" y=\"37\" font-weight=\"700\">許可が切れていたらここで終了</text><text x=\"152\" y=\"78\" font-weight=\"700\">会話を使える場合</text><text x=\"332\" y=\"78\" font-weight=\"700\">資料Ａ</text><text x=\"446\" y=\"78\" font-weight=\"700\">資料Ｂ</text><text x=\"560\" y=\"78\" font-weight=\"700\">資料Ｃ</text><rect x=\"16\" y=\"88\" width=\"608\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"152\" y=\"110\" font-weight=\"700\">今読める資料</text><circle cx=\"332\" cy=\"105\" r=\"9\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\"/><circle cx=\"446\" cy=\"105\" r=\"9\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\"/><path d=\"M553 105h14\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"130\" width=\"608\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"152\" y=\"152\" font-weight=\"700\">選んだ資料</text><path d=\"M325 147h14\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"446\" cy=\"147\" r=\"9\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\"/><circle cx=\"560\" cy=\"147\" r=\"9\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\"/><rect x=\"16\" y=\"172\" width=\"608\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"194\" font-weight=\"700\">両方にある資料だけ検索</text><path d=\"M325 189h14\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"446\" cy=\"189\" r=\"9\" fill=\"none\" stroke=\"#047857\" stroke-width=\"3\"/><path d=\"M553 189h14\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"216\" width=\"290\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"161\" y=\"238\" font-weight=\"700\">選択なしなら読める分だけ</text><rect x=\"336\" y=\"216\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"480\" y=\"238\" font-weight=\"700\">候補が空なら検索せず０件</text></g></svg>"
+    }
+  ]
+}
