@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "batch_id": "B03",
+  "kind": "questions_friendly",
+  "items": [
+    {
+      "id": "Q09",
+      "warm_intro": "会社の支払いに使うカード、誰が変更していいのかな？ Zulipでは、変更手続きを始める人に請求権限（＝その会社の支払いを管理してよいという許可のこと）があるか、確認が抜けていたんだ。手続きを始めるときと、通知が戻るときに分けて考えよう。",
+      "hints": [
+        "最初の行にいるのは請求担当者だね。最後の行で比べているのは、人の役割かな、それとも会社かな？",
+        "署名（＝通知が確かにその送り主から届き、途中で書き換わっていないかを確かめる印のこと）を見てみよう。送り主の決済会社は、社内で誰に変更を任せたかまで教えてくれるかな？",
+        "変更手続きを始める前に、会社と担当者の組み合わせを確かめよう。通知が戻ったら、手続きを始めたときのどの記録と見比べればいいかな？"
+      ],
+      "plain_explanation": "たとえば、お店の領収書が本物でも、会社がその買い物を許可したかは分からないよね。そこでZulipでは、決済セッション（＝決済会社で今回の変更手続きを進めるための受付枠のこと）を作る前に、その会社の支払いを管理できる人か確かめるようにしたよ。発行数は、その会社の請求担当者なら１件、一般のメンバーと別の会社の担当者ならそれぞれ０件になるか見よう。ここからは自分たちのアプリでの追加の備えだよ。誰がどの会社で何を頼んだかを決済会社の顧客番号と一緒に記録し、署名を確かめた通知の顧客番号や操作が記録と合うときだけ更新しよう。同じ正しい通知が２回届いても、更新は１回で済むかまで確かめてね。",
+      "common_trap": "「通知の対象がこの会社なら、変更していい人も確認できた」と思いやすいよ。請求担当者が手続きできた例だけでは、ほかの人の手続きを断れるかは分からないんだ。",
+      "memory_hook": "始める前に会社と担当者、届いたら署名と記録を確認。",
+      "glossary": [
+        {
+          "term": "請求権限",
+          "meaning": "会社の支払いを管理するための許可だよ。どの会社の許可かも大事なんだ。"
+        },
+        {
+          "term": "署名",
+          "meaning": "通知を送った相手と、途中で内容が変わっていないことを確かめるための印だよ。"
+        },
+        {
+          "term": "決済セッション",
+          "meaning": "決済会社が一つの手続きのために用意する、ひと続きのやり取りだよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"通知の署名だけでは社内の許可は不明。発行前に会社と担当者を確認し、通知は記録と照合して一度だけ更新。\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g><rect x=\"16\" y=\"12\" width=\"276\" height=\"58\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"154\" y=\"35\" font-weight=\"700\">通知の署名だけを確認</text><text x=\"154\" y=\"57\">社内の許可は分からない</text></g><path d=\"M302 41h36m-6-6 6 6-6 6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g><rect x=\"348\" y=\"12\" width=\"276\" height=\"58\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"486\" y=\"35\" font-weight=\"700\">発行前に確認</text><text x=\"486\" y=\"57\">この会社の請求担当者かな？</text></g><path d=\"M486 74V82H154V90m-5-5 5 5 5-5M486 82v8m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g><rect x=\"16\" y=\"94\" width=\"276\" height=\"66\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"154\" y=\"121\" font-weight=\"700\">発行してよい人</text><text x=\"154\" y=\"143\">この会社の請求担当者は１件</text></g><g><rect x=\"310\" y=\"94\" width=\"314\" height=\"66\" rx=\"9\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"467\" y=\"121\" font-weight=\"700\">発行しない人</text><text x=\"467\" y=\"143\">一般の人・別の会社の担当者は０件</text></g><path d=\"M154 165v14m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g><rect x=\"16\" y=\"184\" width=\"276\" height=\"64\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"154\" y=\"210\" font-weight=\"700\">通知を受けたら</text><text x=\"154\" y=\"232\">署名と顧客番号・操作記録を確認</text></g><path d=\"M300 216h34m-6-6 6 6-6 6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g><rect x=\"342\" y=\"184\" width=\"282\" height=\"64\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"483\" y=\"210\" font-weight=\"700\">すべて一致した通知</text><text x=\"483\" y=\"232\">２回届いても更新は１回</text></g></g></svg>"
+    },
+    {
+      "id": "Q10",
+      "warm_intro": "一覧の題名に矢印を合わせると、小さな吹き出しが出るよね。これがツールチップ（＝項目のそばに短い説明を出す小窓のこと）だよ。Zulipの開発版と一部の試用版では、小窓に出す題名の一部が、画面を作る指示として扱われてしまったんだ。",
+      "hints": [
+        "最後の行で、元の題名と見比べているものを指で追ってみよう。小窓を開いて、目に見える文字まで確かめたかな？",
+        "たとえば、題名に山括弧が入っていたとしよう。一覧でそのまま読めても、別の場所に出したときも文字として扱われるかな？",
+        "吹き出しの飾りは作り手が決めておこう。題名を文字の置き場にだけ入れたら、表示後に余分な部品や設定が増えていないかも見ようね。"
+      ],
+      "plain_explanation": "この比較で分かるのは、表示する前の題名が元と同じだというところまでだよ。小窓が題名の一部をHTML（＝画面の部品やその並びを指定する書き方のこと）として読むと、書いた人の言葉が画面の動きまで変えてしまうおそれがあるんだ。そこで、題名はテキストノード（＝画面の中で文字だけを受け持つ部分のこと）に入れよう。飾りは決まったひな形で用意し、そこに文を埋め込むなら、出す場所に合ったエスケープ（＝記号もただの文字として読めるように書き表すこと）を使おうね。たとえば『企画 <第2版> “春”』という題名で小窓を開いて、括弧も引用符もそのまま読めるか確かめよう。最後にDOM（＝画面の部品とそのつながりを表す仕組みのこと）を見て、題名から生まれた部品も、その部品につく設定も０件なら安心だね。",
+      "common_trap": "「記号を消しておこう」と思うかもしれないね。それだと書いた人の題名が変わるから、記号も含めて一文字ずつ同じに見えるか確認しよう。",
+      "memory_hook": "題名は文字の置き場へ、吹き出しを開いて仕上げの確認。",
+      "glossary": [
+        {
+          "term": "ツールチップ",
+          "meaning": "画面の項目に矢印を合わせたときなどに出る、小さな案内だよ。"
+        },
+        {
+          "term": "HTML",
+          "meaning": "見出しや段落など、ページをどんな部品で組み立てるかを書くための言葉だよ。"
+        },
+        {
+          "term": "テキストノード",
+          "meaning": "ページの中で文字そのものを入れる場所だよ。ここに入れた記号も文字として扱われるよ。"
+        },
+        {
+          "term": "エスケープ",
+          "meaning": "特別な意味を持つ記号を、表示先で普通の文字として読んでもらうための工夫だよ。"
+        },
+        {
+          "term": "DOM",
+          "meaning": "ページを表示するソフトが、画面の部品をどう組み立てたかたどれるようにしたものだよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"題名は飾りと分けて文字だけの場所へ。吹き出しを開いて元の文字と一致し、余計な部品や設定が増えないことを確認。\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g><rect x=\"16\" y=\"12\" width=\"294\" height=\"56\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"163\" y=\"34\" font-weight=\"700\">一覧にある題名</text><text x=\"163\" y=\"56\">企画 &lt;第2版&gt; “春”</text></g><path d=\"M318 40h22m-6-6 6 6-6 6\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g><rect x=\"348\" y=\"12\" width=\"276\" height=\"56\" rx=\"9\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"486\" y=\"34\" font-weight=\"700\">吹き出しに出す前</text><text x=\"486\" y=\"56\">元の題名と同じだね</text></g><path d=\"M486 71V79H163V87m-5-5 5 5 5-5M486 79v8m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g><rect x=\"16\" y=\"91\" width=\"294\" height=\"62\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"163\" y=\"116\" font-weight=\"700\">文字と飾りを混ぜると</text><text x=\"163\" y=\"138\">記号が部品の指示になり得る</text></g><g><rect x=\"330\" y=\"91\" width=\"294\" height=\"62\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"477\" y=\"116\" font-weight=\"700\">飾りはひな形で固定</text><text x=\"477\" y=\"138\">題名は文字だけの場所へ</text></g><path d=\"M477 159v12H168v12m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g><rect x=\"16\" y=\"188\" width=\"304\" height=\"60\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"168\" y=\"212\" font-weight=\"700\">吹き出しを開いて確認</text><text x=\"168\" y=\"234\">企画 &lt;第2版&gt; “春”</text></g><g><rect x=\"332\" y=\"188\" width=\"292\" height=\"60\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"478\" y=\"212\" font-weight=\"700\">文字は元の題名と一致</text><text x=\"478\" y=\"234\">題名から増えた部品も設定も０件</text></g></g></svg>"
+    },
+    {
+      "id": "Q11",
+      "warm_intro": "SQLite（＝一つのファイルに記録をまとめて読み書きできる仕組みのこと）では、一度に書けるのは一人だよ。「５秒待つ」と決めたのに、どうしてすぐに保存が失敗するのかな？ 同じファイルを開いたＡさんとＢさんを並べて、一緒に順番を追ってみよう。",
+      "hints": [
+        "読み取る行と保存する行の間に、縦線を引こう。ＡさんもＢさんも、その線の手前までは同時に進めるよ。",
+        "後で書く段階になって、初めて書く順番を取るとしよう。Ａさんが先に順番を取っても、Ｂさんが読み終わるまで保存を確定できない場合があるよ。",
+        "Ｂさんも書く順番を待つと、お互いが相手の終わりを待つよね。書くと決まっているなら、読み始める前に順番を取ったらどうだろう？"
+      ],
+      "plain_explanation": "設問のようにトランザクション（＝読み書きをひとまとめにして確定したり取り消したりする作業のこと）を始め、まず二人とも読むとしよう。たとえばＡさんは書く順番を取ったけれど、Ｂさんが読み取りを終えるまで確定できない場合があるよ。ここでＢさんも読んだまま書く順番を求めると、待っても先に進めず、Ｂさんの書き込みがすぐに失敗することがあるよ。HealthchecksではIMMEDIATE（＝作業を始めるときに書く順番を取る方式のこと）と、５秒のbusy_timeout（＝順番待ちができるときに待つ時間の上限のこと）を組み合わせたんだ。後の人が入口で待てるようにして、順番を取った人も必要な読み書きだけで早く終えようね。同じファイルを別々に開き、短い待ちなら両方の到着記録が残るか、長引いたら決めた期限で失敗を扱えるか確かめよう。",
+      "common_trap": "「同じファイルに２回保存できたから大丈夫」と考えがちだよ。一つの接続（＝記録を読み書きするための通り道のこと）で順に試すと、二人が同時に順番を求める場面を見逃すんだ。",
+      "memory_hook": "書くなら読む前に順番を取り、短く済ませて次の人へ。",
+      "glossary": [
+        {
+          "term": "SQLite",
+          "meaning": "アプリがファイルを使って、たくさんの記録を整理したり探したりできる仕組みだよ。"
+        },
+        {
+          "term": "トランザクション",
+          "meaning": "関連する作業を一組にまとめることだよ。途中で困ったらまとめて取り消せるんだ。"
+        },
+        {
+          "term": "IMMEDIATE",
+          "meaning": "作業の最初に書く順番を取りに行く方式だよ。ほかの人が書いていれば、ここで待てるんだ。"
+        },
+        {
+          "term": "busy_timeout",
+          "meaning": "ほかの人が使い終えるのを待てる場合に、どのくらい待つかを決める設定だよ。"
+        },
+        {
+          "term": "接続",
+          "meaning": "アプリが記録を開いてやり取りをするための通り道だよ。同じファイルに別々の道を作れるよ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"左は二人が読んでから書こうとして待ち合う例。右は書く順番を先に取り、短い待ちで両方保存できる例。\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g><rect x=\"16\" y=\"12\" width=\"294\" height=\"36\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"163\" y=\"35\" font-weight=\"700\">読んでから順番を取る例</text></g><g><rect x=\"330\" y=\"12\" width=\"294\" height=\"36\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"477\" y=\"35\" font-weight=\"700\">入口で順番を取る例</text></g><g><rect x=\"16\" y=\"58\" width=\"294\" height=\"42\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"163\" y=\"84\" font-weight=\"700\">ＡもＢも読み取りを開始</text></g><g><rect x=\"330\" y=\"58\" width=\"294\" height=\"42\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"477\" y=\"84\" font-weight=\"700\">Ａが順番を取り、Ｂは入口で待つ</text></g><path d=\"M163 104v14m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M477 104v14m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g><rect x=\"16\" y=\"122\" width=\"294\" height=\"60\" rx=\"9\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"163\" y=\"146\" font-weight=\"700\">Ａは確定にＢの読み終わりを待つ</text><text x=\"163\" y=\"168\">ＢはＡの持つ順番がほしい</text></g><g><rect x=\"330\" y=\"122\" width=\"294\" height=\"60\" rx=\"9\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"477\" y=\"146\" font-weight=\"700\">Ａが読んで書いて、すぐ確定</text><text x=\"477\" y=\"168\">順番が空いたらＢが読む</text></g><path d=\"M163 186v14m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M477 186v14m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g><rect x=\"16\" y=\"204\" width=\"294\" height=\"44\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"163\" y=\"231\" font-weight=\"700\">Ｂがすぐに失敗する場合もある</text></g><g><rect x=\"330\" y=\"204\" width=\"294\" height=\"44\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"477\" y=\"231\" font-weight=\"700\">短い待ちならＢも保存できる</text></g></g></svg>"
+    },
+    {
+      "id": "Q12",
+      "warm_intro": "古い通知を片づけるために、ある見守り先に残っている一番古い記録を探すよ。その記録ができた時刻より前の通知だけを消したいんだ。「１行だけ返す」と聞いたら、そこに着くまで何行読むのかも一緒に考えよう。",
+      "hints": [
+        "最後の行で削除の目印に使うのは、番号と作成時刻のどっちかな？ 最初の行で並べているものと見比べよう。",
+        "たとえば、同じ日の１番は10時、２番は９時の記録だよ。９時半の通知は、どちらを目印にすると消えてしまうかな？",
+        "対象を絞り、作成時刻が早い順に１行取ってみよう。次は記録の多い見守り先と少ない見守り先を用意して、番号順のときと実際に読んだ量を比べよう。"
+      ],
+      "plain_explanation": "LIMIT 1（＝答えを最大１行に絞る指定のこと）でも、番号順に探すと、目当ての見守り先に当たるまで関係のない行をたくさん読むことがあるよ。しかも例の１番を選ぶと、９時半の通知まで消してしまうね。Healthchecksでは、最古の記録を選ぶ順番を番号から作成時刻に変えたよ。今回の例なら９時が目印だから、８時半の通知は消えて、９時と９時半の通知は残るか確かめよう。速さは記録の偏りにもよるから、本番に近い偏りを用意した検証用のPostgreSQL（＝たくさんの記録を保存して探せる仕組みのこと）で比べようね。同じ見守り先を条件に１行取るときの実行計画（＝どの順でどう記録を探すかの道順のこと）を両方で見て、実際に調べた行数とバッファ（＝記録を一時的に置く場所のこと）に読み込んだ量を比べるんだ。",
+      "common_trap": "「時刻順に直せば、どこでも速くなる」と思いたくなるよね。修正した人の環境では見守り先で先に絞れたけれど、記録の偏りが変わると探し方も変わるんだ。",
+      "memory_hook": "最古は時刻で決めよう、返す１行までに何行読んだ？",
+      "glossary": [
+        {
+          "term": "LIMIT 1",
+          "meaning": "見つけた答えを最大１行だけ返す指定だよ。探す途中で何行読むかは決まっていないよ。"
+        },
+        {
+          "term": "PostgreSQL",
+          "meaning": "たくさんの記録を表に整理し、条件に合うものを取り出せる仕組みだよ。"
+        },
+        {
+          "term": "実行計画",
+          "meaning": "どこから探し始め、どう絞って並べるかを示す道順だよ。"
+        },
+        {
+          "term": "バッファ",
+          "meaning": "読み込んだ記録をしばらく手元に置いておく場所だよ。以前に読んだものをもう一度使えるんだ。"
+        }
+      ],
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"同じ日の例。１番は10時、２番は９時。９時半の通知は番号順では消えるが作成時刻順なら残る。\"><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g><rect x=\"16\" y=\"12\" width=\"294\" height=\"58\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"163\" y=\"35\" font-weight=\"700\">同じ見守り先の記録・１番</text><text x=\"163\" y=\"57\">作成は１０時</text></g><g><rect x=\"330\" y=\"12\" width=\"294\" height=\"58\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"477\" y=\"35\" font-weight=\"700\">同じ日の記録・２番</text><text x=\"477\" y=\"57\">作成は９時</text></g><path d=\"M163 74v14m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M477 74v14m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g><rect x=\"16\" y=\"92\" width=\"294\" height=\"58\" rx=\"9\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"163\" y=\"115\" font-weight=\"700\">番号順の先頭は１番</text><text x=\"163\" y=\"137\">１０時より前の通知を消す</text></g><g><rect x=\"330\" y=\"92\" width=\"294\" height=\"58\" rx=\"9\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"477\" y=\"115\" font-weight=\"700\">時刻順の先頭は２番</text><text x=\"477\" y=\"137\">９時より前の通知を消す</text></g><path d=\"M163 154v14m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M477 154v14m-5-5 5 5 5-5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g><rect x=\"16\" y=\"172\" width=\"294\" height=\"40\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"163\" y=\"197\" font-weight=\"700\">９時半の通知まで消える</text></g><g><rect x=\"330\" y=\"172\" width=\"294\" height=\"40\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"477\" y=\"197\" font-weight=\"700\">９時半の通知は残る</text></g><g><rect x=\"16\" y=\"220\" width=\"294\" height=\"30\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"163\" y=\"240\" font-weight=\"700\">速さも両方で比べよう</text></g><g><rect x=\"330\" y=\"220\" width=\"294\" height=\"30\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"477\" y=\"240\" font-weight=\"700\">１行返すまでに何行読んだ？</text></g></g></svg>"
+    }
+  ]
+}
