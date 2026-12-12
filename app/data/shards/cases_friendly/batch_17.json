@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "batch_id": "A17",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0081",
+      "tldr_one_liner": "下書きを消すたびにサイト中の表示を作り直す手間が増え、公開前の確認画面は別の人に見えるおそれもあったよ。",
+      "background_for_beginners": "Ghostで記事を書いているところを想像してね。読者を待たせずに済むよう、共有キャッシュ（＝一度作った表示を取っておき、ほかの人にも使えるようにする仕組みのこと）があるよ。一方、書き手が見るプレビュー（＝公開前に仕上がりを確かめる画面のこと）には、そのときだけの表示も含まれるんだ。",
+      "analogy": "たとえば、学級新聞を印刷する係になったとしよう。机の上の下書きを捨てても、配布用に刷った新聞を全部刷り直す必要はないよね。もう一つ、先生の書き込みがある確認用の一枚は、配布用の山に混ぜたくないよね。",
+      "vibe_coder_thought": "「記事を消したら全部の写しを捨てよう、表示するときはどの画面もみんなで使い回せば速いよね！」",
+      "crash_story_3steps": [
+        "編集者が下書きだけを消したときにも、サイト全体の写しを使えなくしていたよ。読者向けの記事は変わっていないのに、表示を作り直す手間が増えるんだ。",
+        "もう一つ、削除とは別に、プレビューを開くときの問題があったよ。確認用の表示まで、ほかの人に渡す写しに混ざるおそれがあったんだ。",
+        "すると別の読者に、その人向けではない確認画面が届きかねないよ。公開用と管理用のドメイン（＝ネット上の住所でサイトを表す名前のこと）が同じ場合、スタッフのアカウント（＝その人としてサービスを使うための登録情報のこと）にも影響し得たんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、記事や固定ページを消す前に、公開されているかを調べるようにしたよ。まとめて消すなら、対象が一つ以上あって全部が下書きのときだけ、全体の写しを使えなくする指示を省くんだ。公開済みが混じれば、全体に指示を出すよ。別の修正では、プレビューを最初に見分けて共有の対象から外したんだ。自分のサイトでも、指示を出したあとに読者のところで古い表示が消えたかまで確かめようね。",
+      "senior_check_phrase": "全部が下書きだと確かめたときだけ全体への指示を省き、確認用の画面は最初に共有から外しているかな？",
+      "glossary": [
+        {
+          "term": "共有キャッシュ",
+          "meaning": "作った画面の写しを置いておく共有棚だよ。次の人にも同じものを見せていいときに役立つんだ。"
+        },
+        {
+          "term": "プレビュー",
+          "meaning": "記事を出す前に、実際にどう見えるかを確かめる画面だよ。確認する人に合わせた表示もあるんだ。"
+        },
+        {
+          "term": "ドメイン",
+          "meaning": "ネット上で、どのサイトを訪ねるかを表す名前だよ。記事を読む場所と管理する場所で同じ名前を使うことがあるよ。"
+        },
+        {
+          "term": "アカウント",
+          "meaning": "サービスが一人ひとりを見分けるための登録情報だよ。スタッフなら、記事を管理するために使うんだ。"
+        }
+      ],
+      "diagram_caption": "上段は下書きを消すとき、下段は確認画面を開くときだよ。それぞれ左から右へ、どの写しを残してよいか見てみよう。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"下書きだけの削除では全体の写しを残し、確認画面は共有から外す\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Noto Sans JP, sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\"><rect x=\"10\" y=\"10\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"19\" y=\"18\" width=\"286\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"162\" y=\"39\" font-weight=\"700\">修正前｜写しの扱いが一律</text><rect x=\"29\" y=\"60\" width=\"266\" height=\"30\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"162\" y=\"80\" font-weight=\"700\">下書きだけを削除</text><path d=\"M162 94v13m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"29\" y=\"111\" width=\"266\" height=\"30\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"162\" y=\"131\">サイト全体の写しが使えない</text><rect x=\"29\" y=\"154\" width=\"266\" height=\"30\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"162\" y=\"174\" font-weight=\"700\">プレビューを表示</text><path d=\"M162 188v13m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"29\" y=\"205\" width=\"266\" height=\"30\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"162\" y=\"225\">別の人に渡るおそれ</text><rect x=\"326\" y=\"10\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"335\" y=\"18\" width=\"286\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"478\" y=\"39\" font-weight=\"700\">修正後｜用途ごとに判断</text><rect x=\"345\" y=\"60\" width=\"266\" height=\"30\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"478\" y=\"80\" font-weight=\"700\">下書きだけを削除</text><path d=\"M478 94v13m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"345\" y=\"111\" width=\"266\" height=\"30\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"478\" y=\"131\">公開用の写しはそのまま</text><rect x=\"345\" y=\"154\" width=\"266\" height=\"30\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"478\" y=\"174\" font-weight=\"700\">プレビューを表示</text><path d=\"M478 188v13m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"345\" y=\"205\" width=\"266\" height=\"30\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"478\" y=\"225\">最初に共有から外す</text></g></svg>"
+    },
+    {
+      "id": "PE-0082",
+      "tldr_one_liner": "売上の表を見る許可を確かめる前に、作り置きの表を返すと、見せてはいけない人にも数字が届きかねないよ。",
+      "background_for_beginners": "Ghostの管理画面で、売上の集計を見る場面だよ。ここで必要なのが認可（＝今この人にこの操作を許してよいかを確かめること）なんだ。集計のたびに計算をやり直さずに済むよう、キャッシュ（＝前に作った答えを取っておく仕組みのこと）も選べるよ。売上統計では最初の設定でこの機能はオフだよ。",
+      "analogy": "たとえば、部費の収支表を預かる先生を思い浮かべてね。会計係だけに渡せる表なら、机にコピーがあっても、今の係を確かめてから手渡すよね。紙の封筒に書く版の番号で中身が変わらないなら、番号別に何箱も用意する手間も省けるよ。",
+      "vibe_coder_thought": "「もう集計してあるなら、すぐ返していいよね！」",
+      "crash_story_3steps": [
+        "担当者が売上の集計を開くよ。ところが、一部の集計では、会員の一覧を見る許可が必要だという決まりが抜けていたんだ。",
+        "さらに、統計のキャッシュをオンにしていると、保存済みの答えが見つかった時点で返してしまい、認可を通らないことがあったよ。",
+        "これでは、会員の一覧を見る許可がない人にも、売上の数字が見えてしまうおそれがあるよ。"
+      ],
+      "fix_in_plain_japanese": "まず、対象の集計には会員の一覧を見る許可が必要だと明記したよ。次に、入力を確かめて形を整え、認可の答えを待ってからキャッシュを読む順番に直したんだ。許可がなければ、保存済みの答えを読まずにそこで止まるよ。別の修正では、Vary（＝どの指定が違えば答えの写しを分けるかを伝える目印のこと）も見直したんだ。Accept-Version（＝受け取りたい版を伝える指定のこと）は、もう答えを変えないと分かったので、この目印から外したよ。",
+      "senior_check_phrase": "昨日まで許可があった人でも、今日の許可が確かめられるまで写しを読まずに待てるかな？",
+      "glossary": [
+        {
+          "term": "認可",
+          "meaning": "その人が今、売上の表などを見てよいか決めることだよ。担当が変われば、許されることも変わり得るよ。"
+        },
+        {
+          "term": "キャッシュ",
+          "meaning": "前に作った集計などを保存して、同じ計算を省く仕組みだよ。"
+        },
+        {
+          "term": "Vary",
+          "meaning": "答えの写しを分けるときに、どの指定を見比べるかを書いた札だよ。"
+        },
+        {
+          "term": "Accept-Version",
+          "meaning": "受け取る側が希望の版を伝える欄だよ。この事例では、版の指定を変えても返す中身が同じだったんだ。"
+        }
+      ],
+      "diagram_caption": "統計の写しがあるときに注目してね。右は許可が出た人だけが、下の写しまで進めるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"売上統計を返す前に毎回許可を確認し、拒否したら写しを読まない\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Noto Sans JP, sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\"><rect x=\"10\" y=\"10\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"19\" y=\"18\" width=\"286\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"162\" y=\"39\" font-weight=\"700\">修正前｜写しを先に読む</text><rect x=\"36\" y=\"63\" width=\"252\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"162\" y=\"84\">売上の集計を見たい</text><path d=\"M162 99v13m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"36\" y=\"117\" width=\"252\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"162\" y=\"139\" font-weight=\"700\">保存済みの表が見つかった</text><path d=\"M162 156v13m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"36\" y=\"174\" width=\"252\" height=\"58\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"162\" y=\"195\">許可の確認を飛ばす</text><text x=\"162\" y=\"219\" font-weight=\"700\">売上が見えてしまうおそれ</text><rect x=\"326\" y=\"10\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"335\" y=\"18\" width=\"286\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"478\" y=\"39\" font-weight=\"700\">修正後｜許可を先に確かめる</text><rect x=\"352\" y=\"63\" width=\"252\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"478\" y=\"84\">売上の集計を見たい</text><path d=\"M478 99v13m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"352\" y=\"117\" width=\"252\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"478\" y=\"139\" font-weight=\"700\">会員一覧を見ていい？</text><path d=\"M413 156v13m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"353\" y=\"174\" width=\"120\" height=\"58\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"413\" y=\"195\" font-weight=\"700\">許可なし</text><text x=\"413\" y=\"219\">読まずに終了</text><path d=\"M543 156v13m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"483\" y=\"174\" width=\"120\" height=\"58\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"543\" y=\"195\" font-weight=\"700\">許可あり</text><text x=\"543\" y=\"219\">写しを読む</text></g></svg>"
+    },
+    {
+      "id": "PE-0083",
+      "tldr_one_liner": "会員を消しても昔の宛先が残ることがあるし、メールを一通見送っても次の作業が動き続けることがあるよ。",
+      "background_for_beginners": "Ghostでニュースレター（＝読者にメールで届けるお知らせのこと）を送るところから見てみよう。今の会員の名簿と、過去にどの宛先に送ろうとしたかの記録は別々だよ。もう一つ、自動配信（＝あらかじめ決めた順にメールを送る仕組みのこと）では、読者が受け取りをやめたら、その先の作業も止めたいよね。",
+      "analogy": "たとえば、お店の会員名簿と、先月のはがきの宛名控えを机に並べてみよう。名簿の名前を消しても、控えには古い住所が残るよね。一方で「もう案内はいりません」と言われたら、今日の一枚を抜いたあと、来月の発送準備にも進まないようにするよね。",
+      "vibe_coder_thought": "「今の名簿を数えれば配った規模も分かるし、解除した人には今回送らなければ十分だよね！」",
+      "crash_story_3steps": [
+        "配信後に会員を削除すると、その人が登録したときの記録も消えるよ。ところが配信の記録には、以前のメールアドレスが残るんだ。",
+        "そこで新しく登録した人数だけを見ると、すでに名簿から消えた宛先を見落とすよ。どれくらいの相手に送っていたのか、つかみにくくなるんだ。",
+        "別の自動配信では、購読解除（＝読者がお知らせの受け取りをやめること）のあと、その回の送信を省いても、次の作業が動き続けていたよ。"
+      ],
+      "fix_in_plain_japanese": "まず直近30日分のメールの件数を合計し、必要なときだけ宛先と今の名簿を照らし合わせるようにしたよ。名簿にないアドレスは同じものを一度だけ数え、決めた数を一つ超えたら確認を求めるんだ。アドレス変更前の宛先も入るから、数えているのは古い宛先だよ。30日は照らし合わせる期間で、記録がいつ消えるかは別に確かめようね。自動配信のほうは、会員がいないときや受信停止が明示されたときに、その場で終了して次の作業も入れないようにしたよ。",
+      "senior_check_phrase": "昔の宛先がどこに残るかと、受信停止のあとに次の作業が止まるかを、両方確かめたかな？",
+      "glossary": [
+        {
+          "term": "ニュースレター",
+          "meaning": "登録した読者にメールで届けるおたよりだよ。送ったときの宛先が記録に残ることがあるよ。"
+        },
+        {
+          "term": "自動配信",
+          "meaning": "人が毎回送信ボタンを押さなくても、決めた手順に沿ってメールを送る仕組みだよ。"
+        },
+        {
+          "term": "購読解除",
+          "meaning": "これからのお知らせを受け取らないという意思表示だよ。過去の宛先をいつ消すかは別に決めるんだ。"
+        }
+      ],
+      "diagram_caption": "上は過去の宛先をどう数えるか、下はこれからの配信をどこで止めるかだよ。右の二つの対策を一つずつ指で追ってね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"会員削除後の宛先照合と購読解除後の自動配信の終了\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Noto Sans JP, sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\"><rect x=\"10\" y=\"10\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"19\" y=\"18\" width=\"286\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"162\" y=\"39\" font-weight=\"700\">修正前｜見落としが二つ</text><rect x=\"29\" y=\"60\" width=\"266\" height=\"30\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"162\" y=\"80\" font-weight=\"700\">新しく登録した人数だけを見る</text><path d=\"M162 94v13m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"29\" y=\"111\" width=\"266\" height=\"30\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"162\" y=\"131\">消した会員の宛先を見落とす</text><rect x=\"29\" y=\"154\" width=\"266\" height=\"30\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"162\" y=\"174\" font-weight=\"700\">自動配信で受信停止を確認</text><path d=\"M162 188v13m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"29\" y=\"205\" width=\"266\" height=\"30\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"162\" y=\"225\">送らなくても次の作業が続く</text><rect x=\"326\" y=\"10\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"335\" y=\"18\" width=\"286\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"478\" y=\"39\" font-weight=\"700\">修正後｜過去と今後を分ける</text><rect x=\"345\" y=\"60\" width=\"266\" height=\"30\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"478\" y=\"80\" font-weight=\"700\">必要時に直近30日の宛先を照合</text><path d=\"M478 94v13m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"345\" y=\"111\" width=\"266\" height=\"30\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"478\" y=\"131\">名簿にない宛先を重複なく数える</text><rect x=\"345\" y=\"154\" width=\"266\" height=\"30\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"478\" y=\"174\" font-weight=\"700\">自動配信で受信停止を確認</text><path d=\"M478 188v13m-5 -5 5 5 5 -5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"345\" y=\"205\" width=\"266\" height=\"30\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"478\" y=\"225\">送らずに次の作業も止める</text></g></svg>"
+    },
+    {
+      "id": "PE-0084",
+      "tldr_one_liner": "会員名簿の読み取りが途中で止まったとき、受け取る側に失敗が伝わらないと、いつまでも続きを待つことになるよ。",
+      "background_for_beginners": "Ghostの管理者が、会員の氏名やメールアドレスを表にして取り出す場面だよ。CSV（＝一行ずつ、項目をコンマで区切って書いたファイルのこと）で受け取れるんだ。ここではストリーム（＝データを少しずつ順番に渡す仕組みのこと）を使うから、最後の会員を読み終える前に、最初の分が届くこともあるよ。",
+      "analogy": "たとえば、コピー機から出てくる名簿を何枚かずつ束ねて、隣の部屋へ渡すとしよう。紙が詰まっても、紙を運ぶ係しかいなかったら、隣の人は続きを待ち続けるよね。「途中で止まったよ」という連絡も、同じ道を通って届くようにしたいんだ。",
+      "vibe_coder_thought": "「最初の何行かがちゃんと届いたから、最後まで受け取れるはずだよね！」",
+      "crash_story_3steps": [
+        "管理者が会員の表を取り出すと、名簿を読む係、何件かずつまとめる係、一行ずつ書き直す係の順にデータが流れるよ。",
+        "ところが、最初の係が途中で読み取れなくなっても、前のつなぎ方では、その失敗の知らせが最後の係に届かなかったんだ。",
+        "すると、続きを待ったままになったり、起きた失敗をどの係も受け止められなかったりするよ。届いた分だけを見ても、名簿がそろったか分からないよね。"
+      ],
+      "fix_in_plain_japanese": "そこで、pipeline（＝複数の作業をつないで、途中の失敗も先の係に伝える仕組みのこと）に三つの係をまとめたよ。読み取りが止まると、その失敗が最後の係にも届き、何が起きたか記録に残るんだ。表を頼んだ側は、最後の係から行を受け取るから、途中の失敗にも気づけるよ。ただし、すでに渡した行を取り戻すことはできないんだ。自分のアプリでも、途中で切れた表を完成扱いしないか、受け取る側まで確かめようね。",
+      "senior_check_phrase": "最初の行を渡したあとで読み取りが止まっても、最後の係まで失敗が届き、途中の表を見分けられるかな？",
+      "glossary": [
+        {
+          "term": "CSV",
+          "meaning": "表を文字で保存する形の一つだよ。たとえば氏名とメールアドレスの間にコンマを置くんだ。"
+        },
+        {
+          "term": "ストリーム",
+          "meaning": "全部がそろうのを待たず、用意できた分から順番に渡す流れだよ。"
+        },
+        {
+          "term": "pipeline",
+          "meaning": "いくつもの係をひと続きにする道具だよ。手前で作業が止まったことも、先の係に伝えられるんだ。"
+        }
+      ],
+      "diagram_caption": "読み取りが止まるのは左右とも同じだよ。赤い途切れた線と、最後の係まで続く緑の矢印を見比べてね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"会員名簿の読み取り失敗が出力まで伝わるかを比較\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Noto Sans JP, sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\"><rect x=\"10\" y=\"10\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"19\" y=\"18\" width=\"286\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"162\" y=\"39\" font-weight=\"700\">修正前｜失敗が届かない</text><text x=\"162\" y=\"80\" font-weight=\"700\">名簿の読み取りが途中で止まる</text><rect x=\"22\" y=\"101\" width=\"80\" height=\"38\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"62\" y=\"125\">読む</text><rect x=\"122\" y=\"101\" width=\"80\" height=\"38\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"162\" y=\"125\">まとめる</text><rect x=\"222\" y=\"101\" width=\"80\" height=\"38\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"262\" y=\"125\">行にする</text><path d=\"M104 120h16\" stroke=\"#dc2626\" stroke-dasharray=\"3 3\" stroke-width=\"2\"/><path d=\"M204 120h16\" stroke=\"#dc2626\" stroke-dasharray=\"3 3\" stroke-width=\"2\"/><text x=\"162\" y=\"166\">最後の係には知らせが来ない</text><rect x=\"26\" y=\"184\" width=\"272\" height=\"48\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"162\" y=\"213\" font-weight=\"700\">続きを待ち続けるおそれ</text><rect x=\"326\" y=\"10\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"335\" y=\"18\" width=\"286\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"478\" y=\"39\" font-weight=\"700\">修正後｜失敗も伝える</text><text x=\"478\" y=\"80\" font-weight=\"700\">名簿の読み取りが途中で止まる</text><rect x=\"338\" y=\"101\" width=\"80\" height=\"38\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"378\" y=\"125\">読む</text><rect x=\"438\" y=\"101\" width=\"80\" height=\"38\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"478\" y=\"125\">まとめる</text><rect x=\"538\" y=\"101\" width=\"80\" height=\"38\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"578\" y=\"125\">行にする</text><path d=\"M420 120h15m-5 -5 5 5 -5 5\" stroke=\"#059669\" fill=\"none\" stroke-width=\"2\"/><path d=\"M520 120h15m-5 -5 5 5 -5 5\" stroke=\"#059669\" fill=\"none\" stroke-width=\"2\"/><text x=\"478\" y=\"166\">失敗が最後の係に届く</text><rect x=\"342\" y=\"184\" width=\"272\" height=\"48\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"478\" y=\"213\" font-weight=\"700\">失敗を記録、渡した分は残る</text></g></svg>"
+    },
+    {
+      "id": "PE-0085",
+      "tldr_one_liner": "お知らせの宛先を一束作っただけで全員分がそろったと思い込むと、残りの人が送り先から抜けてしまうよ。",
+      "background_for_beginners": "Ghostでニュースレター（＝読者にメールで配るお知らせのこと）を送る準備をしよう。宛先をいくつかの区分に分け、区分ごとにバッチ（＝まとめて扱う一束のこと）を作るよ。各区分では会員ID（＝会員を見分けるための番号のこと）が大きい順に並べていくんだ。",
+      "analogy": "たとえば、各組に1番から順に出席番号がある学校で、組ごとに番号の大きい順で、遠足のしおりに名前を貼るとしよう。休み時間に一束だけできても、全校分が完成したとは言えないよね。「桜組は8番まで、竹組は5番まで」とメモすれば、次はそれぞれ7番と4番から続けられるよ。",
+      "vibe_coder_thought": "「前に作った宛先の束があるから、準備はもう全部終わってるよね！」",
+      "crash_story_3steps": [
+        "お知らせの宛先を何束か保存したところで、作業をしている仕組みが再起動したよ。まだ束に入っていない人がいるんだ。",
+        "再開したとき、前の束が一つでも見つかると、全員分を作り終えた扱いにしていたよ。残りの宛先をまとめる作業が飛んでしまうんだ。",
+        "その結果、予定の人数を記録したまま、送信を頼み終えた扱いになり得たよ。束に入らなかった人は送り先から抜けてしまうんだ。"
+      ],
+      "fix_in_plain_japanese": "再開しても必ず束を作る作業に入り、今回の配信の区分ごとに、保存済みの人数といちばん小さい会員IDを調べるようにしたよ。大きい順に抜けなく保存してあれば、たとえば8まで済んだ組は8より小さい番号だけを続ければいいんだ。束と中の宛先を一緒に保存し、前の分も合わせて実際の人数に直すよ。途中に抜けがあったり対象の人が変わったりしたら、いちばん小さい番号だけでは判断できないよ。誰が束に入ったかと、実際にメールが届いたかも、別々に確かめてね。",
+      "senior_check_phrase": "同じ配信の区分ごとに、大きい順に抜けなく保存した範囲を確かめてから続きを作っているかな？",
+      "glossary": [
+        {
+          "term": "ニュースレター",
+          "meaning": "読者にまとめて送るメールのおたよりだよ。まず誰に送るかを決めて、宛先を用意するんだ。"
+        },
+        {
+          "term": "バッチ",
+          "meaning": "たくさんの宛先を少しずつ扱えるように分けた一束だよ。何束か残っているだけでは、全員分あるか分からないよ。"
+        },
+        {
+          "term": "会員ID",
+          "meaning": "会員一人ひとりを区別するための番号だよ。ここでは大きいものから順に作業する目印にもなるんだ。"
+        }
+      ],
+      "diagram_caption": "たとえの桜組と竹組を横に追ってみよう。大きい番号から順に済ませたので、続きは組ごとに違うよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"宛先の束の有無で完了とせず区分ごとに続きから作る例\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Noto Sans JP, sans-serif\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\"><rect x=\"10\" y=\"10\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"19\" y=\"18\" width=\"286\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"162\" y=\"39\" font-weight=\"700\">修正前｜一束あれば完了扱い</text><text x=\"162\" y=\"77\">例｜大きい番号から順に保存</text><rect x=\"25\" y=\"90\" width=\"153\" height=\"39\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"101\" y=\"115\">桜組　8番まで済み</text><path d=\"M183 110h15m-5 -5 5 5 -5 5\" stroke=\"#dc2626\" stroke-width=\"2\" fill=\"none\"/><rect x=\"203\" y=\"90\" width=\"96\" height=\"39\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"251\" y=\"115\" font-weight=\"700\">残りが抜ける</text><rect x=\"25\" y=\"141\" width=\"153\" height=\"39\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"101\" y=\"166\">竹組　5番まで済み</text><path d=\"M183 161h15m-5 -5 5 5 -5 5\" stroke=\"#dc2626\" stroke-width=\"2\" fill=\"none\"/><rect x=\"203\" y=\"141\" width=\"96\" height=\"39\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"251\" y=\"166\" font-weight=\"700\">残りが抜ける</text><rect x=\"25\" y=\"197\" width=\"274\" height=\"36\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"162\" y=\"220\" font-weight=\"700\">途中でも準備を打ち切る</text><rect x=\"326\" y=\"10\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"335\" y=\"18\" width=\"286\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"478\" y=\"39\" font-weight=\"700\">修正後｜組ごとに再開</text><text x=\"478\" y=\"77\">例｜大きい番号から順に保存</text><rect x=\"341\" y=\"90\" width=\"153\" height=\"39\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"417\" y=\"115\">桜組　8番まで済み</text><path d=\"M499 110h15m-5 -5 5 5 -5 5\" stroke=\"#059669\" stroke-width=\"2\" fill=\"none\"/><rect x=\"519\" y=\"90\" width=\"96\" height=\"39\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"567\" y=\"115\" font-weight=\"700\">7番から</text><rect x=\"341\" y=\"141\" width=\"153\" height=\"39\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"417\" y=\"166\">竹組　5番まで済み</text><path d=\"M499 161h15m-5 -5 5 5 -5 5\" stroke=\"#059669\" stroke-width=\"2\" fill=\"none\"/><rect x=\"519\" y=\"141\" width=\"96\" height=\"39\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"567\" y=\"166\" font-weight=\"700\">4番から</text><rect x=\"341\" y=\"197\" width=\"274\" height=\"36\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"478\" y=\"220\" font-weight=\"700\">保存した最小の番号より下へ</text></g></svg>"
+    }
+  ]
+}
