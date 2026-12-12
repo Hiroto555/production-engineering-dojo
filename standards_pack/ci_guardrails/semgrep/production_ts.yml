@@ -1,0 +1,14 @@
+rules:
+  - id: project-reader-required-ts
+    languages: [typescript]
+    severity: ERROR
+    message: "プロジェクトを一括取得する前に、組織と閲覧者を渡す visibleProjects を使いましょう。"
+    pattern-either:
+      - pattern: prisma.project.findMany()
+      - pattern: prisma.project.findMany({})
+
+  - id: await-each-task
+    languages: [typescript]
+    severity: ERROR
+    message: "forEach は処理の完了を待ちません。順番に進めるなら for...of の中で await しましょう。"
+    pattern: $ITEMS.forEach(async (...) => { ... })
