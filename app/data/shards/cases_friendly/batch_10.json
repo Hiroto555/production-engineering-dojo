@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "batch_id": "A10",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0046",
+      "tldr_one_liner": "お金の数え方が違う相手に金額をそのまま伝えると、返すはずの金額の100分の１しか届かないんだ。",
+      "background_for_beginners": "まず、紙に「50,000 HUF」と書いてみよう。HUF（＝ハンガリーのお金、フォリントを表す記号のこと）で、お客さんに返したい金額だよ。請求を管理するLagoでの「1」を、実際にお金を返すStripeには「100」と伝える決まりなんだ。ここでは同じお金を違う細かさで数えているよ。",
+      "analogy": "たとえば、布屋さんで長さを伝える場面を想像してね。こちらの注文用紙には「5メートル」、裁断係の目盛りには「センチ」と書いてあるよ。数字の5だけ渡すと、たった5センチに切られちゃうね。500と伝えて、切った長さの報告もメートルに戻せば注文と比べられるよ。",
+      "vibe_coder_thought": "「返したい金額をそのまま送ったし、返事の数字もそのまま書いていいよね！」",
+      "crash_story_3steps": [
+        "お店が50,000 HUFの返金を申し込むよ。Lagoはまず、あといくら返せるかをStripeの記録から調べるんだ。",
+        "ここで、売上と返金済みの額がStripeの数え方のままだと、残りを申込額と正しく比べられないよ。送るときにも50,000をそのまま渡すと、Stripeは500 HUFと読むんだ。",
+        "お客さんに戻るお金は希望額の100分の1だね。しかも返事の数字をそのまま記録すると、お店の帳簿には50,000と残ってしまうよ。"
+      ],
+      "fix_in_plain_japanese": "まず、取引の通貨に合わせて、確定した売上と返金済みの額を両方ともLagoの数え方に戻そう。その差と申込額を比べると、返せるだけのお金が残っているか分かるね。送る直前に通貨に合わせて数え直すので、今回は50,000を100倍して5,000,000と伝えるよ。返事はそこに書かれた通貨に合わせて戻し、返金台帳（＝誰にいくら返したかを書き残す帳簿のこと）には50,000と記録するんだ。返事が届かず、やり直すと残りが足りないときは、もともとある仕組みで同じ支払いの返金一覧の先頭１ページ（最大100件）から同じ返金を探すよ。",
+      "senior_check_phrase": "残りを比べるとき、返金を頼むとき、返事を書くとき、それぞれ誰の数え方になっているかな？",
+      "glossary": [
+        {
+          "term": "HUF",
+          "meaning": "ハンガリーのフォリントを表すよ。この例では同じ1フォリントをLagoは1、Stripeは100と数えるんだ。"
+        },
+        {
+          "term": "返金台帳",
+          "meaning": "返したお金の記録だよ。元の申込額と同じ数え方で書けば、正しい額を返せたか比べられるね。"
+        }
+      ],
+      "diagram_caption": "真ん中の矢印で、送った数字をStripeがいくらと読むか見てね。右は送り出すときと帳簿に戻すときで、計算が逆になるよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>50,000 HUFの申込みから返金と記帳まで</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2\"/><circle cx=\"27\" cy=\"28\" r=\"10\" fill=\"#fee2e2\"/><path d=\"M22 23l10 10m0-10L22 33\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"156\" y=\"33\" font-weight=\"bold\" font-size=\"14\">危険　数字をそのまま渡す</text><g><rect x=\"10\" y=\"46\" width=\"280\" height=\"46\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"74\" font-size=\"14\" font-weight=\"bold\">返したい額　50,000 HUF</text></g><path d=\"M150 96v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"112\" width=\"126\" height=\"54\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"73\" y=\"133.5\" font-size=\"14\" font-weight=\"bold\">送る数字</text><text x=\"73\" y=\"154.5\" font-size=\"13\">50,000</text></g><path d=\"M140 139h19m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><g><rect x=\"164\" y=\"112\" width=\"126\" height=\"54\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"227\" y=\"133.5\" font-size=\"14\" font-weight=\"bold\">実際の返金</text><text x=\"227\" y=\"154.5\" font-size=\"13\">500 HUF</text></g><path d=\"M150 170v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"186\" width=\"280\" height=\"54\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"207.5\" font-size=\"14\" font-weight=\"bold\">帳簿には 50,000 HUF</text><text x=\"150\" y=\"228.5\" font-size=\"13\">実際に返した額とずれる</text></g></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"14\" fill=\"#fff\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"27\" cy=\"28\" r=\"10\" fill=\"#d1fae5\"/><path d=\"M21 28l4 4 8-9\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"156\" y=\"33\" font-weight=\"bold\" font-size=\"14\">安全　行きも帰りも換算</text><g><rect x=\"10\" y=\"46\" width=\"280\" height=\"46\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"74\" font-size=\"14\" font-weight=\"bold\">返したい額　50,000 HUF</text></g><path d=\"M150 96v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"112\" width=\"126\" height=\"54\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"73\" y=\"133.5\" font-size=\"14\" font-weight=\"bold\">100倍して送る</text><text x=\"73\" y=\"154.5\" font-size=\"13\">5,000,000</text></g><path d=\"M140 139h19m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\"/><g><rect x=\"164\" y=\"112\" width=\"126\" height=\"54\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"227\" y=\"133.5\" font-size=\"14\" font-weight=\"bold\">実際の返金</text><text x=\"227\" y=\"154.5\" font-size=\"13\">50,000 HUF</text></g><path d=\"M150 170v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"186\" width=\"280\" height=\"54\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"207.5\" font-size=\"14\" font-weight=\"bold\">返事の数字を100で割る</text><text x=\"150\" y=\"228.5\" font-size=\"13\">帳簿も 50,000 HUF</text></g></g></g></svg>"
+    },
+    {
+      "id": "PE-0047",
+      "tldr_one_liner": "請求書の１セントのずれを数字だけで直すと、どの入金から支払ったのか分からなくなるよ。",
+      "background_for_beginners": "先にお金を預けて、あとから請求の支払いに使う場面を考えよう。Lagoでは、そのお金をウォレット（＝前払いしたお金の出入りと残りを記録する財布のこと）で管理するよ。請求書に「前払いから使った」と書くときは、どの入金からいくら使ったかもたどれると安心だね。",
+      "analogy": "たとえば、給食の食券をまとめて買って先生に預けておくとしよう。先生が給食の記録に「あと１枚使った」と書き足しても、食券の束はそのままだよね。どの束から１枚取ったかも一緒に記録すれば、残りを数え直せるよ。",
+      "vibe_coder_thought": "「たった１セントだし、請求書の前払いを１セント増やせばぴったりだね！」",
+      "crash_story_3steps": [
+        "お店の人が、支払う総額が０の確定済み請求書を見直すよ。税込みの小計から、減額した分と前払いで払った分を引いてみよう。",
+        "答えはなぜか１セント。過去の丸め（＝細かい端数を切り上げたり切り捨てたりすること）で、総額と内訳に差が残っていたんだ。",
+        "ここで請求書だけを書き換えたら、使ったはずの１セントがどの入金から出たのか追えないよ。あとでお店の会計記録と突き合わせるときに困るね。"
+      ],
+      "fix_in_plain_japanese": "最初は書き換えずに候補を見て、同じ通貨で入金を追える財布が一つに決まるものに絞るよ。実際に直すときは、ほかの処理がその人の前払いを動かせないようにして、請求書を１枚ずつ読み直し、まだ１セントずれているか確かめるんだ。残高も出どころを追える入金も足りれば、１セントを引いて消し込み（＝使ったお金と元の入金を結び付けること）をするよ。足りなければ無料で１セントを足し、その分だけを使ったと記録するんだ。入出金と残高、使った合計、請求の内訳を１枚分まとめて保存し、途中で失敗したらその１枚分を元に戻すよ。",
+      "senior_check_phrase": "この１セントがどの入金から来たか、直した請求書からたどれるかな？",
+      "glossary": [
+        {
+          "term": "ウォレット",
+          "meaning": "先に預けたお金の財布だよ。いくら入れて、いくら使って、いくら残ったかが分かるんだ。"
+        },
+        {
+          "term": "丸め",
+          "meaning": "お金を扱える桁にそろえることだよ。どの段階で端数を処理するかで合計がずれることがあるんだ。"
+        },
+        {
+          "term": "消し込み",
+          "meaning": "ここでは、出ていった１セントがどの入金の分だったかを記録することだよ。"
+        }
+      ],
+      "diagram_caption": "右の真ん中は、元の入金から１セントを出せない場合だよ。足した１セントと使った１セントが対になっているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>１セントの補正で入金の出どころを残す</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2\"/><circle cx=\"27\" cy=\"28\" r=\"10\" fill=\"#fee2e2\"/><path d=\"M22 23l10 10m0-10L22 33\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"156\" y=\"33\" font-weight=\"bold\" font-size=\"14\">危険　請求書だけ直すと？</text><g><rect x=\"10\" y=\"46\" width=\"280\" height=\"46\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"74\" font-size=\"14\" font-weight=\"bold\">総額は０、内訳は１セント残る</text></g><path d=\"M150 96v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"112\" width=\"280\" height=\"54\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"133.5\" font-size=\"14\" font-weight=\"bold\">前払いの欄だけ１セント増やす</text><text x=\"150\" y=\"154.5\" font-size=\"13\">財布の記録はそのまま</text></g><path d=\"M150 170v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"186\" width=\"280\" height=\"54\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"207.5\" font-size=\"14\" font-weight=\"bold\">どの入金を使ったの？</text><text x=\"150\" y=\"228.5\" font-size=\"13\">出どころをたどれない</text></g></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"14\" fill=\"#fff\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"27\" cy=\"28\" r=\"10\" fill=\"#d1fae5\"/><path d=\"M21 28l4 4 8-9\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"156\" y=\"33\" font-weight=\"bold\" font-size=\"14\">安全　財布の記録も直す</text><g><rect x=\"10\" y=\"46\" width=\"280\" height=\"46\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"74\" font-size=\"14\" font-weight=\"bold\">１セントの差を再確認</text></g><path d=\"M150 96v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"112\" width=\"126\" height=\"54\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"73\" y=\"133.5\" font-size=\"14\" font-weight=\"bold\">残高不足の例</text><text x=\"73\" y=\"154.5\" font-size=\"13\">１セント付与</text></g><path d=\"M140 139h19m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\"/><g><rect x=\"164\" y=\"112\" width=\"126\" height=\"54\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"227\" y=\"133.5\" font-size=\"14\" font-weight=\"bold\">その分を使う</text><text x=\"227\" y=\"154.5\" font-size=\"13\">１セント出金</text></g><path d=\"M150 170v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"186\" width=\"280\" height=\"54\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"207.5\" font-size=\"14\" font-weight=\"bold\">入金と出金を結び付ける</text><text x=\"150\" y=\"228.5\" font-size=\"13\">財布と請求書を一緒に保存</text></g></g></g></svg>"
+    },
+    {
+      "id": "PE-0048",
+      "tldr_one_liner": "同じお知らせを送り直しても送った時刻は変わるから、時刻で見分けると二度処理しかねないよ。",
+      "background_for_beginners": "Lagoからお店の仕組みへ「お客さんを登録したよ」と自動で知らせるのがWebhook（＝出来事を別のサービスに知らせる仕組みのこと）だよ。配送ID（＝一つの送り先に届ける一つのお知らせに付ける番号のこと）で、どの通知かを見分けるんだ。もう一つ、署名（＝送り主と内容の確かさを受け手が確かめるための印のこと）も付くよ。",
+      "analogy": "たとえば、お弁当屋さんに注文票を送ったのに、受け付けたよという返事だけが届かなかったとしよう。同じ注文票をもう一度送ると、送信時刻は変わるね。お店が注文番号を控えていれば、時刻が違っても同じお弁当を二つ作らずに済むよ。",
+      "vibe_coder_thought": "「送った時刻も署名も違うから、別のお知らせだね！」",
+      "crash_story_3steps": [
+        "Lagoが通知を送り、お店が受け取って処理を終えたとしよう。ところが、お店からの返事が途中で届かなくなったよ。",
+        "Lagoには処理が終わったか分からないから、同じ通知を送り直すよ。送る時刻が変わると、その時刻を含めて作る署名も変わるんだ。",
+        "お店が時刻や署名で新しい通知かどうかを決めたら、さっき済ませた請求の処理をもう一度してしまうかもしれないね。"
+      ],
+      "fix_in_plain_japanese": "Lago独自の印では、受け手が共通の確認用の道具をそのまま使えなかったんだ。そこでStandard Webhooks（＝通知に印を付けて確かめるための共通の決まりのこと）を選んだ送り先では、同じ通知を送り直すときも配送IDと本文を保つよ。送り先ごとの秘密の鍵（＝印を作ったり確かめたりするために共有する秘密の値のこと）で、配送IDと今回の送信時刻、実際に送る本文から署名を作り直すんだ。受け手の側では毎回署名を確かめてから、その配送IDをもう扱ったかを調べよう。お金を扱うなら、受け取った番号とお金の記録を一緒に保存して、片方だけが残るのを防ごうね。",
+      "senior_check_phrase": "毎回確かめる署名と、同じ送り先への再送を見分ける配送IDを使い分けているかな？",
+      "glossary": [
+        {
+          "term": "Webhook",
+          "meaning": "何か起きたとき、相手の仕組みに自動で知らせる方法だよ。"
+        },
+        {
+          "term": "配送ID",
+          "meaning": "同じ送り先に同じ通知を送り直すときにも使う番号だよ。送り先が別なら同じ出来事でも別の番号が付くよ。"
+        },
+        {
+          "term": "署名",
+          "meaning": "通知に添える確認用の印だよ。送る時刻も印の材料だから、本文が同じでも時刻が変われば作り直すんだ。"
+        },
+        {
+          "term": "Standard Webhooks",
+          "meaning": "通知を送る側と受ける側で、印の作り方や確かめ方をそろえるための決まりだよ。"
+        },
+        {
+          "term": "秘密の鍵",
+          "meaning": "送り手と受け手だけで大切に持っておく値だよ。同じ材料から同じ印になるか確かめられるんだ。"
+        }
+      ],
+      "diagram_caption": "左も右も、一度処理した通知がもう一度届いた場面だよ。右のお店は、毎回の印を確かめたあと、控えておいた番号を見ているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>一度処理した通知が再び届いたら何を比べるか</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2\"/><circle cx=\"27\" cy=\"28\" r=\"10\" fill=\"#fee2e2\"/><path d=\"M22 23l10 10m0-10L22 33\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"156\" y=\"33\" font-weight=\"bold\" font-size=\"14\">危険　時刻で見分ける</text><g><rect x=\"10\" y=\"46\" width=\"280\" height=\"46\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"74\" font-size=\"14\" font-weight=\"bold\">処理済みの通知が再び届く</text></g><path d=\"M150 96v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"112\" width=\"126\" height=\"54\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"73\" y=\"133.5\" font-size=\"14\" font-weight=\"bold\">初回</text><text x=\"73\" y=\"154.5\" font-size=\"13\">前の時刻</text></g><path d=\"M140 139h19m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><g><rect x=\"164\" y=\"112\" width=\"126\" height=\"54\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"227\" y=\"133.5\" font-size=\"14\" font-weight=\"bold\">再送</text><text x=\"227\" y=\"154.5\" font-size=\"13\">新しい時刻</text></g><path d=\"M150 170v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"186\" width=\"280\" height=\"54\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"207.5\" font-size=\"14\" font-weight=\"bold\">別の通知だと思い込む</text><text x=\"150\" y=\"228.5\" font-size=\"13\">二度処理するおそれ</text></g></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"14\" fill=\"#fff\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"27\" cy=\"28\" r=\"10\" fill=\"#d1fae5\"/><path d=\"M21 28l4 4 8-9\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"156\" y=\"33\" font-weight=\"bold\" font-size=\"14\">安全　配送IDで見分ける</text><g><rect x=\"10\" y=\"46\" width=\"280\" height=\"46\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"74\" font-size=\"14\" font-weight=\"bold\">届くたびに署名を確認</text></g><path d=\"M150 96v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"112\" width=\"126\" height=\"54\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"73\" y=\"133.5\" font-size=\"14\" font-weight=\"bold\">初回</text><text x=\"73\" y=\"154.5\" font-size=\"13\">番号を記録</text></g><path d=\"M140 139h19m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\"/><g><rect x=\"164\" y=\"112\" width=\"126\" height=\"54\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"227\" y=\"133.5\" font-size=\"14\" font-weight=\"bold\">再送</text><text x=\"227\" y=\"154.5\" font-size=\"13\">同じ番号</text></g><path d=\"M150 170v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"186\" width=\"280\" height=\"54\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"207.5\" font-size=\"14\" font-weight=\"bold\">本文も配送IDも同じ</text><text x=\"150\" y=\"228.5\" font-size=\"13\">処理済みなので繰り返さない</text></g></g></g></svg>"
+    },
+    {
+      "id": "PE-0049",
+      "tldr_one_liner": "入金のお知らせが本物でも、どの会社の請求かを確かめないと、別の会社の請求に入金済みと書きかねないよ。",
+      "background_for_beginners": "Lagoでは、何社もの請求書を同じ場所で管理することがあるよ。ここで扱うのは、入金を取り扱うStripeから一回払いの結果が届く場面だよ。署名（＝知らせの送り主と内容の確かさを確認するための印のこと）を確かめたら、次は「この請求書はどこの会社のものかな」と見ていこう。以前は、ここで会社を確かめる条件が一部抜けていたんだ。",
+      "analogy": "たとえば、学校でクラスごとに遠足代の集金簿をつけているとしよう。先生の印が押してある受取票でも、１組の分を２組の集金簿に書いたら困るよね。受取票の印と、開いた集金簿のクラス名を両方確かめよう。",
+      "vibe_coder_thought": "「ちゃんと本物のお知らせだと分かったし、もう入金済みにしていいよね！」",
+      "crash_story_3steps": [
+        "Stripeからある会社の支払い結果が届くよ。Lagoは入り口で署名を確かめるんだ。",
+        "ところが、請求書や支払依頼（＝代金を払ってほしいと頼んだ記録のこと）を探すときに、その会社のものだけに絞っていない箇所があったよ。",
+        "別の会社にはお金が入っていないのに、そちらの請求が入金済みになるおそれがあったんだ。すると、使える残高が増えたり、サービスを使い始められたりするかもしれないね。"
+      ],
+      "fix_in_plain_japanese": "修正版では、署名を確かめたときに分かった組織ID（＝どの会社かを見分ける番号のこと）を、後の担当にも渡すよ。支払い、請求書、支払依頼のどれを探すときにも、その番号で絞るんだ。一致する記録がなければ、入金を書き足さないよ。通知の順番にも注目してね。支払依頼に含まれる請求書が別の方法ですでに支払われていたら、遅れて届いた失敗の知らせで入金済みを取り消さない、という決まりも元からあるよ。",
+      "senior_check_phrase": "知らせと請求書の会社が同じで、しかも今の支払い状況から書き換えていいと確かめたかな？",
+      "glossary": [
+        {
+          "term": "署名",
+          "meaning": "送られてきた知らせが確かなものかを調べる印だよ。請求書の持ち主は別に確かめよう。"
+        },
+        {
+          "term": "支払依頼",
+          "meaning": "代金の支払いをお願いした記録だよ。一つのお願いに請求書が何枚も含まれることがあるんだ。"
+        },
+        {
+          "term": "組織ID",
+          "meaning": "会社ごとに付ける目印だよ。たくさんの会社の記録が並んでいても、この目印で自分の会社の分を選べるね。"
+        }
+      ],
+      "diagram_caption": "いちばん上の署名の確認は左右とも同じだね。真ん中でＡ社に絞ると、Ｂ社の請求書に入金を書き込まずに済むよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>Ａ社への入金通知と請求書の所属を照らす</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2\"/><circle cx=\"27\" cy=\"28\" r=\"10\" fill=\"#fee2e2\"/><path d=\"M22 23l10 10m0-10L22 33\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"156\" y=\"33\" font-weight=\"bold\" font-size=\"14\">危険　会社の確認が抜ける</text><g><rect x=\"10\" y=\"46\" width=\"280\" height=\"46\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"74\" font-size=\"14\" font-weight=\"bold\">Ａ社の通知で署名を確認</text></g><path d=\"M150 96v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"112\" width=\"280\" height=\"54\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"133.5\" font-size=\"14\" font-weight=\"bold\">会社を絞らずに探す</text><text x=\"150\" y=\"154.5\" font-size=\"13\">Ｂ社の請求書も候補に入る</text></g><path d=\"M150 170v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"186\" width=\"280\" height=\"54\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"207.5\" font-size=\"14\" font-weight=\"bold\">Ｂ社に入金がなくても</text><text x=\"150\" y=\"228.5\" font-size=\"13\">入金済みになるおそれ</text></g></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"14\" fill=\"#fff\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"27\" cy=\"28\" r=\"10\" fill=\"#d1fae5\"/><path d=\"M21 28l4 4 8-9\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"156\" y=\"33\" font-weight=\"bold\" font-size=\"14\">安全　会社も確かめる</text><g><rect x=\"10\" y=\"46\" width=\"280\" height=\"46\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"74\" font-size=\"14\" font-weight=\"bold\">Ａ社の通知で署名を確認</text></g><path d=\"M150 96v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"112\" width=\"126\" height=\"54\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"73\" y=\"133.5\" font-size=\"14\" font-weight=\"bold\">通知の会社</text><text x=\"73\" y=\"154.5\" font-size=\"13\">Ａ社</text></g><path d=\"M140 139h19m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\"/><g><rect x=\"164\" y=\"112\" width=\"126\" height=\"54\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"227\" y=\"133.5\" font-size=\"14\" font-weight=\"bold\">探す範囲</text><text x=\"227\" y=\"154.5\" font-size=\"13\">Ａ社だけ</text></g><path d=\"M150 170v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"186\" width=\"280\" height=\"54\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"207.5\" font-size=\"14\" font-weight=\"bold\">Ｂ社の請求書は対象外</text><text x=\"150\" y=\"228.5\" font-size=\"13\">Ｂ社に入金を記録しない</text></g></g></g></svg>"
+    },
+    {
+      "id": "PE-0050",
+      "tldr_one_liner": "招待された会員の本人確認を飛ばすと、その人がほかの会社で扱う請求情報にまで影響が及びかねないよ。",
+      "background_for_beginners": "Lagoでは、すでにＡ社で請求を担当している会員を、Ｂ社にも招待できるよ。ここではメールアドレスとパスワード（＝本人が前もって登録した秘密の合言葉のこと）で入る場合を考えよう。セッション（＝本人として利用できる状態を保つ仕組みのこと）は会員ごとに作るから、ほかの所属先にも関わるんだ。以前は、招待された既存会員の本人確認が抜けたまま、その状態を作っていたよ。",
+      "analogy": "たとえば、図書館の読書会に会員を招待したとしよう。招待状の宛名を読めば、誰を呼んだか分かるよね。でも、その人が目の前にいるかは会員証の写真と見比べて初めて分かるよ。ほかの部屋にも入れる利用証を渡すなら、先に顔を確かめたいね。",
+      "vibe_coder_thought": "「招待したメールアドレスと会員の登録がぴったり合うし、本人だよね！」",
+      "crash_story_3steps": [
+        "Ｂ社が、すでにＡ社に所属している会員のメールアドレスに招待を送るよ。",
+        "招待を受けるとき、その会員本人だと確かめる段階が抜けていたんだ。それでも、会員としてのセッションが発行されていたよ。",
+        "Ｂ社への招待なのに、本人確認が済んでいないままＡ社の請求情報や前払いの残高、お金の受け取り方の設定にまで手が届くおそれがあったんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、招待先の会社がその入り方を認めているかを確認するよ。メールアドレスとパスワードで入る既存会員なら、登録済みのパスワードと合うかを確かめ、合わなければそこで止めるんだ。本人だと確かめてから、会社の仲間に加えることと、招待を受けたと記すことをトランザクション（＝全部そろって成功したときだけ保存する仕組みのこと）でまとめるよ。両方が保存できて初めてセッションを発行するんだ。",
+      "senior_check_phrase": "誰を招いたかと、受ける人が本人かを別々に確かめて、参加の記録がそろってから利用を認めているかな？",
+      "glossary": [
+        {
+          "term": "パスワード",
+          "meaning": "本人かどうかを確かめるための合言葉だよ。ここでは、すでに会員が登録したものと合うかを確かめるんだ。"
+        },
+        {
+          "term": "セッション",
+          "meaning": "一度本人だと確かめたあとの利用状態を保つ仕組みだよ。ここでは一人の会員が複数の会社に所属できるんだ。"
+        },
+        {
+          "term": "トランザクション",
+          "meaning": "二つの記録をひとまとめにして、途中で失敗したら両方とも元に戻す仕組みだよ。片方だけ残るのを防げるね。"
+        }
+      ],
+      "diagram_caption": "右側では、真ん中の二つの確認を通ってから下の参加記録に進むよ。会員として使い始められるのは、記録がそろったあとだね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>既存会員の本人確認と参加を保存する順番</title><rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(12 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2\"/><circle cx=\"27\" cy=\"28\" r=\"10\" fill=\"#fee2e2\"/><path d=\"M22 23l10 10m0-10L22 33\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"156\" y=\"33\" font-weight=\"bold\" font-size=\"14\">危険　本人確認が抜ける</text><g><rect x=\"10\" y=\"46\" width=\"280\" height=\"46\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"74\" font-size=\"14\" font-weight=\"bold\">Ａ社の会員をＢ社に招待</text></g><path d=\"M150 96v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"112\" width=\"280\" height=\"54\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"133.5\" font-size=\"14\" font-weight=\"bold\">受ける人を確かめないまま</text><text x=\"150\" y=\"154.5\" font-size=\"13\">会員としてログイン済みに</text></g><path d=\"M150 170v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"186\" width=\"280\" height=\"54\" rx=\"9\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"150\" y=\"207.5\" font-size=\"14\" font-weight=\"bold\">Ｂ社への招待が</text><text x=\"150\" y=\"228.5\" font-size=\"13\">Ａ社の請求にも影響し得る</text></g></g><g transform=\"translate(328 0)\"><rect x=\"0\" y=\"10\" width=\"300\" height=\"240\" rx=\"14\" fill=\"#fff\" stroke=\"#059669\" stroke-width=\"2\"/><circle cx=\"27\" cy=\"28\" r=\"10\" fill=\"#d1fae5\"/><path d=\"M21 28l4 4 8-9\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"156\" y=\"33\" font-weight=\"bold\" font-size=\"14\">安全　本人確認が先</text><g><rect x=\"10\" y=\"46\" width=\"280\" height=\"46\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"150\" y=\"74\" font-size=\"14\" font-weight=\"bold\">Ａ社の会員をＢ社に招待</text></g><path d=\"M150 96v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"112\" width=\"126\" height=\"54\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"73\" y=\"133.5\" font-size=\"14\" font-weight=\"bold\">入り方</text><text x=\"73\" y=\"154.5\" font-size=\"13\">Ｂ社が許可</text></g><path d=\"M140 139h19m-5-5 5 5-5 5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\"/><g><rect x=\"164\" y=\"112\" width=\"126\" height=\"54\" rx=\"9\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"227\" y=\"133.5\" font-size=\"14\" font-weight=\"bold\">本人確認</text><text x=\"227\" y=\"154.5\" font-size=\"13\">パスワード一致</text></g><path d=\"M150 170v12m-5-5 5 5 5-5\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/><g><rect x=\"10\" y=\"186\" width=\"280\" height=\"54\" rx=\"9\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"150\" y=\"207.5\" font-size=\"14\" font-weight=\"bold\">所属と招待の受諾を一緒に保存</text><text x=\"150\" y=\"228.5\" font-size=\"13\">成功後にセッションを発行</text></g></g></g></svg>"
+    }
+  ]
+}
