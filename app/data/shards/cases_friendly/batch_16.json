@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "batch_id": "A16",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0076",
+      "tldr_one_liner": "投稿が始まってから３０分たっても、画像を読んでいるのか、公開の返事を待っているのか分からなかったんだ。",
+      "background_for_beginners": "Postizで写真付きの投稿を予約したとしよう。時間が来ると、ワーカー（＝裏で仕事を引き受ける係のこと）が写真を読み込んで、投稿先に公開をお願いするよ。このひと仕事をアクティビティ（＝開始から終了までをひとまとめにして追いかける作業のこと）と呼ぶんだ。投稿がなかなか出てこないとき、どこまで進んだか知りたいよね。",
+      "analogy": "たとえば、出前を頼んだときのことを想像してみてね。「受付済み」のまま３０分たつと、お店で調理中なのか、配達中なのか迷うよね。配達員さんが「今は玄関で応答待ち」と知らせてくれたら、まずインターホンを確かめられるよ。",
+      "vibe_coder_thought": "「動いてるって定期的に知らせてるし、何を待ってるかも後で分かるよね！」",
+      "crash_story_3steps": [
+        "予約の時刻になり、動いているワーカーが投稿の仕事を受け取ったよ。",
+        "ここで送っていたのがハートビート（＝まだ作業中だと定期的に知らせる合図のこと）だよ。合図だけだと、写真の読み込み中か、公開の返事待ちか、そのほかの作業中かを見分けられなかったんだ。",
+        "実際に、作業開始から３０分の制限時間に達するまで、待っている工程の手掛かりが残らなかった例があるよ。これだと、投稿が出てこない理由を調べる人も、どこから調べようか迷うよね。"
+      ],
+      "fix_in_plain_japanese": "まず、仕事ごとに小さなメモを１枚用意するところを想像してね。契約を確かめる直前や写真を読む直前、公開を頼む直前に、その仕事のメモを書き替えるよ。１５秒ごとの合図に最新のメモを添えて送り、成功しても途中で失敗しても合図を止めるんだ。調査用に記録するURL（＝通信相手の場所を表す住所のこと）は、正しく読み取れたら接続方法と接続先と道順だけを残し、末尾の追加情報を外すよ。最初の合図より早く終わると記録が残らないこともあるよ。",
+      "senior_check_phrase": "投稿が二つ同時に進んでも、それぞれが最後に何を待っていたか分かるかな？",
+      "glossary": [
+        {
+          "term": "ワーカー",
+          "meaning": "順番が来た仕事を受け取り、画面の裏で進めてくれる係だよ。"
+        },
+        {
+          "term": "アクティビティ",
+          "meaning": "仕事を任せるときのひとまとまりだよ。ここでは投稿１件の作業を追いかけているよ。"
+        },
+        {
+          "term": "ハートビート",
+          "meaning": "長い仕事の途中で、繰り返し送る合図だよ。ここではそのとき待っているものも一緒に伝えるんだ。"
+        },
+        {
+          "term": "URL",
+          "meaning": "通信先を示す住所だよ。住所の後ろに付いた追加情報には、人に見せたくない値が入ることもあるんだ。"
+        }
+      ],
+      "diagram_caption": "右では１５秒ごとの合図に、投稿ごとに違うメモが付くよ。待っている工程が分かったら、原因を取り除く方法や投稿を再開するかどうかは別に考えようね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>投稿ごとに１５秒間隔で送る合図の中身</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Yu Gothic, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M24 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　合図だけ</text><path d=\"M42 83H260\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"42\" cy=\"83\" r=\"5\" fill=\"#0f766e\"/><text x=\"42\" y=\"68\" font-size=\"13\" font-weight=\"400\">開始</text><circle cx=\"152\" cy=\"83\" r=\"5\" fill=\"#dc2626\"/><text x=\"152\" y=\"68\" font-size=\"13\" font-weight=\"400\">１５秒</text><circle cx=\"260\" cy=\"83\" r=\"5\" fill=\"#dc2626\"/><text x=\"260\" y=\"68\" font-size=\"13\" font-weight=\"400\">３０秒</text><rect x=\"14\" y=\"105\" width=\"76\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"52\" y=\"126\" font-size=\"14\" font-weight=\"400\">投稿Ａ</text><path d=\"M95 121h15m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"116\" y=\"105\" width=\"174\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"203\" y=\"126\" font-size=\"14\" font-weight=\"400\">作業中</text><rect x=\"14\" y=\"151\" width=\"76\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"52\" y=\"172\" font-size=\"14\" font-weight=\"400\">投稿Ｂ</text><path d=\"M95 167h15m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"116\" y=\"151\" width=\"174\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"203\" y=\"172\" font-size=\"14\" font-weight=\"400\">作業中</text><rect x=\"8\" y=\"199\" width=\"288\" height=\"37\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">３０分たっても工程が不明</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M23 25l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　合図にメモを添える</text><path d=\"M42 83H260\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"42\" cy=\"83\" r=\"5\" fill=\"#0f766e\"/><text x=\"42\" y=\"68\" font-size=\"13\" font-weight=\"400\">開始</text><circle cx=\"152\" cy=\"83\" r=\"5\" fill=\"#059669\"/><text x=\"152\" y=\"68\" font-size=\"13\" font-weight=\"400\">１５秒</text><circle cx=\"260\" cy=\"83\" r=\"5\" fill=\"#059669\"/><text x=\"260\" y=\"68\" font-size=\"13\" font-weight=\"400\">３０秒</text><rect x=\"14\" y=\"105\" width=\"76\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"52\" y=\"126\" font-size=\"14\" font-weight=\"400\">投稿Ａ</text><path d=\"M95 121h15m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"116\" y=\"105\" width=\"174\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"203\" y=\"126\" font-size=\"14\" font-weight=\"400\">写真の読み込み中</text><rect x=\"14\" y=\"151\" width=\"76\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"52\" y=\"172\" font-size=\"14\" font-weight=\"400\">投稿Ｂ</text><path d=\"M95 167h15m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"116\" y=\"151\" width=\"174\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"203\" y=\"172\" font-size=\"14\" font-weight=\"400\">公開の返事待ち</text><rect x=\"8\" y=\"199\" width=\"288\" height=\"37\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">投稿ごとに待っている工程が分かる</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0077",
+      "tldr_one_liner": "本人確認の印が正しくても、昔の肩書きで操作を許すと、今は任せていない仕事までできてしまうおそれがあるよ。",
+      "background_for_beginners": "Postizでは、同じ組織でも人によって任せていい操作が違うよ。セッション（＝本人確認を済ませて利用を続けている状態のこと）を確かめるために、トークン（＝利用者を見分ける情報が入った電子の札のこと）を使うんだ。署名（＝誰が発行したか、後から中身が変わっていないかを確かめる印のこと）が正しくても、何のために発行したか、今もその人に操作を任せていいかは別々に確かめたいね。",
+      "analogy": "たとえば、学校の印が押された備品の申込書と入校証を並べてみよう。印は同じでも、校門で見せるのは入校証だよね。入校証に「図書委員」と書いてあっても、今月の当番を任せるときは今日の名簿も開こうね。",
+      "vibe_coder_thought": "「うちが付けた印だし、そこに書いてある役職をそのまま使えるよね！」",
+      "crash_story_3steps": [
+        "利用者が組織の画面で操作すると、Postizは誰の操作か、どこまで許していいかを判断するよ。",
+        "ところが、連携設定（＝ほかのサービスとつなぐために覚えておく情報のこと）に付けた印まで、本人確認用の札の印と同じように信じていたんだ。しかも、操作を許すかどうかを札の中の利用者情報で決めていたよ。",
+        "それでは、今の本人には任せていない操作まで許すおそれがあるよ。公式のお知らせでは、利用者や組織の乗っ取りにつながり得ると説明しているんだ。"
+      ],
+      "fix_in_plain_japanese": "まず連携設定の一部は、暗号化（＝専用の鍵で元に戻すまで中身を読めない形にすること）して保存し、本人確認の札と使い道を分けたよ。操作を受け付ける側では、署名を確かめてから、利用者ID（＝誰かを見分ける目印のこと）が文字の並びになっているかを見るんだ。その目印でデータベース（＝利用者や所属の最新情報をしまっておく台帳のこと）を引き直すよ。本人の記録があり、今も利用できる状態だと確かめてから、その記録で管理者かどうかを決めるんだ。普段の組織選びにも、台帳で今も有効な所属を使うよ。",
+      "senior_check_phrase": "その札は本人確認用で、任せる操作も今の名簿に合っているかな？",
+      "glossary": [
+        {
+          "term": "セッション",
+          "meaning": "一度本人だと確認した人が、次の操作も続けられるようにする仕組みだよ。"
+        },
+        {
+          "term": "トークン",
+          "meaning": "操作のたびに見せる電子の札だよ。ここでは誰の記録を調べるかの手掛かりにするんだ。"
+        },
+        {
+          "term": "署名",
+          "meaning": "発行元や、発行後に中身が変わっていないかを調べる印だよ。発行後に役職が変わったかは今日の名簿で確かめよう。"
+        },
+        {
+          "term": "連携設定",
+          "meaning": "ほかのサービスとつなぐときに使う情報だよ。Postizに入るための札とは使い道が違うよね。"
+        },
+        {
+          "term": "暗号化",
+          "meaning": "大事な中身を鍵で読めない形に変えておくことだよ。読むときは対応する鍵で元に戻すんだ。"
+        },
+        {
+          "term": "利用者ID",
+          "meaning": "同じ名前の人がいても、一人ずつ区別できるように付けた目印だよ。"
+        },
+        {
+          "term": "データベース",
+          "meaning": "必要な人の記録を探したり、所属の変更を書き込んだりできる電子の台帳だよ。"
+        }
+      ],
+      "diagram_caption": "上の二つの箱は、使い道の違う情報だよ。右では、本人確認用の札から今の名簿へ進む矢印をたどろう。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>連携設定の保存と本人確認の用途を分け、現在の所属を確認</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Yu Gothic, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M24 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　印を同じように信じる</text><rect x=\"14\" y=\"56\" width=\"123\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"75.5\" y=\"77\" font-size=\"14\" font-weight=\"400\">連携設定</text><rect x=\"167\" y=\"56\" width=\"123\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"228.5\" y=\"77\" font-size=\"14\" font-weight=\"400\">本人確認</text><path d=\"M75 89v11h153V89\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 101v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"118\" width=\"276\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"139\" font-size=\"14\" font-weight=\"400\">どちらの印も信用</text><path d=\"M152 152v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"166\" width=\"276\" height=\"26\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"184\" font-size=\"14\" font-weight=\"400\">札の中の肩書きで判断</text><rect x=\"8\" y=\"199\" width=\"288\" height=\"37\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">今の役割とずれるおそれ</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M23 25l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　用途を分ける</text><rect x=\"14\" y=\"56\" width=\"123\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"75.5\" y=\"77\" font-size=\"14\" font-weight=\"400\">連携設定</text><rect x=\"167\" y=\"56\" width=\"123\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"228.5\" y=\"77\" font-size=\"14\" font-weight=\"400\">本人確認</text><path d=\"M75 92v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M228 92v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"108\" width=\"123\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"75.5\" y=\"129\" font-size=\"14\" font-weight=\"400\">暗号化して保存</text><rect x=\"167\" y=\"108\" width=\"123\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"228.5\" y=\"129\" font-size=\"14\" font-weight=\"400\">署名を確認</text><path d=\"M228 144v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"160\" width=\"276\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"181\" font-size=\"14\" font-weight=\"400\">今日の名簿で本人と利用状態を確認</text><rect x=\"8\" y=\"199\" width=\"288\" height=\"37\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">今の役割と所属で判断</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0078",
+      "tldr_one_liner": "写真を取りに行く途中で行き先が変わると、最初の許可だけで未確認の場所にまでつないでしまうおそれがあったよ。",
+      "background_for_beginners": "Postizが、公開されている写真を利用者に代わって取りに行く場面だよ。まず、URL（＝写真の場所を示すネット上の住所のこと）を見て、そこへつないでいいかを確かめるんだ。ところが、相手から「続きはこちらへ」と案内されることもあるよ。この案内をリダイレクト（＝次の行き先を知らせる転送のこと）と呼ぶんだ。",
+      "analogy": "たとえば、おつかいで「駅前店に行っていいよ」と言われたとしよう。お店に着くと「受け取りは別のお店です」と案内されたよ。別のお店へ出発する前に、そこにも行っていいか聞き直したいよね。",
+      "vibe_coder_thought": "「最初の住所は確認したし、あとは案内どおりに進めば大丈夫だよね！」",
+      "crash_story_3steps": [
+        "利用者が写真の取り込みを頼むと、Postizは最初の住所を調べ、許可を確かめてからそこへつなぐよ。",
+        "ところが、通信を担当する部品が転送の案内に自動で従っていたんだ。次の住所に対して、もう一度許可を確かめる機会が抜けていたよ。",
+        "すると、写真を取りに行く係が、つないでよいと確認できていない場所にまで通信してしまうおそれがあるんだ。"
+      ],
+      "fix_in_plain_japanese": "まず、転送の案内を受け取ったところでいったん立ち止まるようにしたよ。案内が「今の場所からこの先へ」という短い書き方なら、今の住所をもとに次の住所を完成させるんだ。最初の住所も、その後の住所も、HTTPS（＝やり取りを外から読まれにくくして通信する仕組みのこと）を使う公開先かどうかなど、毎回同じ条件で確かめるよ。許可を確認できたときだけそこへつなぎ、確認できなければ手前で止まるんだ。転送は５回までで、さらに転送を求められたらそこでおしまいだよ。",
+      "senior_check_phrase": "案内が変わるたびに、次の住所へつなぐ前に許可を取り直しているかな？",
+      "glossary": [
+        {
+          "term": "URL",
+          "meaning": "写真などがどこにあるかを示す住所だよ。次の場所を案内されたときは、その住所も調べよう。"
+        },
+        {
+          "term": "HTTPS",
+          "meaning": "ネットでやり取りする中身を、途中でほかの人に読まれないように守る仕組みだよ。"
+        },
+        {
+          "term": "リダイレクト",
+          "meaning": "問い合わせた相手から、別の場所へ行くように案内されることだよ。案内を受けるところと、次の場所へつなぐところを分けて考えよう。"
+        }
+      ],
+      "diagram_caption": "下の段は、次の住所の許可を確認できない例だよ。右では矢印が「停止」で終わるところに注目してね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>写真の転送先へつなぐ前の許可確認</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Yu Gothic, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M24 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　最初だけ確認</text><rect x=\"12\" y=\"57\" width=\"80\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"52\" y=\"78\" font-size=\"14\" font-weight=\"400\">最初の住所</text><path d=\"M97 73h15m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"117\" y=\"57\" width=\"70\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"152\" y=\"78\" font-size=\"14\" font-weight=\"400\">許可</text><path d=\"M192 73h15m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"212\" y=\"57\" width=\"80\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"252\" y=\"78\" font-size=\"14\" font-weight=\"400\">接続</text><path d=\"M252 92v23H52v26m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"88\" y=\"100\" width=\"128\" height=\"30\" rx=\"7\" fill=\"#fff\" stroke=\"none\"/><text x=\"152\" y=\"120\" font-size=\"14\" font-weight=\"400\">転送の案内</text><rect x=\"12\" y=\"148\" width=\"80\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"52\" y=\"169\" font-size=\"14\" font-weight=\"400\">次の住所</text><path d=\"M97 164h15m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"117\" y=\"148\" width=\"70\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"169\" font-size=\"14\" font-weight=\"400\">未確認</text><path d=\"M192 164h15m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"212\" y=\"148\" width=\"80\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"252\" y=\"169\" font-size=\"14\" font-weight=\"400\">接続</text><rect x=\"8\" y=\"199\" width=\"288\" height=\"37\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">未確認の場所にもつなぐおそれ</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M23 25l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　行き先ごとに確認</text><rect x=\"12\" y=\"57\" width=\"80\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"52\" y=\"78\" font-size=\"14\" font-weight=\"400\">最初の住所</text><path d=\"M97 73h15m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"117\" y=\"57\" width=\"70\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"152\" y=\"78\" font-size=\"14\" font-weight=\"400\">許可</text><path d=\"M192 73h15m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"212\" y=\"57\" width=\"80\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"252\" y=\"78\" font-size=\"14\" font-weight=\"400\">接続</text><path d=\"M252 92v23H52v26m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"88\" y=\"100\" width=\"128\" height=\"30\" rx=\"7\" fill=\"#fff\" stroke=\"none\"/><text x=\"152\" y=\"120\" font-size=\"14\" font-weight=\"400\">転送の案内</text><rect x=\"12\" y=\"148\" width=\"80\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"52\" y=\"169\" font-size=\"14\" font-weight=\"400\">次の住所</text><path d=\"M97 164h15m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"117\" y=\"148\" width=\"70\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"169\" font-size=\"14\" font-weight=\"400\">許可なし</text><path d=\"M192 164h15m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"212\" y=\"148\" width=\"80\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"252\" y=\"169\" font-size=\"14\" font-weight=\"400\">停止</text><rect x=\"8\" y=\"199\" width=\"288\" height=\"37\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">許可を確認できた先だけに接続</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0079",
+      "tldr_one_liner": "予約に残った写真の場所をそのまま信じると、投稿用の置き場の外にある書類まで読んでしまうおそれがあったよ。",
+      "background_for_beginners": "写真付きの投稿を予約したら、その場で写真が公開されるわけじゃないよね。Postizは添付する写真のパス（＝写真の置き場までの道順のこと）を投稿に残しておくよ。時間が来たら、ワーカー（＝裏で投稿の準備を進める係のこと）がその道順を使って写真を開くんだ。係が開いていいのは、投稿用に決めた置き場の中だけだよ。",
+      "analogy": "たとえば、文化祭の展示係が、前日に集めた依頼票を見ながら写真を取りに行くとしよう。依頼票を受け付けるときには、展示用の棚にある写真だけを選ぶよ。当日も棚の札を見てから取り出せば、古い依頼票が混ざっていても職員用の書類を持ち出さずに済むよね。",
+      "vibe_coder_thought": "「もう予約一覧に入ってる写真だし、書いてある場所を開いていいよね！」",
+      "crash_story_3steps": [
+        "予約の時間が来たよ。ワーカーは投稿に保存されていた道順を読み、投稿先に渡す写真を用意するんだ。",
+        "ここで写真を開く係が、その道順の先が本当に投稿用の置き場の中かどうかを確かめきれていなかったよ。",
+        "そのため、投稿者が本来見ることのできない、サービス側の別のファイルまで読めてしまうおそれがあったんだ。"
+      ],
+      "fix_in_plain_japanese": "最初に、投稿を受け付けるところで、許可した場所にない添付を外すよ。さらに、すでに予約してある投稿も守れるように、ワーカーが開く直前にも調べるんだ。置き場と写真の両方を絶対パス（＝決まった出発点から最後まで書いた道順のこと）にそろえるよ。置き場の名前の直後に道順の区切りがあるところまで比べると、名前の出だしが似ている別の置き場も区別できるんだ。置き場が未設定だったり写真が範囲外だったりしたら、ここでは何も開かずに投稿を失敗として止めるよ。",
+      "senior_check_phrase": "昨日予約した写真も、今日開く直前に投稿用の置き場の中だと確かめているかな？",
+      "glossary": [
+        {
+          "term": "パス",
+          "meaning": "どの入れ物を順にたどれば目的のファイルがあるかを書いた道順だよ。"
+        },
+        {
+          "term": "ワーカー",
+          "meaning": "予約した時刻に、保存しておいた情報を使って実際に投稿する係だよ。"
+        },
+        {
+          "term": "絶対パス",
+          "meaning": "出発点から全部の道順を書いたものだよ。置き場と写真を同じ出発点からたどれば、どこまで道が同じか比べられるね。"
+        }
+      ],
+      "diagram_caption": "右の上段は新しい投稿の受付、下段は予約済みの写真を開く直前だよ。範囲外のときに、何を外すか、どこで止まるかを見比べよう。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>新規の添付選びと予約済みの写真を開く直前の確認</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Yu Gothic, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M24 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　保存した道順を信用</text><path d=\"M15 66V55h66l9 11h199v47H15Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"152\" y=\"84\" font-size=\"14\" font-weight=\"700\">新しい投稿の受付</text><text x=\"152\" y=\"104\" font-size=\"14\" font-weight=\"400\">添付の道順を保存</text><path d=\"M18 127H286\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"152\" y=\"149\" font-size=\"14\" font-weight=\"700\">予約済みの写真を開く直前</text><rect x=\"14\" y=\"158\" width=\"115\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"71.5\" y=\"179\" font-size=\"14\" font-weight=\"400\">保存した道順</text><path d=\"M134 174h15m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"155\" y=\"158\" width=\"135\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"222.5\" y=\"179\" font-size=\"14\" font-weight=\"400\">そのまま開く</text><rect x=\"8\" y=\"199\" width=\"288\" height=\"37\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">置き場の外まで読むおそれ</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M23 25l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　開く直前にも確認</text><path d=\"M15 66V55h66l9 11h199v47H15Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"152\" y=\"84\" font-size=\"14\" font-weight=\"700\">新しい投稿の受付</text><text x=\"152\" y=\"104\" font-size=\"14\" font-weight=\"400\">範囲外の添付を外す</text><path d=\"M18 127H286\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"152\" y=\"149\" font-size=\"14\" font-weight=\"700\">予約済みの写真を開く直前</text><rect x=\"14\" y=\"158\" width=\"115\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"71.5\" y=\"179\" font-size=\"14\" font-weight=\"400\">保存した道順</text><path d=\"M134 174h15m-5 -5l5 5 -5 5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"155\" y=\"158\" width=\"135\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"222.5\" y=\"179\" font-size=\"14\" font-weight=\"400\">置き場と照合</text><rect x=\"8\" y=\"199\" width=\"288\" height=\"37\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">範囲外なら開かずに投稿を止める</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0080",
+      "tldr_one_liner": "投稿の裏に残った情報を、後から吹き出しが画面の作り方として読み直し、見る人に危険が及ぶおそれがあったよ。",
+      "background_for_beginners": "Postizの公開プレビュー（＝投稿がどう見えるかをほかの人も確かめられる画面のこと）を見てみよう。本文の見た目はHTML（＝文章の区切りや飾りを印で示す書き方のこと）で表せるよ。たとえばリンク（＝押すと別の場所へ移れる目印のこと）を思い浮かべてね。その行き先などを印に書き添える欄を、属性（＝画面の部品が読む補足情報のこと）と呼ぶよ。",
+      "analogy": "たとえば、文化祭のポスターを印刷する前に、表の文章を先生が確かめたとしよう。ところが、掲示係は裏に残ったメモも飾り付けの指示として読んでいたんだ。裏のどの欄を掲示係に渡すかまで決めておくと、予定どおりに飾れるよね。",
+      "vibe_coder_thought": "「本文は一度きれいにしたし、見えない欄が少しくらい残っても平気だよね！」",
+      "crash_story_3steps": [
+        "投稿者が書いた本文を表示用に整えた後も、投稿者が入力した情報が一部の属性に残っていたよ。",
+        "見る人が公開プレビューを開くと、ツールチップ（＝画面に短い説明を出す小さな吹き出しのこと）が、その欄の中身をもう一度HTMLとして読んでいたんだ。",
+        "その結果、保存してあった情報が、見る人の画面で意図しない動きを引き起こすおそれがあったよ。"
+      ],
+      "fix_in_plain_japanese": "まず、本文を整える共通の処理で、表示に使ってよい印と属性を一覧にしたよ。データ属性（＝画面の部品が後で使う情報を書いておく欄のこと）を何でも残す扱いもやめたんだ。たとえば、メンション（＝文中で相手を指定して名前を出す機能のこと）には、誰かを見分ける目印と表示する名前が要るよね。その二つは一覧に載せて、普通のリンクも使えるようにしながら、余分な欄を吹き出しに渡さないようにしたよ。",
+      "senior_check_phrase": "本文を整えた後に残る欄を、どの画面の部品が何として読むかまで追えたかな？",
+      "glossary": [
+        {
+          "term": "公開プレビュー",
+          "meaning": "投稿の仕上がりを、書いた人のほかにも見せられる画面だよ。"
+        },
+        {
+          "term": "HTML",
+          "meaning": "文章に印を付けて、画面にどう並べるかを伝える書き方だよ。"
+        },
+        {
+          "term": "リンク",
+          "meaning": "押すと指定した場所へ移れる文字や画像だよ。見えている文字の裏に行き先の情報を持っているんだ。"
+        },
+        {
+          "term": "属性",
+          "meaning": "文章に付けた印に補足を書き込む欄だよ。たとえばリンクを押したときの行き先をここに書くよ。"
+        },
+        {
+          "term": "ツールチップ",
+          "meaning": "名前などに添えて、ちょっとした説明を表示する吹き出しだよ。"
+        },
+        {
+          "term": "データ属性",
+          "meaning": "画面の部品が使う情報を、文章の印に添えておくための欄だよ。"
+        },
+        {
+          "term": "メンション",
+          "meaning": "投稿の中で特定の人を指す機能だよ。同じ名前でも、裏で持っている目印で相手を区別できるんだ。"
+        }
+      ],
+      "diagram_caption": "左右の上段で、本文を整えた後に残る欄を見比べよう。下の吹き出しまで余分な情報が届いているのは左だよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>公開プレビューで吹き出しに渡る情報を絞る</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\" stroke=\"none\"/><g font-family=\"Noto Sans CJK JP, Yu Gothic, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M24 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　余分な欄も残る</text><text x=\"152\" y=\"65\" font-size=\"14\" font-weight=\"700\">本文を整えた後</text><rect x=\"14\" y=\"77\" width=\"77\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"52.5\" y=\"98\" font-size=\"14\" font-weight=\"400\">リンク</text><rect x=\"97\" y=\"77\" width=\"108\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"151\" y=\"98\" font-size=\"14\" font-weight=\"400\">目印と名前</text><rect x=\"211\" y=\"77\" width=\"79\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"250.5\" y=\"98\" font-size=\"14\" font-weight=\"400\">余分な欄</text><path d=\"M152 112v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M28 132H276V179H80L61 191L64 179H28Z\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"152\" y=\"151\" font-size=\"14\" font-weight=\"700\">説明の吹き出し</text><text x=\"152\" y=\"171\" font-size=\"14\" font-weight=\"400\">欄の中身を再びHTMLとして読む</text><rect x=\"8\" y=\"199\" width=\"288\" height=\"37\" rx=\"7\" fill=\"#fee2e2\" stroke=\"none\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">見る人の画面で意図しない動き</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"14\" fill=\"#fff\" stroke=\"#cbd5e1\"/><rect x=\"8\" y=\"8\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><circle cx=\"28\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M23 25l4 4 6 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"165\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　必要な欄だけ残す</text><text x=\"152\" y=\"65\" font-size=\"14\" font-weight=\"700\">本文を整えた後</text><rect x=\"14\" y=\"77\" width=\"77\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"52.5\" y=\"98\" font-size=\"14\" font-weight=\"400\">リンク</text><rect x=\"97\" y=\"77\" width=\"108\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"none\"/><text x=\"151\" y=\"98\" font-size=\"14\" font-weight=\"400\">目印と名前</text><rect x=\"211\" y=\"77\" width=\"79\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"250.5\" y=\"98\" font-size=\"14\" font-weight=\"400\">欄を除外</text><path d=\"M152 112v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M28 132H276V179H80L61 191L64 179H28Z\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"152\" y=\"151\" font-size=\"14\" font-weight=\"700\">説明の吹き出し</text><text x=\"152\" y=\"171\" font-size=\"14\" font-weight=\"400\">余分な情報は届かない</text><rect x=\"8\" y=\"199\" width=\"288\" height=\"37\" rx=\"7\" fill=\"#d1fae5\" stroke=\"none\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">リンクも名前の指定も使える</text></g></g></svg>"
+    }
+  ]
+}
