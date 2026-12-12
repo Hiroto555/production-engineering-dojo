@@ -3,6 +3,7 @@
 import json
 import re
 import unittest
+import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
@@ -114,6 +115,54 @@ class DojoDataTests(unittest.TestCase):
             self.assertEqual(row["count"], sum(row["severity"].values()))
             severity.update(row["severity"])
         self.assertEqual(severity, {"Critical": 42, "High": 170, "Medium": 379, "Low": 90})
+
+    def test_all_manifest_outputs_and_offline_lessons(self):
+        manifest = json.loads((KNOWLEDGE / "parallel_v2/tasks_manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(len({task["output_path"] for task in manifest["tasks"]}), 77)
+        for task in manifest["tasks"]:
+            path = APP.parent / task["output_path"]
+            self.assertTrue(path.exists(), task["task_id"])
+            if path.suffix == ".json":
+                batch = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(batch["batch_id"], task["task_id"])
+                if batch["kind"].endswith("_friendly"):
+                    rows = self.data[batch["kind"].removesuffix("_friendly")]
+                    actual = {r["id"]: r["friendly"] for r in rows}
+                else:
+                    key = "pr_reviews" if batch["kind"] == "pr_review" else "incidents"
+                    actual = {r["id"]: r for r in self.data[key]}
+                for item in batch["items"]:
+                    self.assertEqual(actual[item["id"]], item)
+
+    def test_friendly_diagrams_and_hints(self):
+        for record in self.data["cases"] + self.data["questions"]:
+            friendly = record["friendly"]
+            self.assertEqual(record["id"], friendly["id"])
+            root = ET.fromstring(friendly["svg_diagram"])
+            self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
+            self.assertEqual(root.attrib["viewBox"].split(), ["0", "0", "640", "260"])
+            self.assertEqual(len(friendly["hints" if "prompt" in record else "crash_story_3steps"]), 3)
+
+    def test_clickable_review_and_incident_scoring(self):
+        self.assertEqual([r["id"] for r in self.data["pr_reviews"]], [f"PRR-{i:02d}" for i in range(1, 21)])
+        for review in self.data["pr_reviews"]:
+            self.assertIn(review["source_pe"], self.cases)
+            self.assertEqual(len({opt["id"] for opt in review["choices"]}), 4)
+            self.assertIn(review["correct_choice"], [opt["id"] for opt in review["choices"]])
+            self.assertTrue(set(review["bug_lines"]) <= {line["no"] for line in review["lines"]})
+        self.assertEqual([r["id"] for r in self.data["incidents"]], [f"INC-{i:02d}" for i in range(1, 11)])
+        for item in self.data["incidents"]:
+            self.assertEqual(len(item["steps"]), 3)
+            for step in item["steps"]:
+                self.assertEqual(sorted(o["score"] for o in step["options"]), [0, 1, 2])
+
+    def test_playbooks_and_labs_include_full_text(self):
+        for key, count in [("ops_playbooks", 4), ("labs", 10)]:
+            self.assertEqual(len(self.data[key]), count)
+            for doc in self.data[key]:
+                heading, body = (APP.parent / doc["file"]).read_text(encoding="utf-8").split("\n", 1)
+                self.assertEqual(heading, "# " + doc["title"])
+                self.assertEqual(body.strip(), doc["body"])
 
     def test_generated_json_and_javascript_match_build(self):
         payload = (APP / "data/kb_data.json").read_text(encoding="utf-8")

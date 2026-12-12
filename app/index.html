@@ -13,7 +13,7 @@
 <body>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#dojo">
+      <a class="brand" href="#dojo" aria-label="Production Engineering Dojo">
         <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
           <path d="M18 1 34 10 18 19 2 10Z" fill="#159a88"/>
           <path d="m2 14 16 9 16-9v6l-16 9L2 20Z" fill="#087968"/>
@@ -24,6 +24,7 @@
       </a>
       <nav aria-label="メインメニュー"></nav>
       <div class="tools">
+        <div id="explanation" role="group" aria-label="解説の表示"></div>
         <button id="backup" data-action="backup" title="学習データのエクスポート・インポート" aria-label="学習データ"></button>
         <button id="theme" data-action="theme" class="icon-btn"></button>
       </div>

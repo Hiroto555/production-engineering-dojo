@@ -410,3 +410,57 @@ dialog label {font-weight:bold}
   .tools button {width:30px}
 }
 
+.bar {flex-wrap:wrap; gap:0; padding-top:12px}
+.bar nav {order:3; width:100%; height:48px; gap:24px; justify-content:flex-start; overflow-x:auto; margin-top:6px}
+.bar nav a {flex:none}
+.bar nav a[aria-current]::after {bottom:0}
+.tools {margin-left:auto}
+#explanation button {width:auto; white-space:nowrap}
+.review-info {margin:-8px 0 20px; gap:16px; color:var(--muted); font-size:13px}
+.review-info b {color:var(--accent)}
+.lead, .hints p, .alert-banner {border-left:3px solid var(--accent); background:var(--tint); color:var(--ink); padding:14px 18px; border-radius:4px 10px 10px 4px; margin:16px 0; line-height:1.85}
+.alert-banner {background:var(--red-bg); color:var(--red); border-color:currentColor}
+.hints {margin:18px 0}
+.terms {margin:18px 0; padding:12px 16px; background:var(--back); border-radius:10px}
+.terms summary, .terms dt {font-weight:650; color:var(--accent)}
+.terms dd {margin:4px 0 14px}
+.diagram {margin:20px auto; max-width:720px; overflow:auto}
+.diagram img {display:block; width:100%; min-width:560px; border-radius:10px}
+.diagram figcaption {position:sticky; left:0; font-size:13px; color:var(--muted); margin-top:8px}
+.practice {line-height:1.85}
+.practice > .code-head {background:#233243; border-radius:10px 10px 0 0}
+.diff-lines {overflow:auto; background:#17212c; border-radius:0 0 10px 10px; margin-bottom:24px; padding:8px 0}
+.diff-lines button {width:max-content; min-width:100%; border:0; border-radius:0; justify-content:flex-start; background:transparent; color:#edf6fc; opacity:1}
+.diff-lines button:hover:not(:disabled), .diff-lines button:focus-visible {background:#324761; color:white}
+.diff-lines button[aria-pressed=true] {background:#294d72; box-shadow:inset 4px 0 #79bcff}
+.diff-lines button.correct {background:#125449; box-shadow:inset 4px 0 #78efc5}
+.diff-lines button.wrong {background:#743833; box-shadow:inset 4px 0 #ffaba0}
+.diff-lines span {width:2em; text-align:right; margin-right:8px; color:#b9cfdf}
+.diff-lines code {white-space:pre; font:14px/1.6 var(--mono)}
+.options, .contents {display:grid; gap:9px; margin-bottom:20px}
+.options button, .contents button {text-align:left; justify-content:flex-start; line-height:1.65; padding:12px 15px; font-size:14px}
+.contents {padding:10px; gap:3px}
+.contents button:not([aria-pressed=true]) {border-color:transparent}
+.feedback, .stage {border-top:1px solid var(--edge); padding:16px 0; scroll-margin-top:20px}
+.feedback pre, #prescription {padding:16px; border-radius:10px; background:#17212c; color:#edf6fc; margin:16px 0}
+#prescription {white-space:pre-wrap}
+.stack {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:10px; margin:20px 0}
+.stack label {cursor:pointer; background:var(--back); border-radius:8px; padding:10px; display:flex; align-items:center; gap:8px}
+.stack label:has(:checked) {background:var(--tint); color:var(--accent)}
+@media (max-width:850px) {
+  .bar nav {gap:18px}
+  .bar nav .icon {display:none}
+  .contents {max-height:230px; overflow:auto}
+  .heading .select {max-width:100%}
+  .review-info {margin-top:0; gap:8px}
+  .heading .segments {flex-wrap:wrap}
+}
+@media (max-width:680px) {
+  .brand span {display:none}
+  .tools #backup span {display:none}
+  #explanation button {font-size:12px; padding:5px 7px}
+  .heading .segments button {min-width:38%}
+  .heading .segments button:only-child {min-width:0}
+  .heading .segments button span {display:none}
+  .hints p, .lead {padding:12px}
+}

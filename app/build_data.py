@@ -4,6 +4,11 @@ import json
 import re
 from pathlib import Path
 
+if __package__:
+    from .validate_shards import validate_json_shard
+else:
+    from validate_shards import validate_json_shard
+
 
 # The ledger distinguishes 18 repositories. The coverage table counts 16 products.
 PRODUCTS = {
@@ -241,10 +246,67 @@ def parse_lessons(knowledge: Path, cases: list) -> dict:
 APP = Path(__file__).resolve().parent
 
 
+def _read_shards(cases, questions):
+    case_ids = {record["id"] for record in cases}
+    question_ids = {record["id"] for record in questions}
+    expected = {
+        "cases_friendly": case_ids,
+        "questions_friendly": question_ids,
+        "pr_review": {f"PRR-{n:02d}" for n in range(1, 21)},
+        "incidents": {f"INC-{n:02d}" for n in range(1, 11)},
+    }
+    shards = {kind: {} for kind in expected}
+    for path in sorted((APP / "data/shards").rglob("*.json")):
+        errors = validate_json_shard(path, case_ids, question_ids)
+        if errors:
+            raise ValueError("\n".join(errors))
+        batch = json.loads(path.read_text(encoding="utf-8"))
+        kind = batch["kind"]
+        if path.parent.name != kind:
+            raise ValueError(f"{path}: expected {kind} directory")
+        for item in batch["items"]:
+            if item["id"] in shards[kind]:
+                raise ValueError(f"{path}: duplicate {item['id']}")
+            shards[kind][item["id"]] = item
+
+    for kind, ids in expected.items():
+        mismatch = ids.symmetric_difference(shards[kind])
+        if mismatch:
+            raise ValueError(f"{kind}: missing or unexpected IDs {sorted(mismatch)}")
+    return shards
+
+
+def _guides(paths, prefix, count):
+    guides = []
+    for number, path in enumerate(sorted(paths), start=1):
+        guide_id = f"{prefix}{number:02d}"
+        title, _, body = path.read_text(encoding="utf-8").partition("\n")
+        if not title.startswith(f"# {guide_id}") or not body.strip():
+            raise ValueError(f"{path}: expected heading for {guide_id} and a body")
+        guides.append({
+            "id": guide_id, "title": title[2:], "body": body.strip(),
+            "file": path.relative_to(APP.parent).as_posix(),
+        })
+    if len(guides) != count:
+        raise ValueError(f"{prefix}: expected {count} documents, found {len(guides)}")
+    return guides
+
+
 def build_data() -> dict:
     knowledge = APP.parent / "knowledge"
     bible = read_bible(knowledge)
-    return {"version": "3.0", **bible, **parse_lessons(knowledge, bible["cases"])}
+    lessons = parse_lessons(knowledge, bible["cases"])
+    shards = _read_shards(bible["cases"], lessons["questions"])
+    for records, kind in [(bible["cases"], "cases_friendly"), (lessons["questions"], "questions_friendly")]:
+        for record in records:
+            record["friendly"] = shards[kind][record["id"]]
+    return {
+        "version": "3.0", **bible, **lessons,
+        "pr_reviews": [shards["pr_review"][key] for key in sorted(shards["pr_review"])],
+        "incidents": [shards["incidents"][key] for key in sorted(shards["incidents"])],
+        "ops_playbooks": _guides(knowledge.glob("ops/[0-9][0-9]*.md"), "D", 4),
+        "labs": _guides(APP.parent.glob("labs/[0-9][0-9]*/README.md"), "F", 10),
+    }
 
 
 def main():
