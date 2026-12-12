@@ -595,7 +595,11 @@ ${esc(state.notes[q.id] || '')}</textarea>
       <div class="prose" id="solution">${revealed ? answer(q) : ''}</div>`;
   }
   return `<div class="heading"><div class="row heading-group"><h1>コードレビュー道場</h1>${progress()}</div>${segments(modeLabels, mode, 'mode')}</div>
-    ${reviewInfo(q)}${listToggle(list.length)}<div class="workspace">${qList(list)}<article class="panel exercise">${body}</article></div>`;
+    ${reviewInfo(q)}
+    <details class="terms panel"><summary>CS基礎演習　集合・キュー・計算量を実装から学ぶ</summary>
+      <div class="prose">${markdown(window.__KB_DATA__.cs_fundamentals)}</div>
+    </details>
+    ${listToggle(list.length)}<div class="workspace">${qList(list)}<article class="panel exercise">${body}</article></div>`;
 }
 function switchMode(value) {
   mode = value;

@@ -239,6 +239,7 @@ def parse_lessons(knowledge: Path, cases: list) -> dict:
     standards = knowledge / "standards" / "PRODUCTION_STANDARDS_3LAYER_v3.0.md"
     return {
         "questions": _parse_questions(drills.read_text(encoding="utf-8"), by_id),
+        "cs_fundamentals": (knowledge / "drills/cs_fundamentals.md").read_text(encoding="utf-8"),
         "standards": _parse_standards(standards.read_text(encoding="utf-8"), by_id),
     }
 
