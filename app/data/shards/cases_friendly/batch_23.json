@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "batch_id": "A23",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0111",
+      "tldr_one_liner": "前に動いたひな型に戻しても、組み合わせる設定が新しいままだと、当時と違う動きになり得るよ。",
+      "background_for_beginners": "まず、アプリを動かす材料を二つ並べてみよう。Argo CD（＝アプリを指定した状態にそろえる道具のこと）では、チャート（＝アプリの動かし方をまとめたひな型のこと）と、そこに入れる設定を別々の場所から取ってこられるよ。前に動いた版に戻すことを、ロールバック（＝過去の記録を選んでやり直すこと）と呼ぶんだ。",
+      "analogy": "たとえば、前に好評だったケーキをもう一度焼こう。昔のレシピに「１袋」と書いてあっても、今の粉は１袋の量が違うかもしれないね。当時のレシピと当時の袋をセットで思い出すと、どこがずれたか分かるよ。",
+      "vibe_coder_thought": "「前に動いたひな型を選んだし、設定も当時のものになるよね！」",
+      "crash_story_3steps": [
+        "例として、ひな型Ａと設定Ｘで動いていたアプリを、ＢとＹに更新したとしよう。調子が悪いので、担当者が前の版に戻そうとするよ。",
+        "ひな型だけＡに戻すと、組み合わせはＡとＹになるね。やり直すたびに最新の設定を取りに行けば、今度はＺに変わるかもしれない。",
+        "これでは前に動いた組を再現できないよ。復旧したつもりでも、利用者の困りごとが続きかねないんだ。"
+      ],
+      "fix_in_plain_japanese": "Argo CDは履歴ID（＝過去の記録を一つ選ぶ番号のこと）から、各材料の置き場所と版を一緒に取り出すよ。やり直すときも最新の版を探し直さず、選んだＡとＸを使うんだ。ただし、反映のしかたには今の設定を使うよ。この戻し方ではフック（＝更新の途中などに挟む追加作業のこと）を省くので、保存した注文の形式まで自動で戻るとは限らないんだ。自分のサービスなら、新しく入った注文を旧版でも読めるか先に確かめてね。",
+      "senior_check_phrase": "やり直すときも材料は同じ組で、旧版から今の注文を読めるかな？",
+      "glossary": [
+        {
+          "term": "Argo CD",
+          "meaning": "記録した指示と実際に動いているアプリを見比べ、指示に合わせる道具だよ。"
+        },
+        {
+          "term": "チャート",
+          "meaning": "アプリをどう動かすかを書いたひな型の集まりだよ。外から設定を入れて使えるんだ。"
+        },
+        {
+          "term": "ロールバック",
+          "meaning": "問題が起きたときに、以前の版をもう一度使うことだよ。"
+        },
+        {
+          "term": "履歴ID",
+          "meaning": "どの回の記録を使いたいかを伝える番号だよ。"
+        },
+        {
+          "term": "フック",
+          "meaning": "更新の前後などに行うよう予約した作業だよ。保存する情報の形を変える作業が一例だね。"
+        }
+      ],
+      "diagram_caption": "上の「ＡとＸ」が目標だよ。下へたどって、ひな型Ａの隣に来た設定を見比べてね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>ひな型と設定を同じ履歴から選ぶ</title><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 0)\"><rect x=\"1\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"16\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"37\" font-weight=\"700\">危険｜ひな型だけ戻す</text><rect x=\"18\" y=\"60\" width=\"268\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"152\" y=\"82\" font-weight=\"500\">前に動いた組は「ＡとＸ」</text><path d=\"M85 96v15\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M80 109h10l-5 7Z\" fill=\"#0f766e\"/><path d=\"M219 96v15\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M214 109h10l-5 7Z\" fill=\"#dc2626\"/><rect x=\"24\" y=\"118\" width=\"122\" height=\"50\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"85\" y=\"138\" font-weight=\"700\">ひな型</text><text x=\"85\" y=\"158\" font-weight=\"700\">旧版 Ａ</text><rect x=\"158\" y=\"118\" width=\"122\" height=\"50\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"219\" y=\"138\" font-weight=\"700\">設定</text><text x=\"219\" y=\"158\" font-weight=\"700\">新版 Ｙ</text><path d=\"M85 171v10h134v-10\" stroke=\"#dc2626\" stroke-width=\"2\" fill=\"none\"/><path d=\"M152 181v9\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M147 188h10l-5 7Z\" fill=\"#dc2626\"/><rect x=\"18\" y=\"197\" width=\"268\" height=\"40\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"222\" font-weight=\"700\">ＡとＹでは動きが変わり得る</text></g><g transform=\"translate(328 0)\"><rect x=\"1\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"10\" y=\"16\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"37\" font-weight=\"700\">安全｜同じ履歴から両方戻す</text><rect x=\"18\" y=\"60\" width=\"268\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"152\" y=\"82\" font-weight=\"500\">前に動いた組は「ＡとＸ」</text><path d=\"M85 96v15\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M80 109h10l-5 7Z\" fill=\"#0f766e\"/><path d=\"M219 96v15\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M214 109h10l-5 7Z\" fill=\"#059669\"/><rect x=\"24\" y=\"118\" width=\"122\" height=\"50\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"85\" y=\"138\" font-weight=\"700\">ひな型</text><text x=\"85\" y=\"158\" font-weight=\"700\">旧版 Ａ</text><rect x=\"158\" y=\"118\" width=\"122\" height=\"50\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"219\" y=\"138\" font-weight=\"700\">設定</text><text x=\"219\" y=\"158\" font-weight=\"700\">旧版 Ｘ</text><path d=\"M85 171v10h134v-10\" stroke=\"#059669\" stroke-width=\"2\" fill=\"none\"/><path d=\"M152 181v9\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M147 188h10l-5 7Z\" fill=\"#059669\"/><rect x=\"18\" y=\"197\" width=\"268\" height=\"40\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"222\" font-weight=\"700\">やり直してもＡとＸ</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0112",
+      "tldr_one_liner": "手で旧版に戻せても、自動で見に行く指示が新版のままだと、再開した途端にまた新版に変わりかねないよ。",
+      "background_for_beginners": "今動いている版と、これから動かしたい版を、別々の欄に書いてみよう。Argo CD（＝アプリを指定した状態にそろえる道具のこと）は、Git（＝ファイルの変更を記録しておける仕組みのこと）に書いた指示を目標にできるよ。自動同期（＝違いを見つけたら自動で目標にそろえる働きのこと）が有効だと、履歴から旧版に戻す操作は受け付けないんだ。",
+      "analogy": "たとえば、店内の音楽を毎朝、予定表どおりに流す機械を想像してね。機械を止めて昨日の曲をかけても、予定表には今日の曲が残っているよ。昨日の曲を流し続けたいなら、再開前に予定表も書き直そう。",
+      "vibe_coder_thought": "「旧版の画面が出た！もう自動で動かしていいよね！」",
+      "crash_story_3steps": [
+        "新版で困ったことが起きたので、担当者が自動同期を止めてから、履歴を選んで旧版に戻すよ。",
+        "旧版が動いたところで安心して、Gitの指示を新版のままにして自動同期を再開したとしよう。",
+        "道具から見ると、旧版のほうが指示とずれているんだ。新版がもう一度反映され、同じ不具合が戻ってくるおそれがあるよ。"
+      ],
+      "fix_in_plain_japanese": "Argo CDの画面では、まず自動同期を明示的にオフにして、更新が終わってから戻したい履歴の番号を送るよ。別々の操作だから、戻すほうだけ失敗したら、停止中だと担当者に知らせよう。ApplicationSet（＝親の指示から子のアプリの設定を作る仕組みのこと）を使うなら、親が作り直しても停止が続くように親の指示も確認してね。旧版に戻せたら、Gitの指示も旧版にそろえてから自動同期を再開しよう。最後に、もう一度見比べても旧版のままか確かめるんだ。",
+      "senior_check_phrase": "再開したら、親の設定とGitはどの版を動かそうとするかな？",
+      "glossary": [
+        {
+          "term": "Argo CD",
+          "meaning": "アプリの今の状態を、あらかじめ書いておいた指示に合わせる道具だよ。"
+        },
+        {
+          "term": "Git",
+          "meaning": "いつ、どのファイルをどう変えたかを残せる仕組みだよ。ここでは動かしたい版の指示を管理するんだ。"
+        },
+        {
+          "term": "自動同期",
+          "meaning": "人が毎回ボタンを押さなくても、指示とのずれを直してくれる働きだよ。"
+        },
+        {
+          "term": "ApplicationSet",
+          "meaning": "共通の指示をもとに複数のアプリの設定を作る仕組みだよ。子の設定だけを変えても、親が作り直すことがあるんだ。"
+        }
+      ],
+      "diagram_caption": "中央の二つの欄を指で追ってみて。再開したときに、動いている版と目標が一致しているのはどっちかな？",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>自動同期を再開する前の目標の違い</title><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 0)\"><rect x=\"1\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"16\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"37\" font-weight=\"700\">危険｜指示は新版のまま</text><rect x=\"18\" y=\"59\" width=\"268\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"81\" font-weight=\"700\">自動同期を停止して旧版へ</text><path d=\"M152 95v10\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M147 103h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"17\" y=\"112\" width=\"125\" height=\"48\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"79.5\" y=\"131\" font-weight=\"500\">動いている版</text><text x=\"79.5\" y=\"151\" font-weight=\"500\">旧版</text><rect x=\"162\" y=\"112\" width=\"125\" height=\"48\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"224.5\" y=\"131\" font-weight=\"700\">Git の指定</text><text x=\"224.5\" y=\"151\" font-weight=\"700\">新版のまま</text><text x=\"152\" y=\"141\" font-weight=\"700\">≠</text><text x=\"152\" y=\"179\" font-weight=\"500\">自動同期を再開すると…</text><path d=\"M152 187v10\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M147 195h10l-5 7Z\" fill=\"#dc2626\"/><rect x=\"18\" y=\"204\" width=\"268\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"226\" font-weight=\"700\">また新版に変わり得る</text></g><g transform=\"translate(328 0)\"><rect x=\"1\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"10\" y=\"16\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"37\" font-weight=\"700\">安全｜指示も旧版にそろえる</text><rect x=\"18\" y=\"59\" width=\"268\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"81\" font-weight=\"700\">自動同期を停止して旧版へ</text><path d=\"M152 95v10\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M147 103h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"17\" y=\"112\" width=\"125\" height=\"48\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"79.5\" y=\"131\" font-weight=\"500\">動いている版</text><text x=\"79.5\" y=\"151\" font-weight=\"500\">旧版</text><rect x=\"162\" y=\"112\" width=\"125\" height=\"48\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"224.5\" y=\"131\" font-weight=\"700\">Git の指定</text><text x=\"224.5\" y=\"151\" font-weight=\"700\">旧版に修正</text><text x=\"152\" y=\"141\" font-weight=\"700\">＝</text><text x=\"152\" y=\"179\" font-weight=\"500\">自動同期を再開すると…</text><path d=\"M152 187v10\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M147 195h10l-5 7Z\" fill=\"#059669\"/><rect x=\"18\" y=\"204\" width=\"268\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"226\" font-weight=\"700\">目標も旧版なので維持できる</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0113",
+      "tldr_one_liner": "新しい行き先が使える前に古い設定を片付けると、利用者が行き場を失い、元にも戻しにくくなるよ。",
+      "background_for_beginners": "引っ越しのように、アプリの入れ替えにも順番があるよ。Argo CD（＝アプリを指定した状態にそろえる道具のこと）では、同期ウェーブ（＝作業を番号で分けた段階のこと）を使って、同じ工程の中で小さい番号から変更を反映できるんだ。次へ進んでいいかは、ヘルス判定（＝使える状態になったかを確かめる仕組みのこと）に注目しよう。",
+      "analogy": "たとえば、駅の窓口を隣の建物へ移すとしよう。看板を付け終えても、新しい窓口に係員がいなければ切符は買えないよね。新しい窓口で切符を売れると確認してから案内を変えて、古い窓口を撤去する許可も別にもらおう。",
+      "vibe_coder_thought": "「順番を付けたし、最後に消す設定なら許可も待ってくれるよね！」",
+      "crash_story_3steps": [
+        "たとえば、担当者が新しい受付を用意し、次の段階で利用者の行き先を変えるようにしたとしよう。",
+        "準備を判定する仕組みがない場合や、判定を省く設定の場合は、まだ受付が使えなくても次へ進めるんだ。",
+        "そのまま古い設定まで消すと、新しい受付で利用者を迎えられず、前の受付へ戻す手がかりも失いかねないよ。"
+      ],
+      "fix_in_plain_japanese": "まず、新しい受付が使えるまで待てるように、ヘルス判定があって省かれていないか確かめよう。普段は大きい番号から順に削除するけれど、PruneLast（＝指定した削除を最後の段階へ送る設定のこと）を全部に付けると、同じ段階に集まって順番の差が消えるよ。削除の許可も待ちたいものには、別にPrune=confirm（＝今回の作業のための承認を待つ設定のこと）を使うんだ。承認の時刻が今回の作業開始と同じか、それより後かを確かめるから、前回の許可では消えないよ。",
+      "senior_check_phrase": "使えると確かめる段階、古いものを消す順番、今回の削除を許す人は決まっているかな？",
+      "glossary": [
+        {
+          "term": "Argo CD",
+          "meaning": "動いているアプリと指示を見比べて、必要な変更を反映する道具だよ。"
+        },
+        {
+          "term": "同期ウェーブ",
+          "meaning": "一度に変えずに済むよう、作業を順番に並べるためのグループだよ。"
+        },
+        {
+          "term": "ヘルス判定",
+          "meaning": "準備中なのか、もう使えるのかを見分ける仕組みだよ。"
+        },
+        {
+          "term": "PruneLast",
+          "meaning": "不要になったものの削除を最後に回す設定だよ。いつ消すかを決めるんだ。"
+        },
+        {
+          "term": "Prune=confirm",
+          "meaning": "不要になったものを消す前に、今回の作業に対する許可を待つ設定だよ。"
+        }
+      ],
+      "diagram_caption": "右側で「待つ」が出てくる二か所を見てね。上は新しい受付の準備、下は古い設定を消す許可を待っているよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>使える状態と削除の許可を別々に待つ</title><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 0)\"><rect x=\"1\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"16\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"37\" font-weight=\"700\">危険｜準備も許可も待たない</text><rect x=\"14\" y=\"61\" width=\"82\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"55\" y=\"83\" font-weight=\"700\">準備</text><rect x=\"106\" y=\"61\" width=\"184\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"198\" y=\"83\" font-weight=\"700\">準備中でも進む</text><path d=\"M55 96v5\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M50 99h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"14\" y=\"107\" width=\"82\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"55\" y=\"129\" font-weight=\"700\">切り替え</text><rect x=\"106\" y=\"107\" width=\"184\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"198\" y=\"129\" font-weight=\"500\">行き先を変更</text><path d=\"M55 142v5\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M50 145h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"14\" y=\"153\" width=\"82\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"55\" y=\"175\" font-weight=\"700\">片付け</text><rect x=\"106\" y=\"153\" width=\"184\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"198\" y=\"175\" font-weight=\"700\">旧設定を削除</text><rect x=\"14\" y=\"199\" width=\"276\" height=\"40\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"224\" font-weight=\"700\">使えず、戻り先も失い得る</text></g><g transform=\"translate(328 0)\"><rect x=\"1\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"10\" y=\"16\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"37\" font-weight=\"700\">安全｜二つの確認を分ける</text><rect x=\"14\" y=\"61\" width=\"82\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"55\" y=\"83\" font-weight=\"700\">準備</text><rect x=\"106\" y=\"61\" width=\"184\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"198\" y=\"83\" font-weight=\"700\">使えるまで待つ</text><path d=\"M55 96v5\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M50 99h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"14\" y=\"107\" width=\"82\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"55\" y=\"129\" font-weight=\"700\">切り替え</text><rect x=\"106\" y=\"107\" width=\"184\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"198\" y=\"129\" font-weight=\"500\">行き先を変更</text><path d=\"M55 142v5\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M50 145h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"14\" y=\"153\" width=\"82\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"55\" y=\"175\" font-weight=\"700\">片付け</text><rect x=\"106\" y=\"153\" width=\"184\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"198\" y=\"175\" font-weight=\"700\">今回の承認を待つ</text><rect x=\"14\" y=\"199\" width=\"276\" height=\"40\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"224\" font-weight=\"700\">承認後に対象だけ削除</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0114",
+      "tldr_one_liner": "許可した人の印が付いていても、どこから来た何版かを見落とすと、頼んだものとは別の版を使いかねないよ。",
+      "background_for_beginners": "まず、アプリを動かすための設定が届いたところを想像してね。Argo CD（＝アプリを指定した状態にそろえる道具のこと）は、Git（＝ファイルの変更を記録する仕組みのこと）から設定を取ってこられるよ。電子署名（＝ある鍵でどの内容に印を付けたか確かめられる仕組みのこと）が正しくても、今回頼んだ版かどうかは別に確かめる必要があるんだ。",
+      "analogy": "たとえば、学校から第２版の遠足のしおりを受け取る日だよ。校長先生の本物の印があっても、第１版には変更前の集合時刻が載っているかもしれないね。学校名と印と版を、一つずつ指さして確認しよう。",
+      "vibe_coder_thought": "「署名の確認でエラーが出ていないから、頼んだ版で間違いないね！」",
+      "crash_story_3steps": [
+        "担当者が、使いたい版を名前で指定するよ。ところが、同じ短い名前が別の版を指す場合があるんだ。",
+        "短い名前の一致だけで選ぶと、別の版を調べることがあるよ。しかも、取得先に合う検査の決まりが一つもなければ、署名の検査自体が行われないんだ。",
+        "これでは、署名を調べたのか、許可した人が今回の版に印を付けたのかが分からないね。意図しない版を使ってしまうおそれがあるよ。"
+      ],
+      "fix_in_plain_japanese": "Argo CDはHEAD（＝Gitで参照先を示す特別な名前のこと）の行き先をたどれるとき、同じ短い名前よりそちらを優先するよ。たどれないときは短い名前を使う場合もあるんだ。署名が必要な取得先ごとに、有効な検査の決まりが一つだけ当たるようにしよう。Gitでは署名が正しいかに加えて、許可鍵（＝署名の確認に使ってよいと決めた鍵のこと）か、その鍵にひも付く署名用の鍵かも確かめるよ。Helm（＝アプリの設定一式をまとめて扱う道具のこと）では、署名と鍵に加え、中身の指紋（＝ファイルから計算した目印のこと）と名前、版を指定したときはその細かな違いまで照合するよ。",
+      "senior_check_phrase": "検査は実際に走って、取得先と署名した人と使いたい版が全部そろったかな？",
+      "glossary": [
+        {
+          "term": "Argo CD",
+          "meaning": "どの版を動かしたいかという指示に合わせて、アプリに変更を反映する道具だよ。"
+        },
+        {
+          "term": "Git",
+          "meaning": "ファイルを変えた記録を残し、過去の版も選べるようにする仕組みだよ。"
+        },
+        {
+          "term": "電子署名",
+          "meaning": "内容と、印を付けた人の鍵との対応を後から調べられる電子的な印だよ。"
+        },
+        {
+          "term": "HEAD",
+          "meaning": "Gitで、今どの版を指しているかをたどるための名前だよ。"
+        },
+        {
+          "term": "許可鍵",
+          "meaning": "誰の署名を受け入れるか、前もって決めておいた照合用の鍵だよ。"
+        },
+        {
+          "term": "Helm",
+          "meaning": "アプリの設定をひとまとめにして配ったり使ったりする道具だよ。ここでの照合は、別に必要になる他の設定一式までは含まないよ。"
+        },
+        {
+          "term": "中身の指紋",
+          "meaning": "ファイルの内容から計算した目印だよ。届いたものが記録と同じかを比べられるんだ。"
+        }
+      ],
+      "diagram_caption": "図はHelmで版を指定した例だよ。どちらも署名は正しいのに、右側ではなぜ止まるのかを見てみよう。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>署名が正しくても要求した版と違えば止める</title><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 0)\"><rect x=\"1\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"16\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"37\" font-weight=\"700\">危険｜署名だけで安心</text><rect x=\"18\" y=\"59\" width=\"268\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"81\" font-weight=\"700\">例　依頼は第２版、届いたのは第１版</text><path d=\"M152 94v9\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M147 101h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"18\" y=\"110\" width=\"268\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"152\" y=\"132\" font-weight=\"500\">署名は正しく、許可した鍵と一致</text><rect x=\"18\" y=\"150\" width=\"268\" height=\"34\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"172\" font-weight=\"700\">依頼した版との照合を省く</text><path d=\"M152 186v9\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M147 193h10l-5 7Z\" fill=\"#dc2626\"/><rect x=\"18\" y=\"202\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"225\" font-weight=\"700\">別の版を受け取りかねない</text></g><g transform=\"translate(328 0)\"><rect x=\"1\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"10\" y=\"16\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"37\" font-weight=\"700\">安全｜依頼した版まで確認</text><rect x=\"18\" y=\"59\" width=\"268\" height=\"34\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"81\" font-weight=\"700\">例　依頼は第２版、届いたのは第１版</text><path d=\"M152 94v9\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M147 101h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"18\" y=\"110\" width=\"268\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"152\" y=\"132\" font-weight=\"500\">署名は正しく、許可した鍵と一致</text><rect x=\"18\" y=\"150\" width=\"268\" height=\"34\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"172\" font-weight=\"700\">中身・名前・依頼した版も照合</text><path d=\"M152 186v9\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M147 193h10l-5 7Z\" fill=\"#059669\"/><rect x=\"18\" y=\"202\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"225\" font-weight=\"700\">第１版なのでここで止める</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0115",
+      "tldr_one_liner": "作る道具の版を決めても、途中で使う材料や完成品を付け替えられる名札で選ぶと、確認した中身とずれかねないよ。",
+      "background_for_beginners": "アプリを配れる形に組み立てる作業を、ビルド（＝材料を集めて完成品を作ること）と呼ぶよ。ここで作るのはイメージ（＝アプリと動かすのに必要なものをまとめた荷物のこと）なんだ。タグ（＝どの荷物を使うか示す付け替え可能な名札のこと）は、同じ名前でも、見る時によって別の荷物を指すことがあるよ。そこで役立つのが、ダイジェスト（＝中身から計算する指紋のような値のこと）なんだ。",
+      "analogy": "たとえば、お弁当屋さんの「本日のおすすめ」を朝に試食したとしよう。昼には同じ札の下に別のお弁当が並ぶかもしれないね。試食したものと同じお弁当を届けたいなら、材料の記録を残して、出荷する箱も製造番号で指定しよう。",
+      "vibe_coder_thought": "「組み立てる道具の版は決めたし、完成品も同じ名前で取れば大丈夫！」",
+      "crash_story_3steps": [
+        "担当者が、ビルドを手伝う道具の版を決めるよ。でも、その道具が途中で取り寄せる補助用のイメージは、別に選ばれる材料なんだ。",
+        "そこが決まっていないと、次に作るときに材料が変わり得るよ。さらに、完成品Ａを確認した後で、同じタグがＢを指すこともあるんだ。",
+        "使う直前にタグで選び直すと、確認したＡとは違うＢが動きかねないよ。これでは、どの中身を確かめたのか追いにくいね。"
+      ],
+      "fix_in_plain_japanese": "Argo CD（＝アプリを指定した状態にそろえる道具のこと）自体を作る工程を見てみよう。主な組み立て用の道具は版を示す番号を省略せずに指定し、補助用のイメージもダイジェストで固定しているよ。配布するときは、配布先ごとの名前にビルドが返したダイジェストを付けるよ。それをCosign（＝電子的な印を扱う道具のこと）に渡して署名（＝誰がどの中身に印を付けたか後から確かめられるようにすること）するんだ。使う側では、許可した作成元と手順による署名かを確かめて、そのときのダイジェストをそのまま動かす指示に書こう。",
+      "senior_check_phrase": "途中で取り寄せる材料も決めて、署名を確かめた指紋をそのまま動かす指示に渡せているかな？",
+      "glossary": [
+        {
+          "term": "ビルド",
+          "meaning": "材料を集め、アプリを配ったり動かしたりできる形に組み立てる作業だよ。"
+        },
+        {
+          "term": "イメージ",
+          "meaning": "必要なものを一つにまとめた荷物だよ。作るときに使う荷物と、完成して配る荷物があるんだ。"
+        },
+        {
+          "term": "タグ",
+          "meaning": "後で別の荷物に付け替えられる名前だよ。名前が同じでも中身が同じとは限らないんだ。"
+        },
+        {
+          "term": "Argo CD",
+          "meaning": "アプリの状態を指定に合わせる道具だよ。ここではこの道具を作って配る側に注目しているよ。"
+        },
+        {
+          "term": "ダイジェスト",
+          "meaning": "中身から計算する目印だよ。名前が変わっても、同じ中身なら同じ値になるんだ。"
+        },
+        {
+          "term": "Cosign",
+          "meaning": "配るものに電子的な印を付けたり、その印と中身の対応を調べたりする道具だよ。"
+        },
+        {
+          "term": "署名",
+          "meaning": "どの中身に誰が印を付けたかを、後から確かめられるようにすることだよ。"
+        }
+      ],
+      "diagram_caption": "上は作る前の材料、下は完成品の選び方だよ。右側で、署名したＡの指紋をいつまで使っているか追ってみよう。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>作る材料を固定し、署名した完成品の指紋を使い続ける</title><rect width=\"640\" height=\"260\" rx=\"14\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(8 0)\"><rect x=\"1\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"10\" y=\"16\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"37\" font-weight=\"700\">危険｜名札を頼りに選ぶ</text><rect x=\"18\" y=\"58\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"81\" font-weight=\"700\">道具だけ固定、補助の材料は未固定</text><path d=\"M152 95v10\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M147 103h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"18\" y=\"112\" width=\"268\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"152\" y=\"134\" font-weight=\"500\">確認時の名札はＡを指す</text><path d=\"M152 148v12\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M147 158h10l-5 7Z\" fill=\"#dc2626\"/><rect x=\"18\" y=\"167\" width=\"268\" height=\"32\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"188\" font-weight=\"700\">動かす時に名札を読み直す</text><path d=\"M152 200v7\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M147 205h10l-5 7Z\" fill=\"#dc2626\"/><rect x=\"18\" y=\"214\" width=\"268\" height=\"28\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"233\" font-weight=\"700\">別のＢを指すかも</text></g><g transform=\"translate(328 0)\"><rect x=\"1\" y=\"8\" width=\"302\" height=\"244\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"10\" y=\"16\" width=\"284\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"37\" font-weight=\"700\">安全｜中身の指紋で選ぶ</text><rect x=\"18\" y=\"58\" width=\"268\" height=\"36\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"81\" font-weight=\"700\">道具と補助の材料を両方固定</text><path d=\"M152 95v10\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"M147 103h10l-5 7Z\" fill=\"#0f766e\"/><rect x=\"18\" y=\"112\" width=\"268\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"152\" y=\"134\" font-weight=\"500\">完成品Ａの指紋に署名</text><path d=\"M152 148v12\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M147 158h10l-5 7Z\" fill=\"#059669\"/><rect x=\"18\" y=\"167\" width=\"268\" height=\"32\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"188\" font-weight=\"700\">同じ指紋で確認して指定</text><path d=\"M152 200v7\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M147 205h10l-5 7Z\" fill=\"#059669\"/><rect x=\"18\" y=\"214\" width=\"268\" height=\"28\" rx=\"8\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"233\" font-weight=\"700\">確認したＡを使える</text></g></g></svg>"
+    }
+  ]
+}
