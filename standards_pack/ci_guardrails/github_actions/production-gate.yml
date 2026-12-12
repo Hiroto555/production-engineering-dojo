@@ -27,9 +27,28 @@ jobs:
           run_semgrep() {
             docker run --rm --network none -v "$PWD:/src:ro" "$IMAGE" semgrep "$@"
           }
-          for file in production_py.yml production_py.py production_ts.yml production_ts.ts; do
-            test -s "$PACK/semgrep/$file"
-          done
+          # 見本が丸ごと抜けた規則も、テスト実行前に見つけます。
+          docker run --rm -i --network none -v "$PWD:/src:ro" "$IMAGE" python3 - "$PACK/semgrep" <<'PY'
+          import sys
+          from pathlib import Path
+          from ruamel.yaml import YAML
+
+          directory = Path(sys.argv[1])
+          for language, comment in (("ts", "//"), ("py", "#")):
+              config = directory / f"production_{language}.yml"
+              rules = YAML(typ="safe").load(config)["rules"]
+              if not rules:
+                  raise SystemExit(f"{config} に規則がありません")
+              fixture = config.with_suffix(f".{language}")
+              lines = fixture.read_text().splitlines()
+              examples = {marker.strip() for marker, code in zip(lines, lines[1:])
+                          if code.strip() and not code.lstrip().startswith(comment)}
+              for rule in rules:
+                  for kind in ("ruleid", "ok"):
+                      marker = f"{comment} {kind}: {rule['id']}"
+                      if marker not in examples:
+                          raise SystemExit(f"{fixture} に {marker} とその例が必要です")
+          PY
           run_semgrep --test "$PACK/semgrep"
           run_semgrep scan --strict --metrics=off --disable-version-check \
             --config "$PACK/semgrep" --json src > "$RUNNER_TEMP/scan.json"
