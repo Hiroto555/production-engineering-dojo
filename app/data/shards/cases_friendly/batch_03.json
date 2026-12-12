@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "batch_id": "A03",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0011",
+      "tldr_one_liner": "引っ越しの荷物がどこまで届いたかを知らせる返事から、新しい組織の持ち主を決める鍵まで漏れてしまったんだ。",
+      "background_for_beginners": "仲間とやり取りする場所を、SlackからZulipへ引っ越すところを想像してね。ここでのお話は、新しい組織を作る途中でSlackの記録を取り込める場合だよ。記録をアップロード（＝手元のファイルを相手のコンピューターに送ること）すると、どこまで届いたかを確かめられるんだ。一方、作成者に届く確認キー（＝組織を作る手続きを最後まで進めるための秘密の合言葉のこと）は、作成者だけが持っていたいよね。",
+      "analogy": "たとえば、新居に荷物を送ったとしよう。「何箱届いた？」と聞いたら、配送票に新居の鍵まで付いてくるんだ。ほかの人に配送票が渡ったら、荷物も家も心配だよね。",
+      "vibe_coder_thought": "「組織を作る画面はちゃんと守ったし、荷物の進み具合を返すだけなら大丈夫だよね！」",
+      "crash_story_3steps": [
+        "組織を作る人が、Slackでのやり取りをまとめたファイルを送り始めたよ。",
+        "送信先のURL（＝ネット上の場所を示す住所のこと）が予想しやすく、進み具合を知らせる返事に確認キーまで入っていたんだ。その秘密が第三者にも漏れてしまったよ。",
+        "作成途中の組織を第三者に取られ、取り込んだ記録まで見られるおそれがあったんだ。さらに、SlackのBotトークン（＝取り込みのために預けた、自動で働く係の秘密の鍵のこと）まで知られかねなかったよ。"
+      ],
+      "fix_in_plain_japanese": "Zulipは送信先の住所に、毎回くじ引きのように選ぶ文字の並びを加えたよ。これで、ほかの人がその住所を言い当てるのはとても難しくなるんだ。自分で同じ仕組みを作るときは、配送票の中身も見直そうね。組織を作る鍵は登録の係が預かり、送信の係は進み具合に必要な情報だけを返すようにしよう。",
+      "senior_check_phrase": "送信先は予想しにくく、進み具合の返事に組織を作る鍵が混じっていないかな？",
+      "glossary": [
+        {
+          "term": "アップロード",
+          "meaning": "手元にあるファイルを相手のコンピューターへ送ることだよ。ここで送るのは引っ越し用の記録だね。"
+        },
+        {
+          "term": "確認キー",
+          "meaning": "組織を作り始めた人に届く、手続きの続きに必要な秘密の合言葉だよ。"
+        },
+        {
+          "term": "URL",
+          "meaning": "ネット上のどの場所に用事があるかを示す住所だよ。ここでは送りかけの荷物にも住所があるんだ。"
+        },
+        {
+          "term": "Botトークン",
+          "meaning": "自動で働く係がSlackに仕事を頼むときに使う秘密の鍵だよ。組織を作る鍵とは別に預けていたものだね。"
+        }
+      ],
+      "diagram_caption": "中央の青緑の帯が、荷物の送り先だよ。右で住所に加わった、毎回変わる部分を見てね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>Slackの記録を送る先の住所に加えた工夫</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"6\" y=\"6\" width=\"292\" height=\"38\" rx=\"8\" fill=\"#fee2e2\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　住所を予想しやすい</text><text x=\"152\" y=\"69\" font-size=\"14\" font-weight=\"700\">引っ越し用ファイルの送り先</text><rect x=\"16\" y=\"81\" width=\"272\" height=\"43\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"152\" y=\"108\" font-size=\"14\" font-weight=\"700\">組織の仮番号</text><path d=\"M152 131v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"151\" width=\"272\" height=\"36\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"152\" y=\"174\" font-size=\"13\">進み具合の返事に作成の鍵</text><rect x=\"6\" y=\"198\" width=\"292\" height=\"40\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">作成の鍵が第三者に漏れる</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"6\" y=\"6\" width=\"292\" height=\"38\" rx=\"8\" fill=\"#d1fae5\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M21 25l4 4 6 -8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　住所を予想しにくい</text><text x=\"152\" y=\"69\" font-size=\"14\" font-weight=\"700\">引っ越し用ファイルの送り先</text><rect x=\"16\" y=\"81\" width=\"272\" height=\"43\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"80\" y=\"108\" font-size=\"14\" font-weight=\"700\">組織の仮番号</text><text x=\"142\" y=\"108\" font-size=\"14\" font-weight=\"700\">＋</text><rect x=\"158\" y=\"87\" width=\"122\" height=\"31\" rx=\"8\" fill=\"#fff\"/><text x=\"219\" y=\"107\" font-size=\"13\">毎回変わる文字</text><path d=\"M152 131v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"151\" width=\"272\" height=\"36\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"152\" y=\"174\" font-size=\"13\">第三者が送り先を当てにくい</text><rect x=\"6\" y=\"198\" width=\"292\" height=\"40\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">作成の鍵を守る</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0012",
+      "tldr_one_liner": "招待状を持っている人が、会社で決めた本人確認を終えないまま仲間に加われてしまったんだ。",
+      "background_for_beginners": "Zulipには、何人もの仲間に同じ招待状を配れる再利用可能な招待リンク（＝繰り返し使える参加用の案内先のこと）があるよ。会社によっては、本人確認をSSO（＝会社などの共通の窓口で一度本人だと確かめてもらい、いくつものサービスに入れる仕組みのこと）に任せているんだ。招待状は「参加していいよ」の印で、会社の窓口では「あなたは誰かな」を確かめるよ。",
+      "analogy": "たとえば、社員向けの見学会で、同じ案内状を部署のみんなに配ったとしよう。受付では案内状と社員証を見せる決まりだよ。案内状を持っていても、社員証を見せる用事はまだ残っているよね。",
+      "vibe_coder_thought": "「参加画面には会社の本人確認ボタンだけを出したし、これで全員そこで確認するよね！」",
+      "crash_story_3steps": [
+        "外部の窓口での本人確認だけを認める組織で、有効な共通の招待状と、組織が認めるメールアドレスを持つ人が登録を始めたよ。",
+        "画面には会社の窓口が案内されていたよ。ところが、登録を受け付ける側では、この招待から来た人に会社の本人確認を求めるチェックが抜けていたんだ。",
+        "会社での本人確認が済んでいなくても登録が成立したよ。招待で決まっていた役割が付き、指定された会話の部屋にも参加できてしまったんだ。"
+      ],
+      "fix_in_plain_japanese": "Zulipは、繰り返し使える招待でも、登録の受付で組織が認めた本人確認の方法を確かめるようにしたよ。もう一か所、大切なのが登録を決める最後の場面なんだ。ここでも今の決まりを調べ、必要な外部の本人確認が済んでいなければ登録を止めるよ。これなら、会社が決まりを変える前に届いた確認の案内にも、今の決まりが効くね。",
+      "senior_check_phrase": "招待は有効で、登録が決まるその時点で会社が求める本人確認も済んでいるかな？",
+      "glossary": [
+        {
+          "term": "再利用可能な招待リンク",
+          "meaning": "一人が使ったあとも、ほかの人が同じ案内先から参加を申し込める招待状だよ。"
+        },
+        {
+          "term": "SSO",
+          "meaning": "会社などの共通の窓口で本人と確認してもらう仕組みだよ。その確認をいくつものサービスで使えるんだ。"
+        }
+      ],
+      "diagram_caption": "同じ招待状を持つ人を左右で比べよう。右は二つ目の確認が済むまで登録を待っているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>招待が有効でも会社の本人確認がまだのとき</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"6\" y=\"6\" width=\"292\" height=\"38\" rx=\"8\" fill=\"#fee2e2\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　確認が一つ抜けた</text><rect x=\"14\" y=\"56\" width=\"276\" height=\"52\" rx=\"8\" fill=\"#ccfbf1\"/><circle cx=\"42\" cy=\"82\" r=\"13\" fill=\"#0f766e\"/><path d=\"M36 82l4 4 8 -9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"169\" y=\"87\" font-size=\"14\" font-weight=\"700\">共通の招待状は有効</text><rect x=\"14\" y=\"119\" width=\"276\" height=\"65\" rx=\"8\" fill=\"#fee2e2\"/><circle cx=\"42\" cy=\"151\" r=\"13\" fill=\"#dc2626\"/><path d=\"M36 151h12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"169\" y=\"145\" font-size=\"14\" font-weight=\"700\">会社での本人確認</text><text x=\"169\" y=\"168\" font-size=\"13\">済んだか確かめずに通す</text><rect x=\"6\" y=\"198\" width=\"292\" height=\"40\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">本人確認が未完でも登録成立</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"6\" y=\"6\" width=\"292\" height=\"38\" rx=\"8\" fill=\"#d1fae5\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M21 25l4 4 6 -8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　二つとも確かめる</text><rect x=\"14\" y=\"56\" width=\"276\" height=\"52\" rx=\"8\" fill=\"#ccfbf1\"/><circle cx=\"42\" cy=\"82\" r=\"13\" fill=\"#0f766e\"/><path d=\"M36 82l4 4 8 -9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"169\" y=\"87\" font-size=\"14\" font-weight=\"700\">共通の招待状は有効</text><rect x=\"14\" y=\"119\" width=\"276\" height=\"65\" rx=\"8\" fill=\"#d1fae5\"/><circle cx=\"42\" cy=\"151\" r=\"13\" fill=\"#059669\"/><path d=\"M39 146v10m6 -10v10\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"169\" y=\"145\" font-size=\"14\" font-weight=\"700\">会社での本人確認</text><text x=\"169\" y=\"168\" font-size=\"13\">まだ済んでいないと判定</text><rect x=\"6\" y=\"198\" width=\"292\" height=\"40\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">本人確認が済むまで登録を保留</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0013",
+      "tldr_one_liner": "自動でお知らせを送る係の持ち主が変わると、前の人が持つ鍵で新しい人の非公開の部屋にまで投稿できたんだ。",
+      "background_for_beginners": "Zulipで、お知らせを自動で投稿するBot（＝人に代わって決まった仕事をするプログラムのこと）を思い浮かべよう。Botを動かすときに使うのがAPIキー（＝そのBotとして仕事を頼むための秘密の鍵のこと）だよ。Botが投稿できるのは、持ち主が投稿できるチャンネル（＝仲間と話すための部屋のこと）なんだ。だから持ち主が変わると、届け先も変わるよ。",
+      "analogy": "たとえば、放送係が交代すると、マイクの音が届く教室も変わる学校を想像してね。前の係が同じマイクを使えるままだと、新しい係の教室に声が届くよね。放送ができても、教室の中の会話が聞こえるわけではないよ。",
+      "vibe_coder_thought": "「持ち主の名前を書き換えたから、これで引き継ぎは終わりだね！」",
+      "crash_story_3steps": [
+        "持ち主が変わる場面を二つ見てみよう。一つは普通にBotを譲るとき。もう一つは、利用を止められた人のBotを管理者が動かし直し、その管理者が持ち主になるときだよ。",
+        "どちらも投稿できる部屋は新しい持ち主に合わせて変わったのに、前の持ち主が知っている鍵がそのまま使えたよ。",
+        "前の人がBotの名前で新しい持ち主の非公開の部屋に投稿できたんだ。参加先の部屋の名前や説明、参加人数も見えたよ。部屋の会話の本文は読めなかったよ。"
+      ],
+      "fix_in_plain_japanese": "Zulipは、Botを別の人に譲れるのを組織の管理者に限ったよ。普通に譲るときは鍵を引き継ぎ、新しい持ち主に「前の人も鍵を持っているかも」と直接知らせるんだ。では、利用を止められた人のBotを管理者が動かし直して、持ち主が変わるときはどうかな？この場合はその場で新しい鍵を作り直し、古い鍵を使えなくしたよ。",
+      "senior_check_phrase": "持ち主が変わるとき、前の鍵が残る場合の通知と、鍵を作り直す場合の両方を確かめたかな？",
+      "glossary": [
+        {
+          "term": "Bot",
+          "meaning": "たとえば毎朝、決まった部屋にお知らせを届けてくれる自動の係だよ。"
+        },
+        {
+          "term": "APIキー",
+          "meaning": "自動の係に仕事を頼むときに使う秘密の鍵だよ。前の担当者の手元にも写しが残っているかもしれないね。"
+        },
+        {
+          "term": "チャンネル",
+          "meaning": "話題やチームごとに用意した会話の部屋だよ。招かれた人だけが参加する部屋もあるんだ。"
+        }
+      ],
+      "diagram_caption": "上の段は普通に譲る場合、下の段は利用停止中の人のBotを管理者が動かし直す場合だよ。右側で、二つの場面での鍵の扱いを見てね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>Botの持ち主が変わる二つの場面と鍵の扱い</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"6\" y=\"6\" width=\"292\" height=\"38\" rx=\"8\" fill=\"#fee2e2\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　両方で古い鍵が有効</text><g transform=\"translate(0 54)\"><rect x=\"12\" y=\"0\" width=\"280\" height=\"63\" rx=\"8\" fill=\"#fee2e2\"/><circle cx=\"35\" cy=\"31\" r=\"7\" fill=\"#dc2626\"/><circle cx=\"35\" cy=\"31\" r=\"3\" fill=\"#fff\"/><path d=\"M42 31h18m-4 0v6m-6 -6v4\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"177\" y=\"24\" font-size=\"14\" font-weight=\"700\">通常の譲渡</text><text x=\"177\" y=\"47\" font-size=\"13\">同じ鍵のまま通知なし</text></g><g transform=\"translate(0 125)\"><rect x=\"12\" y=\"0\" width=\"280\" height=\"63\" rx=\"8\" fill=\"#fee2e2\"/><circle cx=\"35\" cy=\"31\" r=\"7\" fill=\"#dc2626\"/><circle cx=\"35\" cy=\"31\" r=\"3\" fill=\"#fff\"/><path d=\"M42 31h18m-4 0v6m-6 -6v4\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"177\" y=\"24\" font-size=\"14\" font-weight=\"700\">前の持ち主が利用停止中</text><text x=\"177\" y=\"47\" font-size=\"13\">古い鍵のまま再開</text></g><rect x=\"6\" y=\"198\" width=\"292\" height=\"40\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">前の鍵で新しい部屋にも投稿可</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"6\" y=\"6\" width=\"292\" height=\"38\" rx=\"8\" fill=\"#d1fae5\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M21 25l4 4 6 -8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　譲渡は管理者だけ</text><g transform=\"translate(0 54)\"><rect x=\"12\" y=\"0\" width=\"280\" height=\"63\" rx=\"8\" fill=\"#d1fae5\"/><circle cx=\"35\" cy=\"31\" r=\"7\" fill=\"#059669\"/><circle cx=\"35\" cy=\"31\" r=\"3\" fill=\"#fff\"/><path d=\"M42 31h18m-4 0v6m-6 -6v4\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"177\" y=\"24\" font-size=\"14\" font-weight=\"700\">通常の譲渡</text><text x=\"177\" y=\"47\" font-size=\"13\">同じ鍵のまま新所有者に通知</text></g><g transform=\"translate(0 125)\"><rect x=\"12\" y=\"0\" width=\"280\" height=\"63\" rx=\"8\" fill=\"#d1fae5\"/><circle cx=\"35\" cy=\"31\" r=\"7\" fill=\"#059669\"/><circle cx=\"35\" cy=\"31\" r=\"3\" fill=\"#fff\"/><path d=\"M42 31h18m-4 0v6m-6 -6v4\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"177\" y=\"24\" font-size=\"14\" font-weight=\"700\">前の持ち主が利用停止中</text><text x=\"177\" y=\"47\" font-size=\"13\">新しい鍵に交換して再開</text></g><rect x=\"6\" y=\"198\" width=\"292\" height=\"40\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">通常は通知、再開時は鍵を交換</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0014",
+      "tldr_one_liner": "投稿に添える小さな見本を作る途中で、思わぬ相手につながり、投稿を扱う仕組みまで止まりかねなかったんだ。",
+      "background_for_beginners": "仲間にページの場所を送ると、投稿の下に小さな見本が付くことがあるよね。これがリンクプレビュー（＝行き先の中身を少しだけ先に見せる機能のこと）だよ。Zulipでは、ファイルを預けるサービスのDropboxの見本を作るために、サーバー（＝みんなの投稿などを受け付けて処理するコンピューターのこと）が相手のページを取り寄せていたんだ。",
+      "analogy": "たとえば、学級新聞の印刷係が、記事に添える写真をお店に注文する場面だよ。住所を確かめる人と注文する人で読み方が違うと、別のお店に頼んでしまうよね。届いた写真を開く作業で印刷係の手が止まると、新聞を待つほかのクラスまで困るんだ。",
+      "vibe_coder_thought": "「行き先は最初に見たし、投稿を仕上げるついでに見本も作っちゃおう！」",
+      "crash_story_3steps": [
+        "外のサイトと通信できて、画像や動画の見本を表示する設定の組織で、利用者がリンクを投稿したよ。",
+        "住所を確かめる係と実際に取りに行く係で、住所の読み方が違ったんだ。想定外の相手から届いたページを読み解く途中で、作業中の情報が壊れるおそれがあったよ。",
+        "見本を作る仕事も投稿を仕上げる仕事も一緒に動いていたんだ。急に止まると、同じ仕組みを使う別の組織にまで影響が広がりかねなかったよ。"
+      ],
+      "fix_in_plain_japanese": "Zulipは、投稿を仕上げる途中でDropboxのページを取り寄せるのをやめたよ。ほかのリンクと同じ係に任せて、投稿を送ったあとに見本を付けるようにしたんだ。この係は今回問題になった住所を、取り寄せる前に断ってくれるよ。作業中の情報を壊すおそれがあった、古いページの読み取り処理も取り除いたよ。",
+      "senior_check_phrase": "取りに行く前に行き先を確かめ、見本作りが失敗しても投稿を届けられるかな？",
+      "glossary": [
+        {
+          "term": "リンクプレビュー",
+          "meaning": "紹介したページを開く前に、どんな内容かが伝わるように添える小さな見本だよ。"
+        },
+        {
+          "term": "サーバー",
+          "meaning": "みんなの頼みを受けて仕事をするコンピューターだよ。ここでは投稿を届けたり、外から見本の材料を取り寄せたりするんだ。"
+        }
+      ],
+      "diagram_caption": "「投稿を届ける」がどこにあるか探してみよう。右では投稿が先に届き、見本はあとから付くよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>投稿とDropboxの見本作りの順番</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"6\" y=\"6\" width=\"292\" height=\"38\" rx=\"8\" fill=\"#fee2e2\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　投稿の途中で見本作り</text><rect x=\"18\" y=\"54\" width=\"268\" height=\"35\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"152\" y=\"77\" font-size=\"14\" font-weight=\"700\">投稿を仕上げ始める</text><path d=\"M152 93v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"18\" y=\"109\" width=\"268\" height=\"78\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"152\" y=\"131\" font-size=\"14\" font-weight=\"700\">投稿の係</text><path d=\"M37 141h230\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"152\" y=\"160\" font-size=\"13\">想定外の相手から取り寄せる</text><text x=\"152\" y=\"179\" font-size=\"13\">届いたページを読み解く</text><rect x=\"6\" y=\"198\" width=\"292\" height=\"40\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">読み取りで投稿まで止まり得る</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"6\" y=\"6\" width=\"292\" height=\"38\" rx=\"8\" fill=\"#d1fae5\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M21 25l4 4 6 -8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　投稿のあとに見本作り</text><rect x=\"18\" y=\"54\" width=\"268\" height=\"35\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"152\" y=\"77\" font-size=\"14\" font-weight=\"700\">投稿を届ける</text><path d=\"M152 93v12m-5 -5l5 5 5 -5\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"18\" y=\"109\" width=\"268\" height=\"78\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"152\" y=\"131\" font-size=\"14\" font-weight=\"700\">共通の見本係</text><path d=\"M37 141h230\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"152\" y=\"160\" font-size=\"13\">住所を確かめてから取り寄せる</text><text x=\"152\" y=\"179\" font-size=\"13\">あとから見本を付ける</text><rect x=\"6\" y=\"198\" width=\"292\" height=\"40\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">問題の住所なら取得前に止める</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0015",
+      "tldr_one_liner": "ファイルの続きを送る係に使わない機能が残っていて、別の組織の人のファイルまで読まれるおそれがあったんだ。",
+      "background_for_beginners": "大きなファイルを送っている途中で、電波が切れたことはあるかな？Zulipには再開可能アップロード（＝届いた分を残して続きから送れる仕組みのこと）があるよ。送り物を受け取る係がtusd（＝途中まで届いたファイルを預かってくれるソフトのこと）なんだ。この係には連結機能（＝すでに届いたファイルをつないで一つにする機能のこと）も付いていたよ。",
+      "analogy": "たとえば、学校の印刷室で、途中まで印刷したプリントの続きを頼めるとしよう。実は機械に、保管中のプリントをまとめて一冊にする機能も付いていたんだ。表紙に自分の名前を書けても、中に入れる友達のプリントには友達の許可がいるよね。",
+      "vibe_coder_thought": "「うちのアプリはファイルをつなぐ機能を使っていないし、設定はそのままでいいよね！」",
+      "crash_story_3steps": [
+        "Zulipがファイルの続きを送れるようにしたとき、使う予定のない連結機能も使える状態で残っていたよ。",
+        "新しくできるファイルは頼んだ人のものとして扱われたよ。ところが、材料になるファイルをその人が読んでいいかは確かめていなかったんだ。",
+        "影響は同じサーバー（＝ここでは複数の組織のファイルを預かるコンピューターのこと）の中で起きたよ。そこに利用登録があり、ファイルのURL（＝ネット上でのそのファイルの住所のこと）をすでに知っている人がいたとしよう。別の組織のファイルでも、その人に中身を読まれるおそれがあったんだ。"
+      ],
+      "fix_in_plain_japanese": "Zulipは、受け取り係のtusdを起動するときに、使っていない連結機能を切るようにしたよ。途中まで届いた分に続きを送る仕事は、そのままできるんだ。再発を防ぐなら、実際に使う設定で、連結はできず、続きの送信は最後までできると確かめようね。将来つなぐ機能が必要になったら、材料を一つずつ、頼んだ人が読んでいいか先に確かめよう。",
+      "senior_check_phrase": "受け取り係が動き始めたとき、使う予定のある機能だけが有効になっているかな？",
+      "glossary": [
+        {
+          "term": "再開可能アップロード",
+          "meaning": "途中で送信が止まっても、届いている分を送り直さずに済む仕組みだよ。"
+        },
+        {
+          "term": "tusd",
+          "meaning": "どこまで届いたかを覚えて、残りを受け取る係の名前だよ。"
+        },
+        {
+          "term": "連結機能",
+          "meaning": "すでに送ったものを材料にして、一つにつなげる機能だよ。"
+        },
+        {
+          "term": "サーバー",
+          "meaning": "利用者からの頼みを受け付けるコンピューターだよ。いくつもの組織で一緒に使うことがあるんだ。"
+        },
+        {
+          "term": "URL",
+          "meaning": "どのファイルかを指し示す住所だよ。住所を知っていても、中身を読んでいいかは別に確かめるよ。"
+        }
+      ],
+      "diagram_caption": "上の「続きから送る」と下の「つなぐ」を見比べてね。右で切ったスイッチは下の一つだけだよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>tusdを起動したときの二つの機能</title><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, sans-serif\" fill=\"#0f172a\" text-anchor=\"middle\"><g transform=\"translate(8 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"6\" y=\"6\" width=\"292\" height=\"38\" rx=\"8\" fill=\"#fee2e2\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#dc2626\"/><path d=\"M22 21l8 8m0 -8l-8 8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正前　使わない機能も有効</text><g transform=\"translate(0 57)\"><rect x=\"12\" y=\"0\" width=\"280\" height=\"59\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"95\" y=\"35\" font-size=\"14\" font-weight=\"700\">続きから送る</text><rect x=\"172\" y=\"16\" width=\"55\" height=\"27\" rx=\"14\" fill=\"#0f766e\"/><circle cx=\"213\" cy=\"29.5\" r=\"10\" fill=\"#fff\"/><text x=\"258\" y=\"35\" font-size=\"14\" font-weight=\"700\">入</text></g><g transform=\"translate(0 126)\"><rect x=\"12\" y=\"0\" width=\"280\" height=\"59\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"95\" y=\"35\" font-size=\"14\" font-weight=\"700\">ファイルをつなぐ</text><rect x=\"172\" y=\"16\" width=\"55\" height=\"27\" rx=\"14\" fill=\"#dc2626\"/><circle cx=\"213\" cy=\"29.5\" r=\"10\" fill=\"#fff\"/><text x=\"258\" y=\"35\" font-size=\"14\" font-weight=\"700\">入</text></g><rect x=\"6\" y=\"198\" width=\"292\" height=\"40\" rx=\"8\" fill=\"#fee2e2\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">材料を読んでよいか未確認</text></g><g transform=\"translate(328 8)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"244\" rx=\"12\" fill=\"#ffffff\"/><rect x=\"6\" y=\"6\" width=\"292\" height=\"38\" rx=\"8\" fill=\"#d1fae5\"/><circle cx=\"26\" cy=\"25\" r=\"10\" fill=\"#059669\"/><path d=\"M21 25l4 4 6 -8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"164\" y=\"30\" font-size=\"14\" font-weight=\"700\">修正後　必要な機能だけ有効</text><g transform=\"translate(0 57)\"><rect x=\"12\" y=\"0\" width=\"280\" height=\"59\" rx=\"8\" fill=\"#ccfbf1\"/><text x=\"95\" y=\"35\" font-size=\"14\" font-weight=\"700\">続きから送る</text><rect x=\"172\" y=\"16\" width=\"55\" height=\"27\" rx=\"14\" fill=\"#0f766e\"/><circle cx=\"213\" cy=\"29.5\" r=\"10\" fill=\"#fff\"/><text x=\"258\" y=\"35\" font-size=\"14\" font-weight=\"700\">入</text></g><g transform=\"translate(0 126)\"><rect x=\"12\" y=\"0\" width=\"280\" height=\"59\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"95\" y=\"35\" font-size=\"14\" font-weight=\"700\">ファイルをつなぐ</text><rect x=\"172\" y=\"16\" width=\"55\" height=\"27\" rx=\"14\" fill=\"#475569\"/><circle cx=\"186\" cy=\"29.5\" r=\"10\" fill=\"#fff\"/><text x=\"258\" y=\"35\" font-size=\"14\" font-weight=\"700\">切</text></g><rect x=\"6\" y=\"198\" width=\"292\" height=\"40\" rx=\"8\" fill=\"#d1fae5\"/><text x=\"152\" y=\"223\" font-size=\"14\" font-weight=\"700\">連結を止めても再開はできる</text></g></g></svg>"
+    }
+  ]
+}
