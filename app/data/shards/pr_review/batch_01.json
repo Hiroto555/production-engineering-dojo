@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "batch_id": "C01",
+  "kind": "pr_review",
+  "items": [
+    {
+      "id": "PRR-01",
+      "title": "ファイルを預かる前に、受付の返事を待とう",
+      "difficulty": "初級",
+      "domain": "認証",
+      "source_pe": "PE-0001",
+      "language": "ts",
+      "context": "ファイルを預かる窓口で、認証（＝利用者が誰かを確かめること）の返事を待たずに受付が進んでいたんだ。修正後の例で、返事を待つ行と、利用者番号がなければ受付を止める行の計2行をクリックしてね。その組み合わせが必要な理由を4つから選ぼう。",
+      "filename": "uploads/accept.ts",
+      "lines": [
+        { "no": 1, "text": "export async function acceptUpload(" },
+        { "no": 2, "text": "  req: NextApiRequest," },
+        { "no": 3, "text": "  res: NextApiResponse," },
+        { "no": 4, "text": ") {" },
+        { "no": 5, "text": "  const session = await getServerSession(req, res, authOptions);" },
+        { "no": 6, "text": "  if (!session?.user?.id) return res.status(401).end();" },
+        { "no": 7, "text": "  const userId = session.user.id;" },
+        { "no": 8, "text": "  const access = await checkUploadAccess(req, userId);" },
+        { "no": 9, "text": "  if (!access.allowed) return res.status(403).end();" },
+        { "no": 10, "text": "  return handleUpload(req, res, access);" },
+        { "no": 11, "text": "}" }
+      ],
+      "bug_lines": [5, 6],
+      "choices": [
+        { "id": "a", "label": "送信するファイルの大きさが、契約の上限に収まると分かるから" },
+        { "id": "b", "label": "返事が届いてから、本人を示す番号がある場合だけ先に進めるから" },
+        { "id": "c", "label": "送信先のチームに今も所属していると、この2行で分かるから" },
+        { "id": "d", "label": "ファイルの保存が終わったことを、受付で確認できるから" }
+      ],
+      "correct_choice": "b",
+      "explanation": "たとえば、受付で番号札をもらっても、まだ本人確認の結果は出ていないよね。ここで番号札に当たるのがPromise（＝あとで結果を受け取るための引換券のこと）だよ。5行目のawait（＝結果が出るまでここで待つ合図のこと）に注目しよう。待っていたのは、セッション（＝ログイン中の人についての記録のこと）があるかどうかの返事だね。記録がないときも、記録に利用者番号がないときも、6行目で受付を止めるんだ。番号が分かったら、8行目で「この人はここに送っていいかな」と確認できるね。",
+      "fixed_snippet": "  const session = await getServerSession(req, res, authOptions);\n  if (!session?.user?.id) return res.status(401).end();",
+      "glossary": [
+        { "term": "認証", "meaning": "受付で「あなたは誰ですか」を確かめることだよ。" },
+        { "term": "Promise", "meaning": "あとから答えを受け取るための引換券だよ。券をもらった時点では、答えはまだ分からないよ。" },
+        { "term": "await", "meaning": "答えが出るまで、この先の処理を待たせる合図だよ。" },
+        { "term": "セッション", "meaning": "ログインした人を、次の操作でも見分けるための記録だよ。" }
+      ]
+    },
+    {
+      "id": "PRR-02",
+      "title": "メールの「確認済み」はどんな返事？",
+      "difficulty": "初級",
+      "domain": "認証・入力検証",
+      "source_pe": "PE-0002",
+      "language": "py",
+      "context": "外部のログインサービスから届いた「false」という文字を、メールの確認が済んだ印と読み違えた事例だよ。この教材では、返事の欄がない場合は別扱いにして、真偽値（＝はい・いいえの二通りを表す値のこと）のTrueだけを確認済みにするよ。修正後の例で、Trueかどうかを厳密に比べる1行をクリックして、その理由を4つから選んでね。",
+      "filename": "login/email_check.py",
+      "lines": [
+        { "no": 1, "text": "def email_status(profile):" },
+        { "no": 2, "text": "    field = 'email_verified'" },
+        { "no": 3, "text": "    if field not in profile:" },
+        { "no": 4, "text": "        return 'missing'" },
+        { "no": 5, "text": "    answer = profile[field]" },
+        { "no": 6, "text": "    if answer is True:" },
+        { "no": 7, "text": "        return 'verified'" },
+        { "no": 8, "text": "    if answer is False:" },
+        { "no": 9, "text": "        return 'unverified'" },
+        { "no": 10, "text": "    return 'invalid'" }
+      ],
+      "bug_lines": [6],
+      "choices": [
+        { "id": "a", "label": "返事の欄が省略されたときに、未確認という返事と区別するため" },
+        { "id": "b", "label": "返事の文字を小文字にそろえて、表記の違いを吸収するため" },
+        { "id": "c", "label": "メールアドレスの書き方が正しいかを確かめるため" },
+        { "id": "d", "label": "文字で書いた返事を混ぜず、本物の「はい」だけを受け取るため" }
+      ],
+      "correct_choice": "d",
+      "explanation": "たとえば、紙に「はい」「いいえ」に丸を付ける欄と、自由に文字を書く欄があるとしよう。「false」と書いた欄にも文字は入っているよね。Pythonでは文字が入っているだけで、条件を満たしたと扱うことがあるんだ。そこで6行目の is True で「はい」に丸が付いたかを確かめるよ。この例では「false」という文字は10行目の形式違い、はっきりした「いいえ」は9行目の未確認になるんだ。欄そのものがないときは、4行目で「返事なし」と分けているね。",
+      "fixed_snippet": "    answer = profile[field]\n    if answer is True:\n        return 'verified'",
+      "glossary": [
+        { "term": "真偽値", "meaning": "はいをTrue、いいえをFalseで表すよ。文字を書き込む欄とは別の種類だよ。" },
+        { "term": "email_verified", "meaning": "メールの持ち主だと確認できたかを知らせる欄の名前だよ。" },
+        { "term": "is True", "meaning": "受け取ったものがTrueそのものかを確かめるPythonの書き方だよ。" }
+      ]
+    },
+    {
+      "id": "PRR-03",
+      "title": "資料を見せた部屋と、お知らせを送る部屋をそろえよう",
+      "difficulty": "中級",
+      "domain": "認可・テナント分離",
+      "source_pe": "PE-0031",
+      "language": "ts",
+      "context": "共有リンクで資料を開くとき、認可（＝その人に資料を見せてよいか確かめること）と閲覧通知で、部屋の取り違えがあったんだ。教材のテストでは、青組と赤組に資料室を一つずつ用意したよ。許可の確認先と通知先が両方ともリンクの所属先だと確かめる2行をクリックして、理由を4つから選んでね。",
+      "filename": "views/room-link.test.ts",
+      "lines": [
+        { "no": 1, "text": "test('閲覧の許可と通知はリンクの部屋にそろう', async () => {" },
+        { "no": 2, "text": "  const blue = await createTeamRoom('青組');" },
+        { "no": 3, "text": "  const red = await createTeamRoom('赤組');" },
+        { "no": 4, "text": "  const link = await saveRoomLink(blue.id);" },
+        { "no": 5, "text": "  const viewer = await addViewer(blue.id);" },
+        { "no": 6, "text": "  const calls = recordRoomCalls();" },
+        { "no": 7, "text": "  expect(blue.id).not.toBe(red.id);" },
+        { "no": 8, "text": "  const view = await openRoomLink(link.id, viewer);" },
+        { "no": 9, "text": "  expect(view.roomId).toBe(link.dataroomId);" },
+        { "no": 10, "text": "  expect(calls.permissionRooms).toEqual([link.dataroomId]);" },
+        { "no": 11, "text": "  expect(calls.notificationRooms).toEqual([link.dataroomId]);" },
+        { "no": 12, "text": "});" }
+      ],
+      "bug_lines": [10, 11],
+      "choices": [
+        { "id": "a", "label": "許可の確認も通知も、保存されたリンクの部屋だけを一度ずつ指したと分かるから" },
+        { "id": "b", "label": "青組と赤組の資料室に違う番号が付いたと分かるから" },
+        { "id": "c", "label": "画面に返した部屋の番号が、保存した番号と一致すると分かるから" },
+        { "id": "d", "label": "通知を受け取った人が、全員お知らせを読んだと分かるから" }
+      ],
+      "correct_choice": "a",
+      "explanation": "青組の資料室から「許可の確認」と「お知らせ」へ、矢印を2本引いてみよう。9行目で分かるのは、開いた部屋の番号だよ。裏でどこに連絡したかは、6行目から取っている記録を見ようね。10行目は許可の確認先、11行目は通知先を、保存したリンクの部屋番号と照らし合わせているよ。どちらも記録を丸ごと比べるから、赤組の番号が一つでも混じったら気づけるんだ。こうしてテナント分離（＝同じサービスを使う組織同士で資料やお知らせが混ざらないようにすること）を確かめるよ。",
+      "fixed_snippet": "  expect(calls.permissionRooms).toEqual([link.dataroomId]);\n  expect(calls.notificationRooms).toEqual([link.dataroomId]);",
+      "glossary": [
+        { "term": "認可", "meaning": "この人が、この資料を開いてもよいかを確かめることだよ。" },
+        { "term": "テナント分離", "meaning": "共同の建物でも、会社ごとに郵便受けを分けるような仕組みだよ。" },
+        { "term": "link.dataroomId", "meaning": "保存した共有リンクがどの資料室に属するかを示す番号だよ。" }
+      ]
+    },
+    {
+      "id": "PRR-04",
+      "title": "「ほかの端末からログアウト」で手元の端末はどうなる？",
+      "difficulty": "中級",
+      "domain": "認証・セッション管理",
+      "source_pe": "PE-0155",
+      "language": "ts",
+      "context": "ログアウトに成功したという返事だけでは、どの端末がログイン状態を延長できるか分からなかったんだ。教材のテストでは、同じ人が端末AとBを使い、Aから「ほかの端末からログアウト」を選ぶよ。操作後に両方の端末の更新（＝ログイン状態を延長すること）の可否を確かめる2行をクリックして、理由を4つから選んでね。",
+      "filename": "auth/logout-others.test.ts",
+      "lines": [
+        { "no": 1, "text": "test('ほかの端末からログアウトする', async () => {" },
+        { "no": 2, "text": "  const user = await createTestUser();" },
+        { "no": 3, "text": "  const deviceA = await signInOnNewDevice(user);" },
+        { "no": 4, "text": "  const deviceB = await signInOnNewDevice(user);" },
+        { "no": 5, "text": "  expect(await canRenew(deviceA)).toBe(true);" },
+        { "no": 6, "text": "  expect(await canRenew(deviceB)).toBe(true);" },
+        { "no": 7, "text": "  const result = await deviceA.logout({ scope: 'others' });" },
+        { "no": 8, "text": "  expect(result.status).toBe(204);" },
+        { "no": 9, "text": "  expect(await canRenew(deviceA)).toBe(true);" },
+        { "no": 10, "text": "  expect(await canRenew(deviceB)).toBe(false);" },
+        { "no": 11, "text": "});" }
+      ],
+      "bug_lines": [9, 10],
+      "choices": [
+        { "id": "a", "label": "操作を始める前は、両方の端末が更新できたと分かるから" },
+        { "id": "b", "label": "操作の直後に、発行済みの通行証がすべて使えなくなったと分かるから" },
+        { "id": "c", "label": "操作したAは更新できて、もう一方のBは更新できなくなったと分かるから" },
+        { "id": "d", "label": "ログアウトの依頼に、成功の返事が届いたと分かるから" }
+      ],
+      "correct_choice": "c",
+      "explanation": "紙にAとBを書いて、5、6行目を見ながら両方に「更新できる」の丸を付けよう。7行目でAから頼んだのは「ほかの端末」のログアウトだね。8行目の204（＝処理が成功し、返す本文がないという合図のこと）には端末ごとの結果が書かれていないよ。9行目でAの丸が残り、10行目でBだけがバツに変わるところまで確かめよう。たとえば定期券も、次の更新ができるかと、手元の券がいつまで使えるかは別々に確かめるよね。",
+      "fixed_snippet": "  expect(await canRenew(deviceA)).toBe(true);\n  expect(await canRenew(deviceB)).toBe(false);",
+      "glossary": [
+        { "term": "更新", "meaning": "ログインしたままでいられる時間を延ばすことだよ。" },
+        { "term": "others", "meaning": "同じ人のログインのうち、今操作しているもの以外を指すよ。" },
+        { "term": "204", "meaning": "処理が成功して、返事の本文は空だと伝える番号だよ。" }
+      ]
+    },
+    {
+      "id": "PRR-05",
+      "title": "同じ窓口を青組から赤組に貸し出してみよう",
+      "difficulty": "上級",
+      "domain": "テナント分離・RLS",
+      "source_pe": "PE-0161",
+      "language": "ts",
+      "context": "データベース（＝情報を表にして保管する場所のこと）への接続を順番に貸すと、前の組の設定が残って次の組に混ざる心配があるんだ。教材のテストでは、組ごとに資料を一つ置き、RLS（＝表の一行ごとに誰が読んだり書いたりできるかを決める仕組みのこと）で自分の組の資料だけを読めるようにしたよ。赤組の設定前に青組の印が消えていることと、設定後に赤組の資料だけが見えることを確かめる2行をクリックして、理由を4つから選んでね。",
+      "filename": "storage/room-visibility.test.ts",
+      "lines": [
+        { "no": 1, "text": "test('同じ接続を青組から赤組へ貸し出す', async () => {" },
+        { "no": 2, "text": "  const pool = await createTestPool({ max: 1 });" },
+        { "no": 3, "text": "  try {" },
+        { "no": 4, "text": "    const blue = await seedTeamWithFile('青組');" },
+        { "no": 5, "text": "    const red = await seedTeamWithFile('赤組');" },
+        { "no": 6, "text": "    const first = await pool.transaction(async db => {" },
+        { "no": 7, "text": "      await db.setLocalUser(blue.user);" },
+        { "no": 8, "text": "      expect(await db.visibleFileIds()).toEqual([blue.fileId]);" },
+        { "no": 9, "text": "      return db.connectionId();" },
+        { "no": 10, "text": "    });" },
+        { "no": 11, "text": "    await pool.transaction(async db => {" },
+        { "no": 12, "text": "      expect(await db.connectionId()).toBe(first);" },
+        { "no": 13, "text": "      expect(await db.currentUserId()).toBeNull();" },
+        { "no": 14, "text": "      await db.setLocalUser(red.user);" },
+        { "no": 15, "text": "      expect(await db.visibleFileIds()).toEqual([red.fileId]);" },
+        { "no": 16, "text": "    });" },
+        { "no": 17, "text": "  } finally { await pool.end(); }" },
+        { "no": 18, "text": "});" }
+      ],
+      "bug_lines": [13, 15],
+      "choices": [
+        { "id": "a", "label": "青組と赤組が同じ接続を順番に使ったと、接続番号で確かめられるから" },
+        { "id": "b", "label": "前の利用者の設定が消えたことと、次の人が読める資料の範囲を両方確かめられるから" },
+        { "id": "c", "label": "赤組が資料を書き換えた後も、持ち主が変わらないと確かめられるから" },
+        { "id": "d", "label": "青組の処理が途中で取り消された場合も、設定が元に戻ると確かめられるから" }
+      ],
+      "correct_choice": "b",
+      "explanation": "窓口の机に、今のお客さんの名札を置くところを想像してね。7行目と14行目では、トランザクション（＝ひとまとめで終わらせる一連の処理のこと）の間だけ名札を置くよ。12行目で、さっきと同じ机を使っていると確認するんだ。13行目は赤組の名札を置く直前に、机が空かを見ているよ。15行目では読めた資料の番号を全部並べて、赤組の一つだけかを確かめるんだ。これなら青組の資料が混ざったときも、赤組の資料まで読めなくなったときも気づけるね。",
+      "fixed_snippet": "      expect(await db.currentUserId()).toBeNull();\n      await db.setLocalUser(red.user);\n      expect(await db.visibleFileIds()).toEqual([red.fileId]);",
+      "glossary": [
+        { "term": "データベース", "meaning": "ここでは、資料の番号や持ち主を一行ずつ表にして保管する場所だよ。" },
+        { "term": "RLS", "meaning": "表の一行ずつに「誰が読んでいいか、誰が書いていいか」を決められる仕組みだよ。" },
+        { "term": "トランザクション", "meaning": "一緒に終わらせたい作業をまとめた一区切りだよ。ここでは区切りが終わると利用者の設定も元に戻るよ。" }
+      ]
+    }
+  ]
+}
