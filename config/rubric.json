@@ -1,0 +1,126 @@
+{
+  "stage1_noise_authors": [
+    "dependabot",
+    "renovate",
+    "github-actions",
+    "pre-commit-ci",
+    "snyk-bot",
+    "vercel",
+    "codecov",
+    "weblate",
+    "transifex"
+  ],
+  "stage1_noise_subject_patterns": [
+    "^merge (branch|pull request|remote-tracking)",
+    "^bump ",
+    "^chore\\(deps",
+    "^build\\(deps",
+    "^docs?[:(\\s]",
+    "^typo",
+    "^fix typo",
+    "^translations?[:(\\s]",
+    "^i18n[:(\\s]",
+    "^l10n[:(\\s]",
+    "^format(ting)?[:(\\s]",
+    "^lint[:(\\s]",
+    "^style[:(\\s]",
+    "^release v?[0-9]",
+    "^update changelog"
+  ],
+  "stage1_dependency_bulk_subject_patterns": [
+    "^(?:(?:requirements|dependencies|deps|chore|build)(?:\\(deps(?:-dev)?\\))?:\\s*)?(?:upgrade|update|refresh|regenerate|bump)\\s+(?:(?:all|python|javascript|js|node(?:\\.js)?|npm|yarn|pip|production|development)\\s+)*(?:requirements|dependencies|lock[ -]?files?)\\.?$"
+  ],
+  "stage1_dependency_update_subject_patterns": [
+    "^(?:chore|build|fix)\\(deps(?:-[^)]+)?\\):",
+    "^(?:requirements|dependencies|deps):\\s*(?:upgrade|update|bump|refresh|pin|regenerate)\\b",
+    "^bump\\s+",
+    "^(?:upgrade|update|pin)\\s+[\\w@./-]+\\s+(?:from\\s+v?\\d\\S*\\s+)?to\\s+v?\\d"
+  ],
+  "stage1_dependency_file_patterns": [
+    "(?:^|/)(?:uv\\.lock|poetry\\.lock|pdm\\.lock|pipfile\\.lock|package-lock\\.json|npm-shrinkwrap\\.json|pnpm-lock\\.yaml|yarn\\.lock|bun\\.lockb?|gemfile\\.lock|composer\\.lock|cargo\\.lock|go\\.sum|mix\\.lock|gradle\\.lockfile|packages\\.lock\\.json)$",
+    "(?:^|/)(?:requirements|constraints)(?:[-_.][a-z0-9_-]+)*\\.(?:txt|in)$",
+    "(?:^|/)(?:requirements|constraints)/(?:[^/]+/)*[^/]+\\.(?:txt|in)$"
+  ],
+  "stage1_dependency_manifests": [
+    "package.json", "pyproject.toml", "pipfile", "cargo.toml", "go.mod",
+    "gemfile", "composer.json", "mix.exs", "pom.xml", "package.swift"
+  ],
+  "stage1_dependency_security_fix_patterns": [
+    "\\bcve-\\d{4}-\\d{4,}\\b",
+    "\\bghsa-(?:[a-z0-9]{4}-){2}[a-z0-9]{4}\\b",
+    "\\bsecurity (?:fix(?:es)?|patch(?:es)?|update(?:s)?)\\b",
+    "\\b(?:fix(?:es)?|patch(?:es)?|address(?:es)?)\\s+(?:(?:an?|the|known|security)\\s+)*vulnerabilit(?:y|ies)\\b"
+  ],
+  "stage1_doc_only_extensions": [
+    ".md",
+    ".rst",
+    ".txt",
+    ".po",
+    ".pot",
+    ".mo",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".svg",
+    ".webp",
+    ".ico",
+    ".css",
+    ".scss"
+  ],
+  "stage1_fast_track_categories": {
+    "security_auth": [
+      "security", "vulnerab", "cve-", "ghsa-", "xss", "csrf", "ssrf", "sqli",
+      "sql injection", "idor", "bypass", "traversal", "path traversal", "inject",
+      "sanitize", "escape", "auth", "oauth", "oidc", "sso", "jwt", "session",
+      "permission", "authorize", "authorization", "rbac", "tenant", "leak",
+      "secret", "token", "signature", "hmac", "csp", "cors", "clickjack",
+      "enumeration", "privilege", "hijack", "forger", "spoof"
+    ],
+    "concurrency_integrity": [
+      "race condition", "race ", "deadlock", "lock", "atomic", "transaction",
+      "idempoten", "duplicate", "double", "concurren", "optimistic", "pessimistic",
+      "select_for_update", "unique constraint", "integrity", "corrupt", "inconsisten"
+    ],
+    "billing_webhook": [
+      "stripe", "webhook", "billing", "subscription", "invoice", "payment",
+      "checkout", "refund", "plan limit", "quota", "entitlement", "metering"
+    ],
+    "db_migration_perf": [
+      "migration", "index", "n+1", "slow query", "timeout", "connection pool",
+      "memory leak", "oom", "backpressure", "rate limit", "ratelimit", "throttl",
+      "cache", "caching", "stale", "dos", "denial of service", "batch", "bulk"
+    ],
+    "reliability_ops": [
+      "retry", "backoff", "fallback", "circuit", "graceful", "rollback",
+      "crash", "unhandled", "exception", "queue", "worker", "celery", "cron",
+      "dead letter", "outage", "incident", "regression", "audit log"
+    ]
+  },
+  "stage2_jev_axes": [
+    "is_production_relevant",
+    "has_security_or_auth_risk",
+    "has_data_integrity_or_concurrency_risk",
+    "has_reliability_perf_or_ops_risk",
+    "has_billing_or_webhook_risk",
+    "vibe_coder_blindspot",
+    "keep_for_stage3_deep_screen"
+  ],
+  "stage3_decisions_axes": [
+    "production_relevance",
+    "security_relevance",
+    "data_integrity",
+    "concurrency",
+    "performance",
+    "reliability",
+    "billing",
+    "architecture",
+    "failure_evidence",
+    "review_value",
+    "vibe_coder_risk",
+    "generalizability",
+    "causal_evidence",
+    "severity",
+    "educational_value"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "wave1": [
+    {
+      "id": "healthchecks",
+      "owner": "healthchecks",
+      "name": "healthchecks",
+      "default_branch": "master",
+      "stack": ["Python", "Django", "PostgreSQL"],
+      "primary_signal": "commits_and_advisories",
+      "fetch_prs": false,
+      "max_prs": 0,
+      "focus": [
+        "reliability",
+        "database_optimization",
+        "high_traffic_simplicity",
+        "alerting_and_concurrency"
+      ]
+    },
+    {
+      "id": "papermark",
+      "owner": "papermark",
+      "name": "papermark",
+      "default_branch": "main",
+      "stack": ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+      "primary_signal": "prs_and_commits",
+      "fetch_prs": true,
+      "max_prs": 1500,
+      "focus": [
+        "auth_and_authorization",
+        "file_access_control",
+        "multi_tenancy",
+        "billing_and_webhooks"
+      ]
+    },
+    {
+      "id": "zulip",
+      "owner": "zulip",
+      "name": "zulip",
+      "default_branch": "main",
+      "stack": ["Python", "Django", "TypeScript", "PostgreSQL"],
+      "primary_signal": "advisories_prs_and_commits",
+      "fetch_prs": true,
+      "max_prs": 1000,
+      "focus": [
+        "security_advisories",
+        "code_review_standards",
+        "authorization_and_sso",
+        "api_compatibility_and_testing"
+      ]
+    }
+  ]
+}

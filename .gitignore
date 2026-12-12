@@ -1,0 +1,15 @@
+# Cloned third-party OSS repositories (large & third-party licenses)
+data/repos/
+
+# Local SQLite & raw API candidate caches
+data/lab.sqlite
+data/lab.sqlite-shm
+data/lab.sqlite-wal
+data/candidates/
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/

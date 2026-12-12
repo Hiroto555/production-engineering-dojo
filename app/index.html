@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>コードレビュー道場 | Production Engineering Dojo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data/kb_data.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#dojo">
+        <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+          <path d="M18 1 34 10 18 19 2 10Z" fill="#159a88"/>
+          <path d="m2 14 16 9 16-9v6l-16 9L2 20Z" fill="#087968"/>
+          <path d="m2 24 16 9 16-9v4L18 37 2 28Z" fill="currentColor" transform="translate(0 -1)"/>
+          <path d="m14 8-4 2 4 2m8-4 4 2-4 2M19.5 6.5l-3 7" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Production Engineering <b>Dojo</b></span>
+      </a>
+      <nav aria-label="メインメニュー"></nav>
+      <div class="tools">
+        <button id="backup" data-action="backup" title="学習データのエクスポート・インポート" aria-label="学習データ"></button>
+        <button id="theme" data-action="theme" class="icon-btn"></button>
+      </div>
+    </div>
+  </header>
+  <div id="warning" role="alert" hidden></div>
+  <main id="main" class="wrap"><p id="loading">教材を読み込んでいます…</p>
+    <noscript>演習にはブラウザの JavaScript を有効にしてください。</noscript>
+  </main>
+  <dialog id="transfer" aria-labelledby="transfer-name">
+    <div class="row spread">
+      <h2 id="transfer-name">学習データ</h2>
+      <button class="icon-btn" data-action="close" aria-label="閉じる"></button>
+    </div>
+    <p>評価履歴、メモ、読了、お気に入り、チェックリストをこのブラウザに保存します。別の環境へ移すには JSON を使ってください。</p>
+    <button class="primary" data-action="export">JSON をエクスポート</button>
+    <hr>
+    <label for="restore">JSON をインポート</label>
+    <input type="file" id="restore" accept=".json,application/json">
+    <p id="preview" role="status">ファイルを選ぶと復元内容を確認できます。</p>
+    <button data-action="import" disabled>現在のデータを置き換えて復元</button>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module">
+    // file: disallows CORS module fetches. Both paths run the same isolated script.
+    function failed() {
+      document.getElementById('main').textContent =
+        '教材を開けません。app.js と data/kb_data.js を確認し、必要なら build_data.py で再生成してください。';
+    }
+    if (!window.__KB_DATA__) failed();
+    else if (location.protocol === 'file:') {
+      const script = document.createElement('script');
+      script.src = 'app.js';
+      script.onerror = failed;
+      document.body.append(script);
+    } else import('./app.js').catch(error => { failed(); console.error(error); });
+  </script>
+</body>
+</html>
