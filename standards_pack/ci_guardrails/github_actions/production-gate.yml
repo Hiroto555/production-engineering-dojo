@@ -32,6 +32,7 @@ jobs:
           import sys
           from pathlib import Path
           from ruamel.yaml import YAML
+          from semgrep.test import line_has_ok, line_has_rule, normalize_rule_ids
 
           directory = Path(sys.argv[1])
           for language, comment in (("ts", "//"), ("py", "#")):
@@ -41,13 +42,16 @@ jobs:
                   raise SystemExit(f"{config} に規則がありません")
               fixture = config.with_suffix(f".{language}")
               lines = fixture.read_text().splitlines()
-              examples = {marker.strip() for marker, code in zip(lines, lines[1:])
-                          if code.strip() and not code.lstrip().startswith(comment)}
-              for rule in rules:
-                  for kind in ("ruleid", "ok"):
-                      marker = f"{comment} {kind}: {rule['id']}"
-                      if marker not in examples:
-                          raise SystemExit(f"{fixture} に {marker} とその例が必要です")
+              required = {rule["id"] for rule in rules}
+              # 同じ版の Semgrep で、カンマ区切りの ID も一つずつ読み取ります。
+              for kind, matches in (("ruleid", line_has_rule), ("ok", line_has_ok)):
+                  covered = set()
+                  for marker, code in zip(lines, lines[1:]):
+                      if matches(marker) and code.strip() and not code.lstrip().startswith(comment):
+                          covered.update(normalize_rule_ids(marker))
+                  missing = required - covered
+                  if missing:
+                      raise SystemExit(f"{fixture} で {kind} の例が不足しています: {sorted(missing)}")
           PY
           run_semgrep --test "$PACK/semgrep"
           run_semgrep scan --strict --metrics=off --disable-version-check \
