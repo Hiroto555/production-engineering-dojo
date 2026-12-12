@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "batch_id": "A25",
+  "kind": "cases_friendly",
+  "items": [
+    {
+      "id": "PE-0121",
+      "tldr_one_liner": "夜中にページを読み進めただけなのに、日付の境目で一人の訪問が二人分に見えてしまうんだ。",
+      "background_for_beginners": "まず、記事を二つ続けて読むところを想像してね。Plausibleは、ページを開いた回数とセッション（＝ひと続きの訪問のこと）を別々に数えるよ。人を長く同じ印で追い続けずに済むよう、訪問者ID（＝訪れた人を見分ける仮の印のこと）を作るときのソルト（＝計算に使う日替わりの鍵のこと）を毎日替えるんだ。",
+      "analogy": "たとえば、夜通し開いている遊園地で、日付が変わると入園スタンプの色が変わるとしよう。さっき入った人が次の乗り物に並んだとき、今日の色だけを見たら新しいお客さんに見えるよね。前の色のスタンプでも、さっき入った記録が見つかれば、園内を歩いてきた続きだと分かるよ。",
+      "vibe_coder_thought": "「日替わりの印を作れたし、今日の印で数えればいいよね！」",
+      "crash_story_3steps": [
+        "一人の読者が日付の変わる直前に記事を開いて、数分後に次のページへ進むよ。",
+        "その間に鍵が替わると、同じ人でも計算した印が変わるんだ。前の訪問とつながらず、二つ目の訪問が始まってしまったよ。",
+        "二つの閲覧記録にも違う印が残るんだ。訪問の回数も、訪れた人数も多めに見えてしまうね。"
+      ],
+      "fix_in_plain_japanese": "同じサイトで、まず今の鍵で作った印を探すよ。見つからなければ、一つ前の鍵で作った印でも探すんだ。前の記録との時刻の差を分単位で見て、30分以内ならその訪問の続きとして扱うよ。見つけた訪問に合わせて、閲覧記録にも同じ人の印と同じ訪問の印を付けるんだ。これで、鍵を一度替えても、続けて読んだ二つのページが一回の訪問にまとまるね。",
+      "senior_check_phrase": "鍵が替わった直後の続きと、31分空けた再訪を、ちゃんと分けて数えられるかな？",
+      "glossary": [
+        {
+          "term": "セッション",
+          "meaning": "一度サイトに来てから続けて見たページを、ひとまとまりにしたものだよ。"
+        },
+        {
+          "term": "訪問者ID",
+          "meaning": "人数を数えるための仮の印だよ。条件がそろうと別の人にも同じ印が付くことがあるよ。"
+        },
+        {
+          "term": "ソルト",
+          "meaning": "ここでは印を作る計算に混ぜる鍵だよ。ほかの材料が同じでも、鍵を替えると印が変わるんだ。"
+        }
+      ],
+      "diagram_caption": "例の時刻を左から追ってね。右では日付が変わっても、二枚目の記録に一枚目と同じ印が付くよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>日替わりの鍵をまたぐ二つの閲覧</title><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(12 10)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#fee2e2\"/><text x=\"152\" y=\"29\" font-weight=\"700\">ダメ　新しい印だけで判断</text><text x=\"152\" y=\"62\">日付が変わり、鍵を交換</text><rect x=\"16\" y=\"76\" width=\"110\" height=\"52\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"71\" y=\"97\">23時59分</text><text x=\"71\" y=\"117\">記録の印 Ａ</text><path d=\"M132 102h39m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"178\" y=\"76\" width=\"110\" height=\"52\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"233\" y=\"97\">0時02分</text><text x=\"233\" y=\"117\">記録の印 Ｂ</text><path d=\"M71 133v20m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M233 133v20m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"159\" width=\"110\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"71\" y=\"180\">訪問１</text><rect x=\"178\" y=\"159\" width=\"110\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"233\" y=\"180\">訪問２</text><rect x=\"8\" y=\"199\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"221\" font-weight=\"700\">一人なのに、二人分に見える</text></g><g transform=\"translate(324 10)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#d1fae5\"/><text x=\"152\" y=\"29\" font-weight=\"700\">安全　一つ前の印でも探す</text><text x=\"152\" y=\"62\">日付が変わり、鍵を交換</text><rect x=\"16\" y=\"76\" width=\"110\" height=\"52\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"71\" y=\"97\">23時59分</text><text x=\"71\" y=\"117\">記録の印 Ａ</text><path d=\"M132 102h39m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"178\" y=\"76\" width=\"110\" height=\"52\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"233\" y=\"97\">0時02分</text><text x=\"233\" y=\"117\">記録の印 Ａ</text><path d=\"M71 134v12h162v-12M152 146v9\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"31\" y=\"159\" width=\"242\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"180\">間は３分、同じ訪問の続き</text><rect x=\"8\" y=\"199\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"221\" font-weight=\"700\">二ページで一人、一回の訪問</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0122",
+      "tldr_one_liner": "地域を調べるために受け取った通信の住所まで丸ごと残すと、集計が済んでも人を見分ける手がかりが残るよ。",
+      "background_for_beginners": "「どの地域から見に来たのかな」と知りたいとき、Plausibleは入口でIPアドレス（＝通信の送り元を示すネット上の住所のこと）を使うよ。集計から外す相手かを確かめたり、日替わりの印を作ったりするのにも使うんだ。ここで考えたいのは、用が済んだ後の集計表に何を残すかだよ。",
+      "analogy": "たとえば、お店に届いた応募はがきを県別に数えてみよう。差出人の住所を見て県名を調べたら、集計用紙には県名だけを書けば足りるよね。せっかく住所欄をなくしても、備考欄にはがきの全文を写したら、番地まで残ってしまうよ。",
+      "vibe_coder_thought": "「集計表に住所の欄は作ってないし、ほかの欄はそのままで大丈夫だよね！」",
+      "crash_story_3steps": [
+        "読者がページを開くと、集計の入口に通信の住所を含む情報が届くよ。",
+        "もし、地域を調べた後も受け取った情報を丸ごと集計に回したら、元の住所まで一緒に付いてくるね。",
+        "集計表や作業記録に人を見分ける手がかりが残るおそれがあるんだ。ここでは、そうした保存を防ぐ設計を見ているよ。"
+      ],
+      "fix_in_plain_japanese": "Plausibleは入口で住所を照らし合わせ、集計から外す相手ならそこで処理を止めるよ。集計する場合は地域などを調べてから、保存すると決めた項目だけを取り出すんだ。閲覧ごとの表にも訪問ごとの表にも、通信の住所そのものを入れる専用欄はないよ。ただし、ページのアドレスや自由記入欄には個人を見分ける情報が入り得るんだ。転送時の付加情報や失敗時のログ（＝何が起きたかを後で読むための記録のこと）にも新旧の印が残り得るから、そこも一緒に確かめよう。",
+      "senior_check_phrase": "保存する欄の名前だけでなく、自由記入欄や失敗時の記録の中身まで確かめたかな？",
+      "glossary": [
+        {
+          "term": "IPアドレス",
+          "meaning": "通信を届けるための住所のような数字の組み合わせだよ。複数の人が同じ住所を使う場合もあるよ。"
+        },
+        {
+          "term": "ログ",
+          "meaning": "処理中に起きたことを書き留めたものだよ。失敗の原因を調べるために残した記録にも、どんな情報が入るか気を配ろう。"
+        }
+      ],
+      "diagram_caption": "青緑の入口は左右で同じだよ。右の集計表には、地域を調べるのに使った元の住所を入れる専用欄がないね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>入口で使う情報と集計表に書く情報</title><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(12 10)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#fee2e2\"/><text x=\"152\" y=\"29\" font-weight=\"700\">ダメ　丸ごと渡す例</text><rect x=\"23\" y=\"48\" width=\"258\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"69\">入口で通信の住所を確認</text><path d=\"M152 85v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"152\" y=\"115\">受け取った情報を全部写す</text><path d=\"M152 123v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"22\" y=\"142\" width=\"260\" height=\"44\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><path d=\"M106 143v42\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"64\" y=\"169\" font-weight=\"700\">集計表</text><text x=\"194\" y=\"169\">地域・元の住所など</text><rect x=\"8\" y=\"199\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"221\" font-weight=\"700\">元の住所まで残り得る</text></g><g transform=\"translate(324 10)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#d1fae5\"/><text x=\"152\" y=\"29\" font-weight=\"700\">安全　保存する欄を選ぶ</text><rect x=\"23\" y=\"48\" width=\"258\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"69\">入口で通信の住所を確認</text><path d=\"M152 85v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"152\" y=\"115\">地域を調べて必要な欄を選ぶ</text><path d=\"M152 123v12m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"22\" y=\"142\" width=\"260\" height=\"44\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><path d=\"M106 143v42\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"64\" y=\"169\" font-weight=\"700\">集計表</text><text x=\"194\" y=\"169\">地域・日替わりの印</text><rect x=\"8\" y=\"199\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"221\" font-weight=\"700\">自由記入欄や作業記録も点検</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0123",
+      "tldr_one_liner": "画面から昔の数字が消えても、集計の元になった記録や、書き出したファイルが残っていることがあるよ。",
+      "background_for_beginners": "まず、統計の画面に「いつから数えるか」という線を引いてみよう。Plausibleで統計をリセット（＝集計の開始時刻を今に移すこと）すると、その線より前の記録は集計から外れるよ。元の記録を消す作業や、エクスポート（＝集計結果を別のファイルに書き出すこと）で作った分の片付けは、それぞれ別に進めるんだ。",
+      "analogy": "たとえば、家計簿に今月のしおりを挟んで、そこから先だけを足し算してみよう。先月のページは本の中に残っているよね。さらに、先月のページをコピーして机に置いたなら、本からページを抜いても机の紙は残るよ。",
+      "vibe_coder_thought": "「過去の数字が見えなくなったし、これで全部消えたよね！」",
+      "crash_story_3steps": [
+        "たとえば、お試し期間が終わって、サイトが削除されたとしよう。統計の記録は後でまとめて消す仕組みだよ。",
+        "以前の掃除係は、利用者が頼んだ削除だけを拾っていたんだ。お試し期間の終了など、別の理由で消したサイトは対象から漏れていたよ。",
+        "サイトは消えても、その統計が残り得るんだ。書き出したファイルがある場合は、そちらの消去も別に確かめる必要があるね。"
+      ],
+      "fix_in_plain_japanese": "まず、サイトを消すのとひと組で、そのサイトの番号を削除待ち（＝後で統計を消すサイトの一覧のこと）に書くよ。掃除係は理由を問わず一覧から番号を集め、該当する統計をまとめて消すように頼むんだ。削除の指示を出したところで、一覧からその番号を外すよ。だから、一覧が空でも、すべてのコピーが消えたかはまだ分からないんだ。消去済みと答える前に、記録の複製先と書き出したファイルの保存先も一つずつ確かめようね。",
+      "senior_check_phrase": "画面から消えた時点、削除を頼んだ時点、コピーまで消えたと確認した時点を分けているかな？",
+      "glossary": [
+        {
+          "term": "リセット",
+          "meaning": "ここでは、いつからの数字を集計に入れるかを決め直す操作だよ。以前の記録は残るよ。"
+        },
+        {
+          "term": "エクスポート",
+          "meaning": "集計結果を持ち出せるよう、別のファイルに写すことだよ。写した先にもその分の記録があるね。"
+        },
+        {
+          "term": "削除待ち",
+          "meaning": "後で統計を消すために、対象のサイトの番号を控えておく一覧だよ。"
+        }
+      ],
+      "diagram_caption": "お試し終了と本人の依頼の二つを追ってみよう。右では両方が掃除の対象になり、指示を出した後にも確認が残るよ。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>削除理由の取りこぼしと消去の確認</title><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(12 10)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#fee2e2\"/><text x=\"152\" y=\"29\" font-weight=\"700\">ダメ　本人の依頼だけ拾う</text><rect x=\"16\" y=\"51\" width=\"130\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"81\" y=\"72\">本人の依頼</text><rect x=\"158\" y=\"51\" width=\"130\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"223\" y=\"72\">お試し終了</text><path d=\"M81 89v22m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M223 89v10m-6 0 12 12m-12 0 12 -12\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"118\" width=\"130\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"81\" y=\"139\">削除を指示</text><rect x=\"158\" y=\"118\" width=\"130\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"223\" y=\"139\">対象から漏れる</text><text x=\"152\" y=\"177\">サイトを消しても統計が残る</text><rect x=\"8\" y=\"199\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"221\" font-weight=\"700\">画面からは残りを判断できない</text></g><g transform=\"translate(324 10)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#d1fae5\"/><text x=\"152\" y=\"29\" font-weight=\"700\">安全　理由を問わず拾う</text><rect x=\"16\" y=\"51\" width=\"130\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"81\" y=\"72\">本人の依頼</text><rect x=\"158\" y=\"51\" width=\"130\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"223\" y=\"72\">お試し終了</text><path d=\"M81 88v9h142v-9\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 97v13m-4 -4l4 4 4 -4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"21\" y=\"116\" width=\"262\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"137\">両方の統計に削除を指示</text><text x=\"152\" y=\"177\">待ちが０件でも確認は続く</text><rect x=\"8\" y=\"199\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"221\" font-weight=\"700\">複製先と書き出した分も確認</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0124",
+      "tldr_one_liner": "並び順を戻すたびに同じ数字を取りに行き、大きな表も毎回全部読むと、集計の仕事がどんどん増えるよ。",
+      "background_for_beginners": "訪問の多い順に並べた表を、少ない順にして、もう一度元に戻してみよう。最初の結果がまだ新しければ、キャッシュ（＝また使えるよう手元に取っておいた結果のこと）が役立つよ。初めて数える大きな表には、標本抽出（＝一部を選んで全体を見積もること）という別の工夫もあるんだ。",
+      "analogy": "たとえば、図書室で読まれた本の人気順を調べる係になったとしよう。さっきと同じ順番の表が欲しいと言われたら、作りたての表をもう一度渡せるね。初めて貸出票を調べるときは、大小の箱から同じ十枚ずつ取ると、小さい箱のほうが調べる割合が大きくなるよ。両方の箱から四分の一ずつ取れば、調べる割合がそろうね。",
+      "vibe_coder_thought": "「画面に結果を取っておけば、最初に数えるときも軽くなるよね！」",
+      "crash_story_3steps": [
+        "利用者が明細を多い順、少ない順、多い順と切り替えるよ。元に戻しただけでも、同じ結果をもう一度取りに行くことがあるんだ。",
+        "そのうえ、大きな表を初めて集計するときも工夫が要るよ。以前は、組み合わせる表から同じ行数ずつ選んだので、表の大きさが違うと選ぶ割合がずれていたんだ。",
+        "同じ数字を取り直す手間が増えるし、読む量を減らそうとしても、表ごとに違う割合で選んだ記録を組み合わせることになるね。"
+      ],
+      "fix_in_plain_japanese": "画面では、並び順や検索語などをひと組にして、どの条件で取った結果かを見分けるよ。条件が同じでまだ新しければ使い回せるので、元の順に戻す試験では、三回の表示で取りに行ったのは二回だったんだ。一方、Plausibleの企業向けの版では、過去の件数から集計する量を見積もり、表から選ぶ割合を計算するよ。たとえば期間が一日未満のときや、計算した割合が四割を超えるときは、間引かずに読むんだ。これなら、初回にどれだけ読むかも、結果を使い回せるかとは別に決められるね。",
+      "senior_check_phrase": "同じ結果を取りに行った回数と、一回の集計で表から読んだ量を、別々に測ったかな？",
+      "glossary": [
+        {
+          "term": "キャッシュ",
+          "meaning": "前に取った結果の控えだよ。どの条件で取ったかと、いつまで新しいと扱うかが大事だよ。"
+        },
+        {
+          "term": "標本抽出",
+          "meaning": "全部を数える代わりに一部を選んで調べることだよ。たとえば百件から十件を選ぶと、調べる割合は一割だね。"
+        }
+      ],
+      "diagram_caption": "上の三つの箱は画面で選んだ順番だよ。下の棒は、大小さい表から同じ行数ずつ選ぶ例と、同じ割合ずつ選ぶ例を比べてね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>画面の取得回数と初回に読む割合</title><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(12 10)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#fee2e2\"/><text x=\"152\" y=\"29\" font-weight=\"700\">ダメ　毎回取りに行く例</text><rect x=\"11\" y=\"49\" width=\"82\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"52\" y=\"70\">多い順</text><path d=\"M98 65h11m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"113\" y=\"49\" width=\"78\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"70\">少ない順</text><path d=\"M195 65h11m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"211\" y=\"49\" width=\"82\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"252\" y=\"70\">多い順</text><text x=\"152\" y=\"103\">３回目も同じ数字を取り直す</text><path d=\"M15 116H289\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"152\" y=\"137\">初回の例　同じ行数を選ぶ</text><text x=\"49\" y=\"159\">小さい表</text><rect x=\"87\" y=\"147\" width=\"96\" height=\"14\" rx=\"3\" fill=\"#f1f5f9\" stroke=\"#64748b\"/><rect x=\"87\" y=\"147\" width=\"24\" height=\"14\" rx=\"3\" fill=\"#dc2626\" stroke=\"#dc2626\"/><text x=\"49\" y=\"184\">大きい表</text><rect x=\"87\" y=\"172\" width=\"192\" height=\"14\" rx=\"3\" fill=\"#f1f5f9\" stroke=\"#64748b\"/><rect x=\"87\" y=\"172\" width=\"24\" height=\"14\" rx=\"3\" fill=\"#dc2626\" stroke=\"#dc2626\"/><rect x=\"8\" y=\"199\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"221\" font-weight=\"700\">選んだ部分の割合がずれる</text></g><g transform=\"translate(324 10)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#d1fae5\"/><text x=\"152\" y=\"29\" font-weight=\"700\">安全　新しい結果を再利用</text><rect x=\"11\" y=\"49\" width=\"82\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"52\" y=\"70\">多い順</text><path d=\"M98 65h11m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"113\" y=\"49\" width=\"78\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"152\" y=\"70\">少ない順</text><path d=\"M195 65h11m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"211\" y=\"49\" width=\"82\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"252\" y=\"70\">多い順</text><text x=\"152\" y=\"103\">３回目は最初の結果を使う</text><path d=\"M15 116H289\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"152\" y=\"137\">初回の例　同じ割合を選ぶ</text><text x=\"49\" y=\"159\">小さい表</text><rect x=\"87\" y=\"147\" width=\"96\" height=\"14\" rx=\"3\" fill=\"#f1f5f9\" stroke=\"#64748b\"/><rect x=\"87\" y=\"147\" width=\"24\" height=\"14\" rx=\"3\" fill=\"#059669\" stroke=\"#059669\"/><text x=\"49\" y=\"184\">大きい表</text><rect x=\"87\" y=\"172\" width=\"192\" height=\"14\" rx=\"3\" fill=\"#f1f5f9\" stroke=\"#64748b\"/><rect x=\"87\" y=\"172\" width=\"48\" height=\"14\" rx=\"3\" fill=\"#059669\" stroke=\"#059669\"/><rect x=\"8\" y=\"199\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"221\" font-weight=\"700\">表の大きさが違っても割合は同じ</text></g></g></svg>"
+    },
+    {
+      "id": "PE-0125",
+      "tldr_one_liner": "起動時に設定を読み損ねると、登録済みのサイトまで「見つからない」と判定されて、閲覧の記録を受け取れないよ。",
+      "background_for_beginners": "Plausibleは、ページを見たという知らせが届くと、登録されたサイトかどうかを調べるよ。毎回調べやすいように、設定のキャッシュ（＝すぐ読める場所に置く設定の写しのこと）を使うんだ。ドメイン（＝ネット上でサイトを見分ける名前のこと）が変わったサイトは、今の名前と前の名前の両方で同じ設定を引けるよ。",
+      "analogy": "たとえば、受付で会員名簿を一冊コピーして、改姓した人は新旧の名字で引けるようにしたとしよう。朝のコピーに失敗したら、その後に変更届だけを集めても、ずっと前からいる人の名前が抜けるね。退会した人の札も、今の名字の分だけ外すと、前の名字の札が残ってしまうよ。",
+      "vibe_coder_thought": "「30秒ごとに変更を取り込むようにしたから、最初に失敗してもすぐ元に戻るよね！」",
+      "crash_story_3steps": [
+        "起動時に設定を全部読み込もうとしたら、保存先への接続を待つ時間が切れてしまったよ。",
+        "以前はその失敗を成功として扱っていたんだ。サイト設定の差分更新（＝最近変わった分だけを写すこと）では、直近15分に変更のない設定は戻らないよ。",
+        "写しにサイトが見つからないと、登録済みでも閲覧の知らせを断ってしまうんだ。断った分は集計へ進めないよ。"
+      ],
+      "fix_in_plain_japanese": "まず、全部を読み込めなかったら、失敗したと伝えるように直したよ。サイト設定では、最初は30〜40秒待ち、次からは待ち時間を延ばして、最大三回まで読み直すんだ。今待っている合図かどうかを確かめるので、成功した後に古い合図が来ても動かないよ。もう一つ、最後のサイトを消して一覧が空になると、全件を読み直しても写しに古い値が残る場合があるんだ。そこでサイトの削除時には、今の名前で引ける分と前の名前で引ける分を、両方とも消すように知らせるよ。",
+      "senior_check_phrase": "起動時に抜けた古い設定は戻り、最後のサイトを消したら今の名前でも前の名前でも引けなくなるかな？",
+      "glossary": [
+        {
+          "term": "キャッシュ",
+          "meaning": "よく使う設定をすぐ読めるようにした控えだよ。元の名簿と控えで内容がずれることがあるんだ。"
+        },
+        {
+          "term": "ドメイン",
+          "meaning": "サイトの住所に使う名前だよ。名前を変えた後も、前の名前で設定を探せる場合があるよ。"
+        },
+        {
+          "term": "差分更新",
+          "meaning": "変わった分だけを取り込む方法だよ。最初の一冊が空だと、変更のない人は名簿に載らないね。"
+        }
+      ],
+      "diagram_caption": "上段は起動時、下段は最後のサイトを消すときだよ。右下では、同じ設定を指す二つの名前にそれぞれ削除を知らせているね。",
+      "svg_diagram": "<svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\"><title>起動後の読み直しと削除時の二つの通知</title><rect width=\"640\" height=\"260\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0f172a\"><g transform=\"translate(12 10)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#fee2e2\"/><text x=\"152\" y=\"29\" font-weight=\"700\">ダメ　変更分だけに頼る</text><text x=\"152\" y=\"60\">起動時に全件の読み込みが失敗</text><rect x=\"15\" y=\"73\" width=\"122\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"76\" y=\"94\">成功扱い</text><path d=\"M142 89h17m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"168\" y=\"73\" width=\"130\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"233\" y=\"94\">古い設定が抜ける</text><path d=\"M15 117H289\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"152\" y=\"138\">最後のサイトを削除、通知なしの例</text><path d=\"M152 144v6M79 156v-6h146v6\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"13\" y=\"161\" width=\"132\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"79\" y=\"182\">今の名</text><rect x=\"159\" y=\"161\" width=\"132\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"225\" y=\"182\">前の名</text><rect x=\"8\" y=\"199\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"152\" y=\"221\" font-weight=\"700\">空の一覧では写しが残り得る</text></g><g transform=\"translate(324 10)\"><rect x=\"0\" y=\"0\" width=\"304\" height=\"240\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\"/><rect x=\"8\" y=\"7\" width=\"288\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#d1fae5\"/><text x=\"152\" y=\"29\" font-weight=\"700\">安全　全件を読み直す</text><text x=\"152\" y=\"60\">起動時に全件の読み込みが失敗</text><rect x=\"15\" y=\"73\" width=\"122\" height=\"32\" rx=\"7\" fill=\"#ccfbf1\" stroke=\"#0f766e\"/><text x=\"76\" y=\"94\">少し待つ</text><path d=\"M142 89h17m-4 -4l4 4 -4 4\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"168\" y=\"73\" width=\"130\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"233\" y=\"94\">全件を再試行</text><path d=\"M15 117H289\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"152\" y=\"138\">最後のサイトを削除、両方に指示</text><path d=\"M152 144v6M79 156v-6h146v6\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"13\" y=\"161\" width=\"132\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"79\" y=\"182\">今の名の分を削除</text><rect x=\"159\" y=\"161\" width=\"132\" height=\"32\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"225\" y=\"182\">前の名の分も削除</text><rect x=\"8\" y=\"199\" width=\"288\" height=\"34\" rx=\"7\" fill=\"#d1fae5\" stroke=\"#059669\"/><text x=\"152\" y=\"221\" font-weight=\"700\">両方の名前で消去を確認しよう</text></g></g></svg>"
+    }
+  ]
+}
